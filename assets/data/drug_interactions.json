@@ -1,0 +1,242 @@
+[
+    {
+        "drugA": "Ibuprofen",
+        "drugB": "Aspirin",
+        "severity": "HIGH",
+        "description": "Phối hợp làm tăng nguy cơ chảy máu đường tiêu hóa và giảm hiệu quả bảo vệ tim mạch của aspirin liều thấp.",
+        "recommendation": "Tránh dùng đồng thời. Nếu cần giảm đau, cân nhắc paracetamol thay thế.",
+        "source": "FDA Drug Safety Communication, DrugBank"
+    },
+    {
+        "drugA": "Ibuprofen",
+        "drugB": "Warfarin",
+        "severity": "HIGH",
+        "description": "Tăng nguy cơ chảy máu nghiêm trọng do cả hai đều ảnh hưởng đến đông máu.",
+        "recommendation": "Tránh phối hợp. Nếu cần, theo dõi INR chặt chẽ và dùng liều thấp nhất có hiệu quả.",
+        "source": "DrugBank, Clinical Pharmacology"
+    },
+    {
+        "drugA": "Paracetamol",
+        "drugB": "Warfarin",
+        "severity": "MODERATE",
+        "description": "Paracetamol liều cao kéo dài có thể làm tăng tác dụng chống đông của warfarin.",
+        "recommendation": "Dùng paracetamol liều thấp (< 2g/ngày). Theo dõi INR nếu dùng trên 7 ngày.",
+        "source": "FDA, MIMS"
+    },
+    {
+        "drugA": "Omeprazole",
+        "drugB": "Clopidogrel",
+        "severity": "HIGH",
+        "description": "Omeprazole ức chế enzyme CYP2C19, làm giảm chuyển hóa clopidogrel thành dạng hoạt động.",
+        "recommendation": "Cân nhắc dùng pantoprazole hoặc H2 blocker thay thế nếu cần thuốc giảm acid.",
+        "source": "FDA Drug Safety Communication 2010"
+    },
+    {
+        "drugA": "Amlodipine",
+        "drugB": "Simvastatin",
+        "severity": "MODERATE",
+        "description": "Amlodipine làm tăng nồng độ simvastatin trong máu, tăng nguy cơ bệnh cơ/tiêu cơ vân.",
+        "recommendation": "Giới hạn liều simvastatin không quá 20mg/ngày khi dùng chung amlodipine.",
+        "source": "FDA, DrugBank"
+    },
+    {
+        "drugA": "Losartan",
+        "drugB": "Potassium supplements",
+        "severity": "MODERATE",
+        "description": "Losartan làm tăng kali máu, phối hợp với bổ sung kali có thể gây tăng kali máu nguy hiểm.",
+        "recommendation": "Theo dõi kali máu định kỳ. Tránh bổ sung kali nếu không cần thiết.",
+        "source": "Clinical Pharmacology, MIMS"
+    },
+    {
+        "drugA": "Dextromethorphan",
+        "drugB": "MAO Inhibitors",
+        "severity": "HIGH",
+        "description": "Kết hợp có thể gây hội chứng serotonin nghiêm trọng (sốt cao, co giật, loạn nhịp tim).",
+        "recommendation": "Tuyệt đối không phối hợp. Đợi ít nhất 14 ngày sau khi ngừng MAOI.",
+        "source": "FDA, DrugBank"
+    },
+    {
+        "drugA": "Cetirizine",
+        "drugB": "Alcohol",
+        "severity": "MODERATE",
+        "description": "Rượu làm tăng tác dụng an thần của cetirizine, gây buồn ngủ và giảm phản xạ quá mức.",
+        "recommendation": "Tránh uống rượu khi dùng cetirizine, đặc biệt khi lái xe hoặc vận hành máy móc.",
+        "source": "Clinical Pharmacology"
+    },
+    {
+        "drugA": "Ibuprofen",
+        "drugB": "Losartan",
+        "severity": "MODERATE",
+        "description": "NSAID làm giảm hiệu quả hạ huyết áp và có thể làm suy giảm chức năng thận ở người dùng ARB.",
+        "recommendation": "Hạn chế dùng NSAID. Nếu cần, dùng liều thấp trong thời gian ngắn và theo dõi huyết áp, chức năng thận.",
+        "source": "DrugBank, FDA"
+    },
+    {
+        "drugA": "Ambroxol",
+        "drugB": "Antitussives",
+        "severity": "LOW",
+        "description": "Ambroxol làm loãng đờm trong khi thuốc ức chế ho làm giữ đờm, có thể gây tích tụ đờm.",
+        "recommendation": "Tránh dùng đồng thời thuốc long đờm và thuốc ho khan. Chọn một loại phù hợp với triệu chứng.",
+        "source": "MIMS, Clinical Pharmacology"
+    },
+    {
+        "drugA": "Metformin",
+        "drugB": "Alcohol",
+        "severity": "HIGH",
+        "description": "Rượu làm tăng nguy cơ nhiễm toan lactic do metformin, đặc biệt khi uống nhiều hoặc nhịn đói.",
+        "recommendation": "Hạn chế rượu khi dùng metformin. Tránh uống nhiều rượu cùng lúc.",
+        "source": "FDA, MIMS Vietnam"
+    },
+    {
+        "drugA": "Metformin",
+        "drugB": "Contrast media (iodine)",
+        "severity": "HIGH",
+        "description": "Thuốc cản quang có iod có thể gây suy thận cấp, làm tăng nguy cơ nhiễm toan lactic do metformin.",
+        "recommendation": "Ngưng metformin 48 giờ trước và sau chụp CT/MRI có cản quang. Kiểm tra chức năng thận trước khi dùng lại.",
+        "source": "FDA, ACR Guidelines"
+    },
+    {
+        "drugA": "Amoxicillin",
+        "drugB": "Methotrexate",
+        "severity": "HIGH",
+        "description": "Amoxicillin làm giảm bài tiết methotrexate qua thận, tăng độc tính.",
+        "recommendation": "Theo dõi chặt nồng độ methotrexate nếu phối hợp. Cân nhắc kháng sinh khác.",
+        "source": "DrugBank"
+    },
+    {
+        "drugA": "Azithromycin",
+        "drugB": "Amiodarone",
+        "severity": "HIGH",
+        "description": "Cả hai đều kéo dài khoảng QT, tăng nguy cơ loạn nhịp tim nghiêm trọng (Torsades de Pointes).",
+        "recommendation": "Tránh phối hợp. Chọn kháng sinh khác nếu đang dùng amiodarone.",
+        "source": "FDA, Clinical Pharmacology"
+    },
+    {
+        "drugA": "Fluconazole",
+        "drugB": "Simvastatin",
+        "severity": "HIGH",
+        "description": "Fluconazole ức chế CYP3A4, làm tăng mạnh nồng độ simvastatin, tăng nguy cơ tiêu cơ vân.",
+        "recommendation": "Ngưng simvastatin trong thời gian dùng fluconazole. Tham khảo bác sĩ.",
+        "source": "FDA, DrugBank"
+    },
+    {
+        "drugA": "Fluconazole",
+        "drugB": "Warfarin",
+        "severity": "HIGH",
+        "description": "Fluconazole làm tăng tác dụng chống đông của warfarin, tăng nguy cơ xuất huyết.",
+        "recommendation": "Theo dõi INR chặt chẽ. Có thể cần giảm liều warfarin.",
+        "source": "DrugBank, MIMS"
+    },
+    {
+        "drugA": "Levothyroxine",
+        "drugB": "Calcium supplements",
+        "severity": "MODERATE",
+        "description": "Canxi làm giảm hấp thu levothyroxine, giảm hiệu quả điều trị suy giáp.",
+        "recommendation": "Uống levothyroxine cách canxi ít nhất 4 giờ.",
+        "source": "Clinical Pharmacology"
+    },
+    {
+        "drugA": "Levothyroxine",
+        "drugB": "Iron supplements",
+        "severity": "MODERATE",
+        "description": "Sắt làm giảm hấp thu levothyroxine qua đường tiêu hóa.",
+        "recommendation": "Uống levothyroxine cách sắt ít nhất 4 giờ.",
+        "source": "Clinical Pharmacology, MIMS"
+    },
+    {
+        "drugA": "Ciprofloxacin",
+        "drugB": "NSAIDs",
+        "severity": "MODERATE",
+        "description": "NSAID có thể làm tăng nguy cơ co giật khi dùng chung với ciprofloxacin.",
+        "recommendation": "Theo dõi triệu chứng thần kinh. Cân nhắc thuốc giảm đau khác.",
+        "source": "FDA, DrugBank"
+    },
+    {
+        "drugA": "Ciprofloxacin",
+        "drugB": "Antacids (Aluminum/Magnesium)",
+        "severity": "MODERATE",
+        "description": "Antacid chứa nhôm/magie làm giảm hấp thu ciprofloxacin.",
+        "recommendation": "Uống ciprofloxacin 2 giờ trước hoặc 6 giờ sau antacid.",
+        "source": "MIMS, Clinical Pharmacology"
+    },
+    {
+        "drugA": "Aspirin",
+        "drugB": "Clopidogrel",
+        "severity": "MODERATE",
+        "description": "Phối hợp làm tăng đáng kể nguy cơ chảy máu, nhưng là phối hợp chuẩn trong một số chỉ định tim mạch.",
+        "recommendation": "Chỉ phối hợp theo chỉ định bác sĩ. Theo dõi dấu hiệu chảy máu.",
+        "source": "Clinical Guidelines, DrugBank"
+    },
+    {
+        "drugA": "Diclofenac",
+        "drugB": "Furosemide",
+        "severity": "MODERATE",
+        "description": "NSAID làm giảm hiệu quả lợi tiểu của furosemide và có thể làm suy giảm chức năng thận.",
+        "recommendation": "Theo dõi cân nặng, phù, và chức năng thận. Hạn chế NSAID nếu có thể.",
+        "source": "Clinical Pharmacology"
+    },
+    {
+        "drugA": "Bisoprolol",
+        "drugB": "Verapamil",
+        "severity": "HIGH",
+        "description": "Cả hai đều làm chậm nhịp tim, phối hợp có thể gây nhịp tim chậm nghiêm trọng hoặc block tim.",
+        "recommendation": "Tránh phối hợp. Nếu cần, phải dưới sự giám sát chặt chẽ của bác sĩ tim mạch.",
+        "source": "Clinical Pharmacology, DrugBank"
+    },
+    {
+        "drugA": "Chlorpheniramine",
+        "drugB": "Alcohol",
+        "severity": "MODERATE",
+        "description": "Rượu làm tăng mạnh tác dụng an thần của chlorpheniramine, gây ngủ gà, giảm phản xạ nghiêm trọng.",
+        "recommendation": "Tuyệt đối không uống rượu khi dùng chlorpheniramine.",
+        "source": "FDA, MIMS"
+    },
+    {
+        "drugA": "Pseudoephedrine",
+        "drugB": "MAO Inhibitors",
+        "severity": "HIGH",
+        "description": "Có thể gây tăng huyết áp nghiêm trọng, đau đầu dữ dội, xuất huyết não.",
+        "recommendation": "Không dùng pseudoephedrine trong vòng 14 ngày sau khi ngừng MAOI.",
+        "source": "FDA, DrugBank"
+    },
+    {
+        "drugA": "Domperidone",
+        "drugB": "Erythromycin",
+        "severity": "HIGH",
+        "description": "Cả hai đều kéo dài khoảng QT, tăng nguy cơ loạn nhịp tim.",
+        "recommendation": "Tránh phối hợp. Chọn thuốc chống nôn hoặc kháng sinh khác.",
+        "source": "EMA, Clinical Pharmacology"
+    },
+    {
+        "drugA": "Atorvastatin",
+        "drugB": "Clarithromycin",
+        "severity": "HIGH",
+        "description": "Clarithromycin ức chế CYP3A4, làm tăng nồng độ atorvastatin, tăng nguy cơ tiêu cơ vân.",
+        "recommendation": "Giảm liều atorvastatin hoặc chọn kháng sinh khác. Theo dõi triệu chứng đau cơ.",
+        "source": "FDA, DrugBank"
+    },
+    {
+        "drugA": "Metoclopramide",
+        "drugB": "Levodopa",
+        "severity": "MODERATE",
+        "description": "Metoclopramide đối kháng tác dụng của levodopa, làm giảm hiệu quả điều trị Parkinson.",
+        "recommendation": "Tránh dùng metoclopramide ở bệnh nhân Parkinson. Chọn thuốc chống nôn khác.",
+        "source": "Clinical Pharmacology"
+    },
+    {
+        "drugA": "Acyclovir",
+        "drugB": "Probenecid",
+        "severity": "LOW",
+        "description": "Probenecid làm giảm bài tiết acyclovir qua thận, tăng nồng độ trong máu.",
+        "recommendation": "Có thể dùng phối hợp có chủ đích để tăng nồng độ acyclovir. Theo dõi chức năng thận.",
+        "source": "DrugBank"
+    },
+    {
+        "drugA": "Naproxen",
+        "drugB": "Lithium",
+        "severity": "MODERATE",
+        "description": "NSAID làm giảm bài tiết lithium, tăng nồng độ và độc tính.",
+        "recommendation": "Theo dõi nồng độ lithium nếu dùng naproxen. Cân nhắc giảm liều lithium.",
+        "source": "Clinical Pharmacology, MIMS"
+    }
+]

@@ -1,0 +1,62 @@
+[
+  {
+    "id": "pain_fever",
+    "label": "Hạ sốt – Giảm đau",
+    "iconKey": "pill",
+    "colorKey": "teal"
+  },
+  {
+    "id": "blood_pressure",
+    "label": "Thuốc hạ huyết áp",
+    "iconKey": "heart",
+    "colorKey": "blue"
+  },
+  {
+    "id": "digestive",
+    "label": "Tiêu hoá – Dạ dày",
+    "iconKey": "stomach",
+    "colorKey": "orange"
+  },
+  {
+    "id": "allergy",
+    "label": "Kháng dị ứng",
+    "iconKey": "allergy",
+    "colorKey": "purple"
+  },
+  {
+    "id": "antibiotic",
+    "label": "Kháng sinh thường dùng",
+    "iconKey": "bacteria",
+    "colorKey": "red"
+  },
+  {
+    "id": "respiratory",
+    "label": "Ho – Hô hấp",
+    "iconKey": "lungs",
+    "colorKey": "indigo"
+  },
+  {
+    "id": "vitamins",
+    "label": "Vitamin – Khoáng",
+    "iconKey": "vitamin",
+    "colorKey": "amber"
+  },
+  {
+    "id": "emergency",
+    "label": "Cấp cứu tại nhà",
+    "iconKey": "first_aid",
+    "colorKey": "rose"
+  },
+  {
+    "id": "dermatology",
+    "label": "Da liễu – Ngoài da",
+    "iconKey": "skin",
+    "colorKey": "green"
+  },
+  {
+    "id": "kids",
+    "label": "Thuốc cho trẻ em",
+    "iconKey": "teddy",
+    "colorKey": "cyan"
+  }
+]

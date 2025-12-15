@@ -1,128 +1,46 @@
 {
-  "appTitle": "Family Drug Carbinet",
-  "onboardingHeadline": "Welcome to Temple",
-  "onboardingDescription": "Stay mindful, track your practice, and keep your profile in sync across devices.",
-  "onboardingAction": "Get started",
-  "onboardingSecondary": "I already have an account",
-  "loginTitle": "Sign in",
-  "loginSubtitle": "Use your existing account to continue.",
-  "loginNoAccount": "Don't have an account?",
-  "loginCreateAccount": "Create one",
-  "registerTitle": "Create account",
-  "registerSubtitle": "Set up your profile and keep everything in sync.",
-  "profileTitle": "Profile",
-  "profileSubtitle": "Preview of your personal info.",
-  "settingsTitle": "Settings",
-  "settingsSubtitle": "Language, notifications, and privacy.",
-  "settingsAction": "Open settings",
-  "settingsDarkMode": "Dark mode",
-  "settingsLanguageLabel": "Language",
-  "settingsLanguageSystem": "Follow device",
-  "settingsLanguageEnglish": "English",
-  "settingsLanguageVietnamese": "Tiếng Việt",
-  "settingsLogout": "Sign out",
-  "fieldEmail": "Email",
-  "fieldPassword": "Password",
-  "fieldName": "Name",
-  "fieldFirstName": "First name",
-  "fieldLastName": "Last name",
-  "loginButton": "Sign in",
-  "registerButton": "Create account",
-  "profileEmailLabel": "Email",
-  "profileSave": "Save changes",
-  "fieldBio": "Bio",
-  "onboardingResume": "Continue to profile",
+  "@@locale": "en",
+  
+  "appTitle": "Family Drug Cabinet",
+  
   "rateApp": "Rate App",
   "back": "Back",
   "next": "Next",
+  
   "navHome": "Home",
+  "navSchedule": "Schedule",
   "navHistory": "History",
   "navSettings": "Settings",
-  "homeWelcome": "Welcome to Home",
-  "homeQuickActions": "Quick Actions",
-  "homeTips": "Tips",
-  "homeTipsDesc": "Visit temples regularly to find peace and spiritual connection.",
+  "navScan": "Scan",
+  
   "historyTitle": "History List",
-  "onboardingWelcome": "Welcome to\\nFamily Drug Carbinet",
-  "onboardingFeaturesHeading": "Key Features",
-  "onboardingFeature1Title": "Explore Temples",
-  "onboardingFeature1Desc": "Discover beautiful temples nearby",
-  "onboardingFeature2Title": "Save Favorites",
-  "onboardingFeature2Desc": "Keep track of places you love",
-  "onboardingFeature3Title": "Share Experiences",
-  "onboardingFeature3Desc": "Connect with other visitors",
+  
+  "onboardingWelcome": "Welcome to\\nFamily Drug Cabinet",
+  "onboardingGetStarted": "Get Started",
+  "onboardingAppName": "Family Drug Cabinet",
+  "onboardingDescription": "Organize your family's medicines, track stock, and keep important health info together in one place.",
+  "onboardingFeaturesTitle": "Key Features",
+  "onboardingFeature1Title": "Organize Medicines",
+  "onboardingFeature1Desc": "Sort pills, syrups, and supplies by family member",
+  "onboardingFeature2Title": "Stock Reminders",
+  "onboardingFeature2Desc": "Get alerts before essentials run out",
+  "onboardingFeature3Title": "Share Notes",
+  "onboardingFeature3Desc": "Share treatment notes with your family",
   "onboardingNotificationsTitle": "Notifications",
-  "onboardingNotificationsDesc": "Allow notifications to receive updates about new temples, events, and special features. You can change this anytime in Settings.",
-  "onboardingMicrophoneTitle": "Audio Recording",
-  "onboardingMicrophoneDesc": "Allow microphone access to record audio notes and voice memos during your temple visits.",
-  "onboardingMicrophoneButton": "Enable Microphone",
-  "onboardingLocationTitle": "Location Access",
-  "onboardingLocationDesc": "Allow location access to discover temples near you and get personalized recommendations.",
-  "onboardingLocationButton": "Enable Location",
-  "onboardingCameraTitle": "Camera Access", 
-  "onboardingCameraDesc": "Allow camera access to capture photos and set your profile avatar.",
-  "onboardingCameraButton": "Enable Camera",
+  "onboardingNotificationsDesc": "Allow notifications to get refill reminders and health tips. You can change this anytime in Settings.",
+  "onboardingNotificationsDefault": "Notifications are enabled by default on this Android version.",
   "onboardingReadyTitle": "Ready to Start?",
-  "onboardingReadyDesc": "Rate the app to support development, or get started exploring temples right away!",
-  "onboardingAuthTitle": "Welcome to the app!",
-  "onboardingAuthSubtitle": "Sign in to continue.",
-  "onboardingAuthForgot": "Forgot password?",
-  "onboardingAuthLogin": "Sign in",
-  "onboardingAuthDivider": "or continue",
-  "onboardingAuthFooterPrefix": "Don't have an account?",
-  "onboardingAuthFooterAction": "Create one",
-  "onboardingAuthSavedName": "Saved account",
-  "onboardingAuthSavedEmail": "user@temple.app",
-  "onboardingAuthGoogle": "Continue with Google",
-  "onboardingAuthError": "Invalid sign-in details",
-  "loginTitle": "Sign in to Family Drug Carbinet",
-  "loginSubtitle": "Use Google to keep your preferences in sync and back up your progress.",
-  "loginSkip": "Skip for now",
-  "loginLoading": "Connecting to Google...",
-  "loginBulletSecure": "Secure sign-in powered by Google",
-  "loginBulletSync": "Sync bookmarks and history on any device",
-  "loginBulletPersonal": "Get personalized reminders and tips",
-  "loginSignedInAs": "Signed in as",
-  "loginPrivacyNote": "We only use your account to authenticate and sync app content. We do not post on your behalf.",
-  "loginEmailTitle": "Email sign-in",
-  "loginEmailSignIn": "Sign in",
-  "loginEmailSignUp": "Create account",
-  "loginEmailHint": "Use an email/password if you don’t want to pick a Google account.",
-  "loginEmailInvalid": "Enter a valid email",
-  "loginPasswordInvalid": "Password must be at least 6 characters",
-  "loginForgotPassword": "Forgot password?",
-  "registerTitle": "Create Account",
-  "registerPassword": "Password",
-  "registerConfirmPassword": "Confirm Password",
-  "registerPasswordHelper": "Password must contain at least 8 characters.",
-  "registerEmailInvalid": "Enter a valid email address.",
-  "registerPasswordMismatch": "Passwords do not match.",
-  "registerPasswordShort": "Password must be at least 8 characters.",
-  "profileGenderLabel": "Gender",
-  "profileDobLabel": "Date of birth",
-  "profileJobLabel": "Occupation",
-  "profileJobPlaceholder": "e.g. Designer, Engineer",
-  "profileGenderMale": "Male",
-  "profileGenderFemale": "Female",
-  "profileGenderOther": "Other",
-  "premiumComingSoon": "Premium features will be available soon.\nBilling integration requires Google Play Console setup.",
-  "settingsNotifications": "Notifications",
-  "settingsLanguage": "Language",
-  "settingsShareApp": "Share App",
-  "settingsShareAppDesc": "Tell your friends about Family Drug Carbinet",
-  "settingsRateApp": "Rate App",
-  "settingsRateAppDesc": "Leave a review on Google Play",
-  "settingsGoPremium": "Go Premium",
-  "settingsGoPremiumDesc": "Remove ads and unlock all features",
-  "premiumInfoLabel": "Premium Info",
+  "onboardingReadyDesc": "Rate the app to support development, or start organizing your cabinet right away!",
+  
   "premiumThankYou": "Thank You!",
   "premiumUnlocked": "You've unlocked Lifetime Premium",
-  "premiumEnjoy": "Enjoy Family Drug Carbinet ad-free with all premium features!",
+  "premiumEnjoy": "Enjoy Family Drug Cabinet ad-free with all premium features!",
   "premiumUnlock": "Unlock Premium",
   "premiumLifetime": "Lifetime Premium",
   "premiumOneTime": "One-time payment, use forever",
   "premiumBuyNow": "Buy Now",
   "premiumRestore": "Restore Purchases",
+  
   "benefitNoAdsTitle": "No Ads",
   "benefitNoAdsDesc": "Smooth experience without interruptions",
   "benefitUnlimitedTitle": "Unlimited Access",
@@ -131,70 +49,798 @@
   "benefitPriorityDesc": "Get new features first",
   "benefitSupportTitle": "Support Developer",
   "benefitSupportDesc": "Help us improve the app",
+  
+  "chipNoAds": "No Ads",
+  "chipUnlimited": "Unlimited",
+  "chipFast": "Fast",
+  
+  "settingsTitle": "Settings",
+  "settingsNotifications": "Notifications",
+  "settingsNotificationsDesc": "Enable app notifications",
+  "settingsNotificationsDisabledTitle": "Notifications Disabled",
+  "settingsNotificationsDisabledDesc": "You won't receive important updates and reminders.",
+  
+  "settingsLanguage": "Language",
+  "settingsLanguageDesc": "Select app language",
+  "languageVietnamese": "Tiếng Việt",
+  "languageEnglish": "English",
+  
+  "settingsFamilyMembers": "Family Members",
+  "settingsFamilyMembersDesc": "Manage health profiles",
+  
+  "settingsEmergencyKits": "Emergency Kits",
+  "settingsEmergencyKitsDesc": "Travel, car, baby kits",
+  
+  "settingsGoPremium": "Go Premium",
+  "settingsGoPremiumDesc": "Remove ads and unlock all features",
+  
+  "settingsRateApp": "Rate App",
+  "settingsRateAppDesc": "Leave a review on Google Play",
+  "settingsShareApp": "Share App",
+  "settingsShareAppDesc": "Tell your friends about Family Drug Cabinet",
+  "settingsAbout": "About",
+  "settingsAboutDesc": "App information and version",
+  "settingsPrivacyPolicy": "Privacy Policy",
+  "settingsPrivacyPolicyDesc": "How we handle your data",
+  "settingsTermsOfService": "Terms of Service",
+  "settingsTermsOfServiceDesc": "Terms and conditions",
+  
+  "footerCopyright": "© 2025 Family Drug Cabinet",
+  "footerRights": "All rights reserved.",
+  "footerVersion": "Version {version} ({build})",
+  "@footerVersion": {
+    "placeholders": {
+      "version": {"type": "String"},
+      "build": {"type": "int"}
+    }
+  },
+  
+  "shareSubject": "Family Drug Cabinet – Your Family's Health",
+  "shareText": "Check out Family Drug Cabinet – Your Family's Health!\\n\\nhttps://play.google.com/store/apps/details?id={packageId}",
+  "@shareText": {
+    "placeholders": {
+      "packageId": {"type": "String"}
+    }
+  },
+  "shareVia": "Share via",
+  
+  "medicalDisclaimerTitle": "Medical Disclaimer",
+  "medicalDisclaimer": "Information in this app is for reference only. It does not replace diagnosis or treatment by a doctor or pharmacist. Always consult a healthcare professional before using medication.",
+  "disclaimerSource": "Pharmaceutical data referenced from DrugBank, FDA, MIMS Vietnam.",
+  
+  "privacyPolicyUrl": "https://superkentbui-web.github.io/drugcarbinet_privacy/privacy_policy_en.html",
+  "termsOfServiceUrl": "https://superkentbui-web.github.io/drugcarbinet_privacy/terms_of_use_en.html",
+  
+  "drugInteractionWarning": "Drug Interaction Warning",
+  "interactionHigh": "High severity - Avoid combination",
+  "interactionModerate": "Use with caution - Monitor",
+  "interactionLow": "Minor interaction",
+  
+  "homeTitle": "Family Medicine Cabinet",
+  "homeSearch": "Search medicine",
+  "homeAlerts": "Alerts",
+  "homeFabHealthTwin": "Health Twin",
+  "homeFabScanCabinet": "Scan cabinet",
+  "homeFabAddManual": "Add manually",
+  "homeFabClose": "Close",
+  "homeFabAddMedicine": "Add medicine",
+  "homeFilterAll": "All",
+  "homeFilterExpiringSoon": "⚠ Expiring soon",
+  "homeFilterAdults": "Adults",
+  "homeFilterChildren": "Children",
+  "homeFilterOtc": "OTC",
+  "homeFilterPrescription": "Prescription",
+  "homeCabinetAll": "🏠 All cabinets",
+  "homeEmptyCabinet": "Your cabinet is empty.\\nStart by adding your first medicine!",
+  "homeEmptyFilter": "No matching medicine groups found.",
+  "homeAddFirstMedicine": "Add first medicine",
+  
+  "detailBack": "Back",
+  "detailEdit": "Edit",
+  "detailNotFound": "Medicine not found",
+  "detailInventory": "Inventory",
+  "detailTakeDose": "Take dose",
+  "detailAddStock": "Add",
+  "detailDrugInfo": "Drug Information",
+  "detailViewMonograph": "View drug monograph",
+  "detailFamilyWarnings": "Family Warnings",
+  "detailDrugInteractions": "Potential Drug Interactions",
+  "detailInteractionWith": "Interaction with: {medicine}",
+  "@detailInteractionWith": {
+    "placeholders": {
+      "medicine": {"type": "String"}
+    }
+  },
+  "detailSafetyNotes": "Safety Notes",
+  "detailNotes": "Notes",
+  "detailQuantity": "Quantity",
+  "detailExpiryDate": "Expiry date",
+  "detailActiveIngredient": "Active ingredient",
+  "detailTherapeuticClass": "Therapeutic class",
+  "detailIndications": "Indications",
+  "detailSideEffects": "Side effects",
+  "detailTagPrescription": "Prescription",
+  "detailTagChildren": "Children",
+  
+  "dialogTakeTitle": "Take {medicine}",
+  "@dialogTakeTitle": {
+    "placeholders": {
+      "medicine": {"type": "String"}
+    }
+  },
+  "dialogCurrentQuantity": "Current quantity: {qty} {unit}",
+  "@dialogCurrentQuantity": {
+    "placeholders": {
+      "qty": {"type": "int"},
+      "unit": {"type": "String"}
+    }
+  },
+  "dialogUser": "User",
+  "dialogGuest": "Guest (No profile saved)",
+  "dialogDoseAmount": "Dose amount ({unit})",
+  "@dialogDoseAmount": {
+    "placeholders": {
+      "unit": {"type": "String"}
+    }
+  },
+  "dialogNotesOptional": "Notes (optional)",
+  "dialogNotesPlaceholder": "E.g., After meal…",
+  "dialogUnsafe": "Unsafe",
+  "dialogConfirm": "Confirm",
+  "dialogCancel": "Cancel",
+  
+  "dialogAddTitle": "Add {medicine}",
+  "@dialogAddTitle": {
+    "placeholders": {
+      "medicine": {"type": "String"}
+    }
+  },
+  "dialogAddAmount": "Amount to add ({unit})",
+  "@dialogAddAmount": {
+    "placeholders": {
+      "unit": {"type": "String"}
+    }
+  },
+  "dialogAddPlaceholder": "Enter quantity",
+  "dialogAddConfirm": "Add",
+  
+  "addStepGroup": "Select medicine group",
+  "addStepMonograph": "Select active ingredient",
+  "addStepInfo": "Medicine information",
+  "addStepInventory": "Inventory information",
+  "addBack": "Back",
+  "addScan": "Scan medicine",
+  "addStepIndicator": "Step {step}/4",
+  "@addStepIndicator": {
+    "placeholders": {
+      "step": {"type": "int"}
+    }
+  },
+  "addSave": "Save medicine",
+  "addContinue": "Continue",
+  "addDuplicateTitle": "Duplicate active ingredient",
+  "addDuplicateMessage": "Your cabinet already has medicine with the same active ingredient:",
+  "addDuplicateConfirmQuestion": "Do you still want to add this medicine?",
+  "addDuplicateContinue": "Continue adding",
+  "addDuplicateChooseOther": "Choose another",
+  "addSearchIngredient": "Search active ingredient…",
+  "addManualEntry": "Manual entry",
+  "addManualEntryDesc": "Not selecting from drug reference",
+  "addScanBox": "📷 Scan medicine box",
+  "addNameLabel": "Medicine name *",
+  "addBrandLabel": "Brand name",
+  "addFormLabel": "Dosage form *",
+  "addStrengthLabel": "Strength (e.g., 500mg)",
+  "addPrescription": "Prescription medicine",
+  "addForChildren": "For children",
+  "addNotes": "Notes",
+  "addCabinetLabel": "Cabinet *",
+  "addQuantityLabel": "Quantity *",
+  "addUnitLabel": "Unit",
+  "addExpiryLabel": "Expiry date",
+  "addSelectDate": "Select date",
+  "addLocationLabel": "Location (e.g., Top shelf, Left drawer)",
+  "addOwnerLabel": "Medicine for whom? (optional)",
+  "addOwnerFamily": "Family",
+  "dialogOk": "OK",
+  
+  "editTitle": "Edit medicine",
+  "editBack": "Back",
+  "editDelete": "Delete",
+  "editNotFound": "Medicine not found",
+  "editMedicineName": "Medicine name",
+  "editQuantity": "Quantity",
+  "editExpiry": "Expiry date",
+  "editLocation": "Storage location",
+  "editLocationPlaceholder": "Example: Top cabinet shelf",
+  "editSave": "Save changes",
+  "editDeleteTitle": "Delete medicine?",
+  "editDeleteMessage": "Are you sure you want to delete \"{name}\" from your cabinet?",
+  "@editDeleteMessage": {
+    "placeholders": {
+      "name": {"type": "String"}
+    }
+  },
+  "editDeleteConfirm": "Delete",
+  
+  "scheduleTitle": "Medication schedule",
+  "scheduleAdd": "Add schedule",
+  "scheduleEmptyTitle": "No medication schedules",
+  "scheduleEmptyDesc": "Create a schedule to receive medication reminders on time",
+  "scheduleCreateFirst": "Create first schedule",
+  "scheduleActive": "Active ({count})",
+  "@scheduleActive": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "scheduleCompleted": "Completed ({count})",
+  "@scheduleCompleted": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "scheduleFor": "For: {member}",
+  "@scheduleFor": {
+    "placeholders": {
+      "member": {"type": "String"}
+    }
+  },
+  "scheduleTimesDay": "{times}x/day",
+  "@scheduleTimesDay": {
+    "placeholders": {
+      "times": {"type": "int"}
+    }
+  },
+  "scheduleDayProgress": "Day {current}/{total}",
+  "@scheduleDayProgress": {
+    "placeholders": {
+      "current": {"type": "int"},
+      "total": {"type": "int"}
+    }
+  },
+  "scheduleMarkTaken": "Mark as taken",
+  "scheduleStatusActive": "Active",
+  "scheduleStatusPaused": "Paused",
+  "scheduleStatusCompleted": "Completed",
+  "scheduleStatusCancelled": "Cancelled",
+  
+  "historyExpiringSoon": "Expiring soon",
+  "historyTopUsed": "Frequently used",
+  "historyRecentActions": "Recent activity",
+  "historyExpired": "Expired",
+  "historyDaysLeft1": "1 day left",
+  "historyDaysLeft": "{days} days left",
+  "@historyDaysLeft": {
+    "placeholders": {
+      "days": {"type": "int"}
+    }
+  },
+  "historyExpiryDate": "Exp: {date}",
+  "@historyExpiryDate": {
+    "placeholders": {
+      "date": {"type": "String"}
+    }
+  },
+  "historyUsedTimes": "Used {times} times",
+  "@historyUsedTimes": {
+    "placeholders": {
+      "times": {"type": "int"}
+    }
+  },
+  "historyEmptyTitle": "No data yet",
+  "historyEmptyDesc": "Start adding and using medicines to see statistics",
+  
+  "memberTitle": "Family members",
+  "memberAdd": "Add member",
+  "memberEmpty": "No members yet.\\nAdd members to manage medicines more effectively.",
+  "memberBornYear": "Born {year}",
+  "@memberBornYear": {
+    "placeholders": {
+      "year": {"type": "int"}
+    }
+  },
+  "memberWeight": "{weight}kg",
+  "@memberWeight": {
+    "placeholders": {
+      "weight": {"type": "double"}
+    }
+  },
+  "memberDelete": "Delete",
+  "memberAddTitle": "Add member",
+  "memberEditTitle": "Edit information",
+  "memberName": "Member name (*)",
+  "memberBirthYear": "Year of birth",
+  "memberWeightKg": "Weight (kg)",
+  "memberAllergies": "Drug allergies",
+  "memberAllergiesHint": "Example: Penicillin, Aspirin…",
+  "memberConditions": "Chronic conditions",
+  "memberConditionsHint": "Example: Hypertension, Gastric…",
+  "memberNotes": "Other notes",
+  "memberPregnant": "Currently pregnant",
+  "memberBreastfeeding": "Currently breastfeeding",
+  "memberSave": "Save",
+  
+  "healthTwinTitle": "Health Twin",
+  "healthTwinBack": "Back",
+  "healthTwinUrgent": "⚠️ Buy immediately",
+  "healthTwinOther": "📋 Other suggestions",
+  "healthTwinEmpty": "Add family members to receive suitable medicine recommendations",
+  "healthTwinScoreTitle": "Medicine Cabinet Health Score",
+  "healthTwinFulfilled": "Have",
+  "healthTwinPartial": "Partial",
+  "healthTwinMissing": "Missing",
+  "healthTwinPriorityHigh": "🔴 Important",
+  "healthTwinPriorityMedium": "🟡 Should have",
+  "healthTwinPriorityLow": "🟢 Optional",
+  "healthTwinStatusFulfilled": "✓ Have",
+  "healthTwinStatusPartial": "◐ Partial",
+  "healthTwinStatusMissing": "✗ Need to buy",
+  "healthTwinNeedBuy": "Need to buy:",
+  
+  "groupTitleDefault": "Medicine group",
+  "groupBack": "Back",
+  "groupSort": "Sort",
+  "groupAdd": "Add medicine",
+  "groupSortExpiryAsc": "Expiring soon first",
+  "groupSortExpiryDesc": "Valid long first",
+  "groupSortNameAsc": "Name A-Z",
+  "groupSortNameDesc": "Name Z-A",
+  "groupSortQtyAsc": "Least quantity",
+  "groupSortQtyDesc": "Most quantity",
+  "groupEmptyTitle": "No medicines in group",
+  "groupEmptyDesc": "Add medicine to \"{group}\" to start managing",
+  "@groupEmptyDesc": {
+    "placeholders": {
+      "group": {"type": "String"}
+    }
+  },
+  "groupAddFirst": "Add first medicine",
+  "groupStatsTotal": "Total",
+  "groupStatsExpiring": "Expiring soon",
+  "groupStatsExpired": "Expired",
+  
+  "addScheduleStepMedicine": "Select medicine",
+  "addScheduleStepDosage": "Dosage & frequency",
+  "addScheduleStepDuration": "Duration",
+  "addScheduleBack": "Back",
+  "addScheduleStepIndicator": "Step {step}/3",
+  "@addScheduleStepIndicator": {
+    "placeholders": {
+      "step": {"type": "int"}
+    }
+  },
+  "addScheduleNoMedicine": "No medicine in cabinet",
+  "addScheduleAddFirst": "Add medicine to cabinet before creating schedule",
+  "addScheduleRemaining": "{name} • {qty} {unit} left",
+  "@addScheduleRemaining": {
+    "placeholders": {
+      "name": {"type": "String"},
+      "qty": {"type": "int"},
+      "unit": {"type": "String"}
+    }
+  },
+  "addScheduleDosageLabel": "Dose per time",
+  "addScheduleQuantity": "Quantity",
+  "addScheduleUnit": "Unit",
+  "addScheduleTimesDay": "Times per day",
+  "addScheduleReminderTimes": "Reminder times",
+  "addScheduleTimeN": "Time {n}:",
+  "@addScheduleTimeN": {
+    "placeholders": {
+      "n": {"type": "int"}
+    }
+  },
+  "addScheduleMember": "For whom?",
+  "addScheduleFamily": "Family",
+  "addScheduleDurationLabel": "Medication duration",
+  "addScheduleOngoing": "Continuous",
+  "addScheduleLimited": "Limited time",
+  "addScheduleDaysCount": "Number of days",
+  "addScheduleNDays": "{n} days",
+  "@addScheduleNDays": {
+    "placeholders": {
+      "n": {"type": "int"}
+    }
+  },
+  "addScheduleDaysInput": "Or enter days",
+  "addScheduleSubtractTitle": "Auto subtract from cabinet",
+  "addScheduleSubtractDesc": "When marked as taken, medicine quantity will auto decrease",
+  "addScheduleNotes": "Notes (optional)",
+  "addScheduleCreate": "Create medication schedule",
+  "addScheduleContinue": "Continue",
+  
+  "drugRefTitle": "Drug Reference",
+  "drugRefBack": "Back",
+  "drugRefSearchHint": "Search ingredients, indications…",
+  "drugRefClear": "Clear",
+  "drugRefCount": "{count} active ingredients",
+  "@drugRefCount": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "drugRefNoResults": "No results found",
+  
+  "kitTitle": "🎒 Emergency Kits",
+  "kitBack": "Back",
+  "kitAddNew": "Create new kit",
+  "kitEmptyTitle": "No emergency kits yet",
+  "kitEmptyDesc": "Create kits for travel, car, kids…",
+  "kitCreated": "Created: {date}",
+  "@kitCreated": {
+    "placeholders": {
+      "date": {"type": "String"}
+    }
+  },
+  "kitChecked": "Checked: {date}",
+  "@kitChecked": {
+    "placeholders": {
+      "date": {"type": "String"}
+    }
+  },
+  "kitDelete": "Delete kit",
+  "kitAddItem": "Add item",
+  "kitProgress": "Preparation progress",
+  "kitMarkChecked": "Mark as checked",
+  "kitEmptyItems": "No items yet. Add some!",
+  "kitCreateTitle": "Create emergency kit",
+  "kitSelectType": "Select kit type:",
+  "kitName": "Kit name",
+  "kitCreate": "Create",
+  "kitAddItemTitle": "Add item",
+  "kitItemName": "Medicine/item name",
+  "kitAdd": "Add",
+  "kitDeleteTitle": "Delete kit?",
+  "kitDeleteMessage": "Are you sure you want to delete \"{name}\"? This action cannot be undone.",
+  "@kitDeleteMessage": {
+    "placeholders": {
+      "name": {"type": "String"}
+    }
+  },
+  "kitDeleteConfirm": "Delete",
+  
+  "scanCabinetTitle": "📷 Scan Cabinet",
+  "scanCabinetBack": "Back",
+  "scanCabinetPermission": "Camera permission required",
+  "scanCabinetGrant": "Grant permission",
+  "scanCabinetScanning": "Scanning cabinet…",
+  "scanCabinetDetected": "Detected ({count})",
+  "@scanCabinetDetected": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "scanCabinetRescan": "Rescan",
+  "scanCabinetNoResults": "No medicine names detected",
+  "scanCabinetAdd": "Add to cabinet",
+  
+  "scannerTitle": "Scan medicine box",
+  "scannerBack": "Back",
+  "scannerPermission": "Camera permission required",
+  "scannerPermissionDesc": "Please allow the app to access the camera to scan medicine boxes",
+  "scannerGrant": "Grant permission",
+  "scannerHintBarcode": "Position barcode in frame",
+  "scannerHintText": "Position medicine name in frame",
+  "scannerModeText": "📝 Scan text",
+  "scannerModeBarcode": "📊 Barcode",
+  "scannerResult": "Scan result",
+  "scannerBarcodeFound": "Barcode: {code}",
+  "@scannerBarcodeFound": {
+    "placeholders": {
+      "code": {"type": "String"}
+    }
+  },
+  "scannerName": "Name: {name}",
+  "@scannerName": {
+    "placeholders": {
+      "name": {"type": "String"}
+    }
+  },
+  "scannerStrength": "Strength: {strength}",
+  "@scannerStrength": {
+    "placeholders": {
+      "strength": {"type": "String"}
+    }
+  },
+  "scannerForm": "Form: {form}",
+  "@scannerForm": {
+    "placeholders": {
+      "form": {"type": "String"}
+    }
+  },
+  "scannerRescan": "Rescan",
+  "scannerUse": "Use",
+  
+  "monographDefaultTitle": "Drug details",
+  "monographBack": "Back",
+  "monographNotFound": "Information not found",
+  "monographIndications": "Indications",
+  "monographSafety": "General notes",
+  "monographSideEffects": "Common side effects",
+  "monographWarnings": "Special warnings",
+  "monographDisclaimer": "This information is for reference only. Always consult a doctor or pharmacist before using medication.",
+  
+  "aboutTitle": "About",
+  "aboutBack": "Back",
+  "aboutAppName": "Family Drug Cabinet",
+  "aboutVersion": "Version {version}",
+  "@aboutVersion": {
+    "placeholders": {
+      "version": {"type": "String"}
+    }
+  },
+  "aboutDescriptionTitle": "Description",
+  "aboutDescription": "App to manage family medicine cabinet helps you:\\n• Manage medicines and track expiry dates\\n• Remind to take medicine on time\\n• Look up safe drug information\\n• Create emergency travel kits",
+  "aboutDisclaimerTitle": "Disclaimer",
+  "aboutDisclaimer": "Information in this app is for reference only. Does not replace diagnosis or treatment by a doctor or pharmacist. Always consult a healthcare professional before using medication.",
+  "aboutDataSource": "Reference data sources: DrugBank, FDA, MIMS Vietnam.",
+  "aboutFeaturesTitle": "Key features",
+  "aboutFeatureCabinet": "Cabinet management",
+  "aboutFeatureCabinetDesc": "Track quantity, expiry dates",
+  "aboutFeatureReminder": "Smart reminders",
+  "aboutFeatureReminderDesc": "Set medication schedules",
+  "aboutFeatureReference": "Drug reference",
+  "aboutFeatureReferenceDesc": "Look up drug information",
+  "aboutFeatureKit": "Emergency kit",
+  "aboutFeatureKitDesc": "Prepare travel medicines",
+  "aboutDeveloper": "Developed by",
+  "aboutCopyright": "© 2024 SuperKent. All rights reserved.",
+  
+  "interactionWith": "Interacts with: {medicine}",
+  "@interactionWith": {
+    "placeholders": {
+      "medicine": {"type": "String"}
+    }
+  },
+  "addMedicine": "Add medicine",
+  "alreadyHave": "Already have: {name}",
+  "@alreadyHave": {
+    "placeholders": {
+      "name": {"type": "String"}
+    }
+  },
+  
+  "cabinetMedicinesCount": "{count} medicines",
+  "@cabinetMedicinesCount": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "cabinetExpiringSoon": "{count} expiring soon",
+  "@cabinetExpiringSoon": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "cabinetExpired": "{count} expired",
+  "@cabinetExpired": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "cabinetViewDetail": "View detail",
+  "cabinetCollapse": "Collapse",
+  "cabinetExpand": "Expand",
+  "cabinetAdd": "Add",
+  "cabinetActiveIngredient": "Active ingredient: {ingredient}",
+  "@cabinetActiveIngredient": {
+    "placeholders": {
+      "ingredient": {"type": "String"}
+    }
+  },
+  
+  "searchTitle": "Search medicine",
+  "searchClose": "Close",
+  "searchPlaceholder": "Enter medicine name or active ingredient…",
+  "searchClear": "Clear",
+  "searchHint": "Enter keyword to search",
+  "searchNoResults": "No results found",
+  
+  "historyFilterWeek": "7 days",
+  "historyFilterMonth": "30 days",
+  "historyFilterAll": "All",
+  "historyActionTookDose": "Took dose",
+  "historyActionAddedStock": "Added stock",
+  "historyActionRemovedExpired": "Removed expired",
+  "historyActionEditedInfo": "Adjusted",
+  
+  "groupPainFever": "Pain Relief – Fever",
+  "groupBloodPressure": "Blood Pressure",
+  "groupDigestive": "Digestive – Stomach",
+  "groupAllergy": "Allergy",
+  "groupAntibiotic": "Antibiotics",
+  "groupRespiratory": "Cough – Respiratory",
+  "groupVitamins": "Vitamins – Minerals",
+  "groupEmergency": "Home Emergency",
+  "groupDermatology": "Dermatology – Skin",
+  "groupKids": "Children's Medicine",
+  
+  "btnSaveMedicine": "Save Medicine",
+  "btnContinue": "Continue",
+  
+  "cabinetMainHouse": "Main House",
+  "cabinetFamilyCabinet": "Family Medicine Cabinet",
+  
+  "searchUnifiedPlaceholder": "Search medicine name or ingredient…",
+  "searchUnifiedHint": "Search for medicines in your cabinet or drug reference",
+  "searchInCabinet": "In your cabinet ({count})",
+  "@searchInCabinet": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "searchFromReference": "From Drug Reference",
+  
+  "kitTypeTravelTitle": "Travel Kit",
+  "kitTypeTravelDesc": "Basic medicines for trips",
+  "kitTypeCarTitle": "Car Kit",
+  "kitTypeCarDesc": "First aid in vehicle",
+  "kitTypeKidsTitle": "Kids Kit",
+  "kitTypeKidsDesc": "Medicines for children",
+  "kitTypeElderlyTitle": "Elderly Kit",
+  "kitTypeElderlyDesc": "Medicines for seniors",
+  "kitTypeCustomTitle": "Custom Kit",
+  "kitTypeCustomDesc": "Create your own list",
+  
+  "warningAllergy": "⚠️ {member} may be allergic to {ingredient}",
+  "@warningAllergy": {
+    "placeholders": {
+      "member": {"type": "String"},
+      "ingredient": {"type": "String"}
+    }
+  },
+  "warningPregnancy": "⚠️ This medicine requires caution during pregnancy",
+  "warningBreastfeeding": "⚠️ This medicine requires caution while breastfeeding",
+  "warningLiver": "⚠️ {member} has liver issues - use with caution",
+  "@warningLiver": {
+    "placeholders": {
+      "member": {"type": "String"}
+    }
+  },
+  "warningKidney": "⚠️ {member} has kidney issues - use with caution",
+  "@warningKidney": {
+    "placeholders": {
+      "member": {"type": "String"}
+    }
+  },
+  "warningChronicCondition": "⚠️ Note: {member} has underlying condition \"{condition}\"",
+  "@warningChronicCondition": {
+    "placeholders": {
+      "member": {"type": "String"},
+      "condition": {"type": "String"}
+    }
+  },
+  
+  "severityHigh": "High severity - Avoid combination",
+  "severityModerate": "Use with caution - Monitor",
+  "severityLow": "Minor interaction",
+  
+  "conditionEveryone": "Whole family",
+  "conditionChildUnder6": "Has child under 6 years",
+  "conditionChildUnder12": "Has child under 12 years",
+  "conditionElderlyOver60": "Has elderly member (>60)",
+  "conditionPregnant": "Has pregnant member",
+  "conditionBreastfeeding": "Has breastfeeding mother",
+  "conditionLiverIssue": "Has member with liver disease",
+  "conditionKidneyIssue": "Has member with kidney disease",
+  "conditionChronicPrefix": "Has member with {condition}",
+  "@conditionChronicPrefix": {
+    "placeholders": {
+      "condition": {"type": "String"}
+    }
+  },
+  
+  "formTablet": "Tablet",
+  "formSyrup": "Syrup",
+  "formDrops": "Drops",
+  "formCream": "Cream",
+  "formGel": "Gel",
+  "formInjection": "Injection",
+  "formPowder": "Powder sachet",
+  "formCapsule": "Capsule",
+  "formEffervescent": "Effervescent tablet",
+  "formSuspension": "Suspension",
+  "formSolution": "Oral solution",
+  "formSuppository": "Suppository",
+  "formPatch": "Transdermal patch",
+  "formSpray": "Spray/Inhaler",
+  
+  "errorNameRequired": "Name is required",
+  
+  "defaultCabinetName": "Main House",
+  "defaultCabinetDescription": "Family Medicine Cabinet",
+  
+  "loginTitle": "Sign in",
+  "loginSubtitle": "Use your existing account to continue.",
+  "loginNoAccount": "Don't have an account?",
+  "loginCreateAccount": "Create one",
+  "loginButton": "Sign in",
+  "loginSkip": "Skip for now",
+  "loginLoading": "Connecting to Google...",
+  "loginBulletSecure": "Secure sign-in powered by Google",
+  "loginBulletSync": "Sync medications and history on any device",
+  "loginBulletPersonal": "Get personalized medication reminders",
+  "loginSignedInAs": "Signed in as",
+  "loginPrivacyNote": "We only use your account to authenticate and sync app content. We do not post on your behalf.",
+  "loginEmailTitle": "Email sign-in",
+  "loginEmailSignIn": "Sign in",
+  "loginEmailSignUp": "Create account",
+  "loginEmailHint": "Use an email/password if you don't want to pick a Google account.",
+  "loginEmailInvalid": "Enter a valid email",
+  "loginPasswordInvalid": "Password must be at least 6 characters",
+  "loginForgotPassword": "Forgot password?",
+  
+  "registerTitle": "Create Account",
+  "registerSubtitle": "Set up your profile and keep everything in sync.",
+  "registerButton": "Create account",
+  "registerPassword": "Password",
+  "registerConfirmPassword": "Confirm Password",
+  "registerPasswordHelper": "Password must contain at least 8 characters.",
+  "registerEmailInvalid": "Enter a valid email address.",
+  "registerPasswordMismatch": "Passwords do not match.",
+  "registerPasswordShort": "Password must be at least 8 characters.",
+  
+  "profileTitle": "Profile",
+  "profileSubtitle": "Preview of your personal info.",
+  "profileEmailLabel": "Email",
+  "profileSave": "Save changes",
+  "profileGenderLabel": "Gender",
+  "profileDobLabel": "Date of birth",
+  "profileJobLabel": "Occupation",
+  "profileJobPlaceholder": "e.g. Designer, Engineer",
+  "profileGenderMale": "Male",
+  "profileGenderFemale": "Female",
+  "profileGenderOther": "Other",
+  "profileGenderPreferNotToSay": "Prefer not to say",
+  "profileSelectDob": "Select date",
+  "profileAgeLabel": "Age",
+  
+  "fieldEmail": "Email",
+  "fieldPassword": "Password",
+  "fieldName": "Name",
+  "fieldFirstName": "First name",
+  "fieldLastName": "Last name",
+  "fieldBio": "Bio",
+  "fieldDay": "Day",
+  "fieldMonth": "Month",
+  "fieldAge": "Age",
+  "fieldYear": "Year",
+  "yearsOld": "years old",
+  
+  "onboardingTermsPrefix": "By continuing you agree to our ",
+  "onboardingAuthTitle": "Welcome to the app!",
+  "onboardingAuthSubtitle": "Sign in to continue.",
+  "onboardingAuthForgot": "Forgot password?",
+  "onboardingAuthLogin": "Sign in",
+  "onboardingAuthDivider": "or continue",
+  "onboardingAuthFooterPrefix": "Don't have an account?",
+  "onboardingAuthFooterAction": "Create one",
+  "onboardingAuthSavedName": "Saved account",
+  "onboardingAuthSavedEmail": "user@drugcabinet.app",
+  "onboardingAuthGoogle": "Continue with Google",
+  "onboardingAuthError": "Invalid sign-in details",
+  
   "forgotPasswordTitle": "Forgot password",
   "forgotPasswordDescription": "Enter your email to receive a reset link.",
   "forgotPasswordEmailLabel": "E-mail",
   "forgotPasswordSend": "Send reset email",
   "forgotPasswordEmailSent": "Reset email sent. Check your inbox.",
   "forgotPasswordSendFailed": "Unable to send email. Please try again.",
+  
   "errorAuthUserNotFound": "Account not found.",
   "errorAuthInvalidPassword": "Incorrect password. Please try again.",
   "errorAuthUserExists": "This email is already registered.",
   "errorAuthGenericSignin": "Sign-in failed. Please try again.",
   "errorAuthGenericSignup": "Sign-up failed. Please try again.",
-  "profileSelectDob": "Select date",
-  "settingsAbout": "About",
-  "settingsAboutDesc": "Version info and credits",
-  "settingsPrivacyPolicy": "Privacy Policy",
-  "settingsPrivacyPolicyDesc": "How we protect your data",
-  "settingsTermsOfService": "Terms of Service",
-  "settingsTermsOfServiceDesc": "Usage conditions",
-  "settingsNotificationsDisabledTitle": "Notifications are disabled",
-  "settingsNotificationsDisabledDesc": "Enable notifications to receive updates about temples, events and tips",
-  "settingsDeleteAccount": "Delete Account",
-  "settingsDeleteAccountDesc": "Remove your account permanently",
-  "profileGenderOther": "Other",
-  "profileGenderPreferNotToSay": "Prefer not to say",
-  "fieldDay": "Day",
-  "fieldMonth": "Month",
-  "fieldAge": "Age",
-  "fieldYear": "Year",
-  "profileAgeLabel": "Age",
-  "yearsOld": "years old",
-  "onboardingTermsPrefix": "By continuing you agree to our ",
-  "aboutAppTitle": "Family Drug Carbinet - Your Spiritual Guide",
-  "aboutAppDesc": "Family Drug Carbinet helps you discover, explore, and connect with temples. We hope to bring peace and spiritual value to your daily life.",
-  "aboutSupportCta": "If you find this app useful, please support the development team by upgrading to Premium or making a donation!",
-  "aboutQrTitle": "Donation QR Code",
-  "aboutQrScan": "Scan to donate",
-  "aboutBankTitle": "Bank Transfer Info",
-  "aboutBankLabel": "Bank:",
-  "aboutAccountLabel": "Account:",
-  "aboutEmailLabel": "Email",
-  "aboutThankYou": "Thank you for supporting the development of this app!",
-  "aboutQrSaved": "QR code saved to gallery",
-  "aboutAccountCopied": "Account number copied",
-  "onboardingWelcome": "Welcome to Family Drug Carbinet",
-  "onboardingWelcomeDesc": "Discover and explore sacred temples around you",
-  "onboardingFeature1": "Explore temples near you",
-  "onboardingFeature2": "Save your favorite places",
-  "onboardingFeature3": "Connect with spiritual community",
+  
   "commonNext": "Next",
   "commonSkip": "Skip",
   "commonAllow": "Allow",
   "commonGetStarted": "Get Started",
-  "permissionsTitle": "App Permissions",
-  "permissionsDesc": "Grant permissions for the best experience",
-  "permissionStorage": "Photos & Storage",
-  "permissionStorageDesc": "Save and access images",
-  "permissionMicrophone": "Microphone",
-  "permissionMicrophoneDesc": "Record audio notes",
-  "permissionLocation": "Location",
-  "permissionLocationDesc": "Find temples near you",
-  "rateTitle": "Enjoying Family Drug Carbinet?",
-  "rateDesc": "Your rating helps us improve and reach more people",
-  "rateNow": "Rate 5 Stars",
-  "rateSupport": "Your support means everything to us!",
+  
   "settingsAvatarCamera": "Camera",
-  "settingsAvatarGallery": "Gallery"
+  "settingsAvatarGallery": "Gallery",
+  "settingsDeleteAccount": "Delete Account",
+  "settingsDeleteAccountDesc": "Remove your account permanently"
 }

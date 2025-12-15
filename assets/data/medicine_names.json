@@ -1,0 +1,1415 @@
+[
+  {
+    "name": "Paracetamol",
+    "aliases": [
+      "Panadol",
+      "Hapacol",
+      "Efferalgan",
+      "Tylenol",
+      "Acetaminophen",
+      "Panadol Extra",
+      "Para",
+      "Paracetemol",
+      "Paracetamo",
+      "Hapaco"
+    ],
+    "category": "pain_fever"
+  },
+  {
+    "name": "Ibuprofen",
+    "aliases": [
+      "Advil",
+      "Brufen",
+      "Motrin",
+      "Nurofen",
+      "Ibu",
+      "Ibupro"
+    ],
+    "category": "pain_fever"
+  },
+  {
+    "name": "Aspirin",
+    "aliases": [
+      "Acetylsalicylic acid",
+      "Bayer",
+      "Bufferin",
+      "Aspiri",
+      "ASA"
+    ],
+    "category": "pain_fever"
+  },
+  {
+    "name": "Diclofenac",
+    "aliases": [
+      "Voltaren",
+      "Cataflam",
+      "Diclo",
+      "Diclofena"
+    ],
+    "category": "pain_fever"
+  },
+  {
+    "name": "Meloxicam",
+    "aliases": [
+      "Mobic",
+      "Melox",
+      "Meloxi"
+    ],
+    "category": "pain_fever"
+  },
+  {
+    "name": "Naproxen",
+    "aliases": [
+      "Aleve",
+      "Naprosyn",
+      "Anaprox",
+      "Napro"
+    ],
+    "category": "pain_fever"
+  },
+  {
+    "name": "Piroxicam",
+    "aliases": [
+      "Feldene",
+      "Piroxi",
+      "Pirox"
+    ],
+    "category": "pain_fever"
+  },
+  {
+    "name": "Celecoxib",
+    "aliases": [
+      "Celebrex",
+      "Celeco"
+    ],
+    "category": "pain_fever"
+  },
+  {
+    "name": "Etoricoxib",
+    "aliases": [
+      "Arcoxia",
+      "Etori"
+    ],
+    "category": "pain_fever"
+  },
+  {
+    "name": "Tramadol",
+    "aliases": [
+      "Ultram",
+      "Tramal",
+      "Trama"
+    ],
+    "category": "pain_fever"
+  },
+  {
+    "name": "Amoxicillin",
+    "aliases": [
+      "Amoxil",
+      "Clamoxyl",
+      "Amoxi",
+      "Amoxicilin",
+      "Amox",
+      "Amoxycillin"
+    ],
+    "category": "antibiotic"
+  },
+  {
+    "name": "Amoxicillin-Clavulanate",
+    "aliases": [
+      "Augmentin",
+      "Augmentin ES",
+      "Clavamox",
+      "Amoxiclav",
+      "Augmen"
+    ],
+    "category": "antibiotic"
+  },
+  {
+    "name": "Azithromycin",
+    "aliases": [
+      "Zithromax",
+      "Zmax",
+      "Azithral",
+      "Azithro",
+      "Azi",
+      "Zithro"
+    ],
+    "category": "antibiotic"
+  },
+  {
+    "name": "Ciprofloxacin",
+    "aliases": [
+      "Cipro",
+      "Ciproxin",
+      "Ciprobay",
+      "Cipro",
+      "Ciproflox"
+    ],
+    "category": "antibiotic"
+  },
+  {
+    "name": "Levofloxacin",
+    "aliases": [
+      "Levaquin",
+      "Tavanic",
+      "Levoflox",
+      "Levo"
+    ],
+    "category": "antibiotic"
+  },
+  {
+    "name": "Moxifloxacin",
+    "aliases": [
+      "Avelox",
+      "Moxi",
+      "Moxiflox"
+    ],
+    "category": "antibiotic"
+  },
+  {
+    "name": "Cephalexin",
+    "aliases": [
+      "Keflex",
+      "Cefalexin",
+      "Cefa",
+      "Cefalex",
+      "Cepha"
+    ],
+    "category": "antibiotic"
+  },
+  {
+    "name": "Cefixime",
+    "aliases": [
+      "Suprax",
+      "Cefix",
+      "Cefixim"
+    ],
+    "category": "antibiotic"
+  },
+  {
+    "name": "Cefuroxime",
+    "aliases": [
+      "Zinnat",
+      "Ceftin",
+      "Cefuro",
+      "Zinacef"
+    ],
+    "category": "antibiotic"
+  },
+  {
+    "name": "Ceftriaxone",
+    "aliases": [
+      "Rocephin",
+      "Ceftri",
+      "Ceftriaxon"
+    ],
+    "category": "antibiotic"
+  },
+  {
+    "name": "Cefpodoxime",
+    "aliases": [
+      "Vantin",
+      "Cefpo",
+      "Cefpodoxim"
+    ],
+    "category": "antibiotic"
+  },
+  {
+    "name": "Clarithromycin",
+    "aliases": [
+      "Biaxin",
+      "Klacid",
+      "Clari",
+      "Clarithromy"
+    ],
+    "category": "antibiotic"
+  },
+  {
+    "name": "Erythromycin",
+    "aliases": [
+      "Ery-Tab",
+      "Erythro",
+      "Ery",
+      "Erythromy"
+    ],
+    "category": "antibiotic"
+  },
+  {
+    "name": "Doxycycline",
+    "aliases": [
+      "Vibramycin",
+      "Doxy",
+      "Doxycy"
+    ],
+    "category": "antibiotic"
+  },
+  {
+    "name": "Metronidazole",
+    "aliases": [
+      "Flagyl",
+      "Metro",
+      "Metroni",
+      "Metronida"
+    ],
+    "category": "antibiotic"
+  },
+  {
+    "name": "Clindamycin",
+    "aliases": [
+      "Cleocin",
+      "Dalacin",
+      "Clinda",
+      "Clindamy"
+    ],
+    "category": "antibiotic"
+  },
+  {
+    "name": "Cotrimoxazole",
+    "aliases": [
+      "Bactrim",
+      "Septrin",
+      "Cotrim",
+      "TMP-SMX",
+      "Biseptol"
+    ],
+    "category": "antibiotic"
+  },
+  {
+    "name": "Nitrofurantoin",
+    "aliases": [
+      "Macrobid",
+      "Furadantin",
+      "Nitro"
+    ],
+    "category": "antibiotic"
+  },
+  {
+    "name": "Fosfomycin",
+    "aliases": [
+      "Monurol",
+      "Fosfo"
+    ],
+    "category": "antibiotic"
+  },
+  {
+    "name": "Metformin",
+    "aliases": [
+      "Glucophage",
+      "Glumetza",
+      "Fortamet",
+      "Metfor",
+      "Glucopha"
+    ],
+    "category": "diabetes"
+  },
+  {
+    "name": "Glimepiride",
+    "aliases": [
+      "Amaryl",
+      "Glime",
+      "Glimepiri"
+    ],
+    "category": "diabetes"
+  },
+  {
+    "name": "Gliclazide",
+    "aliases": [
+      "Diamicron",
+      "Glicla",
+      "Diamicro"
+    ],
+    "category": "diabetes"
+  },
+  {
+    "name": "Sitagliptin",
+    "aliases": [
+      "Januvia",
+      "Sita",
+      "Sitaglip"
+    ],
+    "category": "diabetes"
+  },
+  {
+    "name": "Empagliflozin",
+    "aliases": [
+      "Jardiance",
+      "Empa",
+      "Empagli"
+    ],
+    "category": "diabetes"
+  },
+  {
+    "name": "Insulin",
+    "aliases": [
+      "Lantus",
+      "Humalog",
+      "Novolog",
+      "Insu",
+      "Levemir"
+    ],
+    "category": "diabetes"
+  },
+  {
+    "name": "Amlodipine",
+    "aliases": [
+      "Norvasc",
+      "Amlopress",
+      "Amlor",
+      "Amlo",
+      "Amlodi"
+    ],
+    "category": "blood_pressure"
+  },
+  {
+    "name": "Lisinopril",
+    "aliases": [
+      "Zestril",
+      "Prinivil",
+      "Lisino",
+      "Lisi"
+    ],
+    "category": "blood_pressure"
+  },
+  {
+    "name": "Losartan",
+    "aliases": [
+      "Cozaar",
+      "Hyzaar",
+      "Losar",
+      "Losa"
+    ],
+    "category": "blood_pressure"
+  },
+  {
+    "name": "Valsartan",
+    "aliases": [
+      "Diovan",
+      "Valsar",
+      "Valsa"
+    ],
+    "category": "blood_pressure"
+  },
+  {
+    "name": "Telmisartan",
+    "aliases": [
+      "Micardis",
+      "Telmi",
+      "Telmisar"
+    ],
+    "category": "blood_pressure"
+  },
+  {
+    "name": "Irbesartan",
+    "aliases": [
+      "Avapro",
+      "Irbe",
+      "Irbesar"
+    ],
+    "category": "blood_pressure"
+  },
+  {
+    "name": "Perindopril",
+    "aliases": [
+      "Coversyl",
+      "Perin",
+      "Perindo"
+    ],
+    "category": "blood_pressure"
+  },
+  {
+    "name": "Enalapril",
+    "aliases": [
+      "Vasotec",
+      "Enala",
+      "Enalap"
+    ],
+    "category": "blood_pressure"
+  },
+  {
+    "name": "Ramipril",
+    "aliases": [
+      "Altace",
+      "Rami",
+      "Ramip"
+    ],
+    "category": "blood_pressure"
+  },
+  {
+    "name": "Bisoprolol",
+    "aliases": [
+      "Zebeta",
+      "Concor",
+      "Biso",
+      "Bisopro"
+    ],
+    "category": "blood_pressure"
+  },
+  {
+    "name": "Metoprolol",
+    "aliases": [
+      "Lopressor",
+      "Toprol",
+      "Meto",
+      "Metopro"
+    ],
+    "category": "blood_pressure"
+  },
+  {
+    "name": "Atenolol",
+    "aliases": [
+      "Tenormin",
+      "Ateno",
+      "Ateno"
+    ],
+    "category": "blood_pressure"
+  },
+  {
+    "name": "Propranolol",
+    "aliases": [
+      "Inderal",
+      "Propra",
+      "Proprano"
+    ],
+    "category": "blood_pressure"
+  },
+  {
+    "name": "Hydrochlorothiazide",
+    "aliases": [
+      "HCTZ",
+      "Microzide",
+      "Hydro",
+      "Thiazide"
+    ],
+    "category": "blood_pressure"
+  },
+  {
+    "name": "Furosemide",
+    "aliases": [
+      "Lasix",
+      "Furo",
+      "Furode"
+    ],
+    "category": "blood_pressure"
+  },
+  {
+    "name": "Spironolactone",
+    "aliases": [
+      "Aldactone",
+      "Spiro",
+      "Spirono"
+    ],
+    "category": "blood_pressure"
+  },
+  {
+    "name": "Omeprazole",
+    "aliases": [
+      "Prilosec",
+      "Losec",
+      "Omez",
+      "Ome",
+      "Omepra"
+    ],
+    "category": "digestive"
+  },
+  {
+    "name": "Pantoprazole",
+    "aliases": [
+      "Protonix",
+      "Pantoloc",
+      "Panto",
+      "Pantopra"
+    ],
+    "category": "digestive"
+  },
+  {
+    "name": "Esomeprazole",
+    "aliases": [
+      "Nexium",
+      "Esomep",
+      "Eso",
+      "Esomepra"
+    ],
+    "category": "digestive"
+  },
+  {
+    "name": "Lansoprazole",
+    "aliases": [
+      "Prevacid",
+      "Lanso",
+      "Lansopra"
+    ],
+    "category": "digestive"
+  },
+  {
+    "name": "Rabeprazole",
+    "aliases": [
+      "Aciphex",
+      "Pariet",
+      "Rabe",
+      "Rabepra"
+    ],
+    "category": "digestive"
+  },
+  {
+    "name": "Ranitidine",
+    "aliases": [
+      "Zantac",
+      "Rani",
+      "Raniti"
+    ],
+    "category": "digestive"
+  },
+  {
+    "name": "Famotidine",
+    "aliases": [
+      "Pepcid",
+      "Famo",
+      "Famoti"
+    ],
+    "category": "digestive"
+  },
+  {
+    "name": "Loperamide",
+    "aliases": [
+      "Imodium",
+      "Lope",
+      "Lopera"
+    ],
+    "category": "digestive"
+  },
+  {
+    "name": "Domperidone",
+    "aliases": [
+      "Motilium",
+      "Dompe",
+      "Domperi"
+    ],
+    "category": "digestive"
+  },
+  {
+    "name": "Metoclopramide",
+    "aliases": [
+      "Reglan",
+      "Meto",
+      "Metoclo"
+    ],
+    "category": "digestive"
+  },
+  {
+    "name": "Smecta",
+    "aliases": [
+      "Diosmectite",
+      "Smec"
+    ],
+    "category": "digestive"
+  },
+  {
+    "name": "Phosphalugel",
+    "aliases": [
+      "Phosphal",
+      "Phos"
+    ],
+    "category": "digestive"
+  },
+  {
+    "name": "Maalox",
+    "aliases": [
+      "Maalox Plus",
+      "Maa"
+    ],
+    "category": "digestive"
+  },
+  {
+    "name": "Gaviscon",
+    "aliases": [
+      "Gavis"
+    ],
+    "category": "digestive"
+  },
+  {
+    "name": "Sucralfate",
+    "aliases": [
+      "Carafate",
+      "Sucral",
+      "Sucralfa"
+    ],
+    "category": "digestive"
+  },
+  {
+    "name": "Probiotics",
+    "aliases": [
+      "Lactobacillus",
+      "Bifidobacterium",
+      "Bio-Gaia",
+      "Bioflore",
+      "Probio"
+    ],
+    "category": "digestive"
+  },
+  {
+    "name": "Lactulose",
+    "aliases": [
+      "Duphalac",
+      "Lactu",
+      "Lactulo"
+    ],
+    "category": "digestive"
+  },
+  {
+    "name": "Cetirizine",
+    "aliases": [
+      "Zyrtec",
+      "Cetrizin",
+      "Reactin",
+      "Ceti",
+      "Cetiri"
+    ],
+    "category": "allergy"
+  },
+  {
+    "name": "Loratadine",
+    "aliases": [
+      "Claritin",
+      "Clarityn",
+      "Alavert",
+      "Lora",
+      "Lorata"
+    ],
+    "category": "allergy"
+  },
+  {
+    "name": "Fexofenadine",
+    "aliases": [
+      "Allegra",
+      "Telfast",
+      "Fexo",
+      "Fexofena"
+    ],
+    "category": "allergy"
+  },
+  {
+    "name": "Desloratadine",
+    "aliases": [
+      "Clarinex",
+      "Aerius",
+      "Deslo",
+      "Deslora"
+    ],
+    "category": "allergy"
+  },
+  {
+    "name": "Levocetirizine",
+    "aliases": [
+      "Xyzal",
+      "Levoceti",
+      "Levoce"
+    ],
+    "category": "allergy"
+  },
+  {
+    "name": "Chlorpheniramine",
+    "aliases": [
+      "Chlor-Trimeton",
+      "CTM",
+      "Chlorphe",
+      "Chlorpheni"
+    ],
+    "category": "allergy"
+  },
+  {
+    "name": "Diphenhydramine",
+    "aliases": [
+      "Benadryl",
+      "Diphen",
+      "Diphenhy"
+    ],
+    "category": "allergy"
+  },
+  {
+    "name": "Promethazine",
+    "aliases": [
+      "Phenergan",
+      "Prometh",
+      "Prometha"
+    ],
+    "category": "allergy"
+  },
+  {
+    "name": "Salbutamol",
+    "aliases": [
+      "Ventolin",
+      "Albuterol",
+      "Proventil",
+      "Bronchial",
+      "Salbu",
+      "Salbutamo"
+    ],
+    "category": "respiratory"
+  },
+  {
+    "name": "Budesonide",
+    "aliases": [
+      "Pulmicort",
+      "Rhinocort",
+      "Bude",
+      "Budeso"
+    ],
+    "category": "respiratory"
+  },
+  {
+    "name": "Fluticasone",
+    "aliases": [
+      "Flixotide",
+      "Flovent",
+      "Fluti",
+      "Flutica"
+    ],
+    "category": "respiratory"
+  },
+  {
+    "name": "Montelukast",
+    "aliases": [
+      "Singulair",
+      "Monte",
+      "Montelu"
+    ],
+    "category": "respiratory"
+  },
+  {
+    "name": "Theophylline",
+    "aliases": [
+      "Theo-Dur",
+      "Theo",
+      "Theophyl"
+    ],
+    "category": "respiratory"
+  },
+  {
+    "name": "Terbutaline",
+    "aliases": [
+      "Bricanyl",
+      "Terbu",
+      "Terbutali"
+    ],
+    "category": "respiratory"
+  },
+  {
+    "name": "Ipratropium",
+    "aliases": [
+      "Atrovent",
+      "Ipra",
+      "Ipratropi"
+    ],
+    "category": "respiratory"
+  },
+  {
+    "name": "Dextromethorphan",
+    "aliases": [
+      "Robitussin",
+      "DXM",
+      "Delsym",
+      "Dextro",
+      "DM"
+    ],
+    "category": "cough"
+  },
+  {
+    "name": "Guaifenesin",
+    "aliases": [
+      "Mucinex",
+      "Robitussin DM",
+      "Guai",
+      "Guaife"
+    ],
+    "category": "cough"
+  },
+  {
+    "name": "Codeine",
+    "aliases": [
+      "Codipront",
+      "Code",
+      "Codin"
+    ],
+    "category": "cough"
+  },
+  {
+    "name": "Bromhexine",
+    "aliases": [
+      "Bisolvon",
+      "Brom",
+      "Bromhe"
+    ],
+    "category": "cough"
+  },
+  {
+    "name": "Ambroxol",
+    "aliases": [
+      "Mucosolvan",
+      "Ambro",
+      "Ambrox"
+    ],
+    "category": "cough"
+  },
+  {
+    "name": "Acetylcysteine",
+    "aliases": [
+      "Mucomyst",
+      "NAC",
+      "Acet",
+      "Acetylcy"
+    ],
+    "category": "cough"
+  },
+  {
+    "name": "Carbocisteine",
+    "aliases": [
+      "Mucodyne",
+      "Carbo",
+      "Carbocis"
+    ],
+    "category": "cough"
+  },
+  {
+    "name": "Vitamin C",
+    "aliases": [
+      "Ascorbic acid",
+      "Redoxon",
+      "Cecon",
+      "Cebion",
+      "Vit C",
+      "VitC"
+    ],
+    "category": "vitamin"
+  },
+  {
+    "name": "Vitamin D",
+    "aliases": [
+      "Cholecalciferol",
+      "D3",
+      "Calcium + D3",
+      "Vit D",
+      "VitD"
+    ],
+    "category": "vitamin"
+  },
+  {
+    "name": "Vitamin B1",
+    "aliases": [
+      "Thiamine",
+      "B1",
+      "Thia"
+    ],
+    "category": "vitamin"
+  },
+  {
+    "name": "Vitamin B6",
+    "aliases": [
+      "Pyridoxine",
+      "B6",
+      "Pyri"
+    ],
+    "category": "vitamin"
+  },
+  {
+    "name": "Vitamin B12",
+    "aliases": [
+      "Cyanocobalamin",
+      "B12",
+      "Methyl B12"
+    ],
+    "category": "vitamin"
+  },
+  {
+    "name": "Vitamin B Complex",
+    "aliases": [
+      "B1 B6 B12",
+      "Neurobion",
+      "Vitamin B",
+      "B Complex",
+      "Neurobi"
+    ],
+    "category": "vitamin"
+  },
+  {
+    "name": "Multivitamin",
+    "aliases": [
+      "Centrum",
+      "One-A-Day",
+      "Multi",
+      "Multivi"
+    ],
+    "category": "vitamin"
+  },
+  {
+    "name": "Folic Acid",
+    "aliases": [
+      "Folate",
+      "Folic",
+      "Foli"
+    ],
+    "category": "vitamin"
+  },
+  {
+    "name": "Vitamin E",
+    "aliases": [
+      "Tocopherol",
+      "Vit E",
+      "VitE"
+    ],
+    "category": "vitamin"
+  },
+  {
+    "name": "Vitamin K",
+    "aliases": [
+      "Phytonadione",
+      "Vit K",
+      "VitK"
+    ],
+    "category": "vitamin"
+  },
+  {
+    "name": "Calcium",
+    "aliases": [
+      "Caltrate",
+      "Calcium Sandoz",
+      "OsCal",
+      "Cal",
+      "Calci"
+    ],
+    "category": "supplement"
+  },
+  {
+    "name": "Iron",
+    "aliases": [
+      "Ferrous sulfate",
+      "Feroglobin",
+      "Ferrum",
+      "Fe",
+      "Ferro"
+    ],
+    "category": "supplement"
+  },
+  {
+    "name": "Magnesium",
+    "aliases": [
+      "Mag",
+      "MgO",
+      "Magne"
+    ],
+    "category": "supplement"
+  },
+  {
+    "name": "Zinc",
+    "aliases": [
+      "Zinc sulfate",
+      "Zn",
+      "Zin"
+    ],
+    "category": "supplement"
+  },
+  {
+    "name": "Omega-3",
+    "aliases": [
+      "Fish oil",
+      "EPA DHA",
+      "Omega 3 6 9",
+      "Omega",
+      "Omeg"
+    ],
+    "category": "supplement"
+  },
+  {
+    "name": "Prednisolone",
+    "aliases": [
+      "Prelone",
+      "Orapred",
+      "Pred",
+      "Predni",
+      "Predniso"
+    ],
+    "category": "steroid"
+  },
+  {
+    "name": "Dexamethasone",
+    "aliases": [
+      "Decadron",
+      "DexPak",
+      "Dexa",
+      "Dexame"
+    ],
+    "category": "steroid"
+  },
+  {
+    "name": "Methylprednisolone",
+    "aliases": [
+      "Medrol",
+      "Solu-Medrol",
+      "Methyl",
+      "Methylpred"
+    ],
+    "category": "steroid"
+  },
+  {
+    "name": "Hydrocortisone",
+    "aliases": [
+      "Cortef",
+      "Hydro",
+      "Hydrocorti"
+    ],
+    "category": "steroid"
+  },
+  {
+    "name": "Prednisone",
+    "aliases": [
+      "Deltasone",
+      "Predni",
+      "Predniso"
+    ],
+    "category": "steroid"
+  },
+  {
+    "name": "Betamethasone",
+    "aliases": [
+      "Celestone",
+      "Beta",
+      "Betame"
+    ],
+    "category": "steroid"
+  },
+  {
+    "name": "Fluconazole",
+    "aliases": [
+      "Diflucan",
+      "Fluco",
+      "Flucona"
+    ],
+    "category": "antifungal"
+  },
+  {
+    "name": "Itraconazole",
+    "aliases": [
+      "Sporanox",
+      "Itra",
+      "Itracona"
+    ],
+    "category": "antifungal"
+  },
+  {
+    "name": "Ketoconazole",
+    "aliases": [
+      "Nizoral",
+      "Keto",
+      "Ketocona"
+    ],
+    "category": "antifungal"
+  },
+  {
+    "name": "Clotrimazole",
+    "aliases": [
+      "Lotrimin",
+      "Clotri",
+      "Clotrima"
+    ],
+    "category": "antifungal"
+  },
+  {
+    "name": "Miconazole",
+    "aliases": [
+      "Monistat",
+      "Mico",
+      "Micona"
+    ],
+    "category": "antifungal"
+  },
+  {
+    "name": "Nystatin",
+    "aliases": [
+      "Mycostatin",
+      "Nysta",
+      "Nystati"
+    ],
+    "category": "antifungal"
+  },
+  {
+    "name": "Acyclovir",
+    "aliases": [
+      "Zovirax",
+      "Aciclovir",
+      "Acy",
+      "Acyclo"
+    ],
+    "category": "antiviral"
+  },
+  {
+    "name": "Valacyclovir",
+    "aliases": [
+      "Valtrex",
+      "Vala",
+      "Valacy"
+    ],
+    "category": "antiviral"
+  },
+  {
+    "name": "Oseltamivir",
+    "aliases": [
+      "Tamiflu",
+      "Osel",
+      "Oselta"
+    ],
+    "category": "antiviral"
+  },
+  {
+    "name": "Ribavirin",
+    "aliases": [
+      "Rebetol",
+      "Riba",
+      "Ribavi"
+    ],
+    "category": "antiviral"
+  },
+  {
+    "name": "Simvastatin",
+    "aliases": [
+      "Zocor",
+      "Simva",
+      "Simvasta"
+    ],
+    "category": "cholesterol"
+  },
+  {
+    "name": "Atorvastatin",
+    "aliases": [
+      "Lipitor",
+      "Atorva",
+      "Atorvasta"
+    ],
+    "category": "cholesterol"
+  },
+  {
+    "name": "Rosuvastatin",
+    "aliases": [
+      "Crestor",
+      "Rosuva",
+      "Rosuvasta"
+    ],
+    "category": "cholesterol"
+  },
+  {
+    "name": "Pravastatin",
+    "aliases": [
+      "Pravachol",
+      "Prava",
+      "Pravasta"
+    ],
+    "category": "cholesterol"
+  },
+  {
+    "name": "Fenofibrate",
+    "aliases": [
+      "Tricor",
+      "Feno",
+      "Fenofibra"
+    ],
+    "category": "cholesterol"
+  },
+  {
+    "name": "Warfarin",
+    "aliases": [
+      "Coumadin",
+      "Warfa",
+      "Warfari"
+    ],
+    "category": "blood_thinner"
+  },
+  {
+    "name": "Clopidogrel",
+    "aliases": [
+      "Plavix",
+      "Clopi",
+      "Clopido"
+    ],
+    "category": "blood_thinner"
+  },
+  {
+    "name": "Rivaroxaban",
+    "aliases": [
+      "Xarelto",
+      "Riva",
+      "Rivarox"
+    ],
+    "category": "blood_thinner"
+  },
+  {
+    "name": "Apixaban",
+    "aliases": [
+      "Eliquis",
+      "Apixa",
+      "Apixab"
+    ],
+    "category": "blood_thinner"
+  },
+  {
+    "name": "Dabigatran",
+    "aliases": [
+      "Pradaxa",
+      "Dabiga",
+      "Dabigat"
+    ],
+    "category": "blood_thinner"
+  },
+  {
+    "name": "Enoxaparin",
+    "aliases": [
+      "Lovenox",
+      "Enoxa",
+      "Enoxap"
+    ],
+    "category": "blood_thinner"
+  },
+  {
+    "name": "Alprazolam",
+    "aliases": [
+      "Xanax",
+      "Alpra",
+      "Alprazo"
+    ],
+    "category": "psychiatric"
+  },
+  {
+    "name": "Diazepam",
+    "aliases": [
+      "Valium",
+      "Diaze",
+      "Diazep"
+    ],
+    "category": "psychiatric"
+  },
+  {
+    "name": "Lorazepam",
+    "aliases": [
+      "Ativan",
+      "Lora",
+      "Lorazep"
+    ],
+    "category": "psychiatric"
+  },
+  {
+    "name": "Clonazepam",
+    "aliases": [
+      "Klonopin",
+      "Clona",
+      "Clonazep"
+    ],
+    "category": "psychiatric"
+  },
+  {
+    "name": "Zolpidem",
+    "aliases": [
+      "Ambien",
+      "Zolpi",
+      "Zolpid"
+    ],
+    "category": "psychiatric"
+  },
+  {
+    "name": "Sertraline",
+    "aliases": [
+      "Zoloft",
+      "Sertra",
+      "Sertrali"
+    ],
+    "category": "psychiatric"
+  },
+  {
+    "name": "Fluoxetine",
+    "aliases": [
+      "Prozac",
+      "Fluox",
+      "Fluoxeti"
+    ],
+    "category": "psychiatric"
+  },
+  {
+    "name": "Escitalopram",
+    "aliases": [
+      "Lexapro",
+      "Esci",
+      "Escitalo"
+    ],
+    "category": "psychiatric"
+  },
+  {
+    "name": "Amitriptyline",
+    "aliases": [
+      "Elavil",
+      "Ami",
+      "Amitripty"
+    ],
+    "category": "psychiatric"
+  },
+  {
+    "name": "Levothyroxine",
+    "aliases": [
+      "Synthroid",
+      "Levothyrox",
+      "Levo",
+      "Euthyrox"
+    ],
+    "category": "thyroid"
+  },
+  {
+    "name": "Methimazole",
+    "aliases": [
+      "Tapazole",
+      "Methi",
+      "Methima"
+    ],
+    "category": "thyroid"
+  },
+  {
+    "name": "Propylthiouracil",
+    "aliases": [
+      "PTU",
+      "Propyl",
+      "Propylthio"
+    ],
+    "category": "thyroid"
+  },
+  {
+    "name": "Sildenafil",
+    "aliases": [
+      "Viagra",
+      "Silde",
+      "Silden"
+    ],
+    "category": "urological"
+  },
+  {
+    "name": "Tadalafil",
+    "aliases": [
+      "Cialis",
+      "Tada",
+      "Tadal"
+    ],
+    "category": "urological"
+  },
+  {
+    "name": "Tamsulosin",
+    "aliases": [
+      "Flomax",
+      "Tamsu",
+      "Tamsulo"
+    ],
+    "category": "urological"
+  },
+  {
+    "name": "Finasteride",
+    "aliases": [
+      "Proscar",
+      "Propecia",
+      "Fina",
+      "Finaste"
+    ],
+    "category": "urological"
+  }
+]

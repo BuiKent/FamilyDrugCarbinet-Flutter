@@ -1,0 +1,162 @@
+[
+    {
+        "ruleId": "everyone_fever",
+        "targetCondition": "EVERYONE",
+        "recommendedIngredients": "Paracetamol",
+        "priority": "HIGH",
+        "reason": "Thuốc hạ sốt cơ bản cần có trong mọi gia đình",
+        "categoryHint": "pain_fever"
+    },
+    {
+        "ruleId": "everyone_ors",
+        "targetCondition": "EVERYONE",
+        "recommendedIngredients": "Dung dịch bù nước điện giải (ORS)",
+        "priority": "HIGH",
+        "reason": "Bù nước khi tiêu chảy, sốt cao, mất nước",
+        "categoryHint": "digestive"
+    },
+    {
+        "ruleId": "everyone_bandage",
+        "targetCondition": "EVERYONE",
+        "recommendedIngredients": "Povidone-Iodine",
+        "priority": "MEDIUM",
+        "reason": "Sát trùng vết thương ngoài da",
+        "categoryHint": "first_aid"
+    },
+    {
+        "ruleId": "child_under6_fever",
+        "targetCondition": "HAS_CHILD_UNDER_6",
+        "recommendedIngredients": "Paracetamol,Ibuprofen",
+        "priority": "HIGH",
+        "reason": "Trẻ nhỏ cần thuốc hạ sốt dạng siro hoặc gói bột, liều phù hợp cân nặng",
+        "categoryHint": "pain_fever"
+    },
+    {
+        "ruleId": "child_under12_allergy",
+        "targetCondition": "HAS_CHILD_UNDER_12",
+        "recommendedIngredients": "Cetirizine,Loratadine",
+        "priority": "MEDIUM",
+        "reason": "Thuốc dị ứng an toàn cho trẻ em",
+        "categoryHint": "allergy"
+    },
+    {
+        "ruleId": "child_vitamins",
+        "targetCondition": "HAS_CHILD_UNDER_12",
+        "recommendedIngredients": "Vitamin D3,Vitamin C",
+        "priority": "LOW",
+        "reason": "Vitamin bổ sung cho sự phát triển của trẻ",
+        "categoryHint": "supplement"
+    },
+    {
+        "ruleId": "elderly_bp",
+        "targetCondition": "HAS_CHRONIC:Cao huyết áp",
+        "recommendedIngredients": "Amlodipine,Losartan,Perindopril",
+        "priority": "HIGH",
+        "reason": "Người cao huyết áp cần có thuốc dự phòng theo chỉ định bác sĩ",
+        "categoryHint": "blood_pressure"
+    },
+    {
+        "ruleId": "elderly_diabetes",
+        "targetCondition": "HAS_CHRONIC:Tiểu đường",
+        "recommendedIngredients": "Metformin,Gliclazide",
+        "priority": "HIGH",
+        "reason": "Người tiểu đường cần duy trì thuốc theo đơn",
+        "categoryHint": "diabetes"
+    },
+    {
+        "ruleId": "elderly_heart",
+        "targetCondition": "HAS_CHRONIC:Bệnh tim",
+        "recommendedIngredients": "Aspirin,Atorvastatin,Nitroglycerin",
+        "priority": "HIGH",
+        "reason": "Thuốc tim mạch cần có sẵn để dùng khi cần",
+        "categoryHint": "heart"
+    },
+    {
+        "ruleId": "elderly_over60",
+        "targetCondition": "HAS_ELDERLY_OVER_60",
+        "recommendedIngredients": "Calcium,Vitamin D3",
+        "priority": "MEDIUM",
+        "reason": "Người cao tuổi cần bổ sung canxi và vitamin D cho xương",
+        "categoryHint": "supplement"
+    },
+    {
+        "ruleId": "pregnant_folic",
+        "targetCondition": "HAS_PREGNANT_MEMBER",
+        "recommendedIngredients": "Acid folic,Sắt",
+        "priority": "HIGH",
+        "reason": "Phụ nữ mang thai cần bổ sung acid folic (400mcg/ngày) và sắt",
+        "categoryHint": "supplement"
+    },
+    {
+        "ruleId": "pregnant_safe_fever",
+        "targetCondition": "HAS_PREGNANT_MEMBER",
+        "recommendedIngredients": "Paracetamol",
+        "priority": "HIGH",
+        "reason": "Paracetamol là thuốc hạ sốt an toàn nhất cho thai kỳ, TRÁNH Ibuprofen",
+        "categoryHint": "pain_fever"
+    },
+    {
+        "ruleId": "breastfeeding_safe",
+        "targetCondition": "HAS_BREASTFEEDING_MEMBER",
+        "recommendedIngredients": "Paracetamol",
+        "priority": "HIGH",
+        "reason": "Mẹ cho con bú cần thuốc an toàn khi bị sốt/đau",
+        "categoryHint": "pain_fever"
+    },
+    {
+        "ruleId": "allergy_antihistamine",
+        "targetCondition": "HAS_CHRONIC:Dị ứng",
+        "recommendedIngredients": "Cetirizine,Loratadine,Fexofenadine",
+        "priority": "HIGH",
+        "reason": "Người hay bị dị ứng cần thuốc kháng histamin sẵn sàng",
+        "categoryHint": "allergy"
+    },
+    {
+        "ruleId": "asthma_inhaler",
+        "targetCondition": "HAS_CHRONIC:Hen suyễn",
+        "recommendedIngredients": "Salbutamol,Budesonide",
+        "priority": "HIGH",
+        "reason": "Người hen suyễn cần có thuốc xịt cắt cơn",
+        "categoryHint": "respiratory"
+    },
+    {
+        "ruleId": "gastric_antacid",
+        "targetCondition": "HAS_CHRONIC:Trào ngược dạ dày",
+        "recommendedIngredients": "Omeprazole,Famotidine",
+        "priority": "MEDIUM",
+        "reason": "Người bị trào ngược cần thuốc giảm acid dự phòng",
+        "categoryHint": "digestive"
+    },
+    {
+        "ruleId": "everyone_diarrhea",
+        "targetCondition": "EVERYONE",
+        "recommendedIngredients": "Loperamide",
+        "priority": "MEDIUM",
+        "reason": "Thuốc cầm tiêu chảy cấp cho người lớn",
+        "categoryHint": "digestive"
+    },
+    {
+        "ruleId": "everyone_antibiotic_topical",
+        "targetCondition": "EVERYONE",
+        "recommendedIngredients": "Neomycin,Bacitracin",
+        "priority": "LOW",
+        "reason": "Thuốc mỡ kháng sinh bôi vết thương nhỏ",
+        "categoryHint": "first_aid"
+    },
+    {
+        "ruleId": "liver_issue",
+        "targetCondition": "HAS_LIVER_ISSUE",
+        "recommendedIngredients": "Silymarin",
+        "priority": "MEDIUM",
+        "reason": "Người có vấn đề về gan cần bổ sung bảo vệ gan (theo chỉ định)",
+        "categoryHint": "supplement"
+    },
+    {
+        "ruleId": "kidney_issue",
+        "targetCondition": "HAS_KIDNEY_ISSUE",
+        "recommendedIngredients": "Calcium carbonate",
+        "priority": "MEDIUM",
+        "reason": "Người suy thận có thể cần bổ sung canxi và phosphate binder",
+        "categoryHint": "supplement"
+    }
+]
