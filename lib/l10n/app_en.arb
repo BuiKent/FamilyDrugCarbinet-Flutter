@@ -842,5 +842,33 @@
   "settingsAvatarCamera": "Camera",
   "settingsAvatarGallery": "Gallery",
   "settingsDeleteAccount": "Delete Account",
-  "settingsDeleteAccountDesc": "Remove your account permanently"
+  "settingsDeleteAccountDesc": "Remove your account permanently",
+  
+  "aboutAppTitle": "Family Drug Cabinet",
+  "aboutAppDesc": "A smart medicine management app for families. Organize your medicines, track expiry dates, set reminders, and keep your family healthy.",
+  "aboutSupportCta": "If you find this app useful, please consider supporting the developer to help us keep improving!",
+  "aboutBankTitle": "Bank Transfer",
+  "aboutBankLabel": "Bank",
+  "aboutAccountLabel": "Account",
+  "aboutAccountCopied": "Account number copied!",
+  "aboutQrSaved": "QR code saved to gallery!",
+  "aboutEmailLabel": "Contact Us",
+  "aboutThankYou": "Thank you for using Family Drug Cabinet! Your support means a lot to us.",
+  
+  "permissionsTitle": "Permissions",
+  "permissionsDesc": "We need a few permissions to provide you with the best experience.",
+  "onboardingMicrophoneTitle": "Microphone Access",
+  "onboardingMicrophoneDesc": "For voice features and audio notes.",
+  "onboardingLocationTitle": "Location Access",
+  "onboardingLocationDesc": "To find nearby pharmacies when needed.",
+  "onboardingAction": "Continue",
+  "onboardingWelcomeDesc": "Your family's health companion",
+  "onboardingFeature1": "Track medicines & expiry dates",
+  "onboardingFeature2": "Set reminders for medications",
+  "onboardingFeature3": "Manage family health profiles",
+  
+  "settingsLogout": "Logout",
+  "settingsLanguageSystem": "System",
+  "settingsLanguageEnglish": "English",
+  "settingsLanguageVietnamese": "Tiếng Việt"
 }

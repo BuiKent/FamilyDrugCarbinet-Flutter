@@ -600,5 +600,33 @@
   "settingsAvatarCamera": "Máy ảnh",
   "settingsAvatarGallery": "Thư viện",
   "settingsDeleteAccount": "Xóa tài khoản",
-  "settingsDeleteAccountDesc": "Xóa tài khoản vĩnh viễn"
+  "settingsDeleteAccountDesc": "Xóa tài khoản vĩnh viễn",
+  
+  "aboutAppTitle": "Tủ Thuốc Gia Đình",
+  "aboutAppDesc": "Ứng dụng quản lý thuốc thông minh cho gia đình. Sắp xếp thuốc, theo dõi hạn sử dụng, đặt nhắc nhở và giữ cho gia đình bạn khỏe mạnh.",
+  "aboutSupportCta": "Nếu bạn thấy ứng dụng hữu ích, hãy cân nhắc hỗ trợ nhà phát triển để giúp chúng tôi tiếp tục cải thiện!",
+  "aboutBankTitle": "Chuyển khoản Ngân hàng",
+  "aboutBankLabel": "Ngân hàng",
+  "aboutAccountLabel": "Số tài khoản",
+  "aboutAccountCopied": "Đã sao chép số tài khoản!",
+  "aboutQrSaved": "Đã lưu mã QR vào thư viện!",
+  "aboutEmailLabel": "Liên hệ",
+  "aboutThankYou": "Cảm ơn bạn đã sử dụng Tủ Thuốc Gia Đình! Sự hỗ trợ của bạn rất có ý nghĩa với chúng tôi.",
+  
+  "permissionsTitle": "Quyền truy cập",
+  "permissionsDesc": "Chúng tôi cần một số quyền để mang đến trải nghiệm tốt nhất cho bạn.",
+  "onboardingMicrophoneTitle": "Truy cập Microphone",
+  "onboardingMicrophoneDesc": "Để sử dụng tính năng ghi âm và ghi chú bằng giọng nói.",
+  "onboardingLocationTitle": "Truy cập Vị trí",
+  "onboardingLocationDesc": "Để tìm nhà thuốc gần bạn khi cần.",
+  "onboardingAction": "Tiếp tục",
+  "onboardingWelcomeDesc": "Người bạn đồng hành sức khỏe gia đình",
+  "onboardingFeature1": "Theo dõi thuốc & hạn sử dụng",
+  "onboardingFeature2": "Đặt nhắc nhở uống thuốc",
+  "onboardingFeature3": "Quản lý hồ sơ sức khỏe gia đình",
+  
+  "settingsLogout": "Đăng xuất",
+  "settingsLanguageSystem": "Hệ thống",
+  "settingsLanguageEnglish": "English",
+  "settingsLanguageVietnamese": "Tiếng Việt"
 }

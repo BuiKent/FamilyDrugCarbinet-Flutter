@@ -98,200 +98,8 @@ abstract class AppLocalizations {
   /// No description provided for @appTitle.
   ///
   /// In en, this message translates to:
-  /// **'Family Drug Carbinet'**
+  /// **'Family Drug Cabinet'**
   String get appTitle;
-
-  /// No description provided for @onboardingHeadline.
-  ///
-  /// In en, this message translates to:
-  /// **'Welcome to Temple'**
-  String get onboardingHeadline;
-
-  /// No description provided for @onboardingDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'Stay mindful, track your practice, and keep your profile in sync across devices.'**
-  String get onboardingDescription;
-
-  /// No description provided for @onboardingAction.
-  ///
-  /// In en, this message translates to:
-  /// **'Get started'**
-  String get onboardingAction;
-
-  /// No description provided for @onboardingSecondary.
-  ///
-  /// In en, this message translates to:
-  /// **'I already have an account'**
-  String get onboardingSecondary;
-
-  /// No description provided for @loginTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Sign in to Family Drug Carbinet'**
-  String get loginTitle;
-
-  /// No description provided for @loginSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Use Google to keep your preferences in sync and back up your progress.'**
-  String get loginSubtitle;
-
-  /// No description provided for @loginNoAccount.
-  ///
-  /// In en, this message translates to:
-  /// **'Don\'t have an account?'**
-  String get loginNoAccount;
-
-  /// No description provided for @loginCreateAccount.
-  ///
-  /// In en, this message translates to:
-  /// **'Create one'**
-  String get loginCreateAccount;
-
-  /// No description provided for @registerTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Create Account'**
-  String get registerTitle;
-
-  /// No description provided for @registerSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Set up your profile and keep everything in sync.'**
-  String get registerSubtitle;
-
-  /// No description provided for @profileTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Profile'**
-  String get profileTitle;
-
-  /// No description provided for @profileSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Preview of your personal info.'**
-  String get profileSubtitle;
-
-  /// No description provided for @settingsTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Settings'**
-  String get settingsTitle;
-
-  /// No description provided for @settingsSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Language, notifications, and privacy.'**
-  String get settingsSubtitle;
-
-  /// No description provided for @settingsAction.
-  ///
-  /// In en, this message translates to:
-  /// **'Open settings'**
-  String get settingsAction;
-
-  /// No description provided for @settingsDarkMode.
-  ///
-  /// In en, this message translates to:
-  /// **'Dark mode'**
-  String get settingsDarkMode;
-
-  /// No description provided for @settingsLanguageLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Language'**
-  String get settingsLanguageLabel;
-
-  /// No description provided for @settingsLanguageSystem.
-  ///
-  /// In en, this message translates to:
-  /// **'Follow device'**
-  String get settingsLanguageSystem;
-
-  /// No description provided for @settingsLanguageEnglish.
-  ///
-  /// In en, this message translates to:
-  /// **'English'**
-  String get settingsLanguageEnglish;
-
-  /// No description provided for @settingsLanguageVietnamese.
-  ///
-  /// In en, this message translates to:
-  /// **'Tiếng Việt'**
-  String get settingsLanguageVietnamese;
-
-  /// No description provided for @settingsLogout.
-  ///
-  /// In en, this message translates to:
-  /// **'Sign out'**
-  String get settingsLogout;
-
-  /// No description provided for @fieldEmail.
-  ///
-  /// In en, this message translates to:
-  /// **'Email'**
-  String get fieldEmail;
-
-  /// No description provided for @fieldPassword.
-  ///
-  /// In en, this message translates to:
-  /// **'Password'**
-  String get fieldPassword;
-
-  /// No description provided for @fieldName.
-  ///
-  /// In en, this message translates to:
-  /// **'Name'**
-  String get fieldName;
-
-  /// No description provided for @fieldFirstName.
-  ///
-  /// In en, this message translates to:
-  /// **'First name'**
-  String get fieldFirstName;
-
-  /// No description provided for @fieldLastName.
-  ///
-  /// In en, this message translates to:
-  /// **'Last name'**
-  String get fieldLastName;
-
-  /// No description provided for @loginButton.
-  ///
-  /// In en, this message translates to:
-  /// **'Sign in'**
-  String get loginButton;
-
-  /// No description provided for @registerButton.
-  ///
-  /// In en, this message translates to:
-  /// **'Create account'**
-  String get registerButton;
-
-  /// No description provided for @profileEmailLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Email'**
-  String get profileEmailLabel;
-
-  /// No description provided for @profileSave.
-  ///
-  /// In en, this message translates to:
-  /// **'Save changes'**
-  String get profileSave;
-
-  /// No description provided for @fieldBio.
-  ///
-  /// In en, this message translates to:
-  /// **'Bio'**
-  String get fieldBio;
-
-  /// No description provided for @onboardingResume.
-  ///
-  /// In en, this message translates to:
-  /// **'Continue to profile'**
-  String get onboardingResume;
 
   /// No description provided for @rateApp.
   ///
@@ -317,6 +125,12 @@ abstract class AppLocalizations {
   /// **'Home'**
   String get navHome;
 
+  /// No description provided for @navSchedule.
+  ///
+  /// In en, this message translates to:
+  /// **'Schedule'**
+  String get navSchedule;
+
   /// No description provided for @navHistory.
   ///
   /// In en, this message translates to:
@@ -329,29 +143,11 @@ abstract class AppLocalizations {
   /// **'Settings'**
   String get navSettings;
 
-  /// No description provided for @homeWelcome.
+  /// No description provided for @navScan.
   ///
   /// In en, this message translates to:
-  /// **'Welcome to Home'**
-  String get homeWelcome;
-
-  /// No description provided for @homeQuickActions.
-  ///
-  /// In en, this message translates to:
-  /// **'Quick Actions'**
-  String get homeQuickActions;
-
-  /// No description provided for @homeTips.
-  ///
-  /// In en, this message translates to:
-  /// **'Tips'**
-  String get homeTips;
-
-  /// No description provided for @homeTipsDesc.
-  ///
-  /// In en, this message translates to:
-  /// **'Visit temples regularly to find peace and spiritual connection.'**
-  String get homeTipsDesc;
+  /// **'Scan'**
+  String get navScan;
 
   /// No description provided for @historyTitle.
   ///
@@ -362,49 +158,67 @@ abstract class AppLocalizations {
   /// No description provided for @onboardingWelcome.
   ///
   /// In en, this message translates to:
-  /// **'Welcome to Family Drug Carbinet'**
+  /// **'Welcome to\\nFamily Drug Cabinet'**
   String get onboardingWelcome;
 
-  /// No description provided for @onboardingFeaturesHeading.
+  /// No description provided for @onboardingGetStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'Get Started'**
+  String get onboardingGetStarted;
+
+  /// No description provided for @onboardingAppName.
+  ///
+  /// In en, this message translates to:
+  /// **'Family Drug Cabinet'**
+  String get onboardingAppName;
+
+  /// No description provided for @onboardingDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Organize your family\'s medicines, track stock, and keep important health info together in one place.'**
+  String get onboardingDescription;
+
+  /// No description provided for @onboardingFeaturesTitle.
   ///
   /// In en, this message translates to:
   /// **'Key Features'**
-  String get onboardingFeaturesHeading;
+  String get onboardingFeaturesTitle;
 
   /// No description provided for @onboardingFeature1Title.
   ///
   /// In en, this message translates to:
-  /// **'Explore Temples'**
+  /// **'Organize Medicines'**
   String get onboardingFeature1Title;
 
   /// No description provided for @onboardingFeature1Desc.
   ///
   /// In en, this message translates to:
-  /// **'Discover beautiful temples nearby'**
+  /// **'Sort pills, syrups, and supplies by family member'**
   String get onboardingFeature1Desc;
 
   /// No description provided for @onboardingFeature2Title.
   ///
   /// In en, this message translates to:
-  /// **'Save Favorites'**
+  /// **'Stock Reminders'**
   String get onboardingFeature2Title;
 
   /// No description provided for @onboardingFeature2Desc.
   ///
   /// In en, this message translates to:
-  /// **'Keep track of places you love'**
+  /// **'Get alerts before essentials run out'**
   String get onboardingFeature2Desc;
 
   /// No description provided for @onboardingFeature3Title.
   ///
   /// In en, this message translates to:
-  /// **'Share Experiences'**
+  /// **'Share Notes'**
   String get onboardingFeature3Title;
 
   /// No description provided for @onboardingFeature3Desc.
   ///
   /// In en, this message translates to:
-  /// **'Connect with other visitors'**
+  /// **'Share treatment notes with your family'**
   String get onboardingFeature3Desc;
 
   /// No description provided for @onboardingNotificationsTitle.
@@ -416,62 +230,14 @@ abstract class AppLocalizations {
   /// No description provided for @onboardingNotificationsDesc.
   ///
   /// In en, this message translates to:
-  /// **'Allow notifications to receive updates about new temples, events, and special features. You can change this anytime in Settings.'**
+  /// **'Allow notifications to get refill reminders and health tips. You can change this anytime in Settings.'**
   String get onboardingNotificationsDesc;
 
-  /// No description provided for @onboardingMicrophoneTitle.
+  /// No description provided for @onboardingNotificationsDefault.
   ///
   /// In en, this message translates to:
-  /// **'Audio Recording'**
-  String get onboardingMicrophoneTitle;
-
-  /// No description provided for @onboardingMicrophoneDesc.
-  ///
-  /// In en, this message translates to:
-  /// **'Allow microphone access to record audio notes and voice memos during your temple visits.'**
-  String get onboardingMicrophoneDesc;
-
-  /// No description provided for @onboardingMicrophoneButton.
-  ///
-  /// In en, this message translates to:
-  /// **'Enable Microphone'**
-  String get onboardingMicrophoneButton;
-
-  /// No description provided for @onboardingLocationTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Location Access'**
-  String get onboardingLocationTitle;
-
-  /// No description provided for @onboardingLocationDesc.
-  ///
-  /// In en, this message translates to:
-  /// **'Allow location access to discover temples near you and get personalized recommendations.'**
-  String get onboardingLocationDesc;
-
-  /// No description provided for @onboardingLocationButton.
-  ///
-  /// In en, this message translates to:
-  /// **'Enable Location'**
-  String get onboardingLocationButton;
-
-  /// No description provided for @onboardingCameraTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Camera Access'**
-  String get onboardingCameraTitle;
-
-  /// No description provided for @onboardingCameraDesc.
-  ///
-  /// In en, this message translates to:
-  /// **'Allow camera access to capture photos and set your profile avatar.'**
-  String get onboardingCameraDesc;
-
-  /// No description provided for @onboardingCameraButton.
-  ///
-  /// In en, this message translates to:
-  /// **'Enable Camera'**
-  String get onboardingCameraButton;
+  /// **'Notifications are enabled by default on this Android version.'**
+  String get onboardingNotificationsDefault;
 
   /// No description provided for @onboardingReadyTitle.
   ///
@@ -482,296 +248,8 @@ abstract class AppLocalizations {
   /// No description provided for @onboardingReadyDesc.
   ///
   /// In en, this message translates to:
-  /// **'Rate the app to support development, or get started exploring temples right away!'**
+  /// **'Rate the app to support development, or start organizing your cabinet right away!'**
   String get onboardingReadyDesc;
-
-  /// No description provided for @onboardingAuthTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Welcome to the app!'**
-  String get onboardingAuthTitle;
-
-  /// No description provided for @onboardingAuthSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Sign in to continue.'**
-  String get onboardingAuthSubtitle;
-
-  /// No description provided for @onboardingAuthForgot.
-  ///
-  /// In en, this message translates to:
-  /// **'Forgot password?'**
-  String get onboardingAuthForgot;
-
-  /// No description provided for @onboardingAuthLogin.
-  ///
-  /// In en, this message translates to:
-  /// **'Sign in'**
-  String get onboardingAuthLogin;
-
-  /// No description provided for @onboardingAuthDivider.
-  ///
-  /// In en, this message translates to:
-  /// **'or continue'**
-  String get onboardingAuthDivider;
-
-  /// No description provided for @onboardingAuthFooterPrefix.
-  ///
-  /// In en, this message translates to:
-  /// **'Don\'t have an account?'**
-  String get onboardingAuthFooterPrefix;
-
-  /// No description provided for @onboardingAuthFooterAction.
-  ///
-  /// In en, this message translates to:
-  /// **'Create one'**
-  String get onboardingAuthFooterAction;
-
-  /// No description provided for @onboardingAuthSavedName.
-  ///
-  /// In en, this message translates to:
-  /// **'Saved account'**
-  String get onboardingAuthSavedName;
-
-  /// No description provided for @onboardingAuthSavedEmail.
-  ///
-  /// In en, this message translates to:
-  /// **'user@temple.app'**
-  String get onboardingAuthSavedEmail;
-
-  /// No description provided for @onboardingAuthGoogle.
-  ///
-  /// In en, this message translates to:
-  /// **'Continue with Google'**
-  String get onboardingAuthGoogle;
-
-  /// No description provided for @onboardingAuthError.
-  ///
-  /// In en, this message translates to:
-  /// **'Invalid sign-in details'**
-  String get onboardingAuthError;
-
-  /// No description provided for @loginSkip.
-  ///
-  /// In en, this message translates to:
-  /// **'Skip for now'**
-  String get loginSkip;
-
-  /// No description provided for @loginLoading.
-  ///
-  /// In en, this message translates to:
-  /// **'Connecting to Google...'**
-  String get loginLoading;
-
-  /// No description provided for @loginBulletSecure.
-  ///
-  /// In en, this message translates to:
-  /// **'Secure sign-in powered by Google'**
-  String get loginBulletSecure;
-
-  /// No description provided for @loginBulletSync.
-  ///
-  /// In en, this message translates to:
-  /// **'Sync bookmarks and history on any device'**
-  String get loginBulletSync;
-
-  /// No description provided for @loginBulletPersonal.
-  ///
-  /// In en, this message translates to:
-  /// **'Get personalized reminders and tips'**
-  String get loginBulletPersonal;
-
-  /// No description provided for @loginSignedInAs.
-  ///
-  /// In en, this message translates to:
-  /// **'Signed in as'**
-  String get loginSignedInAs;
-
-  /// No description provided for @loginPrivacyNote.
-  ///
-  /// In en, this message translates to:
-  /// **'We only use your account to authenticate and sync app content. We do not post on your behalf.'**
-  String get loginPrivacyNote;
-
-  /// No description provided for @loginEmailTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Email sign-in'**
-  String get loginEmailTitle;
-
-  /// No description provided for @loginEmailSignIn.
-  ///
-  /// In en, this message translates to:
-  /// **'Sign in'**
-  String get loginEmailSignIn;
-
-  /// No description provided for @loginEmailSignUp.
-  ///
-  /// In en, this message translates to:
-  /// **'Create account'**
-  String get loginEmailSignUp;
-
-  /// No description provided for @loginEmailHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Use an email/password if you don’t want to pick a Google account.'**
-  String get loginEmailHint;
-
-  /// No description provided for @loginEmailInvalid.
-  ///
-  /// In en, this message translates to:
-  /// **'Enter a valid email'**
-  String get loginEmailInvalid;
-
-  /// No description provided for @loginPasswordInvalid.
-  ///
-  /// In en, this message translates to:
-  /// **'Password must be at least 6 characters'**
-  String get loginPasswordInvalid;
-
-  /// No description provided for @loginForgotPassword.
-  ///
-  /// In en, this message translates to:
-  /// **'Forgot password?'**
-  String get loginForgotPassword;
-
-  /// No description provided for @registerPassword.
-  ///
-  /// In en, this message translates to:
-  /// **'Password'**
-  String get registerPassword;
-
-  /// No description provided for @registerConfirmPassword.
-  ///
-  /// In en, this message translates to:
-  /// **'Confirm Password'**
-  String get registerConfirmPassword;
-
-  /// No description provided for @registerPasswordHelper.
-  ///
-  /// In en, this message translates to:
-  /// **'Password must contain at least 8 characters.'**
-  String get registerPasswordHelper;
-
-  /// No description provided for @registerEmailInvalid.
-  ///
-  /// In en, this message translates to:
-  /// **'Enter a valid email address.'**
-  String get registerEmailInvalid;
-
-  /// No description provided for @registerPasswordMismatch.
-  ///
-  /// In en, this message translates to:
-  /// **'Passwords do not match.'**
-  String get registerPasswordMismatch;
-
-  /// No description provided for @registerPasswordShort.
-  ///
-  /// In en, this message translates to:
-  /// **'Password must be at least 8 characters.'**
-  String get registerPasswordShort;
-
-  /// No description provided for @profileGenderLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Gender'**
-  String get profileGenderLabel;
-
-  /// No description provided for @profileDobLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Date of birth'**
-  String get profileDobLabel;
-
-  /// No description provided for @profileJobLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Occupation'**
-  String get profileJobLabel;
-
-  /// No description provided for @profileJobPlaceholder.
-  ///
-  /// In en, this message translates to:
-  /// **'e.g. Designer, Engineer'**
-  String get profileJobPlaceholder;
-
-  /// No description provided for @profileGenderMale.
-  ///
-  /// In en, this message translates to:
-  /// **'Male'**
-  String get profileGenderMale;
-
-  /// No description provided for @profileGenderFemale.
-  ///
-  /// In en, this message translates to:
-  /// **'Female'**
-  String get profileGenderFemale;
-
-  /// No description provided for @profileGenderOther.
-  ///
-  /// In en, this message translates to:
-  /// **'Other'**
-  String get profileGenderOther;
-
-  /// No description provided for @premiumComingSoon.
-  ///
-  /// In en, this message translates to:
-  /// **'Premium features will be available soon.\nBilling integration requires Google Play Console setup.'**
-  String get premiumComingSoon;
-
-  /// No description provided for @settingsNotifications.
-  ///
-  /// In en, this message translates to:
-  /// **'Notifications'**
-  String get settingsNotifications;
-
-  /// No description provided for @settingsLanguage.
-  ///
-  /// In en, this message translates to:
-  /// **'Language'**
-  String get settingsLanguage;
-
-  /// No description provided for @settingsShareApp.
-  ///
-  /// In en, this message translates to:
-  /// **'Share App'**
-  String get settingsShareApp;
-
-  /// No description provided for @settingsShareAppDesc.
-  ///
-  /// In en, this message translates to:
-  /// **'Tell your friends about Family Drug Carbinet'**
-  String get settingsShareAppDesc;
-
-  /// No description provided for @settingsRateApp.
-  ///
-  /// In en, this message translates to:
-  /// **'Rate App'**
-  String get settingsRateApp;
-
-  /// No description provided for @settingsRateAppDesc.
-  ///
-  /// In en, this message translates to:
-  /// **'Leave a review on Google Play'**
-  String get settingsRateAppDesc;
-
-  /// No description provided for @settingsGoPremium.
-  ///
-  /// In en, this message translates to:
-  /// **'Go Premium'**
-  String get settingsGoPremium;
-
-  /// No description provided for @settingsGoPremiumDesc.
-  ///
-  /// In en, this message translates to:
-  /// **'Remove ads and unlock all features'**
-  String get settingsGoPremiumDesc;
-
-  /// No description provided for @premiumInfoLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Premium Info'**
-  String get premiumInfoLabel;
 
   /// No description provided for @premiumThankYou.
   ///
@@ -788,7 +266,7 @@ abstract class AppLocalizations {
   /// No description provided for @premiumEnjoy.
   ///
   /// In en, this message translates to:
-  /// **'Enjoy Family Drug Carbinet ad-free with all premium features!'**
+  /// **'Enjoy Family Drug Cabinet ad-free with all premium features!'**
   String get premiumEnjoy;
 
   /// No description provided for @premiumUnlock.
@@ -869,6 +347,2880 @@ abstract class AppLocalizations {
   /// **'Help us improve the app'**
   String get benefitSupportDesc;
 
+  /// No description provided for @chipNoAds.
+  ///
+  /// In en, this message translates to:
+  /// **'No Ads'**
+  String get chipNoAds;
+
+  /// No description provided for @chipUnlimited.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlimited'**
+  String get chipUnlimited;
+
+  /// No description provided for @chipFast.
+  ///
+  /// In en, this message translates to:
+  /// **'Fast'**
+  String get chipFast;
+
+  /// No description provided for @settingsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get settingsTitle;
+
+  /// No description provided for @settingsNotifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get settingsNotifications;
+
+  /// No description provided for @settingsNotificationsDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Enable app notifications'**
+  String get settingsNotificationsDesc;
+
+  /// No description provided for @settingsNotificationsDisabledTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications Disabled'**
+  String get settingsNotificationsDisabledTitle;
+
+  /// No description provided for @settingsNotificationsDisabledDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'You won\'t receive important updates and reminders.'**
+  String get settingsNotificationsDisabledDesc;
+
+  /// No description provided for @settingsLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get settingsLanguage;
+
+  /// No description provided for @settingsLanguageDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Select app language'**
+  String get settingsLanguageDesc;
+
+  /// No description provided for @languageVietnamese.
+  ///
+  /// In en, this message translates to:
+  /// **'Tiếng Việt'**
+  String get languageVietnamese;
+
+  /// No description provided for @languageEnglish.
+  ///
+  /// In en, this message translates to:
+  /// **'English'**
+  String get languageEnglish;
+
+  /// No description provided for @settingsFamilyMembers.
+  ///
+  /// In en, this message translates to:
+  /// **'Family Members'**
+  String get settingsFamilyMembers;
+
+  /// No description provided for @settingsFamilyMembersDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage health profiles'**
+  String get settingsFamilyMembersDesc;
+
+  /// No description provided for @settingsEmergencyKits.
+  ///
+  /// In en, this message translates to:
+  /// **'Emergency Kits'**
+  String get settingsEmergencyKits;
+
+  /// No description provided for @settingsEmergencyKitsDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Travel, car, baby kits'**
+  String get settingsEmergencyKitsDesc;
+
+  /// No description provided for @settingsGoPremium.
+  ///
+  /// In en, this message translates to:
+  /// **'Go Premium'**
+  String get settingsGoPremium;
+
+  /// No description provided for @settingsGoPremiumDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove ads and unlock all features'**
+  String get settingsGoPremiumDesc;
+
+  /// No description provided for @settingsRateApp.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate App'**
+  String get settingsRateApp;
+
+  /// No description provided for @settingsRateAppDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave a review on Google Play'**
+  String get settingsRateAppDesc;
+
+  /// No description provided for @settingsShareApp.
+  ///
+  /// In en, this message translates to:
+  /// **'Share App'**
+  String get settingsShareApp;
+
+  /// No description provided for @settingsShareAppDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell your friends about Family Drug Cabinet'**
+  String get settingsShareAppDesc;
+
+  /// No description provided for @settingsAbout.
+  ///
+  /// In en, this message translates to:
+  /// **'About'**
+  String get settingsAbout;
+
+  /// No description provided for @settingsAboutDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'App information and version'**
+  String get settingsAboutDesc;
+
+  /// No description provided for @settingsPrivacyPolicy.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy Policy'**
+  String get settingsPrivacyPolicy;
+
+  /// No description provided for @settingsPrivacyPolicyDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'How we handle your data'**
+  String get settingsPrivacyPolicyDesc;
+
+  /// No description provided for @settingsTermsOfService.
+  ///
+  /// In en, this message translates to:
+  /// **'Terms of Service'**
+  String get settingsTermsOfService;
+
+  /// No description provided for @settingsTermsOfServiceDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Terms and conditions'**
+  String get settingsTermsOfServiceDesc;
+
+  /// No description provided for @footerCopyright.
+  ///
+  /// In en, this message translates to:
+  /// **'© 2025 Family Drug Cabinet'**
+  String get footerCopyright;
+
+  /// No description provided for @footerRights.
+  ///
+  /// In en, this message translates to:
+  /// **'All rights reserved.'**
+  String get footerRights;
+
+  /// No description provided for @footerVersion.
+  ///
+  /// In en, this message translates to:
+  /// **'Version {version} ({build})'**
+  String footerVersion(String version, int build);
+
+  /// No description provided for @shareSubject.
+  ///
+  /// In en, this message translates to:
+  /// **'Family Drug Cabinet – Your Family\'s Health'**
+  String get shareSubject;
+
+  /// No description provided for @shareText.
+  ///
+  /// In en, this message translates to:
+  /// **'Check out Family Drug Cabinet – Your Family\'s Health!\\n\\nhttps://play.google.com/store/apps/details?id={packageId}'**
+  String shareText(String packageId);
+
+  /// No description provided for @shareVia.
+  ///
+  /// In en, this message translates to:
+  /// **'Share via'**
+  String get shareVia;
+
+  /// No description provided for @medicalDisclaimerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Medical Disclaimer'**
+  String get medicalDisclaimerTitle;
+
+  /// No description provided for @medicalDisclaimer.
+  ///
+  /// In en, this message translates to:
+  /// **'Information in this app is for reference only. It does not replace diagnosis or treatment by a doctor or pharmacist. Always consult a healthcare professional before using medication.'**
+  String get medicalDisclaimer;
+
+  /// No description provided for @disclaimerSource.
+  ///
+  /// In en, this message translates to:
+  /// **'Pharmaceutical data referenced from DrugBank, FDA, MIMS Vietnam.'**
+  String get disclaimerSource;
+
+  /// No description provided for @privacyPolicyUrl.
+  ///
+  /// In en, this message translates to:
+  /// **'https://superkentbui-web.github.io/drugcarbinet_privacy/privacy_policy_en.html'**
+  String get privacyPolicyUrl;
+
+  /// No description provided for @termsOfServiceUrl.
+  ///
+  /// In en, this message translates to:
+  /// **'https://superkentbui-web.github.io/drugcarbinet_privacy/terms_of_use_en.html'**
+  String get termsOfServiceUrl;
+
+  /// No description provided for @drugInteractionWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'Drug Interaction Warning'**
+  String get drugInteractionWarning;
+
+  /// No description provided for @interactionHigh.
+  ///
+  /// In en, this message translates to:
+  /// **'High severity - Avoid combination'**
+  String get interactionHigh;
+
+  /// No description provided for @interactionModerate.
+  ///
+  /// In en, this message translates to:
+  /// **'Use with caution - Monitor'**
+  String get interactionModerate;
+
+  /// No description provided for @interactionLow.
+  ///
+  /// In en, this message translates to:
+  /// **'Minor interaction'**
+  String get interactionLow;
+
+  /// No description provided for @homeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Family Medicine Cabinet'**
+  String get homeTitle;
+
+  /// No description provided for @homeSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search medicine'**
+  String get homeSearch;
+
+  /// No description provided for @homeAlerts.
+  ///
+  /// In en, this message translates to:
+  /// **'Alerts'**
+  String get homeAlerts;
+
+  /// No description provided for @homeFabHealthTwin.
+  ///
+  /// In en, this message translates to:
+  /// **'Health Twin'**
+  String get homeFabHealthTwin;
+
+  /// No description provided for @homeFabScanCabinet.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan cabinet'**
+  String get homeFabScanCabinet;
+
+  /// No description provided for @homeFabAddManual.
+  ///
+  /// In en, this message translates to:
+  /// **'Add manually'**
+  String get homeFabAddManual;
+
+  /// No description provided for @homeFabClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get homeFabClose;
+
+  /// No description provided for @homeFabAddMedicine.
+  ///
+  /// In en, this message translates to:
+  /// **'Add medicine'**
+  String get homeFabAddMedicine;
+
+  /// No description provided for @homeFilterAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get homeFilterAll;
+
+  /// No description provided for @homeFilterExpiringSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'⚠ Expiring soon'**
+  String get homeFilterExpiringSoon;
+
+  /// No description provided for @homeFilterAdults.
+  ///
+  /// In en, this message translates to:
+  /// **'Adults'**
+  String get homeFilterAdults;
+
+  /// No description provided for @homeFilterChildren.
+  ///
+  /// In en, this message translates to:
+  /// **'Children'**
+  String get homeFilterChildren;
+
+  /// No description provided for @homeFilterOtc.
+  ///
+  /// In en, this message translates to:
+  /// **'OTC'**
+  String get homeFilterOtc;
+
+  /// No description provided for @homeFilterPrescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Prescription'**
+  String get homeFilterPrescription;
+
+  /// No description provided for @homeCabinetAll.
+  ///
+  /// In en, this message translates to:
+  /// **'🏠 All cabinets'**
+  String get homeCabinetAll;
+
+  /// No description provided for @homeEmptyCabinet.
+  ///
+  /// In en, this message translates to:
+  /// **'Your cabinet is empty.\\nStart by adding your first medicine!'**
+  String get homeEmptyCabinet;
+
+  /// No description provided for @homeEmptyFilter.
+  ///
+  /// In en, this message translates to:
+  /// **'No matching medicine groups found.'**
+  String get homeEmptyFilter;
+
+  /// No description provided for @homeAddFirstMedicine.
+  ///
+  /// In en, this message translates to:
+  /// **'Add first medicine'**
+  String get homeAddFirstMedicine;
+
+  /// No description provided for @detailBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get detailBack;
+
+  /// No description provided for @detailEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get detailEdit;
+
+  /// No description provided for @detailNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Medicine not found'**
+  String get detailNotFound;
+
+  /// No description provided for @detailInventory.
+  ///
+  /// In en, this message translates to:
+  /// **'Inventory'**
+  String get detailInventory;
+
+  /// No description provided for @detailTakeDose.
+  ///
+  /// In en, this message translates to:
+  /// **'Take dose'**
+  String get detailTakeDose;
+
+  /// No description provided for @detailAddStock.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get detailAddStock;
+
+  /// No description provided for @detailDrugInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Drug Information'**
+  String get detailDrugInfo;
+
+  /// No description provided for @detailViewMonograph.
+  ///
+  /// In en, this message translates to:
+  /// **'View drug monograph'**
+  String get detailViewMonograph;
+
+  /// No description provided for @detailFamilyWarnings.
+  ///
+  /// In en, this message translates to:
+  /// **'Family Warnings'**
+  String get detailFamilyWarnings;
+
+  /// No description provided for @detailDrugInteractions.
+  ///
+  /// In en, this message translates to:
+  /// **'Potential Drug Interactions'**
+  String get detailDrugInteractions;
+
+  /// No description provided for @detailInteractionWith.
+  ///
+  /// In en, this message translates to:
+  /// **'Interaction with: {medicine}'**
+  String detailInteractionWith(String medicine);
+
+  /// No description provided for @detailSafetyNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Safety Notes'**
+  String get detailSafetyNotes;
+
+  /// No description provided for @detailNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes'**
+  String get detailNotes;
+
+  /// No description provided for @detailQuantity.
+  ///
+  /// In en, this message translates to:
+  /// **'Quantity'**
+  String get detailQuantity;
+
+  /// No description provided for @detailExpiryDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Expiry date'**
+  String get detailExpiryDate;
+
+  /// No description provided for @detailActiveIngredient.
+  ///
+  /// In en, this message translates to:
+  /// **'Active ingredient'**
+  String get detailActiveIngredient;
+
+  /// No description provided for @detailTherapeuticClass.
+  ///
+  /// In en, this message translates to:
+  /// **'Therapeutic class'**
+  String get detailTherapeuticClass;
+
+  /// No description provided for @detailIndications.
+  ///
+  /// In en, this message translates to:
+  /// **'Indications'**
+  String get detailIndications;
+
+  /// No description provided for @detailSideEffects.
+  ///
+  /// In en, this message translates to:
+  /// **'Side effects'**
+  String get detailSideEffects;
+
+  /// No description provided for @detailTagPrescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Prescription'**
+  String get detailTagPrescription;
+
+  /// No description provided for @detailTagChildren.
+  ///
+  /// In en, this message translates to:
+  /// **'Children'**
+  String get detailTagChildren;
+
+  /// No description provided for @dialogTakeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Take {medicine}'**
+  String dialogTakeTitle(String medicine);
+
+  /// No description provided for @dialogCurrentQuantity.
+  ///
+  /// In en, this message translates to:
+  /// **'Current quantity: {qty} {unit}'**
+  String dialogCurrentQuantity(int qty, String unit);
+
+  /// No description provided for @dialogUser.
+  ///
+  /// In en, this message translates to:
+  /// **'User'**
+  String get dialogUser;
+
+  /// No description provided for @dialogGuest.
+  ///
+  /// In en, this message translates to:
+  /// **'Guest (No profile saved)'**
+  String get dialogGuest;
+
+  /// No description provided for @dialogDoseAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Dose amount ({unit})'**
+  String dialogDoseAmount(String unit);
+
+  /// No description provided for @dialogNotesOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes (optional)'**
+  String get dialogNotesOptional;
+
+  /// No description provided for @dialogNotesPlaceholder.
+  ///
+  /// In en, this message translates to:
+  /// **'E.g., After meal…'**
+  String get dialogNotesPlaceholder;
+
+  /// No description provided for @dialogUnsafe.
+  ///
+  /// In en, this message translates to:
+  /// **'Unsafe'**
+  String get dialogUnsafe;
+
+  /// No description provided for @dialogConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm'**
+  String get dialogConfirm;
+
+  /// No description provided for @dialogCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get dialogCancel;
+
+  /// No description provided for @dialogAddTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add {medicine}'**
+  String dialogAddTitle(String medicine);
+
+  /// No description provided for @dialogAddAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount to add ({unit})'**
+  String dialogAddAmount(String unit);
+
+  /// No description provided for @dialogAddPlaceholder.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter quantity'**
+  String get dialogAddPlaceholder;
+
+  /// No description provided for @dialogAddConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get dialogAddConfirm;
+
+  /// No description provided for @addStepGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'Select medicine group'**
+  String get addStepGroup;
+
+  /// No description provided for @addStepMonograph.
+  ///
+  /// In en, this message translates to:
+  /// **'Select active ingredient'**
+  String get addStepMonograph;
+
+  /// No description provided for @addStepInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Medicine information'**
+  String get addStepInfo;
+
+  /// No description provided for @addStepInventory.
+  ///
+  /// In en, this message translates to:
+  /// **'Inventory information'**
+  String get addStepInventory;
+
+  /// No description provided for @addBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get addBack;
+
+  /// No description provided for @addScan.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan medicine'**
+  String get addScan;
+
+  /// No description provided for @addStepIndicator.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {step}/4'**
+  String addStepIndicator(int step);
+
+  /// No description provided for @addSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save medicine'**
+  String get addSave;
+
+  /// No description provided for @addContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get addContinue;
+
+  /// No description provided for @addDuplicateTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Duplicate active ingredient'**
+  String get addDuplicateTitle;
+
+  /// No description provided for @addDuplicateMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Your cabinet already has medicine with the same active ingredient:'**
+  String get addDuplicateMessage;
+
+  /// No description provided for @addDuplicateConfirmQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Do you still want to add this medicine?'**
+  String get addDuplicateConfirmQuestion;
+
+  /// No description provided for @addDuplicateContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue adding'**
+  String get addDuplicateContinue;
+
+  /// No description provided for @addDuplicateChooseOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose another'**
+  String get addDuplicateChooseOther;
+
+  /// No description provided for @addSearchIngredient.
+  ///
+  /// In en, this message translates to:
+  /// **'Search active ingredient…'**
+  String get addSearchIngredient;
+
+  /// No description provided for @addManualEntry.
+  ///
+  /// In en, this message translates to:
+  /// **'Manual entry'**
+  String get addManualEntry;
+
+  /// No description provided for @addManualEntryDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Not selecting from drug reference'**
+  String get addManualEntryDesc;
+
+  /// No description provided for @addScanBox.
+  ///
+  /// In en, this message translates to:
+  /// **'📷 Scan medicine box'**
+  String get addScanBox;
+
+  /// No description provided for @addNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Medicine name *'**
+  String get addNameLabel;
+
+  /// No description provided for @addBrandLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Brand name'**
+  String get addBrandLabel;
+
+  /// No description provided for @addFormLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Dosage form *'**
+  String get addFormLabel;
+
+  /// No description provided for @addStrengthLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Strength (e.g., 500mg)'**
+  String get addStrengthLabel;
+
+  /// No description provided for @addPrescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Prescription medicine'**
+  String get addPrescription;
+
+  /// No description provided for @addForChildren.
+  ///
+  /// In en, this message translates to:
+  /// **'For children'**
+  String get addForChildren;
+
+  /// No description provided for @addNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes'**
+  String get addNotes;
+
+  /// No description provided for @addCabinetLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cabinet *'**
+  String get addCabinetLabel;
+
+  /// No description provided for @addQuantityLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Quantity *'**
+  String get addQuantityLabel;
+
+  /// No description provided for @addUnitLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Unit'**
+  String get addUnitLabel;
+
+  /// No description provided for @addExpiryLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Expiry date'**
+  String get addExpiryLabel;
+
+  /// No description provided for @addSelectDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Select date'**
+  String get addSelectDate;
+
+  /// No description provided for @addLocationLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Location (e.g., Top shelf, Left drawer)'**
+  String get addLocationLabel;
+
+  /// No description provided for @addOwnerLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Medicine for whom? (optional)'**
+  String get addOwnerLabel;
+
+  /// No description provided for @addOwnerFamily.
+  ///
+  /// In en, this message translates to:
+  /// **'Family'**
+  String get addOwnerFamily;
+
+  /// No description provided for @dialogOk.
+  ///
+  /// In en, this message translates to:
+  /// **'OK'**
+  String get dialogOk;
+
+  /// No description provided for @editTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit medicine'**
+  String get editTitle;
+
+  /// No description provided for @editBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get editBack;
+
+  /// No description provided for @editDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get editDelete;
+
+  /// No description provided for @editNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Medicine not found'**
+  String get editNotFound;
+
+  /// No description provided for @editMedicineName.
+  ///
+  /// In en, this message translates to:
+  /// **'Medicine name'**
+  String get editMedicineName;
+
+  /// No description provided for @editQuantity.
+  ///
+  /// In en, this message translates to:
+  /// **'Quantity'**
+  String get editQuantity;
+
+  /// No description provided for @editExpiry.
+  ///
+  /// In en, this message translates to:
+  /// **'Expiry date'**
+  String get editExpiry;
+
+  /// No description provided for @editLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Storage location'**
+  String get editLocation;
+
+  /// No description provided for @editLocationPlaceholder.
+  ///
+  /// In en, this message translates to:
+  /// **'Example: Top cabinet shelf'**
+  String get editLocationPlaceholder;
+
+  /// No description provided for @editSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save changes'**
+  String get editSave;
+
+  /// No description provided for @editDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete medicine?'**
+  String get editDeleteTitle;
+
+  /// No description provided for @editDeleteMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to delete \"{name}\" from your cabinet?'**
+  String editDeleteMessage(String name);
+
+  /// No description provided for @editDeleteConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get editDeleteConfirm;
+
+  /// No description provided for @scheduleTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Medication schedule'**
+  String get scheduleTitle;
+
+  /// No description provided for @scheduleAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add schedule'**
+  String get scheduleAdd;
+
+  /// No description provided for @scheduleEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No medication schedules'**
+  String get scheduleEmptyTitle;
+
+  /// No description provided for @scheduleEmptyDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Create a schedule to receive medication reminders on time'**
+  String get scheduleEmptyDesc;
+
+  /// No description provided for @scheduleCreateFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Create first schedule'**
+  String get scheduleCreateFirst;
+
+  /// No description provided for @scheduleActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Active ({count})'**
+  String scheduleActive(int count);
+
+  /// No description provided for @scheduleCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed ({count})'**
+  String scheduleCompleted(int count);
+
+  /// No description provided for @scheduleFor.
+  ///
+  /// In en, this message translates to:
+  /// **'For: {member}'**
+  String scheduleFor(String member);
+
+  /// No description provided for @scheduleTimesDay.
+  ///
+  /// In en, this message translates to:
+  /// **'{times}x/day'**
+  String scheduleTimesDay(int times);
+
+  /// No description provided for @scheduleDayProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Day {current}/{total}'**
+  String scheduleDayProgress(int current, int total);
+
+  /// No description provided for @scheduleMarkTaken.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as taken'**
+  String get scheduleMarkTaken;
+
+  /// No description provided for @scheduleStatusActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get scheduleStatusActive;
+
+  /// No description provided for @scheduleStatusPaused.
+  ///
+  /// In en, this message translates to:
+  /// **'Paused'**
+  String get scheduleStatusPaused;
+
+  /// No description provided for @scheduleStatusCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get scheduleStatusCompleted;
+
+  /// No description provided for @scheduleStatusCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get scheduleStatusCancelled;
+
+  /// No description provided for @historyExpiringSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Expiring soon'**
+  String get historyExpiringSoon;
+
+  /// No description provided for @historyTopUsed.
+  ///
+  /// In en, this message translates to:
+  /// **'Frequently used'**
+  String get historyTopUsed;
+
+  /// No description provided for @historyRecentActions.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent activity'**
+  String get historyRecentActions;
+
+  /// No description provided for @historyExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'Expired'**
+  String get historyExpired;
+
+  /// No description provided for @historyDaysLeft1.
+  ///
+  /// In en, this message translates to:
+  /// **'1 day left'**
+  String get historyDaysLeft1;
+
+  /// No description provided for @historyDaysLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{days} days left'**
+  String historyDaysLeft(int days);
+
+  /// No description provided for @historyExpiryDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Exp: {date}'**
+  String historyExpiryDate(String date);
+
+  /// No description provided for @historyUsedTimes.
+  ///
+  /// In en, this message translates to:
+  /// **'Used {times} times'**
+  String historyUsedTimes(int times);
+
+  /// No description provided for @historyEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No data yet'**
+  String get historyEmptyTitle;
+
+  /// No description provided for @historyEmptyDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Start adding and using medicines to see statistics'**
+  String get historyEmptyDesc;
+
+  /// No description provided for @memberTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Family members'**
+  String get memberTitle;
+
+  /// No description provided for @memberAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add member'**
+  String get memberAdd;
+
+  /// No description provided for @memberEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No members yet.\\nAdd members to manage medicines more effectively.'**
+  String get memberEmpty;
+
+  /// No description provided for @memberBornYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Born {year}'**
+  String memberBornYear(int year);
+
+  /// No description provided for @memberWeight.
+  ///
+  /// In en, this message translates to:
+  /// **'{weight}kg'**
+  String memberWeight(double weight);
+
+  /// No description provided for @memberDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get memberDelete;
+
+  /// No description provided for @memberAddTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add member'**
+  String get memberAddTitle;
+
+  /// No description provided for @memberEditTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit information'**
+  String get memberEditTitle;
+
+  /// No description provided for @memberName.
+  ///
+  /// In en, this message translates to:
+  /// **'Member name (*)'**
+  String get memberName;
+
+  /// No description provided for @memberBirthYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Year of birth'**
+  String get memberBirthYear;
+
+  /// No description provided for @memberWeightKg.
+  ///
+  /// In en, this message translates to:
+  /// **'Weight (kg)'**
+  String get memberWeightKg;
+
+  /// No description provided for @memberAllergies.
+  ///
+  /// In en, this message translates to:
+  /// **'Drug allergies'**
+  String get memberAllergies;
+
+  /// No description provided for @memberAllergiesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Example: Penicillin, Aspirin…'**
+  String get memberAllergiesHint;
+
+  /// No description provided for @memberConditions.
+  ///
+  /// In en, this message translates to:
+  /// **'Chronic conditions'**
+  String get memberConditions;
+
+  /// No description provided for @memberConditionsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Example: Hypertension, Gastric…'**
+  String get memberConditionsHint;
+
+  /// No description provided for @memberNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Other notes'**
+  String get memberNotes;
+
+  /// No description provided for @memberPregnant.
+  ///
+  /// In en, this message translates to:
+  /// **'Currently pregnant'**
+  String get memberPregnant;
+
+  /// No description provided for @memberBreastfeeding.
+  ///
+  /// In en, this message translates to:
+  /// **'Currently breastfeeding'**
+  String get memberBreastfeeding;
+
+  /// No description provided for @memberSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get memberSave;
+
+  /// No description provided for @healthTwinTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Health Twin'**
+  String get healthTwinTitle;
+
+  /// No description provided for @healthTwinBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get healthTwinBack;
+
+  /// No description provided for @healthTwinUrgent.
+  ///
+  /// In en, this message translates to:
+  /// **'⚠️ Buy immediately'**
+  String get healthTwinUrgent;
+
+  /// No description provided for @healthTwinOther.
+  ///
+  /// In en, this message translates to:
+  /// **'📋 Other suggestions'**
+  String get healthTwinOther;
+
+  /// No description provided for @healthTwinEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Add family members to receive suitable medicine recommendations'**
+  String get healthTwinEmpty;
+
+  /// No description provided for @healthTwinScoreTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Medicine Cabinet Health Score'**
+  String get healthTwinScoreTitle;
+
+  /// No description provided for @healthTwinFulfilled.
+  ///
+  /// In en, this message translates to:
+  /// **'Have'**
+  String get healthTwinFulfilled;
+
+  /// No description provided for @healthTwinPartial.
+  ///
+  /// In en, this message translates to:
+  /// **'Partial'**
+  String get healthTwinPartial;
+
+  /// No description provided for @healthTwinMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Missing'**
+  String get healthTwinMissing;
+
+  /// No description provided for @healthTwinPriorityHigh.
+  ///
+  /// In en, this message translates to:
+  /// **'🔴 Important'**
+  String get healthTwinPriorityHigh;
+
+  /// No description provided for @healthTwinPriorityMedium.
+  ///
+  /// In en, this message translates to:
+  /// **'🟡 Should have'**
+  String get healthTwinPriorityMedium;
+
+  /// No description provided for @healthTwinPriorityLow.
+  ///
+  /// In en, this message translates to:
+  /// **'🟢 Optional'**
+  String get healthTwinPriorityLow;
+
+  /// No description provided for @healthTwinStatusFulfilled.
+  ///
+  /// In en, this message translates to:
+  /// **'✓ Have'**
+  String get healthTwinStatusFulfilled;
+
+  /// No description provided for @healthTwinStatusPartial.
+  ///
+  /// In en, this message translates to:
+  /// **'◐ Partial'**
+  String get healthTwinStatusPartial;
+
+  /// No description provided for @healthTwinStatusMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'✗ Need to buy'**
+  String get healthTwinStatusMissing;
+
+  /// No description provided for @healthTwinNeedBuy.
+  ///
+  /// In en, this message translates to:
+  /// **'Need to buy:'**
+  String get healthTwinNeedBuy;
+
+  /// No description provided for @groupTitleDefault.
+  ///
+  /// In en, this message translates to:
+  /// **'Medicine group'**
+  String get groupTitleDefault;
+
+  /// No description provided for @groupBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get groupBack;
+
+  /// No description provided for @groupSort.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort'**
+  String get groupSort;
+
+  /// No description provided for @groupAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add medicine'**
+  String get groupAdd;
+
+  /// No description provided for @groupSortExpiryAsc.
+  ///
+  /// In en, this message translates to:
+  /// **'Expiring soon first'**
+  String get groupSortExpiryAsc;
+
+  /// No description provided for @groupSortExpiryDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Valid long first'**
+  String get groupSortExpiryDesc;
+
+  /// No description provided for @groupSortNameAsc.
+  ///
+  /// In en, this message translates to:
+  /// **'Name A-Z'**
+  String get groupSortNameAsc;
+
+  /// No description provided for @groupSortNameDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Name Z-A'**
+  String get groupSortNameDesc;
+
+  /// No description provided for @groupSortQtyAsc.
+  ///
+  /// In en, this message translates to:
+  /// **'Least quantity'**
+  String get groupSortQtyAsc;
+
+  /// No description provided for @groupSortQtyDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Most quantity'**
+  String get groupSortQtyDesc;
+
+  /// No description provided for @groupEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No medicines in group'**
+  String get groupEmptyTitle;
+
+  /// No description provided for @groupEmptyDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Add medicine to \"{group}\" to start managing'**
+  String groupEmptyDesc(String group);
+
+  /// No description provided for @groupAddFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Add first medicine'**
+  String get groupAddFirst;
+
+  /// No description provided for @groupStatsTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Total'**
+  String get groupStatsTotal;
+
+  /// No description provided for @groupStatsExpiring.
+  ///
+  /// In en, this message translates to:
+  /// **'Expiring soon'**
+  String get groupStatsExpiring;
+
+  /// No description provided for @groupStatsExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'Expired'**
+  String get groupStatsExpired;
+
+  /// No description provided for @addScheduleStepMedicine.
+  ///
+  /// In en, this message translates to:
+  /// **'Select medicine'**
+  String get addScheduleStepMedicine;
+
+  /// No description provided for @addScheduleStepDosage.
+  ///
+  /// In en, this message translates to:
+  /// **'Dosage & frequency'**
+  String get addScheduleStepDosage;
+
+  /// No description provided for @addScheduleStepDuration.
+  ///
+  /// In en, this message translates to:
+  /// **'Duration'**
+  String get addScheduleStepDuration;
+
+  /// No description provided for @addScheduleBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get addScheduleBack;
+
+  /// No description provided for @addScheduleStepIndicator.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {step}/3'**
+  String addScheduleStepIndicator(int step);
+
+  /// No description provided for @addScheduleNoMedicine.
+  ///
+  /// In en, this message translates to:
+  /// **'No medicine in cabinet'**
+  String get addScheduleNoMedicine;
+
+  /// No description provided for @addScheduleAddFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Add medicine to cabinet before creating schedule'**
+  String get addScheduleAddFirst;
+
+  /// No description provided for @addScheduleRemaining.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} • {qty} {unit} left'**
+  String addScheduleRemaining(String name, int qty, String unit);
+
+  /// No description provided for @addScheduleDosageLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Dose per time'**
+  String get addScheduleDosageLabel;
+
+  /// No description provided for @addScheduleQuantity.
+  ///
+  /// In en, this message translates to:
+  /// **'Quantity'**
+  String get addScheduleQuantity;
+
+  /// No description provided for @addScheduleUnit.
+  ///
+  /// In en, this message translates to:
+  /// **'Unit'**
+  String get addScheduleUnit;
+
+  /// No description provided for @addScheduleTimesDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Times per day'**
+  String get addScheduleTimesDay;
+
+  /// No description provided for @addScheduleReminderTimes.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminder times'**
+  String get addScheduleReminderTimes;
+
+  /// No description provided for @addScheduleTimeN.
+  ///
+  /// In en, this message translates to:
+  /// **'Time {n}:'**
+  String addScheduleTimeN(int n);
+
+  /// No description provided for @addScheduleMember.
+  ///
+  /// In en, this message translates to:
+  /// **'For whom?'**
+  String get addScheduleMember;
+
+  /// No description provided for @addScheduleFamily.
+  ///
+  /// In en, this message translates to:
+  /// **'Family'**
+  String get addScheduleFamily;
+
+  /// No description provided for @addScheduleDurationLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Medication duration'**
+  String get addScheduleDurationLabel;
+
+  /// No description provided for @addScheduleOngoing.
+  ///
+  /// In en, this message translates to:
+  /// **'Continuous'**
+  String get addScheduleOngoing;
+
+  /// No description provided for @addScheduleLimited.
+  ///
+  /// In en, this message translates to:
+  /// **'Limited time'**
+  String get addScheduleLimited;
+
+  /// No description provided for @addScheduleDaysCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Number of days'**
+  String get addScheduleDaysCount;
+
+  /// No description provided for @addScheduleNDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} days'**
+  String addScheduleNDays(int n);
+
+  /// No description provided for @addScheduleDaysInput.
+  ///
+  /// In en, this message translates to:
+  /// **'Or enter days'**
+  String get addScheduleDaysInput;
+
+  /// No description provided for @addScheduleSubtractTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto subtract from cabinet'**
+  String get addScheduleSubtractTitle;
+
+  /// No description provided for @addScheduleSubtractDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'When marked as taken, medicine quantity will auto decrease'**
+  String get addScheduleSubtractDesc;
+
+  /// No description provided for @addScheduleNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes (optional)'**
+  String get addScheduleNotes;
+
+  /// No description provided for @addScheduleCreate.
+  ///
+  /// In en, this message translates to:
+  /// **'Create medication schedule'**
+  String get addScheduleCreate;
+
+  /// No description provided for @addScheduleContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get addScheduleContinue;
+
+  /// No description provided for @drugRefTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Drug Reference'**
+  String get drugRefTitle;
+
+  /// No description provided for @drugRefBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get drugRefBack;
+
+  /// No description provided for @drugRefSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search ingredients, indications…'**
+  String get drugRefSearchHint;
+
+  /// No description provided for @drugRefClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get drugRefClear;
+
+  /// No description provided for @drugRefCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} active ingredients'**
+  String drugRefCount(int count);
+
+  /// No description provided for @drugRefNoResults.
+  ///
+  /// In en, this message translates to:
+  /// **'No results found'**
+  String get drugRefNoResults;
+
+  /// No description provided for @kitTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'🎒 Emergency Kits'**
+  String get kitTitle;
+
+  /// No description provided for @kitBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get kitBack;
+
+  /// No description provided for @kitAddNew.
+  ///
+  /// In en, this message translates to:
+  /// **'Create new kit'**
+  String get kitAddNew;
+
+  /// No description provided for @kitEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No emergency kits yet'**
+  String get kitEmptyTitle;
+
+  /// No description provided for @kitEmptyDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Create kits for travel, car, kids…'**
+  String get kitEmptyDesc;
+
+  /// No description provided for @kitCreated.
+  ///
+  /// In en, this message translates to:
+  /// **'Created: {date}'**
+  String kitCreated(String date);
+
+  /// No description provided for @kitChecked.
+  ///
+  /// In en, this message translates to:
+  /// **'Checked: {date}'**
+  String kitChecked(String date);
+
+  /// No description provided for @kitDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete kit'**
+  String get kitDelete;
+
+  /// No description provided for @kitAddItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Add item'**
+  String get kitAddItem;
+
+  /// No description provided for @kitProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Preparation progress'**
+  String get kitProgress;
+
+  /// No description provided for @kitMarkChecked.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as checked'**
+  String get kitMarkChecked;
+
+  /// No description provided for @kitEmptyItems.
+  ///
+  /// In en, this message translates to:
+  /// **'No items yet. Add some!'**
+  String get kitEmptyItems;
+
+  /// No description provided for @kitCreateTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Create emergency kit'**
+  String get kitCreateTitle;
+
+  /// No description provided for @kitSelectType.
+  ///
+  /// In en, this message translates to:
+  /// **'Select kit type:'**
+  String get kitSelectType;
+
+  /// No description provided for @kitName.
+  ///
+  /// In en, this message translates to:
+  /// **'Kit name'**
+  String get kitName;
+
+  /// No description provided for @kitCreate.
+  ///
+  /// In en, this message translates to:
+  /// **'Create'**
+  String get kitCreate;
+
+  /// No description provided for @kitAddItemTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add item'**
+  String get kitAddItemTitle;
+
+  /// No description provided for @kitItemName.
+  ///
+  /// In en, this message translates to:
+  /// **'Medicine/item name'**
+  String get kitItemName;
+
+  /// No description provided for @kitAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get kitAdd;
+
+  /// No description provided for @kitDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete kit?'**
+  String get kitDeleteTitle;
+
+  /// No description provided for @kitDeleteMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to delete \"{name}\"? This action cannot be undone.'**
+  String kitDeleteMessage(String name);
+
+  /// No description provided for @kitDeleteConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get kitDeleteConfirm;
+
+  /// No description provided for @scanCabinetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'📷 Scan Cabinet'**
+  String get scanCabinetTitle;
+
+  /// No description provided for @scanCabinetBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get scanCabinetBack;
+
+  /// No description provided for @scanCabinetPermission.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera permission required'**
+  String get scanCabinetPermission;
+
+  /// No description provided for @scanCabinetGrant.
+  ///
+  /// In en, this message translates to:
+  /// **'Grant permission'**
+  String get scanCabinetGrant;
+
+  /// No description provided for @scanCabinetScanning.
+  ///
+  /// In en, this message translates to:
+  /// **'Scanning cabinet…'**
+  String get scanCabinetScanning;
+
+  /// No description provided for @scanCabinetDetected.
+  ///
+  /// In en, this message translates to:
+  /// **'Detected ({count})'**
+  String scanCabinetDetected(int count);
+
+  /// No description provided for @scanCabinetRescan.
+  ///
+  /// In en, this message translates to:
+  /// **'Rescan'**
+  String get scanCabinetRescan;
+
+  /// No description provided for @scanCabinetNoResults.
+  ///
+  /// In en, this message translates to:
+  /// **'No medicine names detected'**
+  String get scanCabinetNoResults;
+
+  /// No description provided for @scanCabinetAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to cabinet'**
+  String get scanCabinetAdd;
+
+  /// No description provided for @scannerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan medicine box'**
+  String get scannerTitle;
+
+  /// No description provided for @scannerBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get scannerBack;
+
+  /// No description provided for @scannerPermission.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera permission required'**
+  String get scannerPermission;
+
+  /// No description provided for @scannerPermissionDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Please allow the app to access the camera to scan medicine boxes'**
+  String get scannerPermissionDesc;
+
+  /// No description provided for @scannerGrant.
+  ///
+  /// In en, this message translates to:
+  /// **'Grant permission'**
+  String get scannerGrant;
+
+  /// No description provided for @scannerHintBarcode.
+  ///
+  /// In en, this message translates to:
+  /// **'Position barcode in frame'**
+  String get scannerHintBarcode;
+
+  /// No description provided for @scannerHintText.
+  ///
+  /// In en, this message translates to:
+  /// **'Position medicine name in frame'**
+  String get scannerHintText;
+
+  /// No description provided for @scannerModeText.
+  ///
+  /// In en, this message translates to:
+  /// **'📝 Scan text'**
+  String get scannerModeText;
+
+  /// No description provided for @scannerModeBarcode.
+  ///
+  /// In en, this message translates to:
+  /// **'📊 Barcode'**
+  String get scannerModeBarcode;
+
+  /// No description provided for @scannerResult.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan result'**
+  String get scannerResult;
+
+  /// No description provided for @scannerBarcodeFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Barcode: {code}'**
+  String scannerBarcodeFound(String code);
+
+  /// No description provided for @scannerName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name: {name}'**
+  String scannerName(String name);
+
+  /// No description provided for @scannerStrength.
+  ///
+  /// In en, this message translates to:
+  /// **'Strength: {strength}'**
+  String scannerStrength(String strength);
+
+  /// No description provided for @scannerForm.
+  ///
+  /// In en, this message translates to:
+  /// **'Form: {form}'**
+  String scannerForm(String form);
+
+  /// No description provided for @scannerRescan.
+  ///
+  /// In en, this message translates to:
+  /// **'Rescan'**
+  String get scannerRescan;
+
+  /// No description provided for @scannerUse.
+  ///
+  /// In en, this message translates to:
+  /// **'Use'**
+  String get scannerUse;
+
+  /// No description provided for @monographDefaultTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Drug details'**
+  String get monographDefaultTitle;
+
+  /// No description provided for @monographBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get monographBack;
+
+  /// No description provided for @monographNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Information not found'**
+  String get monographNotFound;
+
+  /// No description provided for @monographIndications.
+  ///
+  /// In en, this message translates to:
+  /// **'Indications'**
+  String get monographIndications;
+
+  /// No description provided for @monographSafety.
+  ///
+  /// In en, this message translates to:
+  /// **'General notes'**
+  String get monographSafety;
+
+  /// No description provided for @monographSideEffects.
+  ///
+  /// In en, this message translates to:
+  /// **'Common side effects'**
+  String get monographSideEffects;
+
+  /// No description provided for @monographWarnings.
+  ///
+  /// In en, this message translates to:
+  /// **'Special warnings'**
+  String get monographWarnings;
+
+  /// No description provided for @monographDisclaimer.
+  ///
+  /// In en, this message translates to:
+  /// **'This information is for reference only. Always consult a doctor or pharmacist before using medication.'**
+  String get monographDisclaimer;
+
+  /// No description provided for @aboutTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'About'**
+  String get aboutTitle;
+
+  /// No description provided for @aboutBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get aboutBack;
+
+  /// No description provided for @aboutAppName.
+  ///
+  /// In en, this message translates to:
+  /// **'Family Drug Cabinet'**
+  String get aboutAppName;
+
+  /// No description provided for @aboutVersion.
+  ///
+  /// In en, this message translates to:
+  /// **'Version {version}'**
+  String aboutVersion(String version);
+
+  /// No description provided for @aboutDescriptionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Description'**
+  String get aboutDescriptionTitle;
+
+  /// No description provided for @aboutDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'App to manage family medicine cabinet helps you:\\n• Manage medicines and track expiry dates\\n• Remind to take medicine on time\\n• Look up safe drug information\\n• Create emergency travel kits'**
+  String get aboutDescription;
+
+  /// No description provided for @aboutDisclaimerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Disclaimer'**
+  String get aboutDisclaimerTitle;
+
+  /// No description provided for @aboutDisclaimer.
+  ///
+  /// In en, this message translates to:
+  /// **'Information in this app is for reference only. Does not replace diagnosis or treatment by a doctor or pharmacist. Always consult a healthcare professional before using medication.'**
+  String get aboutDisclaimer;
+
+  /// No description provided for @aboutDataSource.
+  ///
+  /// In en, this message translates to:
+  /// **'Reference data sources: DrugBank, FDA, MIMS Vietnam.'**
+  String get aboutDataSource;
+
+  /// No description provided for @aboutFeaturesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Key features'**
+  String get aboutFeaturesTitle;
+
+  /// No description provided for @aboutFeatureCabinet.
+  ///
+  /// In en, this message translates to:
+  /// **'Cabinet management'**
+  String get aboutFeatureCabinet;
+
+  /// No description provided for @aboutFeatureCabinetDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Track quantity, expiry dates'**
+  String get aboutFeatureCabinetDesc;
+
+  /// No description provided for @aboutFeatureReminder.
+  ///
+  /// In en, this message translates to:
+  /// **'Smart reminders'**
+  String get aboutFeatureReminder;
+
+  /// No description provided for @aboutFeatureReminderDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Set medication schedules'**
+  String get aboutFeatureReminderDesc;
+
+  /// No description provided for @aboutFeatureReference.
+  ///
+  /// In en, this message translates to:
+  /// **'Drug reference'**
+  String get aboutFeatureReference;
+
+  /// No description provided for @aboutFeatureReferenceDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Look up drug information'**
+  String get aboutFeatureReferenceDesc;
+
+  /// No description provided for @aboutFeatureKit.
+  ///
+  /// In en, this message translates to:
+  /// **'Emergency kit'**
+  String get aboutFeatureKit;
+
+  /// No description provided for @aboutFeatureKitDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Prepare travel medicines'**
+  String get aboutFeatureKitDesc;
+
+  /// No description provided for @aboutDeveloper.
+  ///
+  /// In en, this message translates to:
+  /// **'Developed by'**
+  String get aboutDeveloper;
+
+  /// No description provided for @aboutCopyright.
+  ///
+  /// In en, this message translates to:
+  /// **'© 2024 SuperKent. All rights reserved.'**
+  String get aboutCopyright;
+
+  /// No description provided for @interactionWith.
+  ///
+  /// In en, this message translates to:
+  /// **'Interacts with: {medicine}'**
+  String interactionWith(String medicine);
+
+  /// No description provided for @addMedicine.
+  ///
+  /// In en, this message translates to:
+  /// **'Add medicine'**
+  String get addMedicine;
+
+  /// No description provided for @alreadyHave.
+  ///
+  /// In en, this message translates to:
+  /// **'Already have: {name}'**
+  String alreadyHave(String name);
+
+  /// No description provided for @cabinetMedicinesCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} medicines'**
+  String cabinetMedicinesCount(int count);
+
+  /// No description provided for @cabinetExpiringSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} expiring soon'**
+  String cabinetExpiringSoon(int count);
+
+  /// No description provided for @cabinetExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} expired'**
+  String cabinetExpired(int count);
+
+  /// No description provided for @cabinetViewDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'View detail'**
+  String get cabinetViewDetail;
+
+  /// No description provided for @cabinetCollapse.
+  ///
+  /// In en, this message translates to:
+  /// **'Collapse'**
+  String get cabinetCollapse;
+
+  /// No description provided for @cabinetExpand.
+  ///
+  /// In en, this message translates to:
+  /// **'Expand'**
+  String get cabinetExpand;
+
+  /// No description provided for @cabinetAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get cabinetAdd;
+
+  /// No description provided for @cabinetActiveIngredient.
+  ///
+  /// In en, this message translates to:
+  /// **'Active ingredient: {ingredient}'**
+  String cabinetActiveIngredient(String ingredient);
+
+  /// No description provided for @searchTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Search medicine'**
+  String get searchTitle;
+
+  /// No description provided for @searchClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get searchClose;
+
+  /// No description provided for @searchPlaceholder.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter medicine name or active ingredient…'**
+  String get searchPlaceholder;
+
+  /// No description provided for @searchClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get searchClear;
+
+  /// No description provided for @searchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter keyword to search'**
+  String get searchHint;
+
+  /// No description provided for @searchNoResults.
+  ///
+  /// In en, this message translates to:
+  /// **'No results found'**
+  String get searchNoResults;
+
+  /// No description provided for @historyFilterWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'7 days'**
+  String get historyFilterWeek;
+
+  /// No description provided for @historyFilterMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'30 days'**
+  String get historyFilterMonth;
+
+  /// No description provided for @historyFilterAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get historyFilterAll;
+
+  /// No description provided for @historyActionTookDose.
+  ///
+  /// In en, this message translates to:
+  /// **'Took dose'**
+  String get historyActionTookDose;
+
+  /// No description provided for @historyActionAddedStock.
+  ///
+  /// In en, this message translates to:
+  /// **'Added stock'**
+  String get historyActionAddedStock;
+
+  /// No description provided for @historyActionRemovedExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'Removed expired'**
+  String get historyActionRemovedExpired;
+
+  /// No description provided for @historyActionEditedInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Adjusted'**
+  String get historyActionEditedInfo;
+
+  /// No description provided for @groupPainFever.
+  ///
+  /// In en, this message translates to:
+  /// **'Pain Relief – Fever'**
+  String get groupPainFever;
+
+  /// No description provided for @groupBloodPressure.
+  ///
+  /// In en, this message translates to:
+  /// **'Blood Pressure'**
+  String get groupBloodPressure;
+
+  /// No description provided for @groupDigestive.
+  ///
+  /// In en, this message translates to:
+  /// **'Digestive – Stomach'**
+  String get groupDigestive;
+
+  /// No description provided for @groupAllergy.
+  ///
+  /// In en, this message translates to:
+  /// **'Allergy'**
+  String get groupAllergy;
+
+  /// No description provided for @groupAntibiotic.
+  ///
+  /// In en, this message translates to:
+  /// **'Antibiotics'**
+  String get groupAntibiotic;
+
+  /// No description provided for @groupRespiratory.
+  ///
+  /// In en, this message translates to:
+  /// **'Cough – Respiratory'**
+  String get groupRespiratory;
+
+  /// No description provided for @groupVitamins.
+  ///
+  /// In en, this message translates to:
+  /// **'Vitamins – Minerals'**
+  String get groupVitamins;
+
+  /// No description provided for @groupEmergency.
+  ///
+  /// In en, this message translates to:
+  /// **'Home Emergency'**
+  String get groupEmergency;
+
+  /// No description provided for @groupDermatology.
+  ///
+  /// In en, this message translates to:
+  /// **'Dermatology – Skin'**
+  String get groupDermatology;
+
+  /// No description provided for @groupKids.
+  ///
+  /// In en, this message translates to:
+  /// **'Children\'s Medicine'**
+  String get groupKids;
+
+  /// No description provided for @btnSaveMedicine.
+  ///
+  /// In en, this message translates to:
+  /// **'Save Medicine'**
+  String get btnSaveMedicine;
+
+  /// No description provided for @btnContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get btnContinue;
+
+  /// No description provided for @cabinetMainHouse.
+  ///
+  /// In en, this message translates to:
+  /// **'Main House'**
+  String get cabinetMainHouse;
+
+  /// No description provided for @cabinetFamilyCabinet.
+  ///
+  /// In en, this message translates to:
+  /// **'Family Medicine Cabinet'**
+  String get cabinetFamilyCabinet;
+
+  /// No description provided for @searchUnifiedPlaceholder.
+  ///
+  /// In en, this message translates to:
+  /// **'Search medicine name or ingredient…'**
+  String get searchUnifiedPlaceholder;
+
+  /// No description provided for @searchUnifiedHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search for medicines in your cabinet or drug reference'**
+  String get searchUnifiedHint;
+
+  /// No description provided for @searchInCabinet.
+  ///
+  /// In en, this message translates to:
+  /// **'In your cabinet ({count})'**
+  String searchInCabinet(int count);
+
+  /// No description provided for @searchFromReference.
+  ///
+  /// In en, this message translates to:
+  /// **'From Drug Reference'**
+  String get searchFromReference;
+
+  /// No description provided for @kitTypeTravelTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Travel Kit'**
+  String get kitTypeTravelTitle;
+
+  /// No description provided for @kitTypeTravelDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Basic medicines for trips'**
+  String get kitTypeTravelDesc;
+
+  /// No description provided for @kitTypeCarTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Car Kit'**
+  String get kitTypeCarTitle;
+
+  /// No description provided for @kitTypeCarDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'First aid in vehicle'**
+  String get kitTypeCarDesc;
+
+  /// No description provided for @kitTypeKidsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Kids Kit'**
+  String get kitTypeKidsTitle;
+
+  /// No description provided for @kitTypeKidsDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Medicines for children'**
+  String get kitTypeKidsDesc;
+
+  /// No description provided for @kitTypeElderlyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Elderly Kit'**
+  String get kitTypeElderlyTitle;
+
+  /// No description provided for @kitTypeElderlyDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Medicines for seniors'**
+  String get kitTypeElderlyDesc;
+
+  /// No description provided for @kitTypeCustomTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom Kit'**
+  String get kitTypeCustomTitle;
+
+  /// No description provided for @kitTypeCustomDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Create your own list'**
+  String get kitTypeCustomDesc;
+
+  /// No description provided for @warningAllergy.
+  ///
+  /// In en, this message translates to:
+  /// **'⚠️ {member} may be allergic to {ingredient}'**
+  String warningAllergy(String member, String ingredient);
+
+  /// No description provided for @warningPregnancy.
+  ///
+  /// In en, this message translates to:
+  /// **'⚠️ This medicine requires caution during pregnancy'**
+  String get warningPregnancy;
+
+  /// No description provided for @warningBreastfeeding.
+  ///
+  /// In en, this message translates to:
+  /// **'⚠️ This medicine requires caution while breastfeeding'**
+  String get warningBreastfeeding;
+
+  /// No description provided for @warningLiver.
+  ///
+  /// In en, this message translates to:
+  /// **'⚠️ {member} has liver issues - use with caution'**
+  String warningLiver(String member);
+
+  /// No description provided for @warningKidney.
+  ///
+  /// In en, this message translates to:
+  /// **'⚠️ {member} has kidney issues - use with caution'**
+  String warningKidney(String member);
+
+  /// No description provided for @warningChronicCondition.
+  ///
+  /// In en, this message translates to:
+  /// **'⚠️ Note: {member} has underlying condition \"{condition}\"'**
+  String warningChronicCondition(String member, String condition);
+
+  /// No description provided for @severityHigh.
+  ///
+  /// In en, this message translates to:
+  /// **'High severity - Avoid combination'**
+  String get severityHigh;
+
+  /// No description provided for @severityModerate.
+  ///
+  /// In en, this message translates to:
+  /// **'Use with caution - Monitor'**
+  String get severityModerate;
+
+  /// No description provided for @severityLow.
+  ///
+  /// In en, this message translates to:
+  /// **'Minor interaction'**
+  String get severityLow;
+
+  /// No description provided for @conditionEveryone.
+  ///
+  /// In en, this message translates to:
+  /// **'Whole family'**
+  String get conditionEveryone;
+
+  /// No description provided for @conditionChildUnder6.
+  ///
+  /// In en, this message translates to:
+  /// **'Has child under 6 years'**
+  String get conditionChildUnder6;
+
+  /// No description provided for @conditionChildUnder12.
+  ///
+  /// In en, this message translates to:
+  /// **'Has child under 12 years'**
+  String get conditionChildUnder12;
+
+  /// No description provided for @conditionElderlyOver60.
+  ///
+  /// In en, this message translates to:
+  /// **'Has elderly member (>60)'**
+  String get conditionElderlyOver60;
+
+  /// No description provided for @conditionPregnant.
+  ///
+  /// In en, this message translates to:
+  /// **'Has pregnant member'**
+  String get conditionPregnant;
+
+  /// No description provided for @conditionBreastfeeding.
+  ///
+  /// In en, this message translates to:
+  /// **'Has breastfeeding mother'**
+  String get conditionBreastfeeding;
+
+  /// No description provided for @conditionLiverIssue.
+  ///
+  /// In en, this message translates to:
+  /// **'Has member with liver disease'**
+  String get conditionLiverIssue;
+
+  /// No description provided for @conditionKidneyIssue.
+  ///
+  /// In en, this message translates to:
+  /// **'Has member with kidney disease'**
+  String get conditionKidneyIssue;
+
+  /// No description provided for @conditionChronicPrefix.
+  ///
+  /// In en, this message translates to:
+  /// **'Has member with {condition}'**
+  String conditionChronicPrefix(String condition);
+
+  /// No description provided for @formTablet.
+  ///
+  /// In en, this message translates to:
+  /// **'Tablet'**
+  String get formTablet;
+
+  /// No description provided for @formSyrup.
+  ///
+  /// In en, this message translates to:
+  /// **'Syrup'**
+  String get formSyrup;
+
+  /// No description provided for @formDrops.
+  ///
+  /// In en, this message translates to:
+  /// **'Drops'**
+  String get formDrops;
+
+  /// No description provided for @formCream.
+  ///
+  /// In en, this message translates to:
+  /// **'Cream'**
+  String get formCream;
+
+  /// No description provided for @formGel.
+  ///
+  /// In en, this message translates to:
+  /// **'Gel'**
+  String get formGel;
+
+  /// No description provided for @formInjection.
+  ///
+  /// In en, this message translates to:
+  /// **'Injection'**
+  String get formInjection;
+
+  /// No description provided for @formPowder.
+  ///
+  /// In en, this message translates to:
+  /// **'Powder sachet'**
+  String get formPowder;
+
+  /// No description provided for @formCapsule.
+  ///
+  /// In en, this message translates to:
+  /// **'Capsule'**
+  String get formCapsule;
+
+  /// No description provided for @formEffervescent.
+  ///
+  /// In en, this message translates to:
+  /// **'Effervescent tablet'**
+  String get formEffervescent;
+
+  /// No description provided for @formSuspension.
+  ///
+  /// In en, this message translates to:
+  /// **'Suspension'**
+  String get formSuspension;
+
+  /// No description provided for @formSolution.
+  ///
+  /// In en, this message translates to:
+  /// **'Oral solution'**
+  String get formSolution;
+
+  /// No description provided for @formSuppository.
+  ///
+  /// In en, this message translates to:
+  /// **'Suppository'**
+  String get formSuppository;
+
+  /// No description provided for @formPatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Transdermal patch'**
+  String get formPatch;
+
+  /// No description provided for @formSpray.
+  ///
+  /// In en, this message translates to:
+  /// **'Spray/Inhaler'**
+  String get formSpray;
+
+  /// No description provided for @errorNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Name is required'**
+  String get errorNameRequired;
+
+  /// No description provided for @defaultCabinetName.
+  ///
+  /// In en, this message translates to:
+  /// **'Main House'**
+  String get defaultCabinetName;
+
+  /// No description provided for @defaultCabinetDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Family Medicine Cabinet'**
+  String get defaultCabinetDescription;
+
+  /// No description provided for @loginTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in'**
+  String get loginTitle;
+
+  /// No description provided for @loginSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Use your existing account to continue.'**
+  String get loginSubtitle;
+
+  /// No description provided for @loginNoAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Don\'t have an account?'**
+  String get loginNoAccount;
+
+  /// No description provided for @loginCreateAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Create one'**
+  String get loginCreateAccount;
+
+  /// No description provided for @loginButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in'**
+  String get loginButton;
+
+  /// No description provided for @loginSkip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip for now'**
+  String get loginSkip;
+
+  /// No description provided for @loginLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Connecting to Google...'**
+  String get loginLoading;
+
+  /// No description provided for @loginBulletSecure.
+  ///
+  /// In en, this message translates to:
+  /// **'Secure sign-in powered by Google'**
+  String get loginBulletSecure;
+
+  /// No description provided for @loginBulletSync.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync medications and history on any device'**
+  String get loginBulletSync;
+
+  /// No description provided for @loginBulletPersonal.
+  ///
+  /// In en, this message translates to:
+  /// **'Get personalized medication reminders'**
+  String get loginBulletPersonal;
+
+  /// No description provided for @loginSignedInAs.
+  ///
+  /// In en, this message translates to:
+  /// **'Signed in as'**
+  String get loginSignedInAs;
+
+  /// No description provided for @loginPrivacyNote.
+  ///
+  /// In en, this message translates to:
+  /// **'We only use your account to authenticate and sync app content. We do not post on your behalf.'**
+  String get loginPrivacyNote;
+
+  /// No description provided for @loginEmailTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Email sign-in'**
+  String get loginEmailTitle;
+
+  /// No description provided for @loginEmailSignIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in'**
+  String get loginEmailSignIn;
+
+  /// No description provided for @loginEmailSignUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Create account'**
+  String get loginEmailSignUp;
+
+  /// No description provided for @loginEmailHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Use an email/password if you don\'t want to pick a Google account.'**
+  String get loginEmailHint;
+
+  /// No description provided for @loginEmailInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid email'**
+  String get loginEmailInvalid;
+
+  /// No description provided for @loginPasswordInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Password must be at least 6 characters'**
+  String get loginPasswordInvalid;
+
+  /// No description provided for @loginForgotPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Forgot password?'**
+  String get loginForgotPassword;
+
+  /// No description provided for @registerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Create Account'**
+  String get registerTitle;
+
+  /// No description provided for @registerSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Set up your profile and keep everything in sync.'**
+  String get registerSubtitle;
+
+  /// No description provided for @registerButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Create account'**
+  String get registerButton;
+
+  /// No description provided for @registerPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get registerPassword;
+
+  /// No description provided for @registerConfirmPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm Password'**
+  String get registerConfirmPassword;
+
+  /// No description provided for @registerPasswordHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'Password must contain at least 8 characters.'**
+  String get registerPasswordHelper;
+
+  /// No description provided for @registerEmailInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid email address.'**
+  String get registerEmailInvalid;
+
+  /// No description provided for @registerPasswordMismatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Passwords do not match.'**
+  String get registerPasswordMismatch;
+
+  /// No description provided for @registerPasswordShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Password must be at least 8 characters.'**
+  String get registerPasswordShort;
+
+  /// No description provided for @profileTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile'**
+  String get profileTitle;
+
+  /// No description provided for @profileSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview of your personal info.'**
+  String get profileSubtitle;
+
+  /// No description provided for @profileEmailLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get profileEmailLabel;
+
+  /// No description provided for @profileSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save changes'**
+  String get profileSave;
+
+  /// No description provided for @profileGenderLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Gender'**
+  String get profileGenderLabel;
+
+  /// No description provided for @profileDobLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Date of birth'**
+  String get profileDobLabel;
+
+  /// No description provided for @profileJobLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Occupation'**
+  String get profileJobLabel;
+
+  /// No description provided for @profileJobPlaceholder.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Designer, Engineer'**
+  String get profileJobPlaceholder;
+
+  /// No description provided for @profileGenderMale.
+  ///
+  /// In en, this message translates to:
+  /// **'Male'**
+  String get profileGenderMale;
+
+  /// No description provided for @profileGenderFemale.
+  ///
+  /// In en, this message translates to:
+  /// **'Female'**
+  String get profileGenderFemale;
+
+  /// No description provided for @profileGenderOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get profileGenderOther;
+
+  /// No description provided for @profileGenderPreferNotToSay.
+  ///
+  /// In en, this message translates to:
+  /// **'Prefer not to say'**
+  String get profileGenderPreferNotToSay;
+
+  /// No description provided for @profileSelectDob.
+  ///
+  /// In en, this message translates to:
+  /// **'Select date'**
+  String get profileSelectDob;
+
+  /// No description provided for @profileAgeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Age'**
+  String get profileAgeLabel;
+
+  /// No description provided for @fieldEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get fieldEmail;
+
+  /// No description provided for @fieldPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get fieldPassword;
+
+  /// No description provided for @fieldName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get fieldName;
+
+  /// No description provided for @fieldFirstName.
+  ///
+  /// In en, this message translates to:
+  /// **'First name'**
+  String get fieldFirstName;
+
+  /// No description provided for @fieldLastName.
+  ///
+  /// In en, this message translates to:
+  /// **'Last name'**
+  String get fieldLastName;
+
+  /// No description provided for @fieldBio.
+  ///
+  /// In en, this message translates to:
+  /// **'Bio'**
+  String get fieldBio;
+
+  /// No description provided for @fieldDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Day'**
+  String get fieldDay;
+
+  /// No description provided for @fieldMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Month'**
+  String get fieldMonth;
+
+  /// No description provided for @fieldAge.
+  ///
+  /// In en, this message translates to:
+  /// **'Age'**
+  String get fieldAge;
+
+  /// No description provided for @fieldYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Year'**
+  String get fieldYear;
+
+  /// No description provided for @yearsOld.
+  ///
+  /// In en, this message translates to:
+  /// **'years old'**
+  String get yearsOld;
+
+  /// No description provided for @onboardingTermsPrefix.
+  ///
+  /// In en, this message translates to:
+  /// **'By continuing you agree to our '**
+  String get onboardingTermsPrefix;
+
+  /// No description provided for @onboardingAuthTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome to the app!'**
+  String get onboardingAuthTitle;
+
+  /// No description provided for @onboardingAuthSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to continue.'**
+  String get onboardingAuthSubtitle;
+
+  /// No description provided for @onboardingAuthForgot.
+  ///
+  /// In en, this message translates to:
+  /// **'Forgot password?'**
+  String get onboardingAuthForgot;
+
+  /// No description provided for @onboardingAuthLogin.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in'**
+  String get onboardingAuthLogin;
+
+  /// No description provided for @onboardingAuthDivider.
+  ///
+  /// In en, this message translates to:
+  /// **'or continue'**
+  String get onboardingAuthDivider;
+
+  /// No description provided for @onboardingAuthFooterPrefix.
+  ///
+  /// In en, this message translates to:
+  /// **'Don\'t have an account?'**
+  String get onboardingAuthFooterPrefix;
+
+  /// No description provided for @onboardingAuthFooterAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Create one'**
+  String get onboardingAuthFooterAction;
+
+  /// No description provided for @onboardingAuthSavedName.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved account'**
+  String get onboardingAuthSavedName;
+
+  /// No description provided for @onboardingAuthSavedEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'user@drugcabinet.app'**
+  String get onboardingAuthSavedEmail;
+
+  /// No description provided for @onboardingAuthGoogle.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue with Google'**
+  String get onboardingAuthGoogle;
+
+  /// No description provided for @onboardingAuthError.
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid sign-in details'**
+  String get onboardingAuthError;
+
   /// No description provided for @forgotPasswordTitle.
   ///
   /// In en, this message translates to:
@@ -935,216 +3287,6 @@ abstract class AppLocalizations {
   /// **'Sign-up failed. Please try again.'**
   String get errorAuthGenericSignup;
 
-  /// No description provided for @profileSelectDob.
-  ///
-  /// In en, this message translates to:
-  /// **'Select date'**
-  String get profileSelectDob;
-
-  /// No description provided for @settingsAbout.
-  ///
-  /// In en, this message translates to:
-  /// **'About'**
-  String get settingsAbout;
-
-  /// No description provided for @settingsAboutDesc.
-  ///
-  /// In en, this message translates to:
-  /// **'Version info and credits'**
-  String get settingsAboutDesc;
-
-  /// No description provided for @settingsPrivacyPolicy.
-  ///
-  /// In en, this message translates to:
-  /// **'Privacy Policy'**
-  String get settingsPrivacyPolicy;
-
-  /// No description provided for @settingsPrivacyPolicyDesc.
-  ///
-  /// In en, this message translates to:
-  /// **'How we protect your data'**
-  String get settingsPrivacyPolicyDesc;
-
-  /// No description provided for @settingsTermsOfService.
-  ///
-  /// In en, this message translates to:
-  /// **'Terms of Service'**
-  String get settingsTermsOfService;
-
-  /// No description provided for @settingsTermsOfServiceDesc.
-  ///
-  /// In en, this message translates to:
-  /// **'Usage conditions'**
-  String get settingsTermsOfServiceDesc;
-
-  /// No description provided for @settingsNotificationsDisabledTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Notifications are disabled'**
-  String get settingsNotificationsDisabledTitle;
-
-  /// No description provided for @settingsNotificationsDisabledDesc.
-  ///
-  /// In en, this message translates to:
-  /// **'Enable notifications to receive updates about temples, events and tips'**
-  String get settingsNotificationsDisabledDesc;
-
-  /// No description provided for @settingsDeleteAccount.
-  ///
-  /// In en, this message translates to:
-  /// **'Delete Account'**
-  String get settingsDeleteAccount;
-
-  /// No description provided for @settingsDeleteAccountDesc.
-  ///
-  /// In en, this message translates to:
-  /// **'Remove your account permanently'**
-  String get settingsDeleteAccountDesc;
-
-  /// No description provided for @profileGenderPreferNotToSay.
-  ///
-  /// In en, this message translates to:
-  /// **'Prefer not to say'**
-  String get profileGenderPreferNotToSay;
-
-  /// No description provided for @fieldDay.
-  ///
-  /// In en, this message translates to:
-  /// **'Day'**
-  String get fieldDay;
-
-  /// No description provided for @fieldMonth.
-  ///
-  /// In en, this message translates to:
-  /// **'Month'**
-  String get fieldMonth;
-
-  /// No description provided for @fieldAge.
-  ///
-  /// In en, this message translates to:
-  /// **'Age'**
-  String get fieldAge;
-
-  /// No description provided for @fieldYear.
-  ///
-  /// In en, this message translates to:
-  /// **'Year'**
-  String get fieldYear;
-
-  /// No description provided for @profileAgeLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Age'**
-  String get profileAgeLabel;
-
-  /// No description provided for @yearsOld.
-  ///
-  /// In en, this message translates to:
-  /// **'years old'**
-  String get yearsOld;
-
-  /// No description provided for @onboardingTermsPrefix.
-  ///
-  /// In en, this message translates to:
-  /// **'By continuing you agree to our '**
-  String get onboardingTermsPrefix;
-
-  /// No description provided for @aboutAppTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Family Drug Carbinet - Your Spiritual Guide'**
-  String get aboutAppTitle;
-
-  /// No description provided for @aboutAppDesc.
-  ///
-  /// In en, this message translates to:
-  /// **'Family Drug Carbinet helps you discover, explore, and connect with temples. We hope to bring peace and spiritual value to your daily life.'**
-  String get aboutAppDesc;
-
-  /// No description provided for @aboutSupportCta.
-  ///
-  /// In en, this message translates to:
-  /// **'If you find this app useful, please support the development team by upgrading to Premium or making a donation!'**
-  String get aboutSupportCta;
-
-  /// No description provided for @aboutQrTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Donation QR Code'**
-  String get aboutQrTitle;
-
-  /// No description provided for @aboutQrScan.
-  ///
-  /// In en, this message translates to:
-  /// **'Scan to donate'**
-  String get aboutQrScan;
-
-  /// No description provided for @aboutBankTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Bank Transfer Info'**
-  String get aboutBankTitle;
-
-  /// No description provided for @aboutBankLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Bank:'**
-  String get aboutBankLabel;
-
-  /// No description provided for @aboutAccountLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Account:'**
-  String get aboutAccountLabel;
-
-  /// No description provided for @aboutEmailLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Email'**
-  String get aboutEmailLabel;
-
-  /// No description provided for @aboutThankYou.
-  ///
-  /// In en, this message translates to:
-  /// **'Thank you for supporting the development of this app!'**
-  String get aboutThankYou;
-
-  /// No description provided for @aboutQrSaved.
-  ///
-  /// In en, this message translates to:
-  /// **'QR code saved to gallery'**
-  String get aboutQrSaved;
-
-  /// No description provided for @aboutAccountCopied.
-  ///
-  /// In en, this message translates to:
-  /// **'Account number copied'**
-  String get aboutAccountCopied;
-
-  /// No description provided for @onboardingWelcomeDesc.
-  ///
-  /// In en, this message translates to:
-  /// **'Discover and explore sacred temples around you'**
-  String get onboardingWelcomeDesc;
-
-  /// No description provided for @onboardingFeature1.
-  ///
-  /// In en, this message translates to:
-  /// **'Explore temples near you'**
-  String get onboardingFeature1;
-
-  /// No description provided for @onboardingFeature2.
-  ///
-  /// In en, this message translates to:
-  /// **'Save your favorite places'**
-  String get onboardingFeature2;
-
-  /// No description provided for @onboardingFeature3.
-  ///
-  /// In en, this message translates to:
-  /// **'Connect with spiritual community'**
-  String get onboardingFeature3;
-
   /// No description provided for @commonNext.
   ///
   /// In en, this message translates to:
@@ -1169,78 +3311,6 @@ abstract class AppLocalizations {
   /// **'Get Started'**
   String get commonGetStarted;
 
-  /// No description provided for @permissionsTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'App Permissions'**
-  String get permissionsTitle;
-
-  /// No description provided for @permissionsDesc.
-  ///
-  /// In en, this message translates to:
-  /// **'Grant permissions for the best experience'**
-  String get permissionsDesc;
-
-  /// No description provided for @permissionStorage.
-  ///
-  /// In en, this message translates to:
-  /// **'Photos & Storage'**
-  String get permissionStorage;
-
-  /// No description provided for @permissionStorageDesc.
-  ///
-  /// In en, this message translates to:
-  /// **'Save and access images'**
-  String get permissionStorageDesc;
-
-  /// No description provided for @permissionMicrophone.
-  ///
-  /// In en, this message translates to:
-  /// **'Microphone'**
-  String get permissionMicrophone;
-
-  /// No description provided for @permissionMicrophoneDesc.
-  ///
-  /// In en, this message translates to:
-  /// **'Record audio notes'**
-  String get permissionMicrophoneDesc;
-
-  /// No description provided for @permissionLocation.
-  ///
-  /// In en, this message translates to:
-  /// **'Location'**
-  String get permissionLocation;
-
-  /// No description provided for @permissionLocationDesc.
-  ///
-  /// In en, this message translates to:
-  /// **'Find temples near you'**
-  String get permissionLocationDesc;
-
-  /// No description provided for @rateTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Enjoying Family Drug Carbinet?'**
-  String get rateTitle;
-
-  /// No description provided for @rateDesc.
-  ///
-  /// In en, this message translates to:
-  /// **'Your rating helps us improve and reach more people'**
-  String get rateDesc;
-
-  /// No description provided for @rateNow.
-  ///
-  /// In en, this message translates to:
-  /// **'Rate 5 Stars'**
-  String get rateNow;
-
-  /// No description provided for @rateSupport.
-  ///
-  /// In en, this message translates to:
-  /// **'Your support means everything to us!'**
-  String get rateSupport;
-
   /// No description provided for @settingsAvatarCamera.
   ///
   /// In en, this message translates to:
@@ -1252,6 +3322,168 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Gallery'**
   String get settingsAvatarGallery;
+
+  /// No description provided for @settingsDeleteAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete Account'**
+  String get settingsDeleteAccount;
+
+  /// No description provided for @settingsDeleteAccountDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove your account permanently'**
+  String get settingsDeleteAccountDesc;
+
+  /// No description provided for @aboutAppTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Family Drug Cabinet'**
+  String get aboutAppTitle;
+
+  /// No description provided for @aboutAppDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'A smart medicine management app for families. Organize your medicines, track expiry dates, set reminders, and keep your family healthy.'**
+  String get aboutAppDesc;
+
+  /// No description provided for @aboutSupportCta.
+  ///
+  /// In en, this message translates to:
+  /// **'If you find this app useful, please consider supporting the developer to help us keep improving!'**
+  String get aboutSupportCta;
+
+  /// No description provided for @aboutBankTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Bank Transfer'**
+  String get aboutBankTitle;
+
+  /// No description provided for @aboutBankLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Bank'**
+  String get aboutBankLabel;
+
+  /// No description provided for @aboutAccountLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Account'**
+  String get aboutAccountLabel;
+
+  /// No description provided for @aboutAccountCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Account number copied!'**
+  String get aboutAccountCopied;
+
+  /// No description provided for @aboutQrSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'QR code saved to gallery!'**
+  String get aboutQrSaved;
+
+  /// No description provided for @aboutEmailLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact Us'**
+  String get aboutEmailLabel;
+
+  /// No description provided for @aboutThankYou.
+  ///
+  /// In en, this message translates to:
+  /// **'Thank you for using Family Drug Cabinet! Your support means a lot to us.'**
+  String get aboutThankYou;
+
+  /// No description provided for @permissionsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Permissions'**
+  String get permissionsTitle;
+
+  /// No description provided for @permissionsDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'We need a few permissions to provide you with the best experience.'**
+  String get permissionsDesc;
+
+  /// No description provided for @onboardingMicrophoneTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Microphone Access'**
+  String get onboardingMicrophoneTitle;
+
+  /// No description provided for @onboardingMicrophoneDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'For voice features and audio notes.'**
+  String get onboardingMicrophoneDesc;
+
+  /// No description provided for @onboardingLocationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Location Access'**
+  String get onboardingLocationTitle;
+
+  /// No description provided for @onboardingLocationDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'To find nearby pharmacies when needed.'**
+  String get onboardingLocationDesc;
+
+  /// No description provided for @onboardingAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get onboardingAction;
+
+  /// No description provided for @onboardingWelcomeDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Your family\'s health companion'**
+  String get onboardingWelcomeDesc;
+
+  /// No description provided for @onboardingFeature1.
+  ///
+  /// In en, this message translates to:
+  /// **'Track medicines & expiry dates'**
+  String get onboardingFeature1;
+
+  /// No description provided for @onboardingFeature2.
+  ///
+  /// In en, this message translates to:
+  /// **'Set reminders for medications'**
+  String get onboardingFeature2;
+
+  /// No description provided for @onboardingFeature3.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage family health profiles'**
+  String get onboardingFeature3;
+
+  /// No description provided for @settingsLogout.
+  ///
+  /// In en, this message translates to:
+  /// **'Logout'**
+  String get settingsLogout;
+
+  /// No description provided for @settingsLanguageSystem.
+  ///
+  /// In en, this message translates to:
+  /// **'System'**
+  String get settingsLanguageSystem;
+
+  /// No description provided for @settingsLanguageEnglish.
+  ///
+  /// In en, this message translates to:
+  /// **'English'**
+  String get settingsLanguageEnglish;
+
+  /// No description provided for @settingsLanguageVietnamese.
+  ///
+  /// In en, this message translates to:
+  /// **'Tiếng Việt'**
+  String get settingsLanguageVietnamese;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
