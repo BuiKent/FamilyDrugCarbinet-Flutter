@@ -1,0 +1,12 @@
+/* Vietnamese InfoPlist.strings for iOS */
+
+/* Permission Descriptions */
+"NSCameraUsageDescription" = "Cần quyền truy cập camera để chụp ảnh hồ sơ";
+"NSPhotoLibraryUsageDescription" = "Cần quyền truy cập thư viện ảnh để chọn ảnh hồ sơ";
+"NSMicrophoneUsageDescription" = "Cần quyền truy cập microphone để ghi âm";
+"NSLocationWhenInUseUsageDescription" = "Cần quyền truy cập vị trí để tìm chùa gần bạn";
+"NSUserTrackingUsageDescription" = "Mã định danh này sẽ được sử dụng để cung cấp quảng cáo phù hợp";
+
+/* App Name */
+"CFBundleDisplayName" = "Family Drug Carbinet";
+"CFBundleName" = "Family Drug Carbinet";

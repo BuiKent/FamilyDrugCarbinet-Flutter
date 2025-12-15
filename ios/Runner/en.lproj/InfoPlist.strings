@@ -1,0 +1,12 @@
+/* English InfoPlist.strings for iOS */
+
+/* Permission Descriptions */
+"NSCameraUsageDescription" = "Camera access is needed to take profile photos";
+"NSPhotoLibraryUsageDescription" = "Photo library access is needed to select profile photos";
+"NSMicrophoneUsageDescription" = "Microphone access is needed for audio recording features";
+"NSLocationWhenInUseUsageDescription" = "Location access is needed to find temples near you";
+"NSUserTrackingUsageDescription" = "This identifier will be used to deliver personalized ads to you";
+
+/* App Name */
+"CFBundleDisplayName" = "Family Drug Carbinet";
+"CFBundleName" = "Family Drug Carbinet";

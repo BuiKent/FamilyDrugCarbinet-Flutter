@@ -1,0 +1,93 @@
+import 'package:flutter/material.dart';
+
+import '../../l10n/app_localizations.dart';
+import '../../shared/widgets/glass_scaffold.dart';
+import '../../shared/widgets/floating_bottom_nav.dart';
+import '../../shared/widgets/banner_ad_widget.dart';
+import '../../shared/services/ad_service.dart';
+import '../../state/app_state.dart';
+import '../history/history_screen.dart';
+import '../home/home_screen.dart';
+import '../settings/settings_screen.dart';
+
+class HomeShell extends StatefulWidget {
+  const HomeShell({super.key});
+
+  static const routeName = '/home';
+
+  @override
+  State<HomeShell> createState() => _HomeShellState();
+}
+
+class _HomeShellState extends State<HomeShell> {
+  int _index = 0;
+  bool _hasShownAppOpenAd = false;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!_hasShownAppOpenAd && AdService.isInitialized) {
+        _hasShownAppOpenAd = true;
+        AdService.instance.showAppOpenAdIfAvailable();
+      }
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final copy = AppLocalizations.of(context)!;
+    final appState = AppStateScope.of(context);
+    final isPremium = appState.isPremium;
+    
+    final pages = const [
+      HomeScreen(),
+      HistoryScreen(),
+      SettingsScreen(),
+    ];
+    
+    final navItems = [
+      FloatingBottomNavItem(
+        icon: Icons.home_outlined,
+        selectedIcon: Icons.home,
+        label: copy.navHome,
+      ),
+      FloatingBottomNavItem(
+        icon: Icons.history_outlined,
+        selectedIcon: Icons.history,
+        label: copy.navHistory,
+      ),
+      FloatingBottomNavItem(
+        icon: Icons.settings_outlined,
+        selectedIcon: Icons.settings,
+        label: copy.navSettings,
+      ),
+    ];
+    
+    // System bottom padding (gesture area + navigation)
+    final systemPadding = MediaQuery.of(context).padding.bottom;
+    
+    return GlassScaffold(
+      extendBody: true,
+      body: pages[_index],
+      // Custom bottom section with Banner + Nav
+      bottomNavigationBar: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          // 1. Floating Nav Bar (on TOP)
+          FloatingBottomNav(
+            currentIndex: _index,
+            onTap: (value) => setState(() => _index = value),
+            items: navItems,
+          ),
+          // 2. Gap between nav and banner
+          if (!isPremium) const SizedBox(height: 2),
+          // 3. Banner Ad (at BOTTOM, just above system area)
+          if (!isPremium) const BannerAdWidget(),
+          // 4. System safe area padding
+          SizedBox(height: systemPadding + 1),
+        ],
+      ),
+    );
+  }
+}

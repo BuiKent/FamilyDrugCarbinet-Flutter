@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "139549260174",
+    "project_id": "templateapp-f0618",
+    "storage_bucket": "templateapp-f0618.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:139549260174:android:cd21c636e71597c3628cdf",
+        "android_client_info": {
+          "package_name": "com.superkent.familydrugcarbinet"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "139549260174-creoahi91mkt3p9dergkj6db9lg1r57h.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.superkent.familydrugcarbinet",
+            "certificate_hash": "c5e2fe0c6e7d3c19d3d97d6e7c48cddc4d3d5099"
+          }
+        },
+        {
+          "client_id": "139549260174-dce1crufi0fo2jrgdr0aj61nh419jri0.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCAzzEmzzDp8cw8xCMQkwZJC4km_qb3HZQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "139549260174-dce1crufi0fo2jrgdr0aj61nh419jri0.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
