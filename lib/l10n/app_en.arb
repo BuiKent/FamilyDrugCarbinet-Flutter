@@ -1010,5 +1010,16 @@
   "emergencyItems": "{count} items",
   "@emergencyItems": {
     "placeholders": {"count": {"type": "int"}}
-  }
+  },
+  
+  "scannerStartScanning": "Start Scanning",
+  "scannerComingSoon": "Camera integration coming soon",
+  "familyAddComingSoon": "Add member coming soon",
+  "familyChild": "Child",
+  "familyElderly": "Elderly",
+  "commonHours": "hours",
+  "kitTravelName": "Travel Kit",
+  "kitPresetPainRelief": "Pain reliever",
+  "kitPresetBandages": "Bandages",
+  "kitPresetAntiseptic": "Antiseptic"
 }

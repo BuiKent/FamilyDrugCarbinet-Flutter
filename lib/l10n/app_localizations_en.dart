@@ -2053,4 +2053,34 @@ class AppLocalizationsEn extends AppLocalizations {
   String emergencyItems(int count) {
     return '$count items';
   }
+
+  @override
+  String get scannerStartScanning => 'Start Scanning';
+
+  @override
+  String get scannerComingSoon => 'Camera integration coming soon';
+
+  @override
+  String get familyAddComingSoon => 'Add member coming soon';
+
+  @override
+  String get familyChild => 'Child';
+
+  @override
+  String get familyElderly => 'Elderly';
+
+  @override
+  String get commonHours => 'hours';
+
+  @override
+  String get kitTravelName => 'Travel Kit';
+
+  @override
+  String get kitPresetPainRelief => 'Pain reliever';
+
+  @override
+  String get kitPresetBandages => 'Bandages';
+
+  @override
+  String get kitPresetAntiseptic => 'Antiseptic';
 }

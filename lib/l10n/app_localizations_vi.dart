@@ -2053,4 +2053,34 @@ class AppLocalizationsVi extends AppLocalizations {
   String emergencyItems(int count) {
     return '$count mục';
   }
+
+  @override
+  String get scannerStartScanning => 'Bắt đầu quét';
+
+  @override
+  String get scannerComingSoon => 'Tính năng camera sẽ sớm có';
+
+  @override
+  String get familyAddComingSoon => 'Thêm thành viên sẽ sớm có';
+
+  @override
+  String get familyChild => 'Trẻ em';
+
+  @override
+  String get familyElderly => 'Người cao tuổi';
+
+  @override
+  String get commonHours => 'giờ';
+
+  @override
+  String get kitTravelName => 'Bộ du lịch';
+
+  @override
+  String get kitPresetPainRelief => 'Thuốc giảm đau';
+
+  @override
+  String get kitPresetBandages => 'Băng gạc';
+
+  @override
+  String get kitPresetAntiseptic => 'Thuốc sát trùng';
 }

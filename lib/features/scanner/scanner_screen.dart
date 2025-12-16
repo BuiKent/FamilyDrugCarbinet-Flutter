@@ -89,11 +89,11 @@ class _ScannerScreenState extends State<ScannerScreen> {
                       onPressed: () {
                         // TODO: Implement camera scanning
                         ScaffoldMessenger.of(context).showSnackBar(
-                          const SnackBar(content: Text('Camera integration coming soon')),
+                          SnackBar(content: Text(copy.scannerComingSoon)),
                         );
                       },
                       icon: const Icon(Icons.camera_alt, color: Colors.white),
-                      label: const Text('Start Scanning', style: TextStyle(color: Colors.white)),
+                      label: Text(copy.scannerStartScanning, style: const TextStyle(color: Colors.white)),
                       style: OutlinedButton.styleFrom(
                         side: const BorderSide(color: Colors.white54),
                       ),

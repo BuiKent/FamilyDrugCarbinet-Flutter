@@ -768,5 +768,16 @@
   "emergencyItems": "{count} mục",
   "@emergencyItems": {
     "placeholders": {"count": {"type": "int"}}
-  }
+  },
+  
+  "scannerStartScanning": "Bắt đầu quét",
+  "scannerComingSoon": "Tính năng camera sẽ sớm có",
+  "familyAddComingSoon": "Thêm thành viên sẽ sớm có",
+  "familyChild": "Trẻ em",
+  "familyElderly": "Người cao tuổi",
+  "commonHours": "giờ",
+  "kitTravelName": "Bộ du lịch",
+  "kitPresetPainRelief": "Thuốc giảm đau",
+  "kitPresetBandages": "Băng gạc",
+  "kitPresetAntiseptic": "Thuốc sát trùng"
 }

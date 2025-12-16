@@ -368,7 +368,7 @@ class MonographDetailScreen extends StatelessWidget {
           if (monograph.maxDailyDoseMg != null)
             _buildDosingRow(copy.drugRefMaxDaily, '${monograph.maxDailyDoseMg!.toStringAsFixed(0)} mg', isDark),
           if (monograph.minIntervalHours != null)
-            _buildDosingRow(copy.drugRefMinInterval, '${monograph.minIntervalHours!.toStringAsFixed(0)} hours', isDark),
+            _buildDosingRow(copy.drugRefMinInterval, '${monograph.minIntervalHours!.toStringAsFixed(0)} ${copy.commonHours}', isDark),
           if (monograph.childMaxMgPerKg != null)
             _buildDosingRow(copy.drugRefChildMax, '${monograph.childMaxMgPerKg!.toStringAsFixed(1)} mg/kg', isDark),
         ],

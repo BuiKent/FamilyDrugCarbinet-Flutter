@@ -59,7 +59,7 @@ class _FamilyMembersScreenState extends State<FamilyMembersScreen> {
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () {
           ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(content: Text('Add member coming soon')),
+            SnackBar(content: Text(copy.familyAddComingSoon)),
           );
         },
         icon: const Icon(Icons.person_add),
@@ -147,9 +147,9 @@ class _MemberCard extends StatelessWidget {
                         const SizedBox(width: 12),
                       ],
                       if (member.isChild)
-                        _buildTag('Child', Colors.blue)
+                        _buildTag(copy.familyChild, Colors.blue)
                       else if (member.isElderly)
-                        _buildTag('Elderly', Colors.orange),
+                        _buildTag(copy.familyElderly, Colors.orange),
                     ],
                   ),
                 ],

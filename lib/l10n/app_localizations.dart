@@ -3982,6 +3982,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count} items'**
   String emergencyItems(int count);
+
+  /// No description provided for @scannerStartScanning.
+  ///
+  /// In en, this message translates to:
+  /// **'Start Scanning'**
+  String get scannerStartScanning;
+
+  /// No description provided for @scannerComingSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera integration coming soon'**
+  String get scannerComingSoon;
+
+  /// No description provided for @familyAddComingSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Add member coming soon'**
+  String get familyAddComingSoon;
+
+  /// No description provided for @familyChild.
+  ///
+  /// In en, this message translates to:
+  /// **'Child'**
+  String get familyChild;
+
+  /// No description provided for @familyElderly.
+  ///
+  /// In en, this message translates to:
+  /// **'Elderly'**
+  String get familyElderly;
+
+  /// No description provided for @commonHours.
+  ///
+  /// In en, this message translates to:
+  /// **'hours'**
+  String get commonHours;
+
+  /// No description provided for @kitTravelName.
+  ///
+  /// In en, this message translates to:
+  /// **'Travel Kit'**
+  String get kitTravelName;
+
+  /// No description provided for @kitPresetPainRelief.
+  ///
+  /// In en, this message translates to:
+  /// **'Pain reliever'**
+  String get kitPresetPainRelief;
+
+  /// No description provided for @kitPresetBandages.
+  ///
+  /// In en, this message translates to:
+  /// **'Bandages'**
+  String get kitPresetBandages;
+
+  /// No description provided for @kitPresetAntiseptic.
+  ///
+  /// In en, this message translates to:
+  /// **'Antiseptic'**
+  String get kitPresetAntiseptic;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

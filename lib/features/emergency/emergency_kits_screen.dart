@@ -59,7 +59,11 @@ class _EmergencyKitsScreenState extends State<EmergencyKitsScreen> {
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () async {
           final kitRepo = EmergencyKitRepository();
-          await kitRepo.createKitWithPresetItems('Travel Kit', KitType.travel, ['Pain reliever', 'Bandages', 'Antiseptic']);
+          await kitRepo.createKitWithPresetItems(
+            copy.kitTravelName, 
+            KitType.travel, 
+            [copy.kitPresetPainRelief, copy.kitPresetBandages, copy.kitPresetAntiseptic],
+          );
           _loadData();
         },
         icon: const Icon(Icons.add),
