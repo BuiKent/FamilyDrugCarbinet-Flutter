@@ -923,7 +923,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get addScheduleContinue => 'Tiếp tục';
 
   @override
-  String get drugRefTitle => 'Dược thư';
+  String get drugRefTitle => 'Tra cứu Thuốc';
 
   @override
   String get drugRefBack => 'Quay lại';
@@ -1044,7 +1044,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get scanCabinetAdd => 'Thêm vào tủ';
 
   @override
-  String get scannerTitle => 'Quét hộp thuốc';
+  String get scannerTitle => 'Quét Thuốc';
 
   @override
   String get scannerBack => 'Quay lại';
@@ -1980,4 +1980,77 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get historyActionExpired => 'Hết hạn';
+
+  @override
+  String get drugRefSearch => 'Tìm hoạt chất...';
+
+  @override
+  String get drugRefEmpty => 'Không tìm thấy thuốc';
+
+  @override
+  String get drugRefIndications => 'Chỉ định';
+
+  @override
+  String get drugRefSafety => 'Thông tin an toàn';
+
+  @override
+  String get drugRefSideEffects => 'Tác dụng phụ';
+
+  @override
+  String get drugRefWarnings => 'Cảnh báo đặc biệt';
+
+  @override
+  String get drugRefDosing => 'Hướng dẫn liều dùng';
+
+  @override
+  String get drugRefMaxSingle => 'Liều tối đa 1 lần';
+
+  @override
+  String get drugRefMaxDaily => 'Liều tối đa/ngày';
+
+  @override
+  String get drugRefMinInterval => 'Khoảng cách tối thiểu';
+
+  @override
+  String get drugRefChildMax => 'Max trẻ em (theo kg)';
+
+  @override
+  String get scannerBarcode => 'Quét mã vạch';
+
+  @override
+  String get scannerText => 'Quét nhãn/văn bản';
+
+  @override
+  String get scannerManual => 'Thêm thủ công';
+
+  @override
+  String get scannerCameraHint => 'Hướng camera vào mã vạch hoặc nhãn thuốc';
+
+  @override
+  String get familyTitle => 'Thành viên Gia đình';
+
+  @override
+  String get familyAdd => 'Thêm thành viên';
+
+  @override
+  String get familyEmpty => 'Chưa có thành viên';
+
+  @override
+  String familyAge(int age) {
+    return '$age tuổi';
+  }
+
+  @override
+  String get emergencyTitle => 'Bộ dụng cụ Cấp cứu';
+
+  @override
+  String get emergencyAdd => 'Tạo bộ mới';
+
+  @override
+  String get emergencyEmpty => 'Chưa có bộ dụng cụ';
+
+  @override
+  String emergencyItems(int count) {
+    return '$count mục';
+  }
 }

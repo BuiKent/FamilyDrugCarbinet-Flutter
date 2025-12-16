@@ -2048,7 +2048,7 @@ abstract class AppLocalizations {
   /// No description provided for @scannerTitle.
   ///
   /// In en, this message translates to:
-  /// **'Scan medicine box'**
+  /// **'Scan Medicine'**
   String get scannerTitle;
 
   /// No description provided for @scannerBack.
@@ -3844,6 +3844,144 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Expired'**
   String get historyActionExpired;
+
+  /// No description provided for @drugRefSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search active ingredients...'**
+  String get drugRefSearch;
+
+  /// No description provided for @drugRefEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No drugs found'**
+  String get drugRefEmpty;
+
+  /// No description provided for @drugRefIndications.
+  ///
+  /// In en, this message translates to:
+  /// **'Indications'**
+  String get drugRefIndications;
+
+  /// No description provided for @drugRefSafety.
+  ///
+  /// In en, this message translates to:
+  /// **'Safety Information'**
+  String get drugRefSafety;
+
+  /// No description provided for @drugRefSideEffects.
+  ///
+  /// In en, this message translates to:
+  /// **'Side Effects'**
+  String get drugRefSideEffects;
+
+  /// No description provided for @drugRefWarnings.
+  ///
+  /// In en, this message translates to:
+  /// **'Special Warnings'**
+  String get drugRefWarnings;
+
+  /// No description provided for @drugRefDosing.
+  ///
+  /// In en, this message translates to:
+  /// **'Dosing Guidelines'**
+  String get drugRefDosing;
+
+  /// No description provided for @drugRefMaxSingle.
+  ///
+  /// In en, this message translates to:
+  /// **'Max Single Dose'**
+  String get drugRefMaxSingle;
+
+  /// No description provided for @drugRefMaxDaily.
+  ///
+  /// In en, this message translates to:
+  /// **'Max Daily Dose'**
+  String get drugRefMaxDaily;
+
+  /// No description provided for @drugRefMinInterval.
+  ///
+  /// In en, this message translates to:
+  /// **'Min Interval'**
+  String get drugRefMinInterval;
+
+  /// No description provided for @drugRefChildMax.
+  ///
+  /// In en, this message translates to:
+  /// **'Child Max (per kg)'**
+  String get drugRefChildMax;
+
+  /// No description provided for @scannerBarcode.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan Barcode'**
+  String get scannerBarcode;
+
+  /// No description provided for @scannerText.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan Text/Label'**
+  String get scannerText;
+
+  /// No description provided for @scannerManual.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Manually'**
+  String get scannerManual;
+
+  /// No description provided for @scannerCameraHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Point camera at medicine barcode or label'**
+  String get scannerCameraHint;
+
+  /// No description provided for @familyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Family Members'**
+  String get familyTitle;
+
+  /// No description provided for @familyAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Member'**
+  String get familyAdd;
+
+  /// No description provided for @familyEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No family members yet'**
+  String get familyEmpty;
+
+  /// No description provided for @familyAge.
+  ///
+  /// In en, this message translates to:
+  /// **'{age} years old'**
+  String familyAge(int age);
+
+  /// No description provided for @emergencyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Emergency Kits'**
+  String get emergencyTitle;
+
+  /// No description provided for @emergencyAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Create Kit'**
+  String get emergencyAdd;
+
+  /// No description provided for @emergencyEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No kits yet'**
+  String get emergencyEmpty;
+
+  /// No description provided for @emergencyItems.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} items'**
+  String emergencyItems(int count);
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

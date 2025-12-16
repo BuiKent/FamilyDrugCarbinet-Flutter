@@ -733,5 +733,40 @@
   "historyActionTake": "Đã uống",
   "historyActionAdd": "Đã bổ sung",
   "historyActionDispose": "Đã bỏ",
-  "historyActionExpired": "Hết hạn"
+  "historyActionExpired": "Hết hạn",
+  
+  "drugRefTitle": "Tra cứu Thuốc",
+  "drugRefSearch": "Tìm hoạt chất...",
+  "drugRefEmpty": "Không tìm thấy thuốc",
+  "drugRefIndications": "Chỉ định",
+  "drugRefSafety": "Thông tin an toàn",
+  "drugRefSideEffects": "Tác dụng phụ",
+  "drugRefWarnings": "Cảnh báo đặc biệt",
+  "drugRefDosing": "Hướng dẫn liều dùng",
+  "drugRefMaxSingle": "Liều tối đa 1 lần",
+  "drugRefMaxDaily": "Liều tối đa/ngày",
+  "drugRefMinInterval": "Khoảng cách tối thiểu",
+  "drugRefChildMax": "Max trẻ em (theo kg)",
+  
+  "scannerTitle": "Quét Thuốc",
+  "scannerBarcode": "Quét mã vạch",
+  "scannerText": "Quét nhãn/văn bản",
+  "scannerManual": "Thêm thủ công",
+  "scannerCameraHint": "Hướng camera vào mã vạch hoặc nhãn thuốc",
+  
+  "familyTitle": "Thành viên Gia đình",
+  "familyAdd": "Thêm thành viên",
+  "familyEmpty": "Chưa có thành viên",
+  "familyAge": "{age} tuổi",
+  "@familyAge": {
+    "placeholders": {"age": {"type": "int"}}
+  },
+  
+  "emergencyTitle": "Bộ dụng cụ Cấp cứu",
+  "emergencyAdd": "Tạo bộ mới",
+  "emergencyEmpty": "Chưa có bộ dụng cụ",
+  "emergencyItems": "{count} mục",
+  "@emergencyItems": {
+    "placeholders": {"count": {"type": "int"}}
+  }
 }

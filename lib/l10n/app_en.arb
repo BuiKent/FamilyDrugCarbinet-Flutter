@@ -975,5 +975,40 @@
   "historyActionTake": "Taken",
   "historyActionAdd": "Added stock",
   "historyActionDispose": "Disposed",
-  "historyActionExpired": "Expired"
+  "historyActionExpired": "Expired",
+  
+  "drugRefTitle": "Drug Reference",
+  "drugRefSearch": "Search active ingredients...",
+  "drugRefEmpty": "No drugs found",
+  "drugRefIndications": "Indications",
+  "drugRefSafety": "Safety Information",
+  "drugRefSideEffects": "Side Effects",
+  "drugRefWarnings": "Special Warnings",
+  "drugRefDosing": "Dosing Guidelines",
+  "drugRefMaxSingle": "Max Single Dose",
+  "drugRefMaxDaily": "Max Daily Dose",
+  "drugRefMinInterval": "Min Interval",
+  "drugRefChildMax": "Child Max (per kg)",
+  
+  "scannerTitle": "Scan Medicine",
+  "scannerBarcode": "Scan Barcode",
+  "scannerText": "Scan Text/Label",
+  "scannerManual": "Add Manually",
+  "scannerCameraHint": "Point camera at medicine barcode or label",
+  
+  "familyTitle": "Family Members",
+  "familyAdd": "Add Member",
+  "familyEmpty": "No family members yet",
+  "familyAge": "{age} years old",
+  "@familyAge": {
+    "placeholders": {"age": {"type": "int"}}
+  },
+  
+  "emergencyTitle": "Emergency Kits",
+  "emergencyAdd": "Create Kit",
+  "emergencyEmpty": "No kits yet",
+  "emergencyItems": "{count} items",
+  "@emergencyItems": {
+    "placeholders": {"count": {"type": "int"}}
+  }
 }

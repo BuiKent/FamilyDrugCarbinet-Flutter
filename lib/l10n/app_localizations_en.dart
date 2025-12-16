@@ -1044,7 +1044,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get scanCabinetAdd => 'Add to cabinet';
 
   @override
-  String get scannerTitle => 'Scan medicine box';
+  String get scannerTitle => 'Scan Medicine';
 
   @override
   String get scannerBack => 'Back';
@@ -1980,4 +1980,77 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get historyActionExpired => 'Expired';
+
+  @override
+  String get drugRefSearch => 'Search active ingredients...';
+
+  @override
+  String get drugRefEmpty => 'No drugs found';
+
+  @override
+  String get drugRefIndications => 'Indications';
+
+  @override
+  String get drugRefSafety => 'Safety Information';
+
+  @override
+  String get drugRefSideEffects => 'Side Effects';
+
+  @override
+  String get drugRefWarnings => 'Special Warnings';
+
+  @override
+  String get drugRefDosing => 'Dosing Guidelines';
+
+  @override
+  String get drugRefMaxSingle => 'Max Single Dose';
+
+  @override
+  String get drugRefMaxDaily => 'Max Daily Dose';
+
+  @override
+  String get drugRefMinInterval => 'Min Interval';
+
+  @override
+  String get drugRefChildMax => 'Child Max (per kg)';
+
+  @override
+  String get scannerBarcode => 'Scan Barcode';
+
+  @override
+  String get scannerText => 'Scan Text/Label';
+
+  @override
+  String get scannerManual => 'Add Manually';
+
+  @override
+  String get scannerCameraHint => 'Point camera at medicine barcode or label';
+
+  @override
+  String get familyTitle => 'Family Members';
+
+  @override
+  String get familyAdd => 'Add Member';
+
+  @override
+  String get familyEmpty => 'No family members yet';
+
+  @override
+  String familyAge(int age) {
+    return '$age years old';
+  }
+
+  @override
+  String get emergencyTitle => 'Emergency Kits';
+
+  @override
+  String get emergencyAdd => 'Create Kit';
+
+  @override
+  String get emergencyEmpty => 'No kits yet';
+
+  @override
+  String emergencyItems(int count) {
+    return '$count items';
+  }
 }
