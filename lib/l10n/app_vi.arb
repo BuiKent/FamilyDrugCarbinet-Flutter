@@ -813,5 +813,10 @@
   "@healthTwinScore": {"placeholders": {"score": {"type": "int"}}},
   "healthTwinMissing": "Thiếu {count} mục",
   "@healthTwinMissing": {"placeholders": {"count": {"type": "int"}}},
-  "healthTwinComplete": "Đầy đủ!"
+  "healthTwinComplete": "Đầy đủ!",
+  
+  "permissionCameraRequired": "Cần quyền truy cập camera",
+  "permissionStorageRequired": "Cần quyền truy cập bộ nhớ",
+  "appVersion": "Tủ Thuốc Gia Đình v{version}",
+  "@appVersion": {"placeholders": {"version": {"type": "String"}}}
 }

@@ -2161,4 +2161,15 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get healthTwinComplete => 'Đầy đủ!';
+
+  @override
+  String get permissionCameraRequired => 'Cần quyền truy cập camera';
+
+  @override
+  String get permissionStorageRequired => 'Cần quyền truy cập bộ nhớ';
+
+  @override
+  String appVersion(String version) {
+    return 'Tủ Thuốc Gia Đình v$version';
+  }
 }

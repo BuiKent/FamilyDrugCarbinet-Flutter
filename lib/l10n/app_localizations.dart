@@ -4150,6 +4150,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Fully stocked!'**
   String get healthTwinComplete;
+
+  /// No description provided for @permissionCameraRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera permission required'**
+  String get permissionCameraRequired;
+
+  /// No description provided for @permissionStorageRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Storage permission required'**
+  String get permissionStorageRequired;
+
+  /// No description provided for @appVersion.
+  ///
+  /// In en, this message translates to:
+  /// **'Family Drug Cabinet v{version}'**
+  String appVersion(String version);
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

@@ -92,6 +92,7 @@ class _SettingsScreenState extends State<SettingsScreen> with WidgetsBindingObse
 
   Future<void> _pickAvatar() async {
     final auth = AuthStateScope.of(context);
+    final copy = AppLocalizations.of(context)!;
     showModalBottomSheet(
       context: context,
       builder: (ctx) => SafeArea(
@@ -100,13 +101,13 @@ class _SettingsScreenState extends State<SettingsScreen> with WidgetsBindingObse
           children: [
             ListTile(
               leading: const Icon(Icons.camera_alt),
-              title: const Text('Camera'),
+              title: Text(copy.settingsAvatarCamera),
               onTap: () async {
                 Navigator.pop(ctx);
                 if (!await _requestCameraPermission()) {
                   if (mounted) {
                     ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(content: Text('Camera permission required')),
+                      SnackBar(content: Text(copy.permissionCameraRequired)),
                     );
                   }
                   return;
@@ -119,13 +120,13 @@ class _SettingsScreenState extends State<SettingsScreen> with WidgetsBindingObse
             ),
             ListTile(
               leading: const Icon(Icons.photo_library),
-              title: const Text('Gallery'),
+              title: Text(copy.settingsAvatarGallery),
               onTap: () async {
                 Navigator.pop(ctx);
                 if (!await _requestStoragePermission()) {
                   if (mounted) {
                     ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(content: Text('Storage permission required')),
+                      SnackBar(content: Text(copy.permissionStorageRequired)),
                     );
                   }
                   return;
@@ -362,7 +363,7 @@ class _SettingsScreenState extends State<SettingsScreen> with WidgetsBindingObse
           // Version footer
           Center(
             child: Text(
-              'Family Drug Carbinet v1.0.0',
+              copy.appVersion('1.0.0'),
               style: Theme.of(context).textTheme.bodySmall?.copyWith(
                 color: subtextColor,
               ),

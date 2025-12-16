@@ -104,7 +104,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 if (!await _requestCameraPermission()) {
                   if (mounted) {
                     ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(content: Text('Camera permission required')),
+                      SnackBar(content: Text(copy.permissionCameraRequired)),
                     );
                   }
                   return;
@@ -124,7 +124,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 if (!await _requestStoragePermission()) {
                   if (mounted) {
                     ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(content: Text('Storage permission required')),
+                      SnackBar(content: Text(copy.permissionStorageRequired)),
                     );
                   }
                   return;

@@ -2161,4 +2161,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get healthTwinComplete => 'Fully stocked!';
+
+  @override
+  String get permissionCameraRequired => 'Camera permission required';
+
+  @override
+  String get permissionStorageRequired => 'Storage permission required';
+
+  @override
+  String appVersion(String version) {
+    return 'Family Drug Cabinet v$version';
+  }
 }

@@ -1055,5 +1055,10 @@
   "@healthTwinScore": {"placeholders": {"score": {"type": "int"}}},
   "healthTwinMissing": "{count} missing",
   "@healthTwinMissing": {"placeholders": {"count": {"type": "int"}}},
-  "healthTwinComplete": "Fully stocked!"
+  "healthTwinComplete": "Fully stocked!",
+  
+  "permissionCameraRequired": "Camera permission required",
+  "permissionStorageRequired": "Storage permission required",
+  "appVersion": "Family Drug Cabinet v{version}",
+  "@appVersion": {"placeholders": {"version": {"type": "String"}}}
 }
