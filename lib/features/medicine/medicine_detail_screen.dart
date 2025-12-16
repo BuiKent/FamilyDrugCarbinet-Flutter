@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../core/core.dart';
 import '../../data/data.dart';
 import '../../l10n/app_localizations.dart';
 import '../../theme/app_colors.dart';
@@ -60,6 +61,40 @@ class _MedicineDetailScreenState extends State<MedicineDetailScreen> {
     );
     
     if (quantity != null && quantity > 0) {
+      // Get monograph for safety check
+      DrugMonograph? monograph;
+      try {
+        final drugRef = DrugReferenceService();
+        final monographs = await drugRef.searchMonographs(_medicine!.name);
+        if (monographs.isNotEmpty) {
+          monograph = monographs.first;
+        }
+      } catch (e) {
+        debugPrint('Error loading monograph: $e');
+      }
+      
+      // Get recent usage logs
+      List<UsageLog> recentLogs = [];
+      try {
+        final historyRepo = HistoryRepository();
+        recentLogs = await historyRepo.getByMedicine(_medicine!.id);
+      } catch (e) {
+        debugPrint('Error loading logs: $e');
+      }
+      
+      // Run safety check
+      final safetyResult = DoseSafetyChecker.checkDoseSafety(
+        monograph: monograph,
+        proposedDoseMg: quantity,
+        recentLogs: recentLogs,
+      );
+      
+      // Show warning dialog if issues found
+      if (safetyResult.hasErrors || safetyResult.hasWarnings) {
+        final proceed = await _showSafetyWarningDialog(safetyResult);
+        if (proceed != true) return;
+      }
+      
       try {
         final historyRepo = HistoryRepository();
         final medicineRepo = MedicineRepository();
@@ -81,6 +116,83 @@ class _MedicineDetailScreenState extends State<MedicineDetailScreen> {
       } catch (e) {
         debugPrint('Error taking dose: $e');
       }
+    }
+  }
+
+  Future<bool?> _showSafetyWarningDialog(SafetyCheckResult result) {
+    final copy = AppLocalizations.of(context)!;
+    final allMessages = [...result.errors, ...result.warnings];
+    
+    return showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Row(
+          children: [
+            Icon(
+              result.hasErrors ? Icons.error : Icons.warning_amber,
+              color: result.hasErrors ? Colors.red : Colors.orange,
+            ),
+            const SizedBox(width: 8),
+            Text(copy.safetyWarningTitle),
+          ],
+        ),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: allMessages.map((msg) => Padding(
+            padding: const EdgeInsets.symmetric(vertical: 4),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Icon(
+                  Icons.circle,
+                  size: 8,
+                  color: result.errors.contains(msg) ? Colors.red : Colors.orange,
+                ),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Text(_getSafetyMessageText(copy, msg)),
+                ),
+              ],
+            ),
+          )).toList(),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(false),
+            child: Text(copy.safetyWarningCancel),
+          ),
+          if (!result.hasErrors)
+            TextButton(
+              onPressed: () => Navigator.of(context).pop(true),
+              child: Text(copy.safetyWarningProceed),
+            ),
+        ],
+      ),
+    );
+  }
+
+  String _getSafetyMessageText(AppLocalizations copy, SafetyMessage msg) {
+    switch (msg.type) {
+      case SafetyMessageType.exceedsSingleDose:
+        return copy.safetyExceedsSingleDose(msg.args.isNotEmpty ? msg.args[0] : '?');
+      case SafetyMessageType.exceedsDailyDose:
+        return copy.safetyExceedsDailyDose(msg.args.isNotEmpty ? msg.args[0] : '?');
+      case SafetyMessageType.intervalTooShort:
+        return copy.safetyIntervalTooShort(
+          msg.args.isNotEmpty ? msg.args[0] : '?',
+          msg.args.length > 1 ? msg.args[1] : '?',
+        );
+      case SafetyMessageType.exceedsChildDose:
+        return copy.safetyExceedsChildDose(msg.args.length > 2 ? msg.args[2] : '?');
+      case SafetyMessageType.exceedsElderlyDose:
+        return copy.safetyExceedsElderlyDose(msg.detailArgs.isNotEmpty ? msg.detailArgs[0] : '?');
+      case SafetyMessageType.missingWeight:
+        return copy.safetyMissingWeight(msg.args.isNotEmpty ? msg.args[0] : '?');
+      case SafetyMessageType.noMonograph:
+        return copy.safetyNoMonograph;
+      case SafetyMessageType.generalWarning:
+        return msg.args.isNotEmpty ? msg.args[0] : 'Warning';
     }
   }
 
