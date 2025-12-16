@@ -962,7 +962,7 @@ abstract class AppLocalizations {
   /// No description provided for @addStepIndicator.
   ///
   /// In en, this message translates to:
-  /// **'Step {step}/4'**
+  /// **'Step {step}/3'**
   String addStepIndicator(int step);
 
   /// No description provided for @addSave.
@@ -1208,13 +1208,13 @@ abstract class AppLocalizations {
   /// No description provided for @scheduleTitle.
   ///
   /// In en, this message translates to:
-  /// **'Medication schedule'**
+  /// **'Medication Schedules'**
   String get scheduleTitle;
 
   /// No description provided for @scheduleAdd.
   ///
   /// In en, this message translates to:
-  /// **'Add schedule'**
+  /// **'Add Schedule'**
   String get scheduleAdd;
 
   /// No description provided for @scheduleEmptyTitle.
@@ -1256,7 +1256,7 @@ abstract class AppLocalizations {
   /// No description provided for @scheduleTimesDay.
   ///
   /// In en, this message translates to:
-  /// **'{times}x/day'**
+  /// **'{times} time(s)/day'**
   String scheduleTimesDay(int times);
 
   /// No description provided for @scheduleDayProgress.
@@ -1742,7 +1742,7 @@ abstract class AppLocalizations {
   /// No description provided for @addScheduleTimeN.
   ///
   /// In en, this message translates to:
-  /// **'Time {n}:'**
+  /// **'Time {n}'**
   String addScheduleTimeN(int n);
 
   /// No description provided for @addScheduleMember.
@@ -1766,7 +1766,7 @@ abstract class AppLocalizations {
   /// No description provided for @addScheduleOngoing.
   ///
   /// In en, this message translates to:
-  /// **'Continuous'**
+  /// **'Ongoing'**
   String get addScheduleOngoing;
 
   /// No description provided for @addScheduleLimited.
@@ -3682,6 +3682,108 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This will remove {name} from your cabinet.'**
   String medicineDetailDeleteMessage(String name);
+
+  /// No description provided for @scheduleEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No schedules yet'**
+  String get scheduleEmpty;
+
+  /// No description provided for @scheduleMarkComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark Complete'**
+  String get scheduleMarkComplete;
+
+  /// No description provided for @scheduleDeleteConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this schedule?'**
+  String get scheduleDeleteConfirm;
+
+  /// No description provided for @addScheduleTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'New Schedule'**
+  String get addScheduleTitle;
+
+  /// No description provided for @addScheduleMedicine.
+  ///
+  /// In en, this message translates to:
+  /// **'Medicine'**
+  String get addScheduleMedicine;
+
+  /// No description provided for @addScheduleFor.
+  ///
+  /// In en, this message translates to:
+  /// **'For'**
+  String get addScheduleFor;
+
+  /// No description provided for @addScheduleFamilyAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Entire Family'**
+  String get addScheduleFamilyAll;
+
+  /// No description provided for @addScheduleDosage.
+  ///
+  /// In en, this message translates to:
+  /// **'Dosage'**
+  String get addScheduleDosage;
+
+  /// No description provided for @addScheduleFrequency.
+  ///
+  /// In en, this message translates to:
+  /// **'Frequency'**
+  String get addScheduleFrequency;
+
+  /// No description provided for @addScheduleTimes.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminder Times'**
+  String get addScheduleTimes;
+
+  /// No description provided for @addScheduleDuration.
+  ///
+  /// In en, this message translates to:
+  /// **'Duration'**
+  String get addScheduleDuration;
+
+  /// No description provided for @addScheduleStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start Date'**
+  String get addScheduleStart;
+
+  /// No description provided for @addScheduleEnd.
+  ///
+  /// In en, this message translates to:
+  /// **'End Date'**
+  String get addScheduleEnd;
+
+  /// No description provided for @addScheduleSubtract.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto-subtract from inventory'**
+  String get addScheduleSubtract;
+
+  /// No description provided for @addScheduleSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save Schedule'**
+  String get addScheduleSave;
+
+  /// No description provided for @commonCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get commonCancel;
+
+  /// No description provided for @commonDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get commonDelete;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

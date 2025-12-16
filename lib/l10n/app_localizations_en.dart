@@ -458,7 +458,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String addStepIndicator(int step) {
-    return 'Step $step/4';
+    return 'Step $step/3';
   }
 
   @override
@@ -584,10 +584,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get editDeleteConfirm => 'Delete';
 
   @override
-  String get scheduleTitle => 'Medication schedule';
+  String get scheduleTitle => 'Medication Schedules';
 
   @override
-  String get scheduleAdd => 'Add schedule';
+  String get scheduleAdd => 'Add Schedule';
 
   @override
   String get scheduleEmptyTitle => 'No medication schedules';
@@ -615,7 +615,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String scheduleTimesDay(int times) {
-    return '${times}x/day';
+    return '$times time(s)/day';
   }
 
   @override
@@ -878,7 +878,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String addScheduleTimeN(int n) {
-    return 'Time $n:';
+    return 'Time $n';
   }
 
   @override
@@ -891,7 +891,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get addScheduleDurationLabel => 'Medication duration';
 
   @override
-  String get addScheduleOngoing => 'Continuous';
+  String get addScheduleOngoing => 'Ongoing';
 
   @override
   String get addScheduleLimited => 'Limited time';
@@ -1899,4 +1899,55 @@ class AppLocalizationsEn extends AppLocalizations {
   String medicineDetailDeleteMessage(String name) {
     return 'This will remove $name from your cabinet.';
   }
+
+  @override
+  String get scheduleEmpty => 'No schedules yet';
+
+  @override
+  String get scheduleMarkComplete => 'Mark Complete';
+
+  @override
+  String get scheduleDeleteConfirm => 'Delete this schedule?';
+
+  @override
+  String get addScheduleTitle => 'New Schedule';
+
+  @override
+  String get addScheduleMedicine => 'Medicine';
+
+  @override
+  String get addScheduleFor => 'For';
+
+  @override
+  String get addScheduleFamilyAll => 'Entire Family';
+
+  @override
+  String get addScheduleDosage => 'Dosage';
+
+  @override
+  String get addScheduleFrequency => 'Frequency';
+
+  @override
+  String get addScheduleTimes => 'Reminder Times';
+
+  @override
+  String get addScheduleDuration => 'Duration';
+
+  @override
+  String get addScheduleStart => 'Start Date';
+
+  @override
+  String get addScheduleEnd => 'End Date';
+
+  @override
+  String get addScheduleSubtract => 'Auto-subtract from inventory';
+
+  @override
+  String get addScheduleSave => 'Save Schedule';
+
+  @override
+  String get commonCancel => 'Cancel';
+
+  @override
+  String get commonDelete => 'Delete';
 }

@@ -915,5 +915,53 @@
     "placeholders": {
       "name": {"type": "String"}
     }
+  },
+  
+  "scheduleTitle": "Medication Schedules",
+  "scheduleAdd": "Add Schedule",
+  "scheduleEmpty": "No schedules yet",
+  "scheduleMarkComplete": "Mark Complete",
+  "scheduleDeleteConfirm": "Delete this schedule?",
+  
+  "addScheduleTitle": "New Schedule",
+  "addScheduleMedicine": "Medicine",
+  "addScheduleFor": "For",
+  "addScheduleFamilyAll": "Entire Family",
+  "addScheduleDosage": "Dosage",
+  "addScheduleFrequency": "Frequency",
+  "addScheduleTimes": "Reminder Times",
+  "addScheduleDuration": "Duration",
+  "addScheduleStart": "Start Date",
+  "addScheduleEnd": "End Date",
+  "addScheduleOngoing": "Ongoing",
+  "addScheduleSubtract": "Auto-subtract from inventory",
+  "addScheduleSave": "Save Schedule",
+  
+  "commonCancel": "Cancel",
+  "commonDelete": "Delete",
+  
+  "scheduleActive": "Active ({count})",
+  "@scheduleActive": {
+    "placeholders": {"count": {"type": "int"}}
+  },
+  "scheduleCompleted": "Completed ({count})",
+  "@scheduleCompleted": {
+    "placeholders": {"count": {"type": "int"}}
+  },
+  "scheduleTimesDay": "{times} time(s)/day",
+  "@scheduleTimesDay": {
+    "placeholders": {"times": {"type": "int"}}
+  },
+  "scheduleDayProgress": "Day {current}/{total}",
+  "@scheduleDayProgress": {
+    "placeholders": {"current": {"type": "int"}, "total": {"type": "int"}}
+  },
+  "addScheduleTimeN": "Time {n}",
+  "@addScheduleTimeN": {
+    "placeholders": {"n": {"type": "int"}}
+  },
+  "addStepIndicator": "Step {step}/3",
+  "@addStepIndicator": {
+    "placeholders": {"step": {"type": "int"}}
   }
 }

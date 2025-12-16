@@ -458,7 +458,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String addStepIndicator(int step) {
-    return 'Bước $step/4';
+    return 'Bước $step/3';
   }
 
   @override
@@ -584,10 +584,10 @@ class AppLocalizationsVi extends AppLocalizations {
   String get editDeleteConfirm => 'Xóa';
 
   @override
-  String get scheduleTitle => 'Lịch dùng thuốc';
+  String get scheduleTitle => 'Lịch uống thuốc';
 
   @override
-  String get scheduleAdd => 'Thêm lịch uống thuốc';
+  String get scheduleAdd => 'Thêm lịch';
 
   @override
   String get scheduleEmptyTitle => 'Chưa có lịch dùng thuốc';
@@ -605,7 +605,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String scheduleCompleted(int count) {
-    return 'Đã kết thúc ($count)';
+    return 'Hoàn thành ($count)';
   }
 
   @override
@@ -615,7 +615,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String scheduleTimesDay(int times) {
-    return '${times}x/ngày';
+    return '$times lần/ngày';
   }
 
   @override
@@ -878,7 +878,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String addScheduleTimeN(int n) {
-    return 'Lần $n:';
+    return 'Lần $n';
   }
 
   @override
@@ -891,7 +891,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get addScheduleDurationLabel => 'Thời gian dùng thuốc';
 
   @override
-  String get addScheduleOngoing => 'Dùng liên tục';
+  String get addScheduleOngoing => 'Liên tục';
 
   @override
   String get addScheduleLimited => 'Có thời hạn';
@@ -1899,4 +1899,55 @@ class AppLocalizationsVi extends AppLocalizations {
   String medicineDetailDeleteMessage(String name) {
     return 'Thuốc $name sẽ bị xóa khỏi tủ thuốc của bạn.';
   }
+
+  @override
+  String get scheduleEmpty => 'Chưa có lịch nào';
+
+  @override
+  String get scheduleMarkComplete => 'Đánh dấu hoàn thành';
+
+  @override
+  String get scheduleDeleteConfirm => 'Xóa lịch này?';
+
+  @override
+  String get addScheduleTitle => 'Lịch mới';
+
+  @override
+  String get addScheduleMedicine => 'Thuốc';
+
+  @override
+  String get addScheduleFor => 'Cho';
+
+  @override
+  String get addScheduleFamilyAll => 'Cả gia đình';
+
+  @override
+  String get addScheduleDosage => 'Liều lượng';
+
+  @override
+  String get addScheduleFrequency => 'Tần suất';
+
+  @override
+  String get addScheduleTimes => 'Thời gian nhắc';
+
+  @override
+  String get addScheduleDuration => 'Thời gian';
+
+  @override
+  String get addScheduleStart => 'Ngày bắt đầu';
+
+  @override
+  String get addScheduleEnd => 'Ngày kết thúc';
+
+  @override
+  String get addScheduleSubtract => 'Tự động trừ khỏi tồn kho';
+
+  @override
+  String get addScheduleSave => 'Lưu lịch';
+
+  @override
+  String get commonCancel => 'Hủy';
+
+  @override
+  String get commonDelete => 'Xóa';
 }

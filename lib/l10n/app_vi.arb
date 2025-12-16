@@ -673,5 +673,53 @@
     "placeholders": {
       "name": {"type": "String"}
     }
+  },
+  
+  "scheduleTitle": "Lịch uống thuốc",
+  "scheduleAdd": "Thêm lịch",
+  "scheduleEmpty": "Chưa có lịch nào",
+  "scheduleMarkComplete": "Đánh dấu hoàn thành",
+  "scheduleDeleteConfirm": "Xóa lịch này?",
+  
+  "addScheduleTitle": "Lịch mới",
+  "addScheduleMedicine": "Thuốc",
+  "addScheduleFor": "Cho",
+  "addScheduleFamilyAll": "Cả gia đình",
+  "addScheduleDosage": "Liều lượng",
+  "addScheduleFrequency": "Tần suất",
+  "addScheduleTimes": "Thời gian nhắc",
+  "addScheduleDuration": "Thời gian",
+  "addScheduleStart": "Ngày bắt đầu",
+  "addScheduleEnd": "Ngày kết thúc",
+  "addScheduleOngoing": "Liên tục",
+  "addScheduleSubtract": "Tự động trừ khỏi tồn kho",
+  "addScheduleSave": "Lưu lịch",
+  
+  "commonCancel": "Hủy",
+  "commonDelete": "Xóa",
+  
+  "scheduleActive": "Đang dùng ({count})",
+  "@scheduleActive": {
+    "placeholders": {"count": {"type": "int"}}
+  },
+  "scheduleCompleted": "Hoàn thành ({count})",
+  "@scheduleCompleted": {
+    "placeholders": {"count": {"type": "int"}}
+  },
+  "scheduleTimesDay": "{times} lần/ngày",
+  "@scheduleTimesDay": {
+    "placeholders": {"times": {"type": "int"}}
+  },
+  "scheduleDayProgress": "Ngày {current}/{total}",
+  "@scheduleDayProgress": {
+    "placeholders": {"current": {"type": "int"}, "total": {"type": "int"}}
+  },
+  "addScheduleTimeN": "Lần {n}",
+  "@addScheduleTimeN": {
+    "placeholders": {"n": {"type": "int"}}
+  },
+  "addStepIndicator": "Bước {step}/3",
+  "@addStepIndicator": {
+    "placeholders": {"step": {"type": "int"}}
   }
 }
