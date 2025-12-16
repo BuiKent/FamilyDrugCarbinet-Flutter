@@ -1796,4 +1796,107 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get settingsLanguageVietnamese => 'Tiếng Việt';
+
+  @override
+  String get addMedicineTitle => 'Thêm Thuốc';
+
+  @override
+  String get addStep1Title => 'Thông tin cơ bản';
+
+  @override
+  String get addStep1Desc => 'Nhập thông tin thuốc';
+
+  @override
+  String get addStep2Title => 'Chi tiết tồn kho';
+
+  @override
+  String get addStep2Desc => 'Số lượng và vị trí lưu trữ';
+
+  @override
+  String get addStep3Title => 'Xem lại';
+
+  @override
+  String get addStep3Desc => 'Xác nhận thông tin';
+
+  @override
+  String get addFieldName => 'Tên thuốc';
+
+  @override
+  String get addFieldBrand => 'Tên thương hiệu';
+
+  @override
+  String get addFieldForm => 'Dạng bào chế';
+
+  @override
+  String get addFieldStrength => 'Hàm lượng';
+
+  @override
+  String get addFieldGroup => 'Danh mục';
+
+  @override
+  String get addFieldPrescription => 'Cần kê đơn';
+
+  @override
+  String get addFieldForChildren => 'Phù hợp cho trẻ em';
+
+  @override
+  String get addFieldCabinet => 'Tủ lưu trữ';
+
+  @override
+  String get addFieldQuantity => 'Số lượng';
+
+  @override
+  String get addFieldUnit => 'Đơn vị';
+
+  @override
+  String get addFieldExpiry => 'Ngày hết hạn';
+
+  @override
+  String get addFieldLocation => 'Ghi chú vị trí';
+
+  @override
+  String get addFieldLocationHint => 'VD: Ngăn trên, hộc trái';
+
+  @override
+  String get addButtonSave => 'Lưu thuốc';
+
+  @override
+  String get medicineDetailTitle => 'Chi tiết Thuốc';
+
+  @override
+  String get medicineDetailQuantity => 'Số lượng';
+
+  @override
+  String get medicineDetailExpiry => 'Hết hạn';
+
+  @override
+  String medicineDetailDaysLeft(int days) {
+    return 'Còn $days ngày';
+  }
+
+  @override
+  String get medicineDetailExpired => 'Đã hết hạn';
+
+  @override
+  String get medicineDetailExpiringSoon => 'Sắp hết hạn';
+
+  @override
+  String get medicineDetailTakeDose => 'Uống thuốc';
+
+  @override
+  String get medicineDetailAddStock => 'Thêm số lượng';
+
+  @override
+  String get medicineDetailEdit => 'Sửa';
+
+  @override
+  String get medicineDetailDelete => 'Xóa';
+
+  @override
+  String get medicineDetailDeleteConfirm => 'Xóa thuốc này?';
+
+  @override
+  String medicineDetailDeleteMessage(String name) {
+    return 'Thuốc $name sẽ bị xóa khỏi tủ thuốc của bạn.';
+  }
 }

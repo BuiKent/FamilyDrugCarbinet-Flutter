@@ -628,5 +628,50 @@
   "settingsLogout": "Đăng xuất",
   "settingsLanguageSystem": "Hệ thống",
   "settingsLanguageEnglish": "English",
-  "settingsLanguageVietnamese": "Tiếng Việt"
+  "settingsLanguageVietnamese": "Tiếng Việt",
+  
+  "addMedicineTitle": "Thêm Thuốc",
+  "addStep1Title": "Thông tin cơ bản",
+  "addStep1Desc": "Nhập thông tin thuốc",
+  "addStep2Title": "Chi tiết tồn kho",
+  "addStep2Desc": "Số lượng và vị trí lưu trữ",
+  "addStep3Title": "Xem lại",
+  "addStep3Desc": "Xác nhận thông tin",
+  "addFieldName": "Tên thuốc",
+  "addFieldBrand": "Tên thương hiệu",
+  "addFieldForm": "Dạng bào chế",
+  "addFieldStrength": "Hàm lượng",
+  "addFieldGroup": "Danh mục",
+  "addFieldPrescription": "Cần kê đơn",
+  "addFieldForChildren": "Phù hợp cho trẻ em",
+  "addFieldCabinet": "Tủ lưu trữ",
+  "addFieldQuantity": "Số lượng",
+  "addFieldUnit": "Đơn vị",
+  "addFieldExpiry": "Ngày hết hạn",
+  "addFieldLocation": "Ghi chú vị trí",
+  "addFieldLocationHint": "VD: Ngăn trên, hộc trái",
+  "addButtonSave": "Lưu thuốc",
+  
+  "medicineDetailTitle": "Chi tiết Thuốc",
+  "medicineDetailQuantity": "Số lượng",
+  "medicineDetailExpiry": "Hết hạn",
+  "medicineDetailDaysLeft": "Còn {days} ngày",
+  "@medicineDetailDaysLeft": {
+    "placeholders": {
+      "days": {"type": "int"}
+    }
+  },
+  "medicineDetailExpired": "Đã hết hạn",
+  "medicineDetailExpiringSoon": "Sắp hết hạn",
+  "medicineDetailTakeDose": "Uống thuốc",
+  "medicineDetailAddStock": "Thêm số lượng",
+  "medicineDetailEdit": "Sửa",
+  "medicineDetailDelete": "Xóa",
+  "medicineDetailDeleteConfirm": "Xóa thuốc này?",
+  "medicineDetailDeleteMessage": "Thuốc {name} sẽ bị xóa khỏi tủ thuốc của bạn.",
+  "@medicineDetailDeleteMessage": {
+    "placeholders": {
+      "name": {"type": "String"}
+    }
+  }
 }

@@ -3484,6 +3484,204 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Tiếng Việt'**
   String get settingsLanguageVietnamese;
+
+  /// No description provided for @addMedicineTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Medicine'**
+  String get addMedicineTitle;
+
+  /// No description provided for @addStep1Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Basic Information'**
+  String get addStep1Title;
+
+  /// No description provided for @addStep1Desc.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter medicine details'**
+  String get addStep1Desc;
+
+  /// No description provided for @addStep2Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Inventory Details'**
+  String get addStep2Title;
+
+  /// No description provided for @addStep2Desc.
+  ///
+  /// In en, this message translates to:
+  /// **'Stock and storage info'**
+  String get addStep2Desc;
+
+  /// No description provided for @addStep3Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Review'**
+  String get addStep3Title;
+
+  /// No description provided for @addStep3Desc.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm the information'**
+  String get addStep3Desc;
+
+  /// No description provided for @addFieldName.
+  ///
+  /// In en, this message translates to:
+  /// **'Medicine Name'**
+  String get addFieldName;
+
+  /// No description provided for @addFieldBrand.
+  ///
+  /// In en, this message translates to:
+  /// **'Brand Name'**
+  String get addFieldBrand;
+
+  /// No description provided for @addFieldForm.
+  ///
+  /// In en, this message translates to:
+  /// **'Form'**
+  String get addFieldForm;
+
+  /// No description provided for @addFieldStrength.
+  ///
+  /// In en, this message translates to:
+  /// **'Strength'**
+  String get addFieldStrength;
+
+  /// No description provided for @addFieldGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get addFieldGroup;
+
+  /// No description provided for @addFieldPrescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Prescription Required'**
+  String get addFieldPrescription;
+
+  /// No description provided for @addFieldForChildren.
+  ///
+  /// In en, this message translates to:
+  /// **'Suitable for Children'**
+  String get addFieldForChildren;
+
+  /// No description provided for @addFieldCabinet.
+  ///
+  /// In en, this message translates to:
+  /// **'Storage Cabinet'**
+  String get addFieldCabinet;
+
+  /// No description provided for @addFieldQuantity.
+  ///
+  /// In en, this message translates to:
+  /// **'Quantity'**
+  String get addFieldQuantity;
+
+  /// No description provided for @addFieldUnit.
+  ///
+  /// In en, this message translates to:
+  /// **'Unit'**
+  String get addFieldUnit;
+
+  /// No description provided for @addFieldExpiry.
+  ///
+  /// In en, this message translates to:
+  /// **'Expiry Date'**
+  String get addFieldExpiry;
+
+  /// No description provided for @addFieldLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Location Note'**
+  String get addFieldLocation;
+
+  /// No description provided for @addFieldLocationHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Top shelf, left drawer'**
+  String get addFieldLocationHint;
+
+  /// No description provided for @addButtonSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save Medicine'**
+  String get addButtonSave;
+
+  /// No description provided for @medicineDetailTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Medicine Details'**
+  String get medicineDetailTitle;
+
+  /// No description provided for @medicineDetailQuantity.
+  ///
+  /// In en, this message translates to:
+  /// **'Quantity'**
+  String get medicineDetailQuantity;
+
+  /// No description provided for @medicineDetailExpiry.
+  ///
+  /// In en, this message translates to:
+  /// **'Expires'**
+  String get medicineDetailExpiry;
+
+  /// No description provided for @medicineDetailDaysLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{days} days left'**
+  String medicineDetailDaysLeft(int days);
+
+  /// No description provided for @medicineDetailExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'Expired'**
+  String get medicineDetailExpired;
+
+  /// No description provided for @medicineDetailExpiringSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Expiring Soon'**
+  String get medicineDetailExpiringSoon;
+
+  /// No description provided for @medicineDetailTakeDose.
+  ///
+  /// In en, this message translates to:
+  /// **'Take Dose'**
+  String get medicineDetailTakeDose;
+
+  /// No description provided for @medicineDetailAddStock.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Stock'**
+  String get medicineDetailAddStock;
+
+  /// No description provided for @medicineDetailEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get medicineDetailEdit;
+
+  /// No description provided for @medicineDetailDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get medicineDetailDelete;
+
+  /// No description provided for @medicineDetailDeleteConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this medicine?'**
+  String get medicineDetailDeleteConfirm;
+
+  /// No description provided for @medicineDetailDeleteMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'This will remove {name} from your cabinet.'**
+  String medicineDetailDeleteMessage(String name);
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

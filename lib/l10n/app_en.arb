@@ -870,5 +870,50 @@
   "settingsLogout": "Logout",
   "settingsLanguageSystem": "System",
   "settingsLanguageEnglish": "English",
-  "settingsLanguageVietnamese": "Tiếng Việt"
+  "settingsLanguageVietnamese": "Tiếng Việt",
+  
+  "addMedicineTitle": "Add Medicine",
+  "addStep1Title": "Basic Information",
+  "addStep1Desc": "Enter medicine details",
+  "addStep2Title": "Inventory Details",
+  "addStep2Desc": "Stock and storage info",
+  "addStep3Title": "Review",
+  "addStep3Desc": "Confirm the information",
+  "addFieldName": "Medicine Name",
+  "addFieldBrand": "Brand Name",
+  "addFieldForm": "Form",
+  "addFieldStrength": "Strength",
+  "addFieldGroup": "Category",
+  "addFieldPrescription": "Prescription Required",
+  "addFieldForChildren": "Suitable for Children",
+  "addFieldCabinet": "Storage Cabinet",
+  "addFieldQuantity": "Quantity",
+  "addFieldUnit": "Unit",
+  "addFieldExpiry": "Expiry Date",
+  "addFieldLocation": "Location Note",
+  "addFieldLocationHint": "e.g. Top shelf, left drawer",
+  "addButtonSave": "Save Medicine",
+  
+  "medicineDetailTitle": "Medicine Details",
+  "medicineDetailQuantity": "Quantity",
+  "medicineDetailExpiry": "Expires",
+  "medicineDetailDaysLeft": "{days} days left",
+  "@medicineDetailDaysLeft": {
+    "placeholders": {
+      "days": {"type": "int"}
+    }
+  },
+  "medicineDetailExpired": "Expired",
+  "medicineDetailExpiringSoon": "Expiring Soon",
+  "medicineDetailTakeDose": "Take Dose",
+  "medicineDetailAddStock": "Add Stock",
+  "medicineDetailEdit": "Edit",
+  "medicineDetailDelete": "Delete",
+  "medicineDetailDeleteConfirm": "Delete this medicine?",
+  "medicineDetailDeleteMessage": "This will remove {name} from your cabinet.",
+  "@medicineDetailDeleteMessage": {
+    "placeholders": {
+      "name": {"type": "String"}
+    }
+  }
 }

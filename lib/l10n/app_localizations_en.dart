@@ -1796,4 +1796,107 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsLanguageVietnamese => 'Tiếng Việt';
+
+  @override
+  String get addMedicineTitle => 'Add Medicine';
+
+  @override
+  String get addStep1Title => 'Basic Information';
+
+  @override
+  String get addStep1Desc => 'Enter medicine details';
+
+  @override
+  String get addStep2Title => 'Inventory Details';
+
+  @override
+  String get addStep2Desc => 'Stock and storage info';
+
+  @override
+  String get addStep3Title => 'Review';
+
+  @override
+  String get addStep3Desc => 'Confirm the information';
+
+  @override
+  String get addFieldName => 'Medicine Name';
+
+  @override
+  String get addFieldBrand => 'Brand Name';
+
+  @override
+  String get addFieldForm => 'Form';
+
+  @override
+  String get addFieldStrength => 'Strength';
+
+  @override
+  String get addFieldGroup => 'Category';
+
+  @override
+  String get addFieldPrescription => 'Prescription Required';
+
+  @override
+  String get addFieldForChildren => 'Suitable for Children';
+
+  @override
+  String get addFieldCabinet => 'Storage Cabinet';
+
+  @override
+  String get addFieldQuantity => 'Quantity';
+
+  @override
+  String get addFieldUnit => 'Unit';
+
+  @override
+  String get addFieldExpiry => 'Expiry Date';
+
+  @override
+  String get addFieldLocation => 'Location Note';
+
+  @override
+  String get addFieldLocationHint => 'e.g. Top shelf, left drawer';
+
+  @override
+  String get addButtonSave => 'Save Medicine';
+
+  @override
+  String get medicineDetailTitle => 'Medicine Details';
+
+  @override
+  String get medicineDetailQuantity => 'Quantity';
+
+  @override
+  String get medicineDetailExpiry => 'Expires';
+
+  @override
+  String medicineDetailDaysLeft(int days) {
+    return '$days days left';
+  }
+
+  @override
+  String get medicineDetailExpired => 'Expired';
+
+  @override
+  String get medicineDetailExpiringSoon => 'Expiring Soon';
+
+  @override
+  String get medicineDetailTakeDose => 'Take Dose';
+
+  @override
+  String get medicineDetailAddStock => 'Add Stock';
+
+  @override
+  String get medicineDetailEdit => 'Edit';
+
+  @override
+  String get medicineDetailDelete => 'Delete';
+
+  @override
+  String get medicineDetailDeleteConfirm => 'Delete this medicine?';
+
+  @override
+  String medicineDetailDeleteMessage(String name) {
+    return 'This will remove $name from your cabinet.';
+  }
 }
