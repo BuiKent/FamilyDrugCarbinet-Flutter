@@ -1472,7 +1472,7 @@ abstract class AppLocalizations {
   /// No description provided for @healthTwinTitle.
   ///
   /// In en, this message translates to:
-  /// **'Health Twin'**
+  /// **'Cabinet Health'**
   String get healthTwinTitle;
 
   /// No description provided for @healthTwinBack.
@@ -1520,8 +1520,8 @@ abstract class AppLocalizations {
   /// No description provided for @healthTwinMissing.
   ///
   /// In en, this message translates to:
-  /// **'Missing'**
-  String get healthTwinMissing;
+  /// **'{count} missing'**
+  String healthTwinMissing(int count);
 
   /// No description provided for @healthTwinPriorityHigh.
   ///
@@ -4042,6 +4042,114 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Antiseptic'**
   String get kitPresetAntiseptic;
+
+  /// No description provided for @safetyWarningTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Safety Warning'**
+  String get safetyWarningTitle;
+
+  /// No description provided for @safetyWarningProceed.
+  ///
+  /// In en, this message translates to:
+  /// **'Proceed Anyway'**
+  String get safetyWarningProceed;
+
+  /// No description provided for @safetyWarningCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get safetyWarningCancel;
+
+  /// No description provided for @safetyExceedsSingleDose.
+  ///
+  /// In en, this message translates to:
+  /// **'Exceeds maximum single dose ({max} mg)'**
+  String safetyExceedsSingleDose(String max);
+
+  /// No description provided for @safetyExceedsDailyDose.
+  ///
+  /// In en, this message translates to:
+  /// **'Exceeds daily limit ({max} mg)'**
+  String safetyExceedsDailyDose(String max);
+
+  /// No description provided for @safetyIntervalTooShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Only {hours}h {mins}m since last dose'**
+  String safetyIntervalTooShort(String hours, String mins);
+
+  /// No description provided for @safetyExceedsChildDose.
+  ///
+  /// In en, this message translates to:
+  /// **'Exceeds child limit for {weight}kg'**
+  String safetyExceedsChildDose(String weight);
+
+  /// No description provided for @safetyExceedsElderlyDose.
+  ///
+  /// In en, this message translates to:
+  /// **'Approaching elderly limit ({max} mg/day)'**
+  String safetyExceedsElderlyDose(String max);
+
+  /// No description provided for @safetyMissingWeight.
+  ///
+  /// In en, this message translates to:
+  /// **'Missing weight for {name}'**
+  String safetyMissingWeight(String name);
+
+  /// No description provided for @safetyNoMonograph.
+  ///
+  /// In en, this message translates to:
+  /// **'No dosing info available for this medicine'**
+  String get safetyNoMonograph;
+
+  /// No description provided for @safetyAllergy.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} may be allergic to {ingredient}'**
+  String safetyAllergy(String name, String ingredient);
+
+  /// No description provided for @safetyPregnancy.
+  ///
+  /// In en, this message translates to:
+  /// **'Pregnancy warning for this medicine'**
+  String get safetyPregnancy;
+
+  /// No description provided for @safetyBreastfeeding.
+  ///
+  /// In en, this message translates to:
+  /// **'Breastfeeding warning for this medicine'**
+  String get safetyBreastfeeding;
+
+  /// No description provided for @safetyLiver.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} has liver issues - caution required'**
+  String safetyLiver(String name);
+
+  /// No description provided for @safetyKidney.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} has kidney issues - caution required'**
+  String safetyKidney(String name);
+
+  /// No description provided for @safetyChronic.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} has {condition} - check interactions'**
+  String safetyChronic(String name, String condition);
+
+  /// No description provided for @healthTwinScore.
+  ///
+  /// In en, this message translates to:
+  /// **'{score}% Ready'**
+  String healthTwinScore(int score);
+
+  /// No description provided for @healthTwinComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Fully stocked!'**
+  String get healthTwinComplete;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

@@ -736,7 +736,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get memberSave => 'Save';
 
   @override
-  String get healthTwinTitle => 'Health Twin';
+  String get healthTwinTitle => 'Cabinet Health';
 
   @override
   String get healthTwinBack => 'Back';
@@ -760,7 +760,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get healthTwinPartial => 'Partial';
 
   @override
-  String get healthTwinMissing => 'Missing';
+  String healthTwinMissing(int count) {
+    return '$count missing';
+  }
 
   @override
   String get healthTwinPriorityHigh => '🔴 Important';
@@ -2083,4 +2085,80 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get kitPresetAntiseptic => 'Antiseptic';
+
+  @override
+  String get safetyWarningTitle => 'Safety Warning';
+
+  @override
+  String get safetyWarningProceed => 'Proceed Anyway';
+
+  @override
+  String get safetyWarningCancel => 'Cancel';
+
+  @override
+  String safetyExceedsSingleDose(String max) {
+    return 'Exceeds maximum single dose ($max mg)';
+  }
+
+  @override
+  String safetyExceedsDailyDose(String max) {
+    return 'Exceeds daily limit ($max mg)';
+  }
+
+  @override
+  String safetyIntervalTooShort(String hours, String mins) {
+    return 'Only ${hours}h ${mins}m since last dose';
+  }
+
+  @override
+  String safetyExceedsChildDose(String weight) {
+    return 'Exceeds child limit for ${weight}kg';
+  }
+
+  @override
+  String safetyExceedsElderlyDose(String max) {
+    return 'Approaching elderly limit ($max mg/day)';
+  }
+
+  @override
+  String safetyMissingWeight(String name) {
+    return 'Missing weight for $name';
+  }
+
+  @override
+  String get safetyNoMonograph => 'No dosing info available for this medicine';
+
+  @override
+  String safetyAllergy(String name, String ingredient) {
+    return '$name may be allergic to $ingredient';
+  }
+
+  @override
+  String get safetyPregnancy => 'Pregnancy warning for this medicine';
+
+  @override
+  String get safetyBreastfeeding => 'Breastfeeding warning for this medicine';
+
+  @override
+  String safetyLiver(String name) {
+    return '$name has liver issues - caution required';
+  }
+
+  @override
+  String safetyKidney(String name) {
+    return '$name has kidney issues - caution required';
+  }
+
+  @override
+  String safetyChronic(String name, String condition) {
+    return '$name has $condition - check interactions';
+  }
+
+  @override
+  String healthTwinScore(int score) {
+    return '$score% Ready';
+  }
+
+  @override
+  String get healthTwinComplete => 'Fully stocked!';
 }

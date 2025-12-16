@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../../l10n/app_localizations.dart';
 import '../../theme/app_colors.dart';
 import 'home_state.dart';
+import 'widgets/health_twin_widget.dart';
 
 /// Home Screen - Family Drug Cabinet with enhanced UI
 /// Main landing page showing medicine groups in a glass cabinet layout
@@ -64,6 +65,9 @@ class _HomeScreenState extends State<HomeScreen> {
                                 
                                 // Summary Card
                                 _buildSummaryCard(context, copy, isDark),
+                                
+                                // Health Twin - Cabinet Completeness
+                                const HealthTwinWidget(),
                                 
                                 const SizedBox(height: 12),
                                 

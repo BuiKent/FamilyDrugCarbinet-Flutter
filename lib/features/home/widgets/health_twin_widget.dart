@@ -1,0 +1,171 @@
+import 'package:flutter/material.dart';
+import '../../../core/core.dart';
+import '../../../data/data.dart';
+import '../../../l10n/app_localizations.dart';
+import '../../../theme/app_colors.dart';
+
+/// Health Twin Widget - Shows cabinet medicine completeness score
+class HealthTwinWidget extends StatefulWidget {
+  const HealthTwinWidget({super.key});
+
+  @override
+  State<HealthTwinWidget> createState() => _HealthTwinWidgetState();
+}
+
+class _HealthTwinWidgetState extends State<HealthTwinWidget> {
+  bool _isLoading = true;
+  HealthTwinAnalysis? _analysis;
+
+  @override
+  void initState() {
+    super.initState();
+    _loadAnalysis();
+  }
+
+  Future<void> _loadAnalysis() async {
+    setState(() => _isLoading = true);
+    try {
+      final memberRepo = FamilyMemberRepository();
+      final medicineRepo = MedicineRepository();
+      final cabinetRepo = CabinetRepository();
+      
+      final members = await memberRepo.getAll();
+      final cabinets = await cabinetRepo.getAll();
+      
+      // Get inventory from first cabinet (default)
+      List<MedicineWithInventory> inventory = [];
+      if (cabinets.isNotEmpty) {
+        inventory = await medicineRepo.getMedicinesWithInventory(cabinets.first.id);
+      }
+      
+      _analysis = HealthTwinHelper.analyzeFamily(
+        members: members,
+        currentInventory: inventory,
+      );
+    } catch (e) {
+      debugPrint('Error loading HealthTwin analysis: $e');
+    }
+    setState(() => _isLoading = false);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final copy = AppLocalizations.of(context)!;
+    final theme = Theme.of(context);
+    final isDark = theme.brightness == Brightness.dark;
+
+    if (_isLoading) {
+      return const SizedBox.shrink();
+    }
+
+    if (_analysis == null) {
+      return const SizedBox.shrink();
+    }
+
+    final score = _analysis!.overallScore;
+    final missingCount = _analysis!.missingCount;
+
+    // Color based on score
+    Color scoreColor;
+    if (score >= 80) {
+      scoreColor = Colors.green;
+    } else if (score >= 50) {
+      scoreColor = Colors.orange;
+    } else {
+      scoreColor = Colors.red;
+    }
+
+    return Container(
+      margin: const EdgeInsets.fromLTRB(16, 8, 16, 8),
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: (isDark ? Colors.white : Colors.black).withValues(alpha: 0.06),
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(
+          color: scoreColor.withValues(alpha: 0.3),
+          width: 1,
+        ),
+      ),
+      child: Row(
+        children: [
+          // Score circle
+          SizedBox(
+            width: 56,
+            height: 56,
+            child: Stack(
+              children: [
+                CircularProgressIndicator(
+                  value: score / 100,
+                  strokeWidth: 5,
+                  backgroundColor: scoreColor.withValues(alpha: 0.2),
+                  color: scoreColor,
+                ),
+                Center(
+                  child: Text(
+                    '$score%',
+                    style: TextStyle(
+                      fontWeight: FontWeight.bold,
+                      fontSize: 14,
+                      color: scoreColor,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(width: 16),
+          // Info
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  copy.healthTwinTitle,
+                  style: TextStyle(
+                    fontWeight: FontWeight.bold,
+                    fontSize: 15,
+                    color: isDark ? textWhite : lightTextPrimary,
+                  ),
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  missingCount > 0
+                      ? copy.healthTwinMissing(missingCount)
+                      : copy.healthTwinComplete,
+                  style: TextStyle(
+                    fontSize: 13,
+                    color: (isDark ? Colors.white : Colors.black).withValues(alpha: 0.6),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          // Critical missing indicator
+          if (_analysis!.criticalMissing.isNotEmpty)
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+              decoration: BoxDecoration(
+                color: Colors.red.withValues(alpha: 0.15),
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(Icons.warning_amber, size: 16, color: Colors.red),
+                  const SizedBox(width: 4),
+                  Text(
+                    '${_analysis!.criticalMissing.length}',
+                    style: const TextStyle(
+                      fontWeight: FontWeight.bold,
+                      color: Colors.red,
+                      fontSize: 13,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}

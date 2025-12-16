@@ -736,7 +736,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get memberSave => 'Lưu';
 
   @override
-  String get healthTwinTitle => 'Health Twin';
+  String get healthTwinTitle => 'Sức khỏe Tủ thuốc';
 
   @override
   String get healthTwinBack => 'Quay lại';
@@ -760,7 +760,9 @@ class AppLocalizationsVi extends AppLocalizations {
   String get healthTwinPartial => 'Một phần';
 
   @override
-  String get healthTwinMissing => 'Thiếu';
+  String healthTwinMissing(int count) {
+    return 'Thiếu $count mục';
+  }
 
   @override
   String get healthTwinPriorityHigh => '🔴 Quan trọng';
@@ -2083,4 +2085,80 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get kitPresetAntiseptic => 'Thuốc sát trùng';
+
+  @override
+  String get safetyWarningTitle => 'Cảnh báo An toàn';
+
+  @override
+  String get safetyWarningProceed => 'Vẫn tiếp tục';
+
+  @override
+  String get safetyWarningCancel => 'Hủy';
+
+  @override
+  String safetyExceedsSingleDose(String max) {
+    return 'Vượt liều tối đa một lần ($max mg)';
+  }
+
+  @override
+  String safetyExceedsDailyDose(String max) {
+    return 'Vượt giới hạn ngày ($max mg)';
+  }
+
+  @override
+  String safetyIntervalTooShort(String hours, String mins) {
+    return 'Chỉ ${hours}h ${mins}p kể từ liều trước';
+  }
+
+  @override
+  String safetyExceedsChildDose(String weight) {
+    return 'Vượt giới hạn trẻ em cho ${weight}kg';
+  }
+
+  @override
+  String safetyExceedsElderlyDose(String max) {
+    return 'Gần giới hạn người cao tuổi ($max mg/ngày)';
+  }
+
+  @override
+  String safetyMissingWeight(String name) {
+    return 'Thiếu cân nặng cho $name';
+  }
+
+  @override
+  String get safetyNoMonograph => 'Không có thông tin liều dùng cho thuốc này';
+
+  @override
+  String safetyAllergy(String name, String ingredient) {
+    return '$name có thể dị ứng với $ingredient';
+  }
+
+  @override
+  String get safetyPregnancy => 'Cảnh báo cho phụ nữ mang thai';
+
+  @override
+  String get safetyBreastfeeding => 'Cảnh báo cho phụ nữ cho con bú';
+
+  @override
+  String safetyLiver(String name) {
+    return '$name có vấn đề về gan - cần thận trọng';
+  }
+
+  @override
+  String safetyKidney(String name) {
+    return '$name có vấn đề về thận - cần thận trọng';
+  }
+
+  @override
+  String safetyChronic(String name, String condition) {
+    return '$name có $condition - kiểm tra tương tác';
+  }
+
+  @override
+  String healthTwinScore(int score) {
+    return '$score% Sẵn sàng';
+  }
+
+  @override
+  String get healthTwinComplete => 'Đầy đủ!';
 }
