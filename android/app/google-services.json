@@ -7,14 +7,22 @@
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:139549260174:android:cd21c636e71597c3628cdf",
+        "mobilesdk_app_id": "1:139549260174:android:2c5a02e307ff0433628cdf",
         "android_client_info": {
           "package_name": "com.superkent.familydrugcarbinet"
         }
       },
       "oauth_client": [
         {
-          "client_id": "139549260174-creoahi91mkt3p9dergkj6db9lg1r57h.apps.googleusercontent.com",
+          "client_id": "139549260174-evcbf60cq0336tva64d8q83v9t5std8a.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.superkent.familydrugcarbinet",
+            "certificate_hash": "0cece587cb9701e07666eea4579e38892311e4f5"
+          }
+        },
+        {
+          "client_id": "139549260174-k5n8ismgjfna4akepg3dc1lqmmte93f8.apps.googleusercontent.com",
           "client_type": 1,
           "android_info": {
             "package_name": "com.superkent.familydrugcarbinet",
@@ -37,6 +45,13 @@
             {
               "client_id": "139549260174-dce1crufi0fo2jrgdr0aj61nh419jri0.apps.googleusercontent.com",
               "client_type": 3
+            },
+            {
+              "client_id": "139549260174-6l4fhs5ej1437i9pkbv1rfmsocoujs62.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.superkent.familydrugcarbinetFlutter"
+              }
             }
           ]
         }

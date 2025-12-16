@@ -1,14 +1,38 @@
+# Android build artifacts
 gradle-wrapper.jar
 /.gradle
 /captures/
 /gradlew
 /gradlew.bat
-/local.properties
 GeneratedPluginRegistrant.java
 .cxx/
+/build/
 
-# Remember to never publicly share your keystore.
-# See https://flutter.dev/to/reference-keystore
-key.properties
+# ===========================================
+# SECURITY: Sensitive files - NEVER COMMIT!
+# ===========================================
+
+# Keystore files (release signing keys)
 **/*.keystore
 **/*.jks
+*.keystore
+*.jks
+
+# Key properties (contains passwords)
+key.properties
+
+# Local properties (contains local SDK paths & secrets)
+local.properties
+/local.properties
+
+# Google Services (optional - some teams commit this, some don't)
+# google-services.json
+# GoogleService-Info.plist
+
+# ===========================================
+# IDE & OS generated files
+# ===========================================
+*.iml
+.idea/
+*.DS_Store
+Thumbs.db
