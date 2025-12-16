@@ -1,0 +1,393 @@
+import 'package:flutter/material.dart';
+import '../../l10n/app_localizations.dart';
+import '../../shared/widgets/glass_scaffold.dart';
+import '../../theme/app_colors.dart';
+
+/// Detected medicine item from cabinet scan
+class DetectedMedicine {
+  final String text;
+  final double confidence;
+  bool isSelected;
+
+  DetectedMedicine({
+    required this.text,
+    this.confidence = 0.8,
+    this.isSelected = true,
+  });
+
+  DetectedMedicine copyWith({bool? isSelected}) {
+    return DetectedMedicine(
+      text: text,
+      confidence: confidence,
+      isSelected: isSelected ?? this.isSelected,
+    );
+  }
+}
+
+/// Cabinet Scan Screen - Scan entire medicine cabinet using OCR
+/// Detects multiple medicine boxes and allows batch adding to inventory
+class CabinetScanScreen extends StatefulWidget {
+  const CabinetScanScreen({super.key});
+
+  static const routeName = '/cabinet-scan';
+
+  @override
+  State<CabinetScanScreen> createState() => _CabinetScanScreenState();
+}
+
+class _CabinetScanScreenState extends State<CabinetScanScreen> {
+  List<DetectedMedicine> _detectedMedicines = [];
+  bool _isScanning = true;
+  bool _scanComplete = false;
+  bool _hasCameraPermission = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _checkCameraPermission();
+  }
+
+  Future<void> _checkCameraPermission() async {
+    // TODO: Implement permission check with permission_handler
+    setState(() {
+      _hasCameraPermission = true; // Placeholder
+    });
+  }
+
+  void _onTextDetected(List<String> texts) {
+    if (!_isScanning || texts.isEmpty) return;
+
+    final medicines = texts
+        .where((t) => t.length >= 3 && t.length <= 40)
+        .where((t) => !t.split('').every((c) => int.tryParse(c) != null))
+        .toSet()
+        .take(15)
+        .map((t) => DetectedMedicine(text: t))
+        .toList();
+
+    if (medicines.isNotEmpty) {
+      setState(() {
+        _detectedMedicines = medicines;
+        _isScanning = false;
+        _scanComplete = true;
+      });
+    }
+  }
+
+  void _rescan() {
+    setState(() {
+      _isScanning = true;
+      _scanComplete = false;
+      _detectedMedicines = [];
+    });
+  }
+
+  void _toggleMedicine(DetectedMedicine medicine) {
+    setState(() {
+      _detectedMedicines = _detectedMedicines.map((m) {
+        if (m.text == medicine.text) {
+          return m.copyWith(isSelected: !m.isSelected);
+        }
+        return m;
+      }).toList();
+    });
+  }
+
+  void _addSelectedMedicines() {
+    final selected = _detectedMedicines
+        .where((m) => m.isSelected)
+        .map((m) => m.text)
+        .toList();
+    
+    if (selected.isNotEmpty) {
+      // TODO: Navigate to add multiple medicines
+      Navigator.pop(context, selected);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final copy = AppLocalizations.of(context)!;
+    final isDarkTheme = Theme.of(context).brightness == Brightness.dark;
+    final textColor = isDarkTheme ? Colors.white : Colors.black;
+
+    return GlassScaffold(
+      appBar: AppBar(
+        title: Text(
+          copy.scanCabinetTitle,
+          style: TextStyle(
+            fontWeight: FontWeight.bold,
+            color: textColor,
+          ),
+        ),
+        leading: IconButton(
+          icon: Icon(Icons.arrow_back, color: textColor),
+          onPressed: () => Navigator.pop(context),
+        ),
+        backgroundColor: Colors.transparent,
+        elevation: 0,
+      ),
+      body: Column(
+        children: [
+          if (!_hasCameraPermission)
+            _buildPermissionDenied(copy, isDarkTheme)
+          else ...[
+            // Camera preview area
+            Expanded(
+              flex: 6,
+              child: _buildCameraPreview(copy, isDarkTheme),
+            ),
+            // Detected medicines list
+            Expanded(
+              flex: 4,
+              child: _buildResultsList(copy, isDarkTheme, textColor),
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+
+  Widget _buildPermissionDenied(AppLocalizations copy, bool isDarkTheme) {
+    return Expanded(
+      child: Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Icon(
+              Icons.camera_alt,
+              size: 64,
+              color: electricCyan,
+            ),
+            const SizedBox(height: 16),
+            Text(
+              copy.scanCabinetPermission,
+              style: Theme.of(context).textTheme.titleMedium,
+            ),
+            const SizedBox(height: 16),
+            ElevatedButton(
+              onPressed: _checkCameraPermission,
+              child: Text(copy.scanCabinetGrant),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildCameraPreview(AppLocalizations copy, bool isDarkTheme) {
+    return Stack(
+      children: [
+        // Camera preview placeholder
+        Container(
+          color: Colors.black,
+          child: Center(
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Icon(
+                  Icons.camera_alt,
+                  size: 80,
+                  color: Colors.white.withValues(alpha: 0.5),
+                ),
+                const SizedBox(height: 16),
+                Text(
+                  'Camera Preview',
+                  style: TextStyle(
+                    color: Colors.white.withValues(alpha: 0.7),
+                    fontSize: 16,
+                  ),
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  'Point camera at medicine cabinet',
+                  style: TextStyle(
+                    color: Colors.white.withValues(alpha: 0.5),
+                    fontSize: 14,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+        // Scanning overlay
+        if (_isScanning)
+          Center(
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                CircularProgressIndicator(
+                  color: electricCyan,
+                ),
+                const SizedBox(height: 16),
+                Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                  decoration: BoxDecoration(
+                    color: Colors.black.withValues(alpha: 0.5),
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                  child: Text(
+                    copy.scanCabinetScanning,
+                    style: const TextStyle(color: Colors.white),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        // Demo button to simulate detection
+        Positioned(
+          bottom: 16,
+          left: 0,
+          right: 0,
+          child: Center(
+            child: ElevatedButton.icon(
+              onPressed: () {
+                // Simulate detected medicines for demo
+                _onTextDetected([
+                  'Paracetamol 500mg',
+                  'Vitamin C 1000mg',
+                  'Ibuprofen 200mg',
+                  'Amoxicillin 500mg',
+                  'Aspirin 100mg',
+                ]);
+              },
+              icon: const Icon(Icons.document_scanner),
+              label: Text(copy.scanCabinetScan),
+              style: ElevatedButton.styleFrom(
+                backgroundColor: electricCyan,
+                foregroundColor: Colors.white,
+              ),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildResultsList(AppLocalizations copy, bool isDarkTheme, Color textColor) {
+    final selectedCount = _detectedMedicines.where((m) => m.isSelected).length;
+
+    return Container(
+      color: isDarkTheme ? Colors.black.withValues(alpha: 0.8) : Colors.white,
+      padding: const EdgeInsets.all(16),
+      child: Column(
+        children: [
+          // Header row
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text(
+                copy.scanCabinetDetected(selectedCount),
+                style: TextStyle(
+                  fontWeight: FontWeight.bold,
+                  fontSize: 16,
+                  color: textColor,
+                ),
+              ),
+              if (_scanComplete)
+                TextButton.icon(
+                  onPressed: _rescan,
+                  icon: const Icon(Icons.refresh),
+                  label: Text(copy.scanCabinetRescan),
+                ),
+            ],
+          ),
+          const SizedBox(height: 8),
+          // Medicine list
+          Expanded(
+            child: _detectedMedicines.isEmpty && !_isScanning
+                ? Center(
+                    child: Text(
+                      copy.scanCabinetNoResults,
+                      style: TextStyle(color: Colors.grey),
+                    ),
+                  )
+                : ListView.separated(
+                    itemCount: _detectedMedicines.length,
+                    separatorBuilder: (_, __) => const SizedBox(height: 8),
+                    itemBuilder: (context, index) {
+                      final medicine = _detectedMedicines[index];
+                      return _DetectedMedicineItem(
+                        medicine: medicine,
+                        onToggle: () => _toggleMedicine(medicine),
+                        isDarkTheme: isDarkTheme,
+                      );
+                    },
+                  ),
+          ),
+          const SizedBox(height: 8),
+          // Action buttons
+          Row(
+            children: [
+              Expanded(
+                child: OutlinedButton(
+                  onPressed: () => Navigator.pop(context),
+                  child: Text(copy.dialogCancel),
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: ElevatedButton.icon(
+                  onPressed: selectedCount > 0 ? _addSelectedMedicines : null,
+                  icon: const Icon(Icons.add),
+                  label: Text(copy.scanCabinetAdd),
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _DetectedMedicineItem extends StatelessWidget {
+  const _DetectedMedicineItem({
+    required this.medicine,
+    required this.onToggle,
+    required this.isDarkTheme,
+  });
+
+  final DetectedMedicine medicine;
+  final VoidCallback onToggle;
+  final bool isDarkTheme;
+
+  @override
+  Widget build(BuildContext context) {
+    return InkWell(
+      onTap: onToggle,
+      borderRadius: BorderRadius.circular(8),
+      child: Container(
+        padding: const EdgeInsets.all(12),
+        decoration: BoxDecoration(
+          color: medicine.isSelected
+              ? Theme.of(context).colorScheme.primary.withValues(alpha: 0.1)
+              : Colors.transparent,
+          border: Border.all(
+            color: medicine.isSelected
+                ? Theme.of(context).colorScheme.primary
+                : Colors.grey.withValues(alpha: 0.3),
+          ),
+          borderRadius: BorderRadius.circular(8),
+        ),
+        child: Row(
+          children: [
+            Checkbox(
+              value: medicine.isSelected,
+              onChanged: (_) => onToggle(),
+            ),
+            const SizedBox(width: 8),
+            Expanded(
+              child: Text(
+                medicine.text,
+                style: TextStyle(
+                  color: isDarkTheme ? Colors.white : Colors.black,
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
