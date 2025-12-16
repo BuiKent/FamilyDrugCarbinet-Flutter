@@ -8,6 +8,8 @@ import '../../shared/services/ad_service.dart';
 import '../../state/app_state.dart';
 import '../history/history_screen.dart';
 import '../home/home_screen.dart';
+import '../schedule/schedule_list_screen.dart';
+import '../scanner/scanner_screen.dart';
 import '../settings/settings_screen.dart';
 
 class HomeShell extends StatefulWidget {
@@ -40,17 +42,31 @@ class _HomeShellState extends State<HomeShell> {
     final appState = AppStateScope.of(context);
     final isPremium = appState.isPremium;
     
+    // 5 tabs matching KMP app: Home, Schedule, Scanner (center), History, Settings
     final pages = const [
       HomeScreen(),
+      ScheduleListScreen(),
+      ScannerScreen(),
       HistoryScreen(),
       SettingsScreen(),
     ];
     
+    // Navigation items with icons matching KMP app
     final navItems = [
       FloatingBottomNavItem(
         icon: Icons.home_outlined,
         selectedIcon: Icons.home,
         label: copy.navHome,
+      ),
+      FloatingBottomNavItem(
+        icon: Icons.alarm_outlined,
+        selectedIcon: Icons.alarm,
+        label: copy.navSchedule,
+      ),
+      FloatingBottomNavItem(
+        icon: Icons.camera_alt_outlined,
+        selectedIcon: Icons.camera_alt,
+        label: copy.navScan,
       ),
       FloatingBottomNavItem(
         icon: Icons.history_outlined,

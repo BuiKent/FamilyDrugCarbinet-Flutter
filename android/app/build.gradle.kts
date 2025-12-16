@@ -62,7 +62,8 @@ android {
             isDebuggable = true
             isMinifyEnabled = false
             isShrinkResources = false
-            applicationIdSuffix = ".debug"
+            // NOTE: applicationIdSuffix removed - Firebase google-services.json
+            // only has config for com.superkent.familydrugcarbinet
             versionNameSuffix = "-debug"
         }
 
