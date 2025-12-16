@@ -1950,4 +1950,34 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get commonDelete => 'Xóa';
+
+  @override
+  String get historyEmpty => 'Chưa có lịch sử';
+
+  @override
+  String get historyToday => 'Hôm nay';
+
+  @override
+  String get historyYesterday => 'Hôm qua';
+
+  @override
+  String get historyFilterTake => 'Đã uống';
+
+  @override
+  String get historyFilterAdd => 'Đã thêm';
+
+  @override
+  String get historyFilterDispose => 'Đã bỏ';
+
+  @override
+  String get historyActionTake => 'Đã uống';
+
+  @override
+  String get historyActionAdd => 'Đã bổ sung';
+
+  @override
+  String get historyActionDispose => 'Đã bỏ';
+
+  @override
+  String get historyActionExpired => 'Hết hạn';
 }

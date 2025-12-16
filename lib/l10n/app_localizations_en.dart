@@ -1950,4 +1950,34 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get commonDelete => 'Delete';
+
+  @override
+  String get historyEmpty => 'No history yet';
+
+  @override
+  String get historyToday => 'Today';
+
+  @override
+  String get historyYesterday => 'Yesterday';
+
+  @override
+  String get historyFilterTake => 'Taken';
+
+  @override
+  String get historyFilterAdd => 'Added';
+
+  @override
+  String get historyFilterDispose => 'Disposed';
+
+  @override
+  String get historyActionTake => 'Taken';
+
+  @override
+  String get historyActionAdd => 'Added stock';
+
+  @override
+  String get historyActionDispose => 'Disposed';
+
+  @override
+  String get historyActionExpired => 'Expired';
 }

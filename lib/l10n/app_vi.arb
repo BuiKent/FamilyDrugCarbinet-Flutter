@@ -721,5 +721,17 @@
   "addStepIndicator": "Bước {step}/3",
   "@addStepIndicator": {
     "placeholders": {"step": {"type": "int"}}
-  }
+  },
+  
+  "historyEmpty": "Chưa có lịch sử",
+  "historyToday": "Hôm nay",
+  "historyYesterday": "Hôm qua",
+  "historyFilterAll": "Tất cả",
+  "historyFilterTake": "Đã uống",
+  "historyFilterAdd": "Đã thêm",
+  "historyFilterDispose": "Đã bỏ",
+  "historyActionTake": "Đã uống",
+  "historyActionAdd": "Đã bổ sung",
+  "historyActionDispose": "Đã bỏ",
+  "historyActionExpired": "Hết hạn"
 }

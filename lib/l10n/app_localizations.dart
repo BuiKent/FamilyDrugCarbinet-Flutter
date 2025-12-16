@@ -3784,6 +3784,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Delete'**
   String get commonDelete;
+
+  /// No description provided for @historyEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No history yet'**
+  String get historyEmpty;
+
+  /// No description provided for @historyToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get historyToday;
+
+  /// No description provided for @historyYesterday.
+  ///
+  /// In en, this message translates to:
+  /// **'Yesterday'**
+  String get historyYesterday;
+
+  /// No description provided for @historyFilterTake.
+  ///
+  /// In en, this message translates to:
+  /// **'Taken'**
+  String get historyFilterTake;
+
+  /// No description provided for @historyFilterAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Added'**
+  String get historyFilterAdd;
+
+  /// No description provided for @historyFilterDispose.
+  ///
+  /// In en, this message translates to:
+  /// **'Disposed'**
+  String get historyFilterDispose;
+
+  /// No description provided for @historyActionTake.
+  ///
+  /// In en, this message translates to:
+  /// **'Taken'**
+  String get historyActionTake;
+
+  /// No description provided for @historyActionAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Added stock'**
+  String get historyActionAdd;
+
+  /// No description provided for @historyActionDispose.
+  ///
+  /// In en, this message translates to:
+  /// **'Disposed'**
+  String get historyActionDispose;
+
+  /// No description provided for @historyActionExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'Expired'**
+  String get historyActionExpired;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
