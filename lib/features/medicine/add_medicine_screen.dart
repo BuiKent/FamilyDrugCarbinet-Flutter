@@ -130,7 +130,14 @@ class _AddMedicineScreenState extends State<AddMedicineScreen> {
         locationNote: _locationNote?.trim(),
       );
       
-      await medicineRepo.addMedicineWithInventory(medicine, inventory);
+      await medicineRepo.addMedicineWithInventory(
+        medicine: medicine,
+        cabinetId: _selectedCabinetId!,
+        quantity: _quantity,
+        unit: _unit,
+        expiryDate: _expiryDate,
+        locationNote: _locationNote?.trim(),
+      );
       
       if (mounted) {
         Navigator.of(context).pop(true); // Return success

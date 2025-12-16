@@ -58,7 +58,6 @@ class _FamilyMembersScreenState extends State<FamilyMembersScreen> {
               : _buildMembersList(isDark, copy),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () {
-          // TODO: Navigate to add member screen
           ScaffoldMessenger.of(context).showSnackBar(
             const SnackBar(content: Text('Add member coming soon')),
           );
@@ -107,9 +106,6 @@ class _MemberCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final age = member.dateOfBirth != null
-        ? DateTime.now().difference(member.dateOfBirth!).inDays ~/ 365
-        : null;
 
     return Card(
       margin: const EdgeInsets.only(bottom: 12),
@@ -143,24 +139,17 @@ class _MemberCard extends StatelessWidget {
                   const SizedBox(height: 4),
                   Row(
                     children: [
-                      if (age != null) ...[
+                      if (member.age != null) ...[
                         Text(
-                          copy.familyAge(age),
+                          copy.familyAge(member.age!),
                           style: TextStyle(color: (isDark ? Colors.white : Colors.black).withValues(alpha: 0.6)),
                         ),
                         const SizedBox(width: 12),
                       ],
-                      Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-                        decoration: BoxDecoration(
-                          color: theme.colorScheme.primaryContainer.withValues(alpha: 0.5),
-                          borderRadius: BorderRadius.circular(8),
-                        ),
-                        child: Text(
-                          member.relationship.name,
-                          style: TextStyle(fontSize: 12, color: theme.colorScheme.primary),
-                        ),
-                      ),
+                      if (member.isChild)
+                        _buildTag('Child', Colors.blue)
+                      else if (member.isElderly)
+                        _buildTag('Elderly', Colors.orange),
                     ],
                   ),
                 ],
@@ -170,6 +159,17 @@ class _MemberCard extends StatelessWidget {
           ],
         ),
       ),
+    );
+  }
+
+  Widget _buildTag(String label, Color color) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+      decoration: BoxDecoration(
+        color: color.withValues(alpha: 0.15),
+        borderRadius: BorderRadius.circular(8),
+      ),
+      child: Text(label, style: TextStyle(fontSize: 12, color: color)),
     );
   }
 }

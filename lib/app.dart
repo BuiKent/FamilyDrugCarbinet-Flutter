@@ -4,17 +4,27 @@ import 'features/about/about_screen.dart';
 import 'features/auth/login_screen.dart';
 import 'features/auth/register_screen.dart';
 import 'features/auth/forgot_password_screen.dart';
+import 'features/emergency/emergency_kits_screen.dart';
+import 'features/family/family_members_screen.dart';
 import 'features/history/history_screen.dart';
+import 'features/history/history_list_screen.dart';
 import 'features/home/home_screen.dart';
 import 'features/home/home_shell.dart';
+import 'features/medicine/add_medicine_screen.dart';
+import 'features/medicine/medicine_detail_screen.dart';
 import 'features/onboarding/welcome_screen.dart';
 import 'features/onboarding/permissions_screen.dart';
 import 'features/onboarding/rate_screen.dart';
 import 'features/premium/premium_screen.dart';
 import 'features/profile/profile_screen.dart';
+import 'features/reference/drug_reference_screen.dart';
+import 'features/scanner/scanner_screen.dart';
+import 'features/schedule/add_schedule_screen.dart';
+import 'features/schedule/schedule_list_screen.dart';
 import 'features/settings/settings_screen.dart';
 import 'l10n/app_localizations.dart';
 import 'state/app_state.dart';
+
 import 'state/auth_state.dart';
 import 'state/session_state.dart';
 import 'theme/app_theme.dart';
@@ -137,6 +147,21 @@ class _FamilyDrugCarbinetState extends State<FamilyDrugCarbinet> {
               HomeShell.routeName: (_) => const HomeShell(),
               HomeScreen.routeName: (_) => const HomeScreen(),
               HistoryScreen.routeName: (_) => const HistoryScreen(),
+              // Phase 5: Medicine
+              AddMedicineScreen.routeName: (_) => const AddMedicineScreen(),
+              // Phase 6: Schedule
+              ScheduleListScreen.routeName: (_) => const ScheduleListScreen(),
+              AddScheduleScreen.routeName: (_) => const AddScheduleScreen(),
+              // Phase 7: History
+              HistoryListScreen.routeName: (_) => const HistoryListScreen(),
+              // Phase 8: Drug Reference
+              DrugReferenceScreen.routeName: (_) => const DrugReferenceScreen(),
+              // Phase 9: Scanner
+              ScannerScreen.routeName: (_) => const ScannerScreen(),
+              // Phase 10: Family
+              FamilyMembersScreen.routeName: (_) => const FamilyMembersScreen(),
+              // Phase 11: Emergency Kits
+              EmergencyKitsScreen.routeName: (_) => const EmergencyKitsScreen(),
             },
           );
         },

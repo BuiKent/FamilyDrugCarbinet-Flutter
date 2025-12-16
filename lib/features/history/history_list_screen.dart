@@ -18,8 +18,8 @@ class _HistoryListScreenState extends State<HistoryListScreen> {
   bool _isLoading = true;
   UsageActionType? _filterType;
   
-  List<UsageLogWithMedicine> _allLogs = [];
-  Map<String, List<UsageLogWithMedicine>> _groupedLogs = {};
+  List<UsageLog> _allLogs = [];
+  Map<String, List<UsageLog>> _groupedLogs = {};
 
   @override
   void initState() {
@@ -31,7 +31,7 @@ class _HistoryListScreenState extends State<HistoryListScreen> {
     setState(() => _isLoading = true);
     try {
       final historyRepo = HistoryRepository();
-      _allLogs = await historyRepo.getRecentWithDetails(limit: 200);
+      _allLogs = await historyRepo.getAll(limit: 200);
       _applyFilter();
     } catch (e) {
       debugPrint('Error loading history: $e');
@@ -80,10 +80,7 @@ class _HistoryListScreenState extends State<HistoryListScreen> {
       ),
       body: Column(
         children: [
-          // Filter chips
           _buildFilterChips(copy, isDark),
-          
-          // History list
           Expanded(
             child: _isLoading
                 ? const Center(child: CircularProgressIndicator())
@@ -110,20 +107,20 @@ class _HistoryListScreenState extends State<HistoryListScreen> {
           const SizedBox(width: 8),
           FilterChip(
             label: Text(copy.historyFilterTake),
-            selected: _filterType == UsageActionType.take,
-            onSelected: (selected) => _setFilter(selected ? UsageActionType.take : null),
+            selected: _filterType == UsageActionType.tookDose,
+            onSelected: (selected) => _setFilter(selected ? UsageActionType.tookDose : null),
           ),
           const SizedBox(width: 8),
           FilterChip(
             label: Text(copy.historyFilterAdd),
-            selected: _filterType == UsageActionType.addStock,
-            onSelected: (selected) => _setFilter(selected ? UsageActionType.addStock : null),
+            selected: _filterType == UsageActionType.addedStock,
+            onSelected: (selected) => _setFilter(selected ? UsageActionType.addedStock : null),
           ),
           const SizedBox(width: 8),
           FilterChip(
             label: Text(copy.historyFilterDispose),
-            selected: _filterType == UsageActionType.dispose,
-            onSelected: (selected) => _setFilter(selected ? UsageActionType.dispose : null),
+            selected: _filterType == UsageActionType.removedExpired,
+            onSelected: (selected) => _setFilter(selected ? UsageActionType.removedExpired : null),
           ),
         ],
       ),
@@ -135,16 +132,9 @@ class _HistoryListScreenState extends State<HistoryListScreen> {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Icon(
-            Icons.history_outlined,
-            size: 64,
-            color: textColor.withValues(alpha: 0.3),
-          ),
+          Icon(Icons.history_outlined, size: 64, color: textColor.withValues(alpha: 0.3)),
           const SizedBox(height: 16),
-          Text(
-            copy.historyEmpty,
-            style: TextStyle(color: textColor.withValues(alpha: 0.5)),
-          ),
+          Text(copy.historyEmpty, style: TextStyle(color: textColor.withValues(alpha: 0.5))),
         ],
       ),
     );
@@ -166,7 +156,6 @@ class _HistoryListScreenState extends State<HistoryListScreen> {
           return Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // Date header
               Padding(
                 padding: const EdgeInsets.symmetric(vertical: 12),
                 child: Text(
@@ -178,7 +167,6 @@ class _HistoryListScreenState extends State<HistoryListScreen> {
                   ),
                 ),
               ),
-              // Log items
               ...logs.map((log) => _HistoryLogCard(log: log, isDark: isDark)),
             ],
           );
@@ -204,43 +192,38 @@ class _HistoryListScreenState extends State<HistoryListScreen> {
 }
 
 class _HistoryLogCard extends StatelessWidget {
-  final UsageLogWithMedicine log;
+  final UsageLog log;
   final bool isDark;
 
-  const _HistoryLogCard({
-    required this.log,
-    required this.isDark,
-  });
+  const _HistoryLogCard({required this.log, required this.isDark});
 
   @override
   Widget build(BuildContext context) {
     final copy = AppLocalizations.of(context)!;
-    final theme = Theme.of(context);
     
-    // Icon and color based on action type
     IconData icon;
     Color color;
     String actionLabel;
     
     switch (log.actionType) {
-      case UsageActionType.take:
+      case UsageActionType.tookDose:
         icon = Icons.medication;
         color = Colors.green;
         actionLabel = copy.historyActionTake;
         break;
-      case UsageActionType.addStock:
+      case UsageActionType.addedStock:
         icon = Icons.add_circle_outline;
         color = Colors.blue;
         actionLabel = copy.historyActionAdd;
         break;
-      case UsageActionType.dispose:
+      case UsageActionType.removedExpired:
         icon = Icons.delete_outline;
         color = Colors.orange;
         actionLabel = copy.historyActionDispose;
         break;
-      case UsageActionType.expired:
-        icon = Icons.warning_rounded;
-        color = Colors.red;
+      case UsageActionType.editedInfo:
+        icon = Icons.edit;
+        color = Colors.grey;
         actionLabel = copy.historyActionExpired;
         break;
     }
@@ -254,7 +237,6 @@ class _HistoryLogCard extends StatelessWidget {
       ),
       child: Row(
         children: [
-          // Action icon
           Container(
             padding: const EdgeInsets.all(8),
             decoration: BoxDecoration(
@@ -264,14 +246,12 @@ class _HistoryLogCard extends StatelessWidget {
             child: Icon(icon, color: color, size: 20),
           ),
           const SizedBox(width: 12),
-          
-          // Info
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  log.medicineName,
+                  'Medicine #${log.medicineId}',
                   style: const TextStyle(fontWeight: FontWeight.w600),
                 ),
                 const SizedBox(height: 2),
@@ -279,11 +259,7 @@ class _HistoryLogCard extends StatelessWidget {
                   children: [
                     Text(
                       actionLabel,
-                      style: TextStyle(
-                        color: color,
-                        fontSize: 13,
-                        fontWeight: FontWeight.w500,
-                      ),
+                      style: TextStyle(color: color, fontSize: 13, fontWeight: FontWeight.w500),
                     ),
                     if (log.amount != null) ...[
                       const SizedBox(width: 4),
@@ -297,19 +273,9 @@ class _HistoryLogCard extends StatelessWidget {
                     ],
                   ],
                 ),
-                if (log.memberName != null)
-                  Text(
-                    '→ ${log.memberName}',
-                    style: TextStyle(
-                      color: theme.colorScheme.primary,
-                      fontSize: 12,
-                    ),
-                  ),
               ],
             ),
           ),
-          
-          // Time
           Text(
             DateFormat('HH:mm').format(log.at),
             style: TextStyle(

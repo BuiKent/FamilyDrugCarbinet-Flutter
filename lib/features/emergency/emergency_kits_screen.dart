@@ -15,7 +15,7 @@ class EmergencyKitsScreen extends StatefulWidget {
 
 class _EmergencyKitsScreenState extends State<EmergencyKitsScreen> {
   bool _isLoading = true;
-  List<EmergencyKit> _kits = [];
+  List<EmergencyKitWithItems> _kits = [];
 
   @override
   void initState() {
@@ -27,7 +27,7 @@ class _EmergencyKitsScreenState extends State<EmergencyKitsScreen> {
     setState(() => _isLoading = true);
     try {
       final kitRepo = EmergencyKitRepository();
-      _kits = await kitRepo.getAll();
+      _kits = await kitRepo.getAllKitsWithItems();
     } catch (e) {
       debugPrint('Error loading kits: $e');
     }
@@ -58,9 +58,8 @@ class _EmergencyKitsScreenState extends State<EmergencyKitsScreen> {
               : _buildKitsList(isDark, copy),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () async {
-          // Create a preset kit
           final kitRepo = EmergencyKitRepository();
-          await kitRepo.createPresetKit(EmergencyKitType.travel);
+          await kitRepo.createKitWithPresetItems('Travel Kit', KitType.travel, ['Pain reliever', 'Bandages', 'Antiseptic']);
           _loadData();
         },
         icon: const Icon(Icons.add),
@@ -89,8 +88,8 @@ class _EmergencyKitsScreenState extends State<EmergencyKitsScreen> {
         padding: const EdgeInsets.all(16),
         itemCount: _kits.length,
         itemBuilder: (context, index) {
-          final kit = _kits[index];
-          return _KitCard(kit: kit, isDark: isDark, copy: copy);
+          final kitWithItems = _kits[index];
+          return _KitCard(kitWithItems: kitWithItems, isDark: isDark, copy: copy);
         },
       ),
     );
@@ -98,37 +97,37 @@ class _EmergencyKitsScreenState extends State<EmergencyKitsScreen> {
 }
 
 class _KitCard extends StatelessWidget {
-  final EmergencyKit kit;
+  final EmergencyKitWithItems kitWithItems;
   final bool isDark;
   final AppLocalizations copy;
 
-  const _KitCard({required this.kit, required this.isDark, required this.copy});
+  const _KitCard({required this.kitWithItems, required this.isDark, required this.copy});
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final kit = kitWithItems.kit;
     
-    // Icon based on kit type
     IconData icon;
     Color color;
     switch (kit.type) {
-      case EmergencyKitType.travel:
+      case KitType.travel:
         icon = Icons.flight;
         color = Colors.blue;
         break;
-      case EmergencyKitType.car:
+      case KitType.car:
         icon = Icons.directions_car;
         color = Colors.green;
         break;
-      case EmergencyKitType.baby:
+      case KitType.kids:
         icon = Icons.child_care;
         color = Colors.pink;
         break;
-      case EmergencyKitType.office:
-        icon = Icons.work_outline;
+      case KitType.elderly:
+        icon = Icons.elderly;
         color = Colors.orange;
         break;
-      case EmergencyKitType.custom:
+      case KitType.custom:
         icon = Icons.medical_services;
         color = theme.colorScheme.primary;
         break;
@@ -161,31 +160,23 @@ class _KitCard extends StatelessWidget {
                   ),
                   const SizedBox(height: 4),
                   Text(
-                    copy.emergencyItems(kit.items.length),
+                    copy.emergencyItems(kitWithItems.items.length),
                     style: TextStyle(color: (isDark ? Colors.white : Colors.black).withValues(alpha: 0.6)),
                   ),
                 ],
               ),
             ),
-            // Status indicator
-            if (kit.needsAttention)
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                decoration: BoxDecoration(
-                  color: Colors.orange.withValues(alpha: 0.15),
-                  borderRadius: BorderRadius.circular(8),
+            if (kitWithItems.items.isNotEmpty)
+              SizedBox(
+                width: 40,
+                height: 40,
+                child: CircularProgressIndicator(
+                  value: kitWithItems.progress,
+                  strokeWidth: 4,
+                  backgroundColor: Colors.grey.withValues(alpha: 0.2),
+                  color: kitWithItems.progress == 1.0 ? Colors.green : color,
                 ),
-                child: const Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Icon(Icons.warning_amber, color: Colors.orange, size: 16),
-                    SizedBox(width: 4),
-                    Text('Check', style: TextStyle(color: Colors.orange, fontSize: 12)),
-                  ],
-                ),
-              )
-            else
-              Icon(Icons.check_circle, color: Colors.green.withValues(alpha: 0.7)),
+              ),
           ],
         ),
       ),

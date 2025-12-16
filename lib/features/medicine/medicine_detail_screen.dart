@@ -5,9 +5,9 @@ import '../../theme/app_colors.dart';
 
 /// Medicine Detail Screen - Shows medicine info with actions
 class MedicineDetailScreen extends StatefulWidget {
-  const MedicineDetailScreen({super.key, required this.inventoryId});
+  const MedicineDetailScreen({super.key, this.inventoryId});
 
-  final int inventoryId;
+  final int? inventoryId;
   static const routeName = '/medicine/detail';
 
   @override
@@ -16,7 +16,8 @@ class MedicineDetailScreen extends StatefulWidget {
 
 class _MedicineDetailScreenState extends State<MedicineDetailScreen> {
   bool _isLoading = true;
-  MedicineWithInventory? _medicine;
+  InventoryItem? _inventory;
+  Medicine? _medicine;
   MedicineGroup? _group;
 
   @override
@@ -26,18 +27,23 @@ class _MedicineDetailScreenState extends State<MedicineDetailScreen> {
   }
 
   Future<void> _loadData() async {
+    if (widget.inventoryId == null) return;
+    
     setState(() => _isLoading = true);
     try {
       final medicineRepo = MedicineRepository();
       final drugRef = DrugReferenceService();
       
-      _medicine = await medicineRepo.getMedicineWithInventoryById(widget.inventoryId);
-      if (_medicine != null) {
-        final groups = await drugRef.getAllGroups();
-        _group = groups.firstWhere(
-          (g) => g.id == _medicine!.medicine.groupId,
-          orElse: () => MedicineGroup(id: '', label: 'Unknown', iconKey: '', colorKey: ''),
-        );
+      _inventory = await medicineRepo.getInventoryById(widget.inventoryId!);
+      if (_inventory != null) {
+        _medicine = await medicineRepo.getMedicineById(_inventory!.medicineId);
+        if (_medicine != null) {
+          final groups = await drugRef.getAllGroups();
+          _group = groups.cast<MedicineGroup?>().firstWhere(
+            (g) => g?.id == _medicine!.groupId,
+            orElse: () => null,
+          );
+        }
       }
     } catch (e) {
       debugPrint('Error loading medicine: $e');
@@ -46,11 +52,11 @@ class _MedicineDetailScreenState extends State<MedicineDetailScreen> {
   }
 
   Future<void> _takeDose() async {
-    if (_medicine == null) return;
+    if (_inventory == null || _medicine == null) return;
     
     final quantity = await _showQuantityDialog(
       title: 'Take Dose',
-      maxQuantity: _medicine!.quantity,
+      maxQuantity: _inventory!.quantity,
     );
     
     if (quantity != null && quantity > 0) {
@@ -59,21 +65,19 @@ class _MedicineDetailScreenState extends State<MedicineDetailScreen> {
         final medicineRepo = MedicineRepository();
         
         // Record usage
-        await historyRepo.recordUsage(
-          inventoryId: _medicine!.inventory.id,
-          memberId: null,
-          actionType: UsageActionType.take,
+        await historyRepo.logDose(
+          medicineId: _medicine!.id,
           amount: quantity,
-          unit: _medicine!.unit,
+          unit: _inventory!.unit,
         );
         
         // Update inventory
         await medicineRepo.updateQuantity(
-          _medicine!.inventory.id,
-          _medicine!.quantity - quantity,
+          _inventory!.id,
+          _inventory!.quantity - quantity,
         );
         
-        _loadData(); // Refresh
+        _loadData();
       } catch (e) {
         debugPrint('Error taking dose: $e');
       }
@@ -81,7 +85,7 @@ class _MedicineDetailScreenState extends State<MedicineDetailScreen> {
   }
 
   Future<void> _addStock() async {
-    if (_medicine == null) return;
+    if (_inventory == null) return;
     
     final quantity = await _showQuantityDialog(
       title: 'Add Stock',
@@ -93,11 +97,11 @@ class _MedicineDetailScreenState extends State<MedicineDetailScreen> {
         final medicineRepo = MedicineRepository();
         
         await medicineRepo.updateQuantity(
-          _medicine!.inventory.id,
-          _medicine!.quantity + quantity,
+          _inventory!.id,
+          _inventory!.quantity + quantity,
         );
         
-        _loadData(); // Refresh
+        _loadData();
       } catch (e) {
         debugPrint('Error adding stock: $e');
       }
@@ -146,7 +150,7 @@ class _MedicineDetailScreenState extends State<MedicineDetailScreen> {
                   ),
                   const SizedBox(height: 8),
                   Text(
-                    _medicine!.unit,
+                    _inventory?.unit ?? '',
                     style: Theme.of(context).textTheme.bodyMedium,
                   ),
                 ],
@@ -194,7 +198,7 @@ class _MedicineDetailScreenState extends State<MedicineDetailScreen> {
     if (confirmed == true) {
       try {
         final medicineRepo = MedicineRepository();
-        await medicineRepo.deleteMedicine(_medicine!.medicine.id);
+        await medicineRepo.deleteMedicine(_medicine!.id);
         if (mounted) Navigator.of(context).pop();
       } catch (e) {
         debugPrint('Error deleting: $e');
@@ -224,12 +228,6 @@ class _MedicineDetailScreenState extends State<MedicineDetailScreen> {
         ),
         actions: [
           IconButton(
-            icon: Icon(Icons.edit, color: textColor),
-            onPressed: () {
-              // TODO: Navigate to edit screen
-            },
-          ),
-          IconButton(
             icon: const Icon(Icons.delete, color: Colors.red),
             onPressed: _deleteMedicine,
           ),
@@ -237,11 +235,11 @@ class _MedicineDetailScreenState extends State<MedicineDetailScreen> {
       ),
       body: _isLoading
           ? const Center(child: CircularProgressIndicator())
-          : _medicine == null
+          : (_inventory == null || _medicine == null)
               ? Center(child: Text('Medicine not found', style: TextStyle(color: textColor)))
               : _buildContent(copy, isDark, textColor),
-      bottomNavigationBar: _medicine != null
-          ? _buildBottomActions(copy, isDark)
+      bottomNavigationBar: (_inventory != null && _medicine != null)
+          ? _buildBottomActions(copy)
           : null,
     );
   }
@@ -259,54 +257,25 @@ class _MedicineDetailScreenState extends State<MedicineDetailScreen> {
             decoration: BoxDecoration(
               color: (isDark ? Colors.white : Colors.black).withValues(alpha: 0.08),
               borderRadius: BorderRadius.circular(20),
-              border: Border.all(
-                color: (isDark ? Colors.white : Colors.black).withValues(alpha: 0.12),
-              ),
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                // Name & badge
-                Row(
-                  children: [
-                    Expanded(
-                      child: Text(
-                        _medicine!.name,
-                        style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                          fontWeight: FontWeight.bold,
-                          color: textColor,
-                        ),
-                      ),
-                    ),
-                    if (_medicine!.isPrescription)
-                      Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                        decoration: BoxDecoration(
-                          color: Colors.orange.withValues(alpha: 0.2),
-                          borderRadius: BorderRadius.circular(8),
-                        ),
-                        child: const Text('Rx', style: TextStyle(color: Colors.orange, fontWeight: FontWeight.bold)),
-                      ),
-                  ],
+                Text(
+                  _medicine!.name,
+                  style: Theme.of(context).textTheme.headlineSmall?.copyWith(
+                    fontWeight: FontWeight.bold,
+                    color: textColor,
+                  ),
                 ),
                 const SizedBox(height: 8),
-                
-                // Form & Strength
                 Text(
                   '${_medicine!.form}${_medicine!.strength != null ? ' • ${_medicine!.strength}' : ''}',
-                  style: TextStyle(
-                    color: textColor.withValues(alpha: 0.7),
-                    fontSize: 16,
-                  ),
+                  style: TextStyle(color: textColor.withValues(alpha: 0.7), fontSize: 16),
                 ),
-                
                 if (_group != null) ...[
                   const SizedBox(height: 8),
-                  Chip(
-                    label: Text(_group!.label),
-                    backgroundColor: Theme.of(context).colorScheme.primaryContainer.withValues(alpha: 0.5),
-                    labelStyle: TextStyle(color: Theme.of(context).colorScheme.primary),
-                  ),
+                  Chip(label: Text(_group!.label)),
                 ],
               ],
             ),
@@ -320,7 +289,7 @@ class _MedicineDetailScreenState extends State<MedicineDetailScreen> {
                 child: _buildInfoCard(
                   icon: Icons.inventory_2_rounded,
                   label: copy.medicineDetailQuantity,
-                  value: '${_medicine!.quantity.toStringAsFixed(0)} ${_medicine!.unit}',
+                  value: '${_inventory!.quantity.toStringAsFixed(0)} ${_inventory!.unit}',
                   isDark: isDark,
                 ),
               ),
@@ -329,61 +298,42 @@ class _MedicineDetailScreenState extends State<MedicineDetailScreen> {
                 child: _buildInfoCard(
                   icon: Icons.calendar_today_rounded,
                   label: copy.medicineDetailExpiry,
-                  value: _medicine!.expiryDate != null
-                      ? '${_medicine!.expiryDate!.day}/${_medicine!.expiryDate!.month}/${_medicine!.expiryDate!.year}'
+                  value: _inventory!.expiryDate != null
+                      ? '${_inventory!.expiryDate!.day}/${_inventory!.expiryDate!.month}/${_inventory!.expiryDate!.year}'
                       : 'N/A',
                   isDark: isDark,
-                  isWarning: _medicine!.isExpired || _medicine!.isExpiringSoon,
+                  isWarning: _inventory!.isExpired || _inventory!.isExpiringSoon,
                 ),
               ),
             ],
           ),
           
           // Expiry warning
-          if (_medicine!.isExpired || _medicine!.isExpiringSoon) ...[
+          if (_inventory!.isExpired || _inventory!.isExpiringSoon) ...[
             const SizedBox(height: 16),
             Container(
               width: double.infinity,
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
-                color: (_medicine!.isExpired ? Colors.red : Colors.orange).withValues(alpha: 0.15),
+                color: (_inventory!.isExpired ? Colors.red : Colors.orange).withValues(alpha: 0.15),
                 borderRadius: BorderRadius.circular(12),
               ),
               child: Row(
                 children: [
                   Icon(
                     Icons.warning_rounded,
-                    color: _medicine!.isExpired ? Colors.red : Colors.orange,
+                    color: _inventory!.isExpired ? Colors.red : Colors.orange,
                   ),
                   const SizedBox(width: 12),
                   Text(
-                    _medicine!.isExpired
-                        ? copy.medicineDetailExpired
-                        : '${copy.medicineDetailExpiringSoon} - ${copy.medicineDetailDaysLeft(_medicine!.daysUntilExpiry ?? 0)}',
+                    _inventory!.isExpired ? copy.medicineDetailExpired : copy.medicineDetailExpiringSoon,
                     style: TextStyle(
-                      color: _medicine!.isExpired ? Colors.red : Colors.orange,
+                      color: _inventory!.isExpired ? Colors.red : Colors.orange,
                       fontWeight: FontWeight.w600,
                     ),
                   ),
                 ],
               ),
-            ),
-          ],
-          
-          // Notes
-          if (_medicine!.medicine.notes != null) ...[
-            const SizedBox(height: 24),
-            Text(
-              'Notes',
-              style: TextStyle(
-                color: textColor.withValues(alpha: 0.6),
-                fontWeight: FontWeight.w500,
-              ),
-            ),
-            const SizedBox(height: 8),
-            Text(
-              _medicine!.medicine.notes!,
-              style: TextStyle(color: textColor),
             ),
           ],
         ],
@@ -411,28 +361,15 @@ class _MedicineDetailScreenState extends State<MedicineDetailScreen> {
         children: [
           Icon(icon, color: color, size: 24),
           const SizedBox(height: 8),
-          Text(
-            label,
-            style: TextStyle(
-              color: (isDark ? Colors.white : Colors.black).withValues(alpha: 0.6),
-              fontSize: 12,
-            ),
-          ),
+          Text(label, style: TextStyle(color: (isDark ? Colors.white : Colors.black).withValues(alpha: 0.6), fontSize: 12)),
           const SizedBox(height: 4),
-          Text(
-            value,
-            style: TextStyle(
-              color: isDark ? Colors.white : Colors.black,
-              fontWeight: FontWeight.bold,
-              fontSize: 16,
-            ),
-          ),
+          Text(value, style: TextStyle(color: isDark ? Colors.white : Colors.black, fontWeight: FontWeight.bold, fontSize: 16)),
         ],
       ),
     );
   }
 
-  Widget _buildBottomActions(AppLocalizations copy, bool isDark) {
+  Widget _buildBottomActions(AppLocalizations copy) {
     return SafeArea(
       child: Padding(
         padding: const EdgeInsets.all(16),
@@ -445,9 +382,7 @@ class _MedicineDetailScreenState extends State<MedicineDetailScreen> {
                 label: Text(copy.medicineDetailAddStock),
                 style: OutlinedButton.styleFrom(
                   minimumSize: const Size.fromHeight(56),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(16),
-                  ),
+                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
                 ),
               ),
             ),
@@ -459,9 +394,7 @@ class _MedicineDetailScreenState extends State<MedicineDetailScreen> {
                 label: Text(copy.medicineDetailTakeDose),
                 style: FilledButton.styleFrom(
                   minimumSize: const Size.fromHeight(56),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(16),
-                  ),
+                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
                 ),
               ),
             ),
