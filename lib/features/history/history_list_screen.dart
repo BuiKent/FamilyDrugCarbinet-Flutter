@@ -8,7 +8,7 @@ import '../../theme/app_colors.dart';
 class HistoryListScreen extends StatefulWidget {
   const HistoryListScreen({super.key});
 
-  static const routeName = '/history';
+  static const routeName = '/history-list';
 
   @override
   State<HistoryListScreen> createState() => _HistoryListScreenState();

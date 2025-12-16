@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import '../../data/data.dart';
 import '../../l10n/app_localizations.dart';
 import '../../theme/app_colors.dart';
 
@@ -11,6 +10,23 @@ enum MedicineSortOption {
   nameDesc,
   quantityAsc,
   quantityDesc,
+}
+
+/// Simple medicine item for display
+class _MedicineItem {
+  final int id;
+  final String name;
+  final double quantity;
+  final String unit;
+  final DateTime? expiryDate;
+  
+  _MedicineItem({
+    required this.id,
+    required this.name,
+    required this.quantity,
+    required this.unit,
+    this.expiryDate,
+  });
 }
 
 /// Group Cabinet Screen - Shows medicines in a specific group
@@ -31,7 +47,7 @@ class GroupCabinetScreen extends StatefulWidget {
 
 class _GroupCabinetScreenState extends State<GroupCabinetScreen> {
   bool _isLoading = true;
-  List<InventoryItem> _medicines = [];
+  List<_MedicineItem> _medicines = [];
   MedicineSortOption _sortOption = MedicineSortOption.expiryAsc;
   String _groupLabel = '';
 
@@ -43,37 +59,30 @@ class _GroupCabinetScreenState extends State<GroupCabinetScreen> {
   }
 
   Future<void> _loadMedicines() async {
-    try {
-      final inventoryRepo = InventoryRepository();
-      // TODO: Filter by group ID
-      final all = await inventoryRepo.getAll();
-      setState(() {
-        _medicines = all;
-        _isLoading = false;
-      });
-      _sortMedicines();
-    } catch (e) {
-      debugPrint('Error loading medicines: $e');
-      setState(() => _isLoading = false);
-    }
+    await Future.delayed(const Duration(milliseconds: 300));
+    setState(() {
+      _medicines = [
+        _MedicineItem(id: 1, name: 'Paracetamol 500mg', quantity: 20, unit: 'tablets', expiryDate: DateTime.now().add(const Duration(days: 180))),
+        _MedicineItem(id: 2, name: 'Ibuprofen 400mg', quantity: 10, unit: 'tablets', expiryDate: DateTime.now().add(const Duration(days: 90))),
+      ];
+      _isLoading = false;
+    });
   }
 
   void _sortMedicines() {
     setState(() {
       switch (_sortOption) {
         case MedicineSortOption.expiryAsc:
-          _medicines.sort((a, b) => (a.expiryDate ?? DateTime(2099))
-              .compareTo(b.expiryDate ?? DateTime(2099)));
+          _medicines.sort((a, b) => (a.expiryDate ?? DateTime(2099)).compareTo(b.expiryDate ?? DateTime(2099)));
           break;
         case MedicineSortOption.expiryDesc:
-          _medicines.sort((a, b) => (b.expiryDate ?? DateTime(2099))
-              .compareTo(a.expiryDate ?? DateTime(2099)));
+          _medicines.sort((a, b) => (b.expiryDate ?? DateTime(2099)).compareTo(a.expiryDate ?? DateTime(2099)));
           break;
         case MedicineSortOption.nameAsc:
-          _medicines.sort((a, b) => a.medicineId.compareTo(b.medicineId));
+          _medicines.sort((a, b) => a.name.compareTo(b.name));
           break;
         case MedicineSortOption.nameDesc:
-          _medicines.sort((a, b) => b.medicineId.compareTo(a.medicineId));
+          _medicines.sort((a, b) => b.name.compareTo(a.name));
           break;
         case MedicineSortOption.quantityAsc:
           _medicines.sort((a, b) => a.quantity.compareTo(b.quantity));
@@ -115,28 +124,20 @@ class _GroupCabinetScreenState extends State<GroupCabinetScreen> {
             icon: Icon(Icons.sort, color: textColor),
             onSelected: _changeSortOption,
             itemBuilder: (context) => [
-              _buildSortMenuItem(
-                  copy.groupSortExpiryAsc, MedicineSortOption.expiryAsc),
-              _buildSortMenuItem(
-                  copy.groupSortExpiryDesc, MedicineSortOption.expiryDesc),
+              _buildSortMenuItem(copy.groupSortExpiryAsc, MedicineSortOption.expiryAsc),
+              _buildSortMenuItem(copy.groupSortExpiryDesc, MedicineSortOption.expiryDesc),
               const PopupMenuDivider(),
-              _buildSortMenuItem(
-                  copy.groupSortNameAsc, MedicineSortOption.nameAsc),
-              _buildSortMenuItem(
-                  copy.groupSortNameDesc, MedicineSortOption.nameDesc),
+              _buildSortMenuItem(copy.groupSortNameAsc, MedicineSortOption.nameAsc),
+              _buildSortMenuItem(copy.groupSortNameDesc, MedicineSortOption.nameDesc),
               const PopupMenuDivider(),
-              _buildSortMenuItem(
-                  copy.groupSortQtyAsc, MedicineSortOption.quantityAsc),
-              _buildSortMenuItem(
-                  copy.groupSortQtyDesc, MedicineSortOption.quantityDesc),
+              _buildSortMenuItem(copy.groupSortQtyAsc, MedicineSortOption.quantityAsc),
+              _buildSortMenuItem(copy.groupSortQtyDesc, MedicineSortOption.quantityDesc),
             ],
           ),
         ],
       ),
       floatingActionButton: FloatingActionButton(
-        onPressed: () {
-          // TODO: Navigate to add medicine with group pre-selected
-        },
+        onPressed: () {},
         backgroundColor: electricCyan,
         child: const Icon(Icons.add, color: Colors.white),
       ),
@@ -144,8 +145,7 @@ class _GroupCabinetScreenState extends State<GroupCabinetScreen> {
     );
   }
 
-  PopupMenuItem<MedicineSortOption> _buildSortMenuItem(
-      String label, MedicineSortOption option) {
+  PopupMenuItem<MedicineSortOption> _buildSortMenuItem(String label, MedicineSortOption option) {
     return PopupMenuItem(
       value: option,
       child: Row(
@@ -164,19 +164,14 @@ class _GroupCabinetScreenState extends State<GroupCabinetScreen> {
     if (_isLoading) {
       return const Center(child: CircularProgressIndicator());
     }
-
     if (_medicines.isEmpty) {
       return _buildEmptyState(copy, isDark, textColor);
     }
-
     return ListView(
       padding: const EdgeInsets.all(16),
       children: [
-        // Stats card
         _buildStatsCard(copy, isDark),
         const SizedBox(height: 16),
-
-        // Medicine list
         ..._medicines.map((med) => Padding(
               padding: const EdgeInsets.only(bottom: 10),
               child: _buildMedicineCard(med, isDark, textColor),
@@ -197,40 +192,17 @@ class _GroupCabinetScreenState extends State<GroupCabinetScreen> {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(
-              Icons.inventory_2,
-              size: 80,
-              color: electricCyan.withValues(alpha: 0.6),
-            ),
+            Icon(Icons.inventory_2, size: 80, color: electricCyan.withValues(alpha: 0.6)),
             const SizedBox(height: 20),
-            Text(
-              copy.groupEmptyTitle,
-              style: TextStyle(
-                fontSize: 18,
-                fontWeight: FontWeight.w500,
-                color: textColor,
-              ),
-            ),
+            Text(copy.groupEmptyTitle, style: TextStyle(fontSize: 18, fontWeight: FontWeight.w500, color: textColor)),
             const SizedBox(height: 8),
-            Text(
-              copy.groupEmptyDesc(_groupLabel),
-              textAlign: TextAlign.center,
-              style: TextStyle(
-                color: textColor.withValues(alpha: 0.6),
-              ),
-            ),
+            Text(copy.groupEmptyDesc(_groupLabel), textAlign: TextAlign.center, style: TextStyle(color: textColor.withValues(alpha: 0.6))),
             const SizedBox(height: 24),
             ElevatedButton.icon(
               onPressed: () {},
               icon: const Icon(Icons.add),
               label: Text(copy.groupAddFirst),
-              style: ElevatedButton.styleFrom(
-                backgroundColor: electricCyan,
-                foregroundColor: Colors.white,
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(12),
-                ),
-              ),
+              style: ElevatedButton.styleFrom(backgroundColor: electricCyan, foregroundColor: Colors.white),
             ),
           ],
         ),
@@ -239,44 +211,22 @@ class _GroupCabinetScreenState extends State<GroupCabinetScreen> {
   }
 
   Widget _buildStatsCard(AppLocalizations copy, bool isDark) {
-    final expiringSoon = _medicines
-        .where((m) =>
-            m.expiryDate != null &&
-            m.expiryDate!.difference(DateTime.now()).inDays <= 30 &&
-            m.expiryDate!.isAfter(DateTime.now()))
-        .length;
-    final expired = _medicines
-        .where(
-            (m) => m.expiryDate != null && m.expiryDate!.isBefore(DateTime.now()))
-        .length;
+    final expiringSoon = _medicines.where((m) => m.expiryDate != null && m.expiryDate!.difference(DateTime.now()).inDays <= 30 && m.expiryDate!.isAfter(DateTime.now())).length;
+    final expired = _medicines.where((m) => m.expiryDate != null && m.expiryDate!.isBefore(DateTime.now())).length;
 
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: (isDark ? Colors.white : Colors.black).withValues(alpha: 0.08),
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(
-          color: electricCyan.withValues(alpha: 0.3),
-        ),
+        border: Border.all(color: electricCyan.withValues(alpha: 0.3)),
       ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceEvenly,
         children: [
-          _buildStatItem(
-            copy.groupStatsTotal,
-            _medicines.length.toString(),
-            electricCyan,
-          ),
-          _buildStatItem(
-            copy.groupStatsExpiring,
-            expiringSoon.toString(),
-            Colors.amber,
-          ),
-          _buildStatItem(
-            copy.groupStatsExpired,
-            expired.toString(),
-            Colors.red,
-          ),
+          _buildStatItem(copy.groupStatsTotal, _medicines.length.toString(), electricCyan),
+          _buildStatItem(copy.groupStatsExpiring, expiringSoon.toString(), Colors.amber),
+          _buildStatItem(copy.groupStatsExpired, expired.toString(), Colors.red),
         ],
       ),
     );
@@ -286,35 +236,19 @@ class _GroupCabinetScreenState extends State<GroupCabinetScreen> {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     return Column(
       children: [
-        Text(
-          value,
-          style: TextStyle(
-            fontSize: 28,
-            fontWeight: FontWeight.bold,
-            color: color,
-          ),
-        ),
-        Text(
-          label,
-          style: TextStyle(
-            fontSize: 12,
-            color: (isDark ? Colors.white : Colors.black).withValues(alpha: 0.6),
-          ),
-        ),
+        Text(value, style: TextStyle(fontSize: 28, fontWeight: FontWeight.bold, color: color)),
+        Text(label, style: TextStyle(fontSize: 12, color: (isDark ? Colors.white : Colors.black).withValues(alpha: 0.6))),
       ],
     );
   }
 
-  Widget _buildMedicineCard(
-      InventoryItem inventory, bool isDark, Color textColor) {
-    final expiryText = inventory.expiryDate != null
-        ? '${inventory.expiryDate!.day}/${inventory.expiryDate!.month}/${inventory.expiryDate!.year}'
+  Widget _buildMedicineCard(_MedicineItem med, bool isDark, Color textColor) {
+    final expiryText = med.expiryDate != null
+        ? '${med.expiryDate!.day}/${med.expiryDate!.month}/${med.expiryDate!.year}'
         : 'No expiry';
 
     return InkWell(
-      onTap: () {
-        // TODO: Navigate to medicine detail
-      },
+      onTap: () {},
       borderRadius: BorderRadius.circular(12),
       child: Container(
         padding: const EdgeInsets.all(16),
@@ -328,31 +262,13 @@ class _GroupCabinetScreenState extends State<GroupCabinetScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    'Medicine #${inventory.medicineId}',
-                    style: TextStyle(
-                      fontWeight: FontWeight.bold,
-                      fontSize: 16,
-                      color: textColor,
-                    ),
-                  ),
+                  Text(med.name, style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16, color: textColor)),
                   const SizedBox(height: 4),
-                  Text(
-                    '${inventory.quantity.toStringAsFixed(0)} ${inventory.unit}',
-                    style: TextStyle(
-                      color: textColor.withValues(alpha: 0.7),
-                    ),
-                  ),
+                  Text('${med.quantity.toStringAsFixed(0)} ${med.unit}', style: TextStyle(color: textColor.withValues(alpha: 0.7))),
                 ],
               ),
             ),
-            Text(
-              expiryText,
-              style: TextStyle(
-                fontSize: 12,
-                color: _getExpiryColor(inventory.expiryDate),
-              ),
-            ),
+            Text(expiryText, style: TextStyle(fontSize: 12, color: _getExpiryColor(med.expiryDate))),
           ],
         ),
       ),

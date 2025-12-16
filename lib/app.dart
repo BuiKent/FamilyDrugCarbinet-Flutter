@@ -4,21 +4,26 @@ import 'features/about/about_screen.dart';
 import 'features/auth/login_screen.dart';
 import 'features/auth/register_screen.dart';
 import 'features/auth/forgot_password_screen.dart';
+import 'features/cabinet/group_cabinet_screen.dart';
+// DrugMonographDetailScreen requires parameters - use Navigator.push
 import 'features/emergency/emergency_kits_screen.dart';
 import 'features/family/family_members_screen.dart';
+import 'features/health_twin/health_twin_screen.dart';
 import 'features/history/history_screen.dart';
 import 'features/history/history_list_screen.dart';
 import 'features/home/home_screen.dart';
 import 'features/home/home_shell.dart';
 import 'features/medicine/add_medicine_screen.dart';
-import 'features/medicine/medicine_detail_screen.dart';
+// EditMedicineScreen and MedicineDetailScreen require parameters - use Navigator.push
 import 'features/onboarding/welcome_screen.dart';
 import 'features/onboarding/permissions_screen.dart';
 import 'features/onboarding/rate_screen.dart';
 import 'features/premium/premium_screen.dart';
 import 'features/profile/profile_screen.dart';
 import 'features/reference/drug_reference_screen.dart';
+import 'features/scanner/cabinet_scan_screen.dart';
 import 'features/scanner/scanner_screen.dart';
+import 'features/search/unified_search_screen.dart';
 import 'features/schedule/add_schedule_screen.dart';
 import 'features/schedule/schedule_list_screen.dart';
 import 'features/settings/settings_screen.dart';
@@ -162,6 +167,11 @@ class _FamilyDrugCarbinetState extends State<FamilyDrugCarbinet> {
               FamilyMembersScreen.routeName: (_) => const FamilyMembersScreen(),
               // Phase 11: Emergency Kits
               EmergencyKitsScreen.routeName: (_) => const EmergencyKitsScreen(),
+              // New screens - Phase 12
+              CabinetScanScreen.routeName: (_) => const CabinetScanScreen(),
+              UnifiedSearchScreen.routeName: (_) => const UnifiedSearchScreen(),
+              GroupCabinetScreen.routeName: (_) => const GroupCabinetScreen(groupId: ''),
+              HealthTwinScreen.routeName: (_) => const HealthTwinScreen(),
             },
           );
         },

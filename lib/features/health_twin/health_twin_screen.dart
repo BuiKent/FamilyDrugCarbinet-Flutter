@@ -288,21 +288,21 @@ class _HealthTwinScreenState extends State<HealthTwinScreen> {
               _buildStatItem(
                 Icons.check_circle,
                 _analysis!.fulfilledCount.toString(),
-                copy.healthTwinFulfilled,
+                'Have',
                 Colors.green,
                 textColor,
               ),
               _buildStatItem(
                 Icons.warning,
                 _analysis!.partialCount.toString(),
-                copy.healthTwinPartial,
+                'Partial',
                 Colors.amber,
                 textColor,
               ),
               _buildStatItem(
                 Icons.error,
                 _analysis!.missingCount.toString(),
-                copy.healthTwinMissing,
+                'Missing',
                 Colors.red,
                 textColor,
               ),
@@ -469,7 +469,7 @@ class _HealthTwinScreenState extends State<HealthTwinScreen> {
           if (rec.existingMedicines.isNotEmpty) ...[
             const SizedBox(height: 8),
             Text(
-              copy.alreadyHave(rec.existingMedicines.join(', ')),
+              'Already have: ${rec.existingMedicines.join(', ')}',
               style: const TextStyle(fontSize: 12, color: Colors.green),
             ),
           ],

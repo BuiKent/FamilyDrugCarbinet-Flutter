@@ -252,7 +252,7 @@ class _CabinetScanScreenState extends State<CabinetScanScreen> {
                 ]);
               },
               icon: const Icon(Icons.document_scanner),
-              label: Text(copy.scanCabinetScan),
+              label: const Text('Scan'),
               style: ElevatedButton.styleFrom(
                 backgroundColor: electricCyan,
                 foregroundColor: Colors.white,

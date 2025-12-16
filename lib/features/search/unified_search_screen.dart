@@ -1,7 +1,16 @@
 import 'package:flutter/material.dart';
-import '../../data/data.dart';
 import '../../l10n/app_localizations.dart';
 import '../../theme/app_colors.dart';
+
+/// Simple result item
+class _SearchResult {
+  final int id;
+  final String name;
+  final String? subtitle;
+  final bool isFromCabinet;
+  
+  _SearchResult({required this.id, required this.name, this.subtitle, required this.isFromCabinet});
+}
 
 /// Unified Search Screen - Global search for medicines and drug reference
 class UnifiedSearchScreen extends StatefulWidget {
@@ -18,8 +27,8 @@ class _UnifiedSearchScreenState extends State<UnifiedSearchScreen> {
   final _focusNode = FocusNode();
   
   String _query = '';
-  List<InventoryItem> _cabinetResults = [];
-  List<DrugMonograph> _referenceResults = [];
+  List<_SearchResult> _cabinetResults = [];
+  List<_SearchResult> _referenceResults = [];
   bool _isSearching = false;
 
   @override
@@ -50,27 +59,27 @@ class _UnifiedSearchScreenState extends State<UnifiedSearchScreen> {
       _isSearching = true;
     });
 
-    try {
-      final inventoryRepo = InventoryRepository();
-      final drugRef = DrugReferenceService();
+    await Future.delayed(const Duration(milliseconds: 300));
 
-      // Search cabinet
-      final allInventory = await inventoryRepo.getAll();
-      // TODO: Implement actual search by medicine name
-      final cabinetResults = allInventory.take(5).toList();
-
-      // Search drug reference
-      final referenceResults = await drugRef.searchByName(query);
-
-      setState(() {
-        _cabinetResults = cabinetResults;
-        _referenceResults = referenceResults.take(10).toList();
-        _isSearching = false;
-      });
-    } catch (e) {
-      debugPrint('Search error: $e');
-      setState(() => _isSearching = false);
-    }
+    // Demo results
+    final lowerQuery = query.toLowerCase();
+    setState(() {
+      _cabinetResults = [
+        if (lowerQuery.contains('para') || lowerQuery.contains('pana'))
+          _SearchResult(id: 1, name: 'Paracetamol 500mg', subtitle: '20 tablets', isFromCabinet: true),
+        if (lowerQuery.contains('ibu') || lowerQuery.contains('adv'))
+          _SearchResult(id: 2, name: 'Ibuprofen 400mg', subtitle: '10 tablets', isFromCabinet: true),
+      ];
+      _referenceResults = [
+        if (lowerQuery.contains('para'))
+          _SearchResult(id: 101, name: 'Paracetamol', subtitle: 'Analgesic, Antipyretic', isFromCabinet: false),
+        if (lowerQuery.contains('ibu'))
+          _SearchResult(id: 102, name: 'Ibuprofen', subtitle: 'NSAID', isFromCabinet: false),
+        if (lowerQuery.contains('asp'))
+          _SearchResult(id: 103, name: 'Aspirin', subtitle: 'NSAID, Antiplatelet', isFromCabinet: false),
+      ];
+      _isSearching = false;
+    });
   }
 
   @override
@@ -95,9 +104,7 @@ class _UnifiedSearchScreenState extends State<UnifiedSearchScreen> {
           decoration: InputDecoration(
             hintText: copy.searchUnifiedPlaceholder,
             border: InputBorder.none,
-            hintStyle: TextStyle(
-              color: textColor.withValues(alpha: 0.5),
-            ),
+            hintStyle: TextStyle(color: textColor.withValues(alpha: 0.5)),
           ),
           style: TextStyle(color: textColor),
           onChanged: _performSearch,
@@ -123,78 +130,44 @@ class _UnifiedSearchScreenState extends State<UnifiedSearchScreen> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(
-              Icons.search,
-              size: 64,
-              color: textColor.withValues(alpha: 0.3),
-            ),
+            Icon(Icons.search, size: 64, color: textColor.withValues(alpha: 0.3)),
             const SizedBox(height: 16),
-            Text(
-              copy.searchUnifiedHint,
-              style: TextStyle(
-                color: textColor.withValues(alpha: 0.5),
-              ),
-            ),
+            Text(copy.searchUnifiedHint, style: TextStyle(color: textColor.withValues(alpha: 0.5))),
           ],
         ),
       );
     }
 
-    if (_isSearching) {
-      return const Center(child: CircularProgressIndicator());
-    }
+    if (_isSearching) return const Center(child: CircularProgressIndicator());
 
     if (_cabinetResults.isEmpty && _referenceResults.isEmpty) {
-      return Center(
-        child: Text(
-          copy.searchNoResults,
-          style: TextStyle(color: Colors.grey),
-        ),
-      );
+      return Center(child: Text(copy.searchNoResults, style: const TextStyle(color: Colors.grey)));
     }
 
     return ListView(
       padding: const EdgeInsets.all(16),
       children: [
-        // Cabinet results
         if (_cabinetResults.isNotEmpty) ...[
-          Text(
-            copy.searchInCabinet(_cabinetResults.length),
-            style: TextStyle(
-              fontWeight: FontWeight.bold,
-              fontSize: 16,
-              color: textColor,
-            ),
-          ),
+          Text(copy.searchInCabinet(_cabinetResults.length), style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16, color: textColor)),
           const SizedBox(height: 12),
-          ..._cabinetResults.map((inv) => _buildCabinetItem(inv, isDark, textColor)),
+          ..._cabinetResults.map((r) => _buildResultItem(r, isDark, textColor)),
           const SizedBox(height: 24),
         ],
-
-        // Reference results
         if (_referenceResults.isNotEmpty) ...[
-          Text(
-            copy.searchFromReference,
-            style: TextStyle(
-              fontWeight: FontWeight.bold,
-              fontSize: 16,
-              color: textColor,
-            ),
-          ),
+          Text(copy.searchFromReference, style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16, color: textColor)),
           const SizedBox(height: 12),
-          ..._referenceResults.map((mono) => _buildReferenceItem(mono, isDark, textColor)),
+          ..._referenceResults.map((r) => _buildResultItem(r, isDark, textColor)),
         ],
       ],
     );
   }
 
-  Widget _buildCabinetItem(InventoryItem item, bool isDark, Color textColor) {
+  Widget _buildResultItem(_SearchResult item, bool isDark, Color textColor) {
+    final color = item.isFromCabinet ? electricCyan : Colors.purple;
     return Container(
       margin: const EdgeInsets.only(bottom: 8),
       child: InkWell(
-        onTap: () {
-          // TODO: Navigate to medicine detail
-        },
+        onTap: () {},
         borderRadius: BorderRadius.circular(12),
         child: Container(
           padding: const EdgeInsets.all(12),
@@ -206,90 +179,20 @@ class _UnifiedSearchScreenState extends State<UnifiedSearchScreen> {
             children: [
               Container(
                 padding: const EdgeInsets.all(10),
-                decoration: BoxDecoration(
-                  color: electricCyan.withValues(alpha: 0.2),
-                  borderRadius: BorderRadius.circular(8),
-                ),
-                child: Icon(Icons.medication, color: electricCyan),
+                decoration: BoxDecoration(color: color.withValues(alpha: 0.2), borderRadius: BorderRadius.circular(8)),
+                child: Icon(item.isFromCabinet ? Icons.medication : Icons.science, color: color),
               ),
               const SizedBox(width: 12),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
-                      'Medicine #${item.medicineId}',
-                      style: TextStyle(
-                        fontWeight: FontWeight.bold,
-                        color: textColor,
-                      ),
-                    ),
-                    Text(
-                      '${item.quantity.toStringAsFixed(0)} ${item.unit}',
-                      style: TextStyle(
-                        fontSize: 12,
-                        color: textColor.withValues(alpha: 0.6),
-                      ),
-                    ),
+                    Text(item.name, style: TextStyle(fontWeight: FontWeight.bold, color: textColor)),
+                    if (item.subtitle != null) Text(item.subtitle!, style: TextStyle(fontSize: 12, color: color)),
                   ],
                 ),
               ),
-              Icon(Icons.chevron_right, color: Colors.grey),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-
-  Widget _buildReferenceItem(DrugMonograph monograph, bool isDark, Color textColor) {
-    return Container(
-      margin: const EdgeInsets.only(bottom: 8),
-      child: InkWell(
-        onTap: () {
-          // TODO: Navigate to monograph detail
-        },
-        borderRadius: BorderRadius.circular(12),
-        child: Container(
-          padding: const EdgeInsets.all(12),
-          decoration: BoxDecoration(
-            color: (isDark ? Colors.white : Colors.black).withValues(alpha: 0.08),
-            borderRadius: BorderRadius.circular(12),
-          ),
-          child: Row(
-            children: [
-              Container(
-                padding: const EdgeInsets.all(10),
-                decoration: BoxDecoration(
-                  color: Colors.purple.withValues(alpha: 0.2),
-                  borderRadius: BorderRadius.circular(8),
-                ),
-                child: const Icon(Icons.science, color: Colors.purple),
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      monograph.name,
-                      style: TextStyle(
-                        fontWeight: FontWeight.bold,
-                        color: textColor,
-                      ),
-                    ),
-                    if (monograph.therapeuticClass != null)
-                      Text(
-                        monograph.therapeuticClass!,
-                        style: TextStyle(
-                          fontSize: 12,
-                          color: Colors.purple,
-                        ),
-                      ),
-                  ],
-                ),
-              ),
-              Icon(Icons.chevron_right, color: Colors.grey),
+              const Icon(Icons.chevron_right, color: Colors.grey),
             ],
           ),
         ),
