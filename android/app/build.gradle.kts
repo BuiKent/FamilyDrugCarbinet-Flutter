@@ -74,18 +74,13 @@ android {
                 signingConfigs.getByName("debug")
             }
 
-            // NOTE: ProGuard/R8 disabled due to Flutter DeferredComponent R8 incompatibility
-            // Re-enable after Flutter fixes this issue or add proper keep rules
-            // See: https://github.com/flutter/flutter/issues
-            isMinifyEnabled = false
-            isShrinkResources = false
-            // When re-enabling, uncomment these:
-            // isMinifyEnabled = true
-            // isShrinkResources = true
-            // proguardFiles(
-            //     getDefaultProguardFile("proguard-android-optimize.txt"),
-            //     "proguard-rules.pro"
-            // )
+            // ProGuard/R8 optimization for release builds
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                "proguard-rules.pro"
+            )
         }
     }
 

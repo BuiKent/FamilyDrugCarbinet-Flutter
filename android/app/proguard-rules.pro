@@ -2,17 +2,37 @@
 # Flutter ProGuard Rules
 # ===========================================
 
-# Keep Flutter wrapper methods
+# Keep all Flutter classes
 -keep class io.flutter.** { *; }
 -keep class io.flutter.plugins.** { *; }
 -keep class io.flutter.embedding.** { *; }
+-keep class io.flutter.view.** { *; }
+-keep class io.flutter.util.** { *; }
 
 # Flutter Deferred Components (required for R8)
 -keep class io.flutter.embedding.engine.deferredcomponents.** { *; }
+-keep class io.flutter.embedding.engine.deferredcomponents.PlayStoreDeferredComponentManager { *; }
+-keep class io.flutter.embedding.engine.deferredcomponents.DeferredComponentManager { *; }
 -keep class io.flutter.app.FlutterPlayStoreSplitApplication { *; }
--keepclassmembers class * {
-    @io.flutter.embedding.engine.deferredcomponents.* <methods>;
+
+# Keep all methods that might be called via reflection
+-keepclassmembers class io.flutter.embedding.engine.deferredcomponents.DeferredComponentManager {
+    public void installDeferredComponent(int, java.lang.String);
+    public java.lang.String getDeferredComponentInstallState(int, java.lang.String);
+    public void loadAssets(int, java.lang.String);
+    public void loadDartLibrary(int, java.lang.String);
+    public boolean uninstallDeferredComponent(int, java.lang.String);
+    public void destroy();
 }
+
+# Suppress warnings for missing Play Store deferred component classes
+-dontwarn io.flutter.embedding.engine.deferredcomponents.PlayStoreDeferredComponentManager
+-dontwarn com.google.android.play.core.**
+
+# Keep Play Core classes if present
+-keep class com.google.android.play.core.** { *; }
+-dontwarn com.google.android.play.core.splitcompat.**
+-dontwarn com.google.android.play.core.splitinstall.**
 
 # ===========================================
 # Firebase ProGuard Rules
