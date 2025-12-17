@@ -267,7 +267,8 @@ class _GroupCabinetScreenState extends State<GroupCabinetScreen> {
 
     return InkWell(
       onTap: () {
-        // TODO: Navigate to medicine detail
+        // Navigate to medicine detail/edit
+        Navigator.pushNamed(context, '/medicine/edit', arguments: {'inventoryId': med.inventory?.id});
       },
       borderRadius: BorderRadius.circular(12),
       child: Container(

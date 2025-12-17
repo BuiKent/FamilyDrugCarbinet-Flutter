@@ -119,7 +119,7 @@ class _HomeScreenState extends State<HomeScreen> {
         IconButton(
           icon: Icon(Icons.search, color: textColor),
           onPressed: () {
-            // TODO: Navigate to search
+            Navigator.pushNamed(context, '/search');
           },
           tooltip: copy.homeSearch,
         ),
@@ -130,7 +130,9 @@ class _HomeScreenState extends State<HomeScreen> {
           child: IconButton(
             icon: Icon(Icons.notifications_rounded, color: textColor),
             onPressed: () {
-              // TODO: Show alerts
+              ScaffoldMessenger.of(context).showSnackBar(
+                const SnackBar(content: Text('Alerts - Coming soon')),
+              );
             },
             tooltip: copy.homeAlerts,
           ),
@@ -313,7 +315,7 @@ class _HomeScreenState extends State<HomeScreen> {
             return _MedicineGroupCard(
               group: group,
               onTap: () {
-                // TODO: Navigate to group detail
+                Navigator.pushNamed(context, '/group', arguments: {'groupId': group.id, 'groupLabel': group.label});
               },
             );
           },
@@ -349,7 +351,7 @@ class _HomeScreenState extends State<HomeScreen> {
           const SizedBox(height: 24),
           FilledButton.icon(
             onPressed: () {
-              // TODO: Navigate to add medicine
+              Navigator.pushNamed(context, '/add-medicine');
             },
             icon: const Icon(Icons.add),
             label: Text(copy.homeAddFirstMedicine),
@@ -384,7 +386,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   color: theme.colorScheme.tertiary,
                   onTap: () {
                     setState(() => _fabExpanded = false);
-                    // TODO: Navigate to Health Twin
+                    Navigator.pushNamed(context, '/health-twin');
                   },
                 ),
                 const SizedBox(height: 12),
@@ -395,7 +397,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   color: theme.colorScheme.secondary,
                   onTap: () {
                     setState(() => _fabExpanded = false);
-                    // TODO: Navigate to Cabinet Scan
+                    Navigator.pushNamed(context, '/cabinet-scan');
                   },
                 ),
                 const SizedBox(height: 12),
@@ -406,7 +408,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   color: theme.colorScheme.primary,
                   onTap: () {
                     setState(() => _fabExpanded = false);
-                    // TODO: Navigate to Add Medicine
+                    Navigator.pushNamed(context, '/add-medicine');
                   },
                 ),
                 const SizedBox(height: 16),

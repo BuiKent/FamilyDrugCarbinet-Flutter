@@ -156,7 +156,8 @@ class _UnifiedSearchScreenState extends State<UnifiedSearchScreen> {
       margin: const EdgeInsets.only(bottom: 8),
       child: InkWell(
         onTap: () {
-          // TODO: Navigate to medicine detail
+          // Navigate to medicine detail
+          Navigator.pushNamed(context, '/medicine/detail', arguments: {'medicineId': medicine.id});
         },
         borderRadius: BorderRadius.circular(12),
         child: Container(
