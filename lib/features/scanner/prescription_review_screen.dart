@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../data/data.dart';
 import '../../theme/app_colors.dart';
 
 /// Parsed medication from prescription scan
@@ -79,8 +80,83 @@ class _PrescriptionReviewScreenState extends State<PrescriptionReviewScreen> {
     });
   }
 
-  void _saveAll() {
-    Navigator.pop(context, _medications);
+  Future<void> _saveAll() async {
+    // Show loading dialog
+    showDialog(
+      context: context,
+      barrierDismissible: false,
+      builder: (context) => const Center(child: CircularProgressIndicator()),
+    );
+
+    try {
+      final medicineRepo = MedicineRepository();
+      final drugService = DrugReferenceService();
+      final cabinetRepo = CabinetRepository();
+      
+      // Get default cabinet
+      final defaultCabinet = await cabinetRepo.getDefault();
+      
+      int savedCount = 0;
+      
+      for (final med in _medications) {
+        // Try to find matching monograph
+        final monograph = await drugService.getMonographByIngredient(med.name);
+        
+        // Create medicine entry
+        final medicine = Medicine(
+          name: med.name,
+          brandName: null,
+          form: 'Tablet', // Default
+          strength: med.strength,
+          groupId: 'pain_fever', // Default group
+          monographId: monograph?.id,
+          isPrescription: true,
+          isForChildren: false,
+          notes: med.instructions,
+        );
+        
+        final medicineId = await medicineRepo.insertMedicine(medicine);
+        
+        // Create inventory entry if cabinet exists
+        if (defaultCabinet != null && medicineId > 0) {
+          final inventory = InventoryItem(
+            medicineId: medicineId,
+            cabinetId: defaultCabinet.id!,
+            quantity: 1.0,
+            unit: 'box',
+            expiryDate: DateTime.now().add(const Duration(days: 365)),
+            locationNote: 'From prescription',
+          );
+          await medicineRepo.insertInventory(inventory);
+        }
+        
+        savedCount++;
+      }
+      
+      if (mounted) {
+        Navigator.pop(context); // Close loading dialog
+        
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text('Saved $savedCount medications to cabinet'),
+            backgroundColor: Colors.green,
+          ),
+        );
+        
+        Navigator.pop(context, _medications);
+      }
+    } catch (e) {
+      debugPrint('Error saving medications: $e');
+      if (mounted) {
+        Navigator.pop(context); // Close loading dialog
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text('Error: $e'),
+            backgroundColor: Colors.red,
+          ),
+        );
+      }
+    }
   }
 
   @override

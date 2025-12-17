@@ -94,15 +94,88 @@ class _CabinetScanScreenState extends State<CabinetScanScreen> {
     });
   }
 
-  void _addSelectedMedicines() {
+  Future<void> _addSelectedMedicines() async {
     final selected = _detectedMedicines
         .where((m) => m.isSelected)
-        .map((m) => m.text)
         .toList();
     
-    if (selected.isNotEmpty) {
-      // TODO: Navigate to add multiple medicines
-      Navigator.pop(context, selected);
+    if (selected.isEmpty) return;
+    
+    // Show loading dialog
+    showDialog(
+      context: context,
+      barrierDismissible: false,
+      builder: (context) => const Center(child: CircularProgressIndicator()),
+    );
+
+    try {
+      final medicineRepo = MedicineRepository();
+      final drugService = DrugReferenceService();
+      final cabinetRepo = CabinetRepository();
+      
+      // Get default cabinet
+      final defaultCabinet = await cabinetRepo.getDefault();
+      
+      int savedCount = 0;
+      
+      for (final det in selected) {
+        // Try to find matching monograph
+        final monograph = await drugService.getMonographByIngredient(det.text);
+        
+        // Create medicine entry
+        final medicine = Medicine(
+          name: det.text,
+          brandName: null,
+          form: 'Unknown',
+          strength: null,
+          groupId: 'general',
+          monographId: monograph?.id,
+          isPrescription: false,
+          isForChildren: false,
+          notes: 'Added via cabinet scan',
+        );
+        
+        final medicineId = await medicineRepo.insertMedicine(medicine);
+        
+        // Create inventory entry if cabinet exists
+        if (defaultCabinet != null && medicineId > 0) {
+          final inventory = InventoryItem(
+            medicineId: medicineId,
+            cabinetId: defaultCabinet.id!,
+            quantity: 1.0,
+            unit: 'box',
+            expiryDate: DateTime.now().add(const Duration(days: 365)),
+            locationNote: 'Scanned cabinet item',
+          );
+          await medicineRepo.insertInventory(inventory);
+        }
+        
+        savedCount++;
+      }
+      
+      if (mounted) {
+        Navigator.pop(context); // Close loading dialog
+        
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text('Added $savedCount medicines to cabinet'),
+            backgroundColor: Colors.green,
+          ),
+        );
+        
+        Navigator.pop(context, selected.map((m) => m.text).toList());
+      }
+    } catch (e) {
+      debugPrint('Error saving medicines: $e');
+      if (mounted) {
+        Navigator.pop(context); // Close loading dialog
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text('Error: $e'),
+            backgroundColor: Colors.red,
+          ),
+        );
+      }
     }
   }
 
