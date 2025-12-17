@@ -1,27 +1,9 @@
 import 'package:flutter/material.dart';
+import '../../data/data.dart';
 import '../../l10n/app_localizations.dart';
 import '../../theme/app_colors.dart';
 
-/// Health Twin analysis result
-class HealthTwinAnalysis {
-  final int overallScore;
-  final int fulfilledCount;
-  final int partialCount;
-  final int missingCount;
-  final List<MedicineRecommendation> recommendations;
-  final List<MedicineRecommendation> criticalMissing;
-
-  HealthTwinAnalysis({
-    required this.overallScore,
-    required this.fulfilledCount,
-    required this.partialCount,
-    required this.missingCount,
-    required this.recommendations,
-    required this.criticalMissing,
-  });
-}
-
-/// Medicine recommendation status
+/// Recommendation status
 enum RecommendationStatus { fulfilled, partial, missing }
 
 /// Priority level
@@ -29,22 +11,43 @@ enum Priority { high, medium, low }
 
 /// Medicine recommendation
 class MedicineRecommendation {
+  final String ruleId;
   final List<String> recommendedIngredients;
+  final Priority priority;
   final String reason;
   final RecommendationStatus status;
-  final Priority priority;
   final List<String> matchedMemberNames;
   final List<String> existingMedicines;
   final List<String> missingMedicines;
 
   MedicineRecommendation({
+    required this.ruleId,
     required this.recommendedIngredients,
+    required this.priority,
     required this.reason,
     required this.status,
-    required this.priority,
     this.matchedMemberNames = const [],
     this.existingMedicines = const [],
     this.missingMedicines = const [],
+  });
+}
+
+/// Health analysis result
+class HealthAnalysis {
+  final int healthScore;
+  final int fulfilledCount;
+  final int partialCount;
+  final int missingCount;
+  final List<MedicineRecommendation> criticalMissing;
+  final List<MedicineRecommendation> otherRecommendations;
+
+  HealthAnalysis({
+    required this.healthScore,
+    required this.fulfilledCount,
+    required this.partialCount,
+    required this.missingCount,
+    required this.criticalMissing,
+    required this.otherRecommendations,
   });
 }
 
@@ -60,68 +63,101 @@ class HealthTwinScreen extends StatefulWidget {
 
 class _HealthTwinScreenState extends State<HealthTwinScreen> {
   bool _isLoading = true;
-  HealthTwinAnalysis? _analysis;
+  HealthAnalysis? _analysis;
+  final _drugService = DrugReferenceService();
+  final _medicineRepo = MedicineRepository();
 
   @override
   void initState() {
     super.initState();
-    _loadData();
+    _loadAnalysis();
   }
 
-  Future<void> _loadData() async {
-    // Simulate loading and analysis
-    await Future.delayed(const Duration(milliseconds: 500));
-    
-    // Demo data
-    setState(() {
-      _analysis = HealthTwinAnalysis(
-        overallScore: 65,
-        fulfilledCount: 4,
-        partialCount: 2,
-        missingCount: 3,
-        recommendations: [
-          MedicineRecommendation(
-            recommendedIngredients: ['Paracetamol', 'Ibuprofen'],
-            reason: 'Essential pain and fever relief for family',
-            status: RecommendationStatus.fulfilled,
-            priority: Priority.high,
-            matchedMemberNames: ['Family'],
-            existingMedicines: ['Panadol', 'Advil'],
-            missingMedicines: [],
-          ),
-          MedicineRecommendation(
-            recommendedIngredients: ['Vitamin C', 'Vitamin D'],
-            reason: 'Immune support for all ages',
-            status: RecommendationStatus.partial,
-            priority: Priority.medium,
-            matchedMemberNames: ['Children', 'Adults'],
-            existingMedicines: ['Vitamin C 1000mg'],
-            missingMedicines: ['Vitamin D'],
-          ),
-          MedicineRecommendation(
-            recommendedIngredients: ['Antihistamine'],
-            reason: 'Allergy relief during season changes',
-            status: RecommendationStatus.missing,
-            priority: Priority.high,
-            matchedMemberNames: ['Son', 'Daughter'],
-            existingMedicines: [],
-            missingMedicines: ['Cetirizine', 'Loratadine'],
-          ),
-        ],
-        criticalMissing: [
-          MedicineRecommendation(
-            recommendedIngredients: ['Antihistamine'],
-            reason: 'Allergy relief during season changes',
-            status: RecommendationStatus.missing,
-            priority: Priority.high,
-            matchedMemberNames: ['Son', 'Daughter'],
-            existingMedicines: [],
-            missingMedicines: ['Cetirizine', 'Loratadine'],
-          ),
-        ],
-      );
-      _isLoading = false;
-    });
+  Future<void> _loadAnalysis() async {
+    try {
+      // Get family health summary (simplified - you'd get this from FamilyMemberRepository)
+      final familySummary = <String, dynamic>{
+        'hasChildUnder6': false,
+        'hasChildUnder12': false,
+        'hasElderly': false,
+        'hasPregnant': false,
+        'hasBreastfeeding': false,
+        'hasLiverIssue': false,
+        'hasKidneyIssue': false,
+        'chronicConditions': <String>[],
+      };
+
+      // Get relevant rules based on family
+      final rules = await _drugService.getRelevantRules(familySummary);
+      
+      // Get current medicines in cabinet
+      final medicines = await _medicineRepo.getAllMedicines();
+      final medicineNames = medicines.map((m) => m.name.toLowerCase()).toSet();
+
+      // Analyze each rule
+      final recommendations = <MedicineRecommendation>[];
+      
+      for (final rule in rules) {
+        final ingredients = rule.recommendedIngredients.split(',').map((s) => s.trim()).toList();
+        final existing = <String>[];
+        final missing = <String>[];
+        
+        for (final ing in ingredients) {
+          if (medicineNames.any((name) => name.contains(ing.toLowerCase()))) {
+            existing.add(ing);
+          } else {
+            missing.add(ing);
+          }
+        }
+        
+        final status = missing.isEmpty 
+            ? RecommendationStatus.fulfilled 
+            : existing.isEmpty 
+                ? RecommendationStatus.missing 
+                : RecommendationStatus.partial;
+                
+        final priority = rule.priority == 'HIGH' ? Priority.high 
+            : rule.priority == 'MEDIUM' ? Priority.medium : Priority.low;
+
+        recommendations.add(MedicineRecommendation(
+          ruleId: rule.ruleId,
+          recommendedIngredients: ingredients,
+          priority: priority,
+          reason: rule.reason,
+          status: status,
+          existingMedicines: existing,
+          missingMedicines: missing,
+          matchedMemberNames: ['Family'],
+        ));
+      }
+
+      // Calculate stats
+      final fulfilled = recommendations.where((r) => r.status == RecommendationStatus.fulfilled).length;
+      final partial = recommendations.where((r) => r.status == RecommendationStatus.partial).length;
+      final missingCount = recommendations.where((r) => r.status == RecommendationStatus.missing).length;
+      
+      final total = recommendations.length;
+      final score = total > 0 ? ((fulfilled + partial * 0.5) / total * 100).round() : 100;
+
+      // Separate critical and other
+      final critical = recommendations.where((r) => r.status == RecommendationStatus.missing && r.priority == Priority.high).toList();
+      final other = recommendations.where((r) => r.status != RecommendationStatus.fulfilled).where((r) => !critical.contains(r)).toList();
+
+      setState(() {
+        _analysis = HealthAnalysis(
+          healthScore: score,
+          fulfilledCount: fulfilled,
+          partialCount: partial,
+          missingCount: missingCount,
+          criticalMissing: critical,
+          otherRecommendations: other,
+        );
+        _isLoading = false;
+      });
+    } catch (e) {
+      debugPrint('Error loading health analysis: $e');
+      setState(() => _isLoading = false);
+    }
   }
 
   @override
@@ -144,168 +180,105 @@ class _HealthTwinScreenState extends State<HealthTwinScreen> {
           style: TextStyle(color: textColor, fontWeight: FontWeight.bold),
         ),
       ),
-      body: _isLoading
-          ? const Center(child: CircularProgressIndicator())
-          : _buildBody(copy, isDark, textColor),
+      body: _buildBody(copy, isDark, textColor),
     );
   }
 
   Widget _buildBody(AppLocalizations copy, bool isDark, Color textColor) {
-    if (_analysis == null || _analysis!.recommendations.isEmpty) {
+    if (_isLoading) {
+      return const Center(child: CircularProgressIndicator());
+    }
+
+    if (_analysis == null) {
       return Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Icon(
-              Icons.family_restroom,
-              size: 64,
-              color: textColor.withValues(alpha: 0.3),
-            ),
-            const SizedBox(height: 16),
-            Text(
-              copy.healthTwinEmpty,
-              style: TextStyle(color: textColor.withValues(alpha: 0.6)),
-              textAlign: TextAlign.center,
-            ),
-          ],
-        ),
+        child: Text(copy.healthTwinEmpty, style: TextStyle(color: textColor.withValues(alpha: 0.6))),
       );
     }
 
-    return ListView(
+    return SingleChildScrollView(
       padding: const EdgeInsets.all(16),
-      children: [
-        // Score Card
-        _buildScoreCard(copy, isDark, textColor),
-        const SizedBox(height: 16),
-
-        // Critical Missing
-        if (_analysis!.criticalMissing.isNotEmpty) ...[
-          Text(
-            copy.healthTwinUrgent,
-            style: TextStyle(
-              fontSize: 16,
-              fontWeight: FontWeight.bold,
-              color: Colors.red,
-            ),
-          ),
-          const SizedBox(height: 12),
-          ..._analysis!.criticalMissing.map((rec) =>
-            Padding(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          _buildScoreCard(copy, isDark, textColor),
+          const SizedBox(height: 24),
+          if (_analysis!.criticalMissing.isNotEmpty) ...[
+            Text('⚠️ Urgent - Need to Buy', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Colors.red)),
+            const SizedBox(height: 12),
+            ..._analysis!.criticalMissing.map((rec) => Padding(
               padding: const EdgeInsets.only(bottom: 12),
               child: _buildRecommendationCard(copy, rec, isDark, textColor),
-            ),
-          ),
-          const SizedBox(height: 8),
-        ],
-
-        // Other Recommendations
-        if (_analysis!.recommendations.where((r) => !_analysis!.criticalMissing.contains(r)).isNotEmpty) ...[
-          Text(
-            copy.healthTwinOther,
-            style: TextStyle(
-              fontSize: 16,
-              fontWeight: FontWeight.bold,
-              color: textColor,
-            ),
-          ),
-          const SizedBox(height: 12),
-          ..._analysis!.recommendations
-              .where((r) => !_analysis!.criticalMissing.contains(r))
-              .map((rec) =>
-                Padding(
-                  padding: const EdgeInsets.only(bottom: 12),
-                  child: _buildRecommendationCard(copy, rec, isDark, textColor),
-                ),
+            )),
+            const SizedBox(height: 16),
+          ],
+          if (_analysis!.otherRecommendations.isNotEmpty) ...[
+            Text('Other Recommendations', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: textColor)),
+            const SizedBox(height: 12),
+            ..._analysis!.otherRecommendations.map((rec) => Padding(
+              padding: const EdgeInsets.only(bottom: 12),
+              child: _buildRecommendationCard(copy, rec, isDark, textColor),
+            )),
+          ],
+          if (_analysis!.criticalMissing.isEmpty && _analysis!.otherRecommendations.isEmpty)
+            Center(
+              child: Column(
+                children: [
+                  const SizedBox(height: 40),
+                  Icon(Icons.check_circle, size: 80, color: Colors.green),
+                  const SizedBox(height: 16),
+                  Text('Fully stocked!', style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: Colors.green)),
+                ],
               ),
+            ),
         ],
-
-        const SizedBox(height: 32),
-      ],
+      ),
     );
   }
 
   Widget _buildScoreCard(AppLocalizations copy, bool isDark, Color textColor) {
-    final score = _analysis!.overallScore;
-    final scoreColor = score >= 80
-        ? Colors.green
-        : score >= 50
-            ? Colors.amber
-            : Colors.red;
+    final score = _analysis!.healthScore;
+    final scoreColor = score >= 80 ? Colors.green : score >= 50 ? Colors.amber : Colors.red;
 
     return Container(
-      padding: const EdgeInsets.all(20),
+      padding: const EdgeInsets.all(24),
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(20),
         gradient: LinearGradient(
-          colors: [
-            scoreColor.withValues(alpha: 0.15),
-            scoreColor.withValues(alpha: 0.05),
-          ],
+          colors: [scoreColor.withValues(alpha: 0.2), scoreColor.withValues(alpha: 0.05)],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),
-        border: Border.all(color: scoreColor.withValues(alpha: 0.3)),
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(color: scoreColor.withValues(alpha: 0.4)),
       ),
       child: Column(
         children: [
-          Text(
-            copy.healthTwinScoreTitle,
-            style: TextStyle(
-              fontSize: 14,
-              color: textColor.withValues(alpha: 0.7),
-            ),
-          ),
-          const SizedBox(height: 12),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            crossAxisAlignment: CrossAxisAlignment.end,
+          Text('Family Health Score', style: TextStyle(fontSize: 16, color: textColor.withValues(alpha: 0.7))),
+          const SizedBox(height: 16),
+          Stack(
+            alignment: Alignment.center,
             children: [
-              Text(
-                '$score',
-                style: TextStyle(
-                  fontSize: 56,
-                  fontWeight: FontWeight.bold,
+              SizedBox(
+                width: 120, height: 120,
+                child: CircularProgressIndicator(
+                  value: score / 100,
+                  strokeWidth: 12,
+                  backgroundColor: scoreColor.withValues(alpha: 0.2),
                   color: scoreColor,
                 ),
               ),
-              Padding(
-                padding: const EdgeInsets.only(bottom: 12),
-                child: Text(
-                  '/ 100',
-                  style: TextStyle(
-                    fontSize: 18,
-                    color: textColor.withValues(alpha: 0.5),
-                  ),
-                ),
+              Text(
+                '$score%',
+                style: TextStyle(fontSize: 32, fontWeight: FontWeight.bold, color: scoreColor),
               ),
             ],
           ),
-          const SizedBox(height: 16),
+          const SizedBox(height: 20),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
             children: [
-              _buildStatItem(
-                Icons.check_circle,
-                _analysis!.fulfilledCount.toString(),
-                'Have',
-                Colors.green,
-                textColor,
-              ),
-              _buildStatItem(
-                Icons.warning,
-                _analysis!.partialCount.toString(),
-                'Partial',
-                Colors.amber,
-                textColor,
-              ),
-              _buildStatItem(
-                Icons.error,
-                _analysis!.missingCount.toString(),
-                'Missing',
-                Colors.red,
-                textColor,
-              ),
+              _buildStatItem(Icons.check_circle, _analysis!.fulfilledCount.toString(), 'Have', Colors.green, textColor),
+              _buildStatItem(Icons.warning, _analysis!.partialCount.toString(), 'Partial', Colors.amber, textColor),
+              _buildStatItem(Icons.error, _analysis!.missingCount.toString(), 'Missing', Colors.red, textColor),
             ],
           ),
         ],
@@ -313,41 +286,17 @@ class _HealthTwinScreenState extends State<HealthTwinScreen> {
     );
   }
 
-  Widget _buildStatItem(
-    IconData icon,
-    String count,
-    String label,
-    Color color,
-    Color textColor,
-  ) {
+  Widget _buildStatItem(IconData icon, String count, String label, Color color, Color textColor) {
     return Column(
       children: [
         Icon(icon, color: color, size: 24),
-        Text(
-          count,
-          style: TextStyle(
-            fontSize: 20,
-            fontWeight: FontWeight.bold,
-            color: textColor,
-          ),
-        ),
-        Text(
-          label,
-          style: TextStyle(
-            fontSize: 12,
-            color: textColor.withValues(alpha: 0.6),
-          ),
-        ),
+        Text(count, style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: textColor)),
+        Text(label, style: TextStyle(fontSize: 12, color: textColor.withValues(alpha: 0.6))),
       ],
     );
   }
 
-  Widget _buildRecommendationCard(
-    AppLocalizations copy,
-    MedicineRecommendation rec,
-    bool isDark,
-    Color textColor,
-  ) {
+  Widget _buildRecommendationCard(AppLocalizations copy, MedicineRecommendation rec, bool isDark, Color textColor) {
     final statusColor = rec.status == RecommendationStatus.fulfilled
         ? Colors.green
         : rec.status == RecommendationStatus.partial
@@ -355,16 +304,16 @@ class _HealthTwinScreenState extends State<HealthTwinScreen> {
             : Colors.red;
 
     final priorityText = rec.priority == Priority.high
-        ? copy.healthTwinPriorityHigh
+        ? 'HIGH PRIORITY'
         : rec.priority == Priority.medium
-            ? copy.healthTwinPriorityMedium
-            : copy.healthTwinPriorityLow;
+            ? 'MEDIUM'
+            : 'LOW';
 
     final statusText = rec.status == RecommendationStatus.fulfilled
-        ? copy.healthTwinStatusFulfilled
+        ? 'In Stock'
         : rec.status == RecommendationStatus.partial
-            ? copy.healthTwinStatusPartial
-            : copy.healthTwinStatusMissing;
+            ? 'Low Stock'
+            : 'Missing';
 
     return Container(
       padding: const EdgeInsets.all(16),
@@ -376,7 +325,6 @@ class _HealthTwinScreenState extends State<HealthTwinScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // Header row
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
@@ -387,52 +335,17 @@ class _HealthTwinScreenState extends State<HealthTwinScreen> {
                   color: statusColor.withValues(alpha: 0.15),
                   borderRadius: BorderRadius.circular(8),
                 ),
-                child: Text(
-                  statusText,
-                  style: TextStyle(fontSize: 12, color: statusColor),
-                ),
+                child: Text(statusText, style: TextStyle(fontSize: 12, color: statusColor)),
               ),
             ],
           ),
           const SizedBox(height: 8),
-
-          // Ingredients
           Text(
             rec.recommendedIngredients.join(', '),
-            style: TextStyle(
-              fontSize: 16,
-              fontWeight: FontWeight.w600,
-              color: textColor,
-            ),
+            style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600, color: textColor),
           ),
           const SizedBox(height: 4),
-
-          // Reason
-          Text(
-            rec.reason,
-            style: TextStyle(
-              fontSize: 12,
-              color: textColor.withValues(alpha: 0.7),
-            ),
-          ),
-          const SizedBox(height: 8),
-
-          // Members
-          Row(
-            children: [
-              Icon(Icons.person, size: 14, color: textColor.withValues(alpha: 0.5)),
-              const SizedBox(width: 4),
-              Text(
-                rec.matchedMemberNames.join(', '),
-                style: TextStyle(
-                  fontSize: 12,
-                  color: textColor.withValues(alpha: 0.5),
-                ),
-              ),
-            ],
-          ),
-
-          // Missing medicines
+          Text(rec.reason, style: TextStyle(fontSize: 12, color: textColor.withValues(alpha: 0.7))),
           if (rec.missingMedicines.isNotEmpty) ...[
             const SizedBox(height: 12),
             Row(
@@ -441,31 +354,19 @@ class _HealthTwinScreenState extends State<HealthTwinScreen> {
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
-                      copy.healthTwinNeedBuy,
-                      style: const TextStyle(fontSize: 12, color: Colors.red),
-                    ),
-                    Text(
-                      rec.missingMedicines.join(', '),
-                      style: TextStyle(
-                        fontSize: 13,
-                        fontWeight: FontWeight.w500,
-                        color: textColor,
-                      ),
-                    ),
+                    Text('Need to buy:', style: const TextStyle(fontSize: 12, color: Colors.red)),
+                    Text(rec.missingMedicines.join(', '), style: TextStyle(fontSize: 13, fontWeight: FontWeight.w500, color: textColor)),
                   ],
                 ),
                 IconButton(
                   onPressed: () {
-                    // TODO: Navigate to add medicine
+                    Navigator.pushNamed(context, '/add-medicine');
                   },
                   icon: Icon(Icons.add, color: electricCyan),
                 ),
               ],
             ),
           ],
-
-          // Existing medicines
           if (rec.existingMedicines.isNotEmpty) ...[
             const SizedBox(height: 8),
             Text(

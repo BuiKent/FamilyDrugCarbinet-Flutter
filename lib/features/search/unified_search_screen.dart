@@ -1,16 +1,8 @@
 import 'package:flutter/material.dart';
+import '../../data/data.dart';
 import '../../l10n/app_localizations.dart';
 import '../../theme/app_colors.dart';
-
-/// Simple result item
-class _SearchResult {
-  final int id;
-  final String name;
-  final String? subtitle;
-  final bool isFromCabinet;
-  
-  _SearchResult({required this.id, required this.name, this.subtitle, required this.isFromCabinet});
-}
+import '../drug_reference/drug_monograph_detail_screen.dart';
 
 /// Unified Search Screen - Global search for medicines and drug reference
 class UnifiedSearchScreen extends StatefulWidget {
@@ -25,10 +17,12 @@ class UnifiedSearchScreen extends StatefulWidget {
 class _UnifiedSearchScreenState extends State<UnifiedSearchScreen> {
   final _searchController = TextEditingController();
   final _focusNode = FocusNode();
+  final _drugService = DrugReferenceService();
+  final _medicineRepo = MedicineRepository();
   
   String _query = '';
-  List<_SearchResult> _cabinetResults = [];
-  List<_SearchResult> _referenceResults = [];
+  List<Medicine> _cabinetResults = [];
+  List<DrugMonograph> _referenceResults = [];
   bool _isSearching = false;
 
   @override
@@ -59,27 +53,22 @@ class _UnifiedSearchScreenState extends State<UnifiedSearchScreen> {
       _isSearching = true;
     });
 
-    await Future.delayed(const Duration(milliseconds: 300));
+    try {
+      // Search in cabinet
+      final medicines = await _medicineRepo.searchMedicines(query);
+      
+      // Search in drug reference
+      final monographs = await _drugService.searchMonographs(query);
 
-    // Demo results
-    final lowerQuery = query.toLowerCase();
-    setState(() {
-      _cabinetResults = [
-        if (lowerQuery.contains('para') || lowerQuery.contains('pana'))
-          _SearchResult(id: 1, name: 'Paracetamol 500mg', subtitle: '20 tablets', isFromCabinet: true),
-        if (lowerQuery.contains('ibu') || lowerQuery.contains('adv'))
-          _SearchResult(id: 2, name: 'Ibuprofen 400mg', subtitle: '10 tablets', isFromCabinet: true),
-      ];
-      _referenceResults = [
-        if (lowerQuery.contains('para'))
-          _SearchResult(id: 101, name: 'Paracetamol', subtitle: 'Analgesic, Antipyretic', isFromCabinet: false),
-        if (lowerQuery.contains('ibu'))
-          _SearchResult(id: 102, name: 'Ibuprofen', subtitle: 'NSAID', isFromCabinet: false),
-        if (lowerQuery.contains('asp'))
-          _SearchResult(id: 103, name: 'Aspirin', subtitle: 'NSAID, Antiplatelet', isFromCabinet: false),
-      ];
-      _isSearching = false;
-    });
+      setState(() {
+        _cabinetResults = medicines;
+        _referenceResults = monographs;
+        _isSearching = false;
+      });
+    } catch (e) {
+      debugPrint('Search error: $e');
+      setState(() => _isSearching = false);
+    }
   }
 
   @override
@@ -150,24 +139,25 @@ class _UnifiedSearchScreenState extends State<UnifiedSearchScreen> {
         if (_cabinetResults.isNotEmpty) ...[
           Text(copy.searchInCabinet(_cabinetResults.length), style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16, color: textColor)),
           const SizedBox(height: 12),
-          ..._cabinetResults.map((r) => _buildResultItem(r, isDark, textColor)),
+          ..._cabinetResults.map((m) => _buildMedicineItem(m, isDark, textColor)),
           const SizedBox(height: 24),
         ],
         if (_referenceResults.isNotEmpty) ...[
           Text(copy.searchFromReference, style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16, color: textColor)),
           const SizedBox(height: 12),
-          ..._referenceResults.map((r) => _buildResultItem(r, isDark, textColor)),
+          ..._referenceResults.map((m) => _buildMonographItem(m, isDark, textColor)),
         ],
       ],
     );
   }
 
-  Widget _buildResultItem(_SearchResult item, bool isDark, Color textColor) {
-    final color = item.isFromCabinet ? electricCyan : Colors.purple;
+  Widget _buildMedicineItem(Medicine medicine, bool isDark, Color textColor) {
     return Container(
       margin: const EdgeInsets.only(bottom: 8),
       child: InkWell(
-        onTap: () {},
+        onTap: () {
+          // TODO: Navigate to medicine detail
+        },
         borderRadius: BorderRadius.circular(12),
         child: Container(
           padding: const EdgeInsets.all(12),
@@ -179,20 +169,68 @@ class _UnifiedSearchScreenState extends State<UnifiedSearchScreen> {
             children: [
               Container(
                 padding: const EdgeInsets.all(10),
-                decoration: BoxDecoration(color: color.withValues(alpha: 0.2), borderRadius: BorderRadius.circular(8)),
-                child: Icon(item.isFromCabinet ? Icons.medication : Icons.science, color: color),
+                decoration: BoxDecoration(color: electricCyan.withValues(alpha: 0.2), borderRadius: BorderRadius.circular(8)),
+                child: Icon(Icons.medication, color: electricCyan),
               ),
               const SizedBox(width: 12),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(item.name, style: TextStyle(fontWeight: FontWeight.bold, color: textColor)),
-                    if (item.subtitle != null) Text(item.subtitle!, style: TextStyle(fontSize: 12, color: color)),
+                    Text(medicine.name, style: TextStyle(fontWeight: FontWeight.bold, color: textColor)),
+                    if (medicine.strength?.isNotEmpty == true)
+                      Text(medicine.strength!, style: TextStyle(fontSize: 12, color: electricCyan)),
                   ],
                 ),
               ),
-              const Icon(Icons.chevron_right, color: Colors.grey),
+              Icon(Icons.chevron_right, color: textColor.withValues(alpha: 0.5)),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildMonographItem(DrugMonograph monograph, bool isDark, Color textColor) {
+    return Container(
+      margin: const EdgeInsets.only(bottom: 8),
+      child: InkWell(
+        onTap: () {
+          Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (context) => DrugMonographDetailScreen(
+                activeIngredient: monograph.activeIngredient,
+                monographId: monograph.id,
+              ),
+            ),
+          );
+        },
+        borderRadius: BorderRadius.circular(12),
+        child: Container(
+          padding: const EdgeInsets.all(12),
+          decoration: BoxDecoration(
+            color: (isDark ? Colors.white : Colors.black).withValues(alpha: 0.08),
+            borderRadius: BorderRadius.circular(12),
+          ),
+          child: Row(
+            children: [
+              Container(
+                padding: const EdgeInsets.all(10),
+                decoration: BoxDecoration(color: Colors.purple.withValues(alpha: 0.2), borderRadius: BorderRadius.circular(8)),
+                child: Icon(Icons.science, color: Colors.purple),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(monograph.activeIngredient, style: TextStyle(fontWeight: FontWeight.bold, color: textColor)),
+                    Text(monograph.therapeuticClass, style: TextStyle(fontSize: 12, color: Colors.purple)),
+                  ],
+                ),
+              ),
+              Icon(Icons.chevron_right, color: textColor.withValues(alpha: 0.5)),
             ],
           ),
         ),

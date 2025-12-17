@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../data/data.dart';
 import '../../l10n/app_localizations.dart';
 import '../../theme/app_colors.dart';
 
@@ -12,21 +13,17 @@ enum MedicineSortOption {
   quantityDesc,
 }
 
-/// Simple medicine item for display
-class _MedicineItem {
-  final int id;
-  final String name;
-  final double quantity;
-  final String unit;
-  final DateTime? expiryDate;
+/// Medicine with inventory data
+class _MedicineWithInventory {
+  final Medicine medicine;
+  final InventoryItem? inventory;
   
-  _MedicineItem({
-    required this.id,
-    required this.name,
-    required this.quantity,
-    required this.unit,
-    this.expiryDate,
-  });
+  _MedicineWithInventory({required this.medicine, this.inventory});
+  
+  String get name => medicine.name;
+  double get quantity => inventory?.quantity ?? 0;
+  String get unit => inventory?.unit ?? 'units';
+  DateTime? get expiryDate => inventory?.expiryDate;
 }
 
 /// Group Cabinet Screen - Shows medicines in a specific group
@@ -47,9 +44,10 @@ class GroupCabinetScreen extends StatefulWidget {
 
 class _GroupCabinetScreenState extends State<GroupCabinetScreen> {
   bool _isLoading = true;
-  List<_MedicineItem> _medicines = [];
+  List<_MedicineWithInventory> _medicines = [];
   MedicineSortOption _sortOption = MedicineSortOption.expiryAsc;
   String _groupLabel = '';
+  final _medicineRepo = MedicineRepository();
 
   @override
   void initState() {
@@ -59,14 +57,29 @@ class _GroupCabinetScreenState extends State<GroupCabinetScreen> {
   }
 
   Future<void> _loadMedicines() async {
-    await Future.delayed(const Duration(milliseconds: 300));
-    setState(() {
-      _medicines = [
-        _MedicineItem(id: 1, name: 'Paracetamol 500mg', quantity: 20, unit: 'tablets', expiryDate: DateTime.now().add(const Duration(days: 180))),
-        _MedicineItem(id: 2, name: 'Ibuprofen 400mg', quantity: 10, unit: 'tablets', expiryDate: DateTime.now().add(const Duration(days: 90))),
-      ];
-      _isLoading = false;
-    });
+    try {
+      // Get medicines for the group from database
+      final medicines = await _medicineRepo.getMedicinesByGroup(widget.groupId);
+      
+      // Load inventory for each medicine
+      final medicinesWithInventory = <_MedicineWithInventory>[];
+      for (final med in medicines) {
+        final inventoryItems = await _medicineRepo.getInventoryByMedicine(med.id!);
+        medicinesWithInventory.add(_MedicineWithInventory(
+          medicine: med,
+          inventory: inventoryItems.isNotEmpty ? inventoryItems.first : null,
+        ));
+      }
+      
+      setState(() {
+        _medicines = medicinesWithInventory;
+        _isLoading = false;
+      });
+      _sortMedicines();
+    } catch (e) {
+      debugPrint('Error loading medicines: $e');
+      setState(() => _isLoading = false);
+    }
   }
 
   void _sortMedicines() {
@@ -137,7 +150,10 @@ class _GroupCabinetScreenState extends State<GroupCabinetScreen> {
         ],
       ),
       floatingActionButton: FloatingActionButton(
-        onPressed: () {},
+        onPressed: () {
+          // Navigate to add medicine with group pre-selected
+          Navigator.pushNamed(context, '/add-medicine', arguments: {'groupId': widget.groupId});
+        },
         backgroundColor: electricCyan,
         child: const Icon(Icons.add, color: Colors.white),
       ),
@@ -199,7 +215,9 @@ class _GroupCabinetScreenState extends State<GroupCabinetScreen> {
             Text(copy.groupEmptyDesc(_groupLabel), textAlign: TextAlign.center, style: TextStyle(color: textColor.withValues(alpha: 0.6))),
             const SizedBox(height: 24),
             ElevatedButton.icon(
-              onPressed: () {},
+              onPressed: () {
+                Navigator.pushNamed(context, '/add-medicine', arguments: {'groupId': widget.groupId});
+              },
               icon: const Icon(Icons.add),
               label: Text(copy.groupAddFirst),
               style: ElevatedButton.styleFrom(backgroundColor: electricCyan, foregroundColor: Colors.white),
@@ -242,13 +260,15 @@ class _GroupCabinetScreenState extends State<GroupCabinetScreen> {
     );
   }
 
-  Widget _buildMedicineCard(_MedicineItem med, bool isDark, Color textColor) {
+  Widget _buildMedicineCard(_MedicineWithInventory med, bool isDark, Color textColor) {
     final expiryText = med.expiryDate != null
         ? '${med.expiryDate!.day}/${med.expiryDate!.month}/${med.expiryDate!.year}'
         : 'No expiry';
 
     return InkWell(
-      onTap: () {},
+      onTap: () {
+        // TODO: Navigate to medicine detail
+      },
       borderRadius: BorderRadius.circular(12),
       child: Container(
         padding: const EdgeInsets.all(16),
