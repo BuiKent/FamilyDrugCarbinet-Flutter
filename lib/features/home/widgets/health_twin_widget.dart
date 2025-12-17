@@ -28,6 +28,7 @@ class _HealthTwinWidgetState extends State<HealthTwinWidget> {
       final memberRepo = FamilyMemberRepository();
       final medicineRepo = MedicineRepository();
       final cabinetRepo = CabinetRepository();
+      final drugService = DrugReferenceService();
       
       final members = await memberRepo.getAll();
       final cabinets = await cabinetRepo.getAll();
@@ -41,6 +42,7 @@ class _HealthTwinWidgetState extends State<HealthTwinWidget> {
       _analysis = HealthTwinHelper.analyzeFamily(
         members: members,
         currentInventory: inventory,
+        // Uses default rules from HealthTwinHelper.getDefaultRules()
       );
     } catch (e) {
       debugPrint('Error loading HealthTwin analysis: $e');

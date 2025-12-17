@@ -226,6 +226,10 @@ class _HistoryLogCard extends StatelessWidget {
         color = Colors.grey;
         actionLabel = copy.historyActionExpired;
         break;
+      default:
+        icon = Icons.circle;
+        color = Colors.grey;
+        actionLabel = 'Unknown';
     }
 
     return Container(
