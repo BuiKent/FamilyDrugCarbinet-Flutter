@@ -2060,6 +2060,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get scannerStartScanning => 'Start Scanning';
 
   @override
+  String get scannerStopScanning => 'Stop Scanning';
+
+  @override
   String get scannerComingSoon => 'Camera integration coming soon';
 
   @override

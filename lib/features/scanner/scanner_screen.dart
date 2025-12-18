@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:mobile_scanner/mobile_scanner.dart';
+import 'package:permission_handler/permission_handler.dart';
 import '../../l10n/app_localizations.dart';
 import '../../theme/app_colors.dart';
 
@@ -14,6 +16,103 @@ class ScannerScreen extends StatefulWidget {
 
 class _ScannerScreenState extends State<ScannerScreen> {
   int _selectedMode = 0; // 0: barcode, 1: text
+  bool _hasCameraPermission = false;
+  bool _checkingPermission = true;
+  bool _isScanning = false;
+  String? _lastDetectedCode;
+  MobileScannerController? _scannerController;
+
+  @override
+  void initState() {
+    super.initState();
+    _checkCameraPermission();
+  }
+
+  @override
+  void dispose() {
+    _scannerController?.dispose();
+    super.dispose();
+  }
+
+  Future<void> _checkCameraPermission() async {
+    setState(() => _checkingPermission = true);
+    
+    final status = await Permission.camera.status;
+    
+    if (status.isGranted) {
+      _initScanner();
+      setState(() {
+        _hasCameraPermission = true;
+        _checkingPermission = false;
+      });
+    } else if (status.isDenied) {
+      final result = await Permission.camera.request();
+      if (result.isGranted) {
+        _initScanner();
+        setState(() {
+          _hasCameraPermission = true;
+          _checkingPermission = false;
+        });
+      } else {
+        setState(() {
+          _hasCameraPermission = false;
+          _checkingPermission = false;
+        });
+      }
+    } else {
+      setState(() {
+        _hasCameraPermission = false;
+        _checkingPermission = false;
+      });
+    }
+  }
+
+  void _initScanner() {
+    _scannerController = MobileScannerController(
+      detectionSpeed: DetectionSpeed.normal,
+      facing: CameraFacing.back,
+      torchEnabled: false,
+    );
+  }
+
+  void _onBarcodeDetected(BarcodeCapture capture) {
+    if (!_isScanning) return;
+    
+    for (final barcode in capture.barcodes) {
+      final rawValue = barcode.rawValue;
+      if (rawValue != null && rawValue.isNotEmpty) {
+        setState(() {
+          _lastDetectedCode = rawValue;
+          _isScanning = false;
+        });
+        _scannerController?.stop();
+        
+        // Navigate to add medicine with detected code
+        _navigateToAddMedicine(rawValue);
+        break;
+      }
+    }
+  }
+
+  void _navigateToAddMedicine(String detectedText) {
+    Navigator.of(context).pushNamed(
+      '/add-medicine',
+      arguments: {'scannedName': detectedText},
+    );
+  }
+
+  void _startScanning() {
+    setState(() {
+      _isScanning = true;
+      _lastDetectedCode = null;
+    });
+    _scannerController?.start();
+  }
+
+  void _stopScanning() {
+    setState(() => _isScanning = false);
+    _scannerController?.stop();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -31,6 +130,16 @@ class _ScannerScreenState extends State<ScannerScreen> {
           copy.scannerTitle,
           style: TextStyle(color: textColor, fontWeight: FontWeight.bold),
         ),
+        actions: [
+          if (_scannerController != null)
+            IconButton(
+              icon: Icon(
+                _scannerController!.torchEnabled ? Icons.flash_on : Icons.flash_off,
+                color: textColor,
+              ),
+              onPressed: () => _scannerController?.toggleTorch(),
+            ),
+        ],
       ),
       body: Column(
         children: [
@@ -60,67 +169,159 @@ class _ScannerScreenState extends State<ScannerScreen> {
             ),
           ),
           
-          // Camera preview area (placeholder)
+          // Camera preview area
           Expanded(
             child: Container(
               margin: const EdgeInsets.all(16),
+              clipBehavior: Clip.antiAlias,
               decoration: BoxDecoration(
                 color: Colors.black87,
                 borderRadius: BorderRadius.circular(20),
               ),
-              child: Center(
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Icon(
-                      _selectedMode == 0 ? Icons.qr_code : Icons.text_fields,
-                      size: 80,
-                      color: Colors.white.withValues(alpha: 0.3),
-                    ),
-                    const SizedBox(height: 16),
-                    Text(
-                      copy.scannerCameraHint,
-                      style: TextStyle(color: Colors.white.withValues(alpha: 0.5)),
-                      textAlign: TextAlign.center,
-                    ),
-                    const SizedBox(height: 24),
-                    // Placeholder button for camera
-                    OutlinedButton.icon(
-                      onPressed: () {
-                        // TODO: Implement camera scanning
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          SnackBar(content: Text(copy.scannerComingSoon)),
-                        );
-                      },
-                      icon: const Icon(Icons.camera_alt, color: Colors.white),
-                      label: Text(copy.scannerStartScanning, style: const TextStyle(color: Colors.white)),
-                      style: OutlinedButton.styleFrom(
-                        side: const BorderSide(color: Colors.white54),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
+              child: _buildCameraContent(copy),
             ),
           ),
           
-          // Manual add button
+          // Bottom controls
           SafeArea(
             child: Padding(
               padding: const EdgeInsets.all(16),
-              child: FilledButton.icon(
-                onPressed: () {
-                  Navigator.of(context).pushNamed('/medicine/add');
-                },
-                icon: const Icon(Icons.edit),
-                label: Text(copy.scannerManual),
-                style: FilledButton.styleFrom(
-                  minimumSize: const Size.fromHeight(56),
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+              child: Column(
+                children: [
+                  // Scan button
+                  if (_hasCameraPermission && !_checkingPermission)
+                    FilledButton.icon(
+                      onPressed: _isScanning ? _stopScanning : _startScanning,
+                      icon: Icon(_isScanning ? Icons.stop : Icons.camera_alt),
+                      label: Text(_isScanning ? copy.scannerStopScanning : copy.scannerStartScanning),
+                      style: FilledButton.styleFrom(
+                        minimumSize: const Size.fromHeight(56),
+                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+                        backgroundColor: _isScanning ? Colors.red : null,
+                      ),
+                    ),
+                  const SizedBox(height: 12),
+                  // Manual add button
+                  OutlinedButton.icon(
+                    onPressed: () {
+                      Navigator.of(context).pushNamed('/add-medicine');
+                    },
+                    icon: const Icon(Icons.edit),
+                    label: Text(copy.scannerManual),
+                    style: OutlinedButton.styleFrom(
+                      minimumSize: const Size.fromHeight(48),
+                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildCameraContent(AppLocalizations copy) {
+    if (_checkingPermission) {
+      return const Center(child: CircularProgressIndicator());
+    }
+
+    if (!_hasCameraPermission) {
+      return Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Icon(Icons.camera_alt, size: 64, color: electricCyan),
+            const SizedBox(height: 16),
+            Text(
+              copy.permissionCameraRequired,
+              style: const TextStyle(color: Colors.white70, fontSize: 16),
+              textAlign: TextAlign.center,
+            ),
+            const SizedBox(height: 16),
+            ElevatedButton(
+              onPressed: _checkCameraPermission,
+              child: Text(copy.scanCabinetGrant),
+            ),
+          ],
+        ),
+      );
+    }
+
+    if (_scannerController != null && _isScanning) {
+      return Stack(
+        children: [
+          MobileScanner(
+            controller: _scannerController!,
+            onDetect: _onBarcodeDetected,
+          ),
+          // Scanning overlay
+          Center(
+            child: Container(
+              width: 250,
+              height: 250,
+              decoration: BoxDecoration(
+                border: Border.all(color: electricCyan, width: 3),
+                borderRadius: BorderRadius.circular(20),
+              ),
+            ),
+          ),
+          // Scanning indicator
+          Positioned(
+            bottom: 20,
+            left: 0,
+            right: 0,
+            child: Center(
+              child: Container(
+                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                decoration: BoxDecoration(
+                  color: Colors.black54,
+                  borderRadius: BorderRadius.circular(20),
+                ),
+                child: Text(
+                  copy.scanCabinetScanning,
+                  style: const TextStyle(color: Colors.white),
                 ),
               ),
             ),
           ),
+        ],
+      );
+    }
+
+    // Idle state
+    return Center(
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Icon(
+            _selectedMode == 0 ? Icons.qr_code_scanner : Icons.document_scanner,
+            size: 80,
+            color: Colors.white.withValues(alpha: 0.3),
+          ),
+          const SizedBox(height: 16),
+          Text(
+            copy.scannerCameraHint,
+            style: TextStyle(color: Colors.white.withValues(alpha: 0.5)),
+            textAlign: TextAlign.center,
+          ),
+          if (_lastDetectedCode != null) ...[
+            const SizedBox(height: 16),
+            Container(
+              padding: const EdgeInsets.all(12),
+              margin: const EdgeInsets.symmetric(horizontal: 24),
+              decoration: BoxDecoration(
+                color: electricCyan.withValues(alpha: 0.2),
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: Text(
+                _lastDetectedCode!,
+                style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
+                textAlign: TextAlign.center,
+              ),
+            ),
+          ],
         ],
       ),
     );

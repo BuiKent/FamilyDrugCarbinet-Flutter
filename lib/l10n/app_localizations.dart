@@ -3989,6 +3989,12 @@ abstract class AppLocalizations {
   /// **'Start Scanning'**
   String get scannerStartScanning;
 
+  /// No description provided for @scannerStopScanning.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop Scanning'**
+  String get scannerStopScanning;
+
   /// No description provided for @scannerComingSoon.
   ///
   /// In en, this message translates to:

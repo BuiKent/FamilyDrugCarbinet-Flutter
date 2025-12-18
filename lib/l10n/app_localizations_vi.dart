@@ -2060,6 +2060,9 @@ class AppLocalizationsVi extends AppLocalizations {
   String get scannerStartScanning => 'Bắt đầu quét';
 
   @override
+  String get scannerStopScanning => 'Dừng quét';
+
+  @override
   String get scannerComingSoon => 'Tính năng camera sẽ sớm có';
 
   @override

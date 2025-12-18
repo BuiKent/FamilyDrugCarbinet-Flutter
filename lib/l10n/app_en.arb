@@ -1013,6 +1013,7 @@
   },
   
   "scannerStartScanning": "Start Scanning",
+  "scannerStopScanning": "Stop Scanning",
   "scannerComingSoon": "Camera integration coming soon",
   "familyAddComingSoon": "Add member coming soon",
   "familyChild": "Child",

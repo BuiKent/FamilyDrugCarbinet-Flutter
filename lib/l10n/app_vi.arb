@@ -771,6 +771,7 @@
   },
   
   "scannerStartScanning": "Bắt đầu quét",
+  "scannerStopScanning": "Dừng quét",
   "scannerComingSoon": "Tính năng camera sẽ sớm có",
   "familyAddComingSoon": "Thêm thành viên sẽ sớm có",
   "familyChild": "Trẻ em",
