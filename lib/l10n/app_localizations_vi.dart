@@ -2247,4 +2247,25 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get addStock => 'Thêm tồn kho';
+
+  @override
+  String get alertExpiringSoon => 'Sắp hết hạn';
+
+  @override
+  String get alertLowStock => 'Sắp hết';
+
+  @override
+  String alertExpiresInDays(int days) {
+    return 'Hết hạn sau $days ngày';
+  }
+
+  @override
+  String alertExpiredDaysAgo(int days) {
+    return 'Đã hết hạn $days ngày';
+  }
+
+  @override
+  String alertRemainingQty(String qty) {
+    return 'Còn $qty';
+  }
 }

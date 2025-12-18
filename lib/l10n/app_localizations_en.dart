@@ -2247,4 +2247,25 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get addStock => 'Add Stock';
+
+  @override
+  String get alertExpiringSoon => 'Expiring Soon';
+
+  @override
+  String get alertLowStock => 'Low Stock';
+
+  @override
+  String alertExpiresInDays(int days) {
+    return 'Expires in $days days';
+  }
+
+  @override
+  String alertExpiredDaysAgo(int days) {
+    return 'Expired $days days ago';
+  }
+
+  @override
+  String alertRemainingQty(String qty) {
+    return '$qty remaining';
+  }
 }

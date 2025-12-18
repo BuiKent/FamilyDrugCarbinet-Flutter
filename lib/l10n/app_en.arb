@@ -1137,5 +1137,14 @@
   "premiumNoAds": "No Ads",
   
   "takeDose": "Take Dose",
-  "addStock": "Add Stock"
+  "addStock": "Add Stock",
+  
+  "alertExpiringSoon": "Expiring Soon",
+  "alertLowStock": "Low Stock",
+  "alertExpiresInDays": "Expires in {days} days",
+  "@alertExpiresInDays": {"placeholders": {"days": {"type": "int"}}},
+  "alertExpiredDaysAgo": "Expired {days} days ago",
+  "@alertExpiredDaysAgo": {"placeholders": {"days": {"type": "int"}}},
+  "alertRemainingQty": "{qty} remaining",
+  "@alertRemainingQty": {"placeholders": {"qty": {"type": "String"}}}
 }

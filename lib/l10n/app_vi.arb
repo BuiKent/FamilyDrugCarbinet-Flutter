@@ -840,5 +840,14 @@
   "premiumNoAds": "Không quảng cáo",
   
   "takeDose": "Uống thuốc",
-  "addStock": "Thêm tồn kho"
+  "addStock": "Thêm tồn kho",
+  
+  "alertExpiringSoon": "Sắp hết hạn",
+  "alertLowStock": "Sắp hết",
+  "alertExpiresInDays": "Hết hạn sau {days} ngày",
+  "@alertExpiresInDays": {"placeholders": {"days": {"type": "int"}}},
+  "alertExpiredDaysAgo": "Đã hết hạn {days} ngày",
+  "@alertExpiredDaysAgo": {"placeholders": {"days": {"type": "int"}}},
+  "alertRemainingQty": "Còn {qty}",
+  "@alertRemainingQty": {"placeholders": {"qty": {"type": "String"}}}
 }

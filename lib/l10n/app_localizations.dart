@@ -4306,6 +4306,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Add Stock'**
   String get addStock;
+
+  /// No description provided for @alertExpiringSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Expiring Soon'**
+  String get alertExpiringSoon;
+
+  /// No description provided for @alertLowStock.
+  ///
+  /// In en, this message translates to:
+  /// **'Low Stock'**
+  String get alertLowStock;
+
+  /// No description provided for @alertExpiresInDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Expires in {days} days'**
+  String alertExpiresInDays(int days);
+
+  /// No description provided for @alertExpiredDaysAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'Expired {days} days ago'**
+  String alertExpiredDaysAgo(int days);
+
+  /// No description provided for @alertRemainingQty.
+  ///
+  /// In en, this message translates to:
+  /// **'{qty} remaining'**
+  String alertRemainingQty(String qty);
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
