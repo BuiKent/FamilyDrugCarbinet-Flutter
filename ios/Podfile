@@ -1,4 +1,5 @@
-platform :ios, '12.0'
+# iOS 14.0 required for mobile_scanner and modern camera features
+platform :ios, '14.0'
 
 # CocoaPods analytics sends network stats to CocoaPods.org.
 ENV['COCOAPODS_DISABLE_STATS'] = 'true'

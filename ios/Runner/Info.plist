@@ -48,13 +48,13 @@
 	
 	<!-- iOS Permission Descriptions (required by Apple) -->
 	<key>NSCameraUsageDescription</key>
-	<string>Camera access is needed to take profile photos</string>
+	<string>Camera access is needed to scan medicine barcodes, QR codes, and take photos of your medicine cabinet</string>
 	<key>NSPhotoLibraryUsageDescription</key>
-	<string>Photo library access is needed to select profile photos</string>
+	<string>Photo library access is needed to select profile photos and medicine images</string>
 	<key>NSMicrophoneUsageDescription</key>
-	<string>Microphone access is needed for audio recording features</string>
+	<string>Microphone access is needed for voice memo features</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>Location access is needed to find temples near you</string>
+	<string>Location access is needed to find nearby pharmacies</string>
 	<key>NSUserTrackingUsageDescription</key>
 	<string>This identifier will be used to deliver personalized ads to you</string>
 	
