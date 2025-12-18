@@ -16,6 +16,18 @@ if (hasKeystore) {
     keystoreProperties.load(keystorePropertiesFile.inputStream())
 }
 
+// Load local.properties for Ad IDs and other config
+val localPropertiesFile = rootProject.file("local.properties")
+val localProperties = Properties()
+if (localPropertiesFile.exists()) {
+    localProperties.load(localPropertiesFile.inputStream())
+}
+
+// Ad Unit IDs - fallback to test IDs if not defined
+val bannerAdUnitId = localProperties.getProperty("ADMOB_BANNER_ID", "ca-app-pub-3940256099942544/9214589741")
+val interstitialAdUnitId = localProperties.getProperty("ADMOB_INTERSTITIAL_ID", "ca-app-pub-3940256099942544/1033173712")
+val appOpenAdUnitId = localProperties.getProperty("ADMOB_APP_OPEN_ID", "ca-app-pub-3940256099942544/9257395921")
+
 android {
     namespace = "com.superkent.familydrugcarbinet"
     compileSdk = flutter.compileSdkVersion
@@ -36,6 +48,11 @@ android {
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode
         versionName = flutter.versionName
+        
+        // Pass Ad IDs to native code and Flutter via resValue
+        resValue("string", "admob_banner_id", bannerAdUnitId)
+        resValue("string", "admob_interstitial_id", interstitialAdUnitId)
+        resValue("string", "admob_app_open_id", appOpenAdUnitId)
     }
 
     // ===========================================

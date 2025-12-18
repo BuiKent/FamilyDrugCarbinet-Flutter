@@ -4,6 +4,7 @@ import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'app_usage_tracker.dart';
+import 'native_config_service.dart';
 
 /// AdService - Centralized ad management matching Kotlin's AdManager
 /// 
@@ -34,19 +35,10 @@ class AdService {
   bool _isAdSdkInitialized = false;
   bool _adsEnabled = true;
 
-  // Ad Unit IDs (Test IDs for now)
-  // TODO: Replace with production IDs before release
-  static const String _bannerAdUnitId = kDebugMode
-      ? 'ca-app-pub-3940256099942544/9214589741' // Test ID
-      : 'ca-app-pub-XXXXX/XXXXX'; // Production ID
-
-  static const String _interstitialAdUnitId = kDebugMode
-      ? 'ca-app-pub-3940256099942544/1033173712' // Test ID
-      : 'ca-app-pub-XXXXX/XXXXX'; // Production ID
-
-  static const String _appOpenAdUnitId = kDebugMode
-      ? 'ca-app-pub-3940256099942544/9257395921' // Test ID
-      : 'ca-app-pub-XXXXX/XXXXX'; // Production ID
+  // Ad Unit IDs - loaded from local.properties via platform channel
+  late String _bannerAdUnitId;
+  late String _interstitialAdUnitId;
+  late String _appOpenAdUnitId;
 
   // Cached ads
   InterstitialAd? _interstitialAd;
@@ -70,6 +62,12 @@ class AdService {
 
   Future<void> _init() async {
     if (_isAdSdkInitialized) return;
+
+    // Load Ad IDs from native config (local.properties)
+    final adConfig = await NativeConfigService.getAdConfig();
+    _bannerAdUnitId = adConfig['bannerId'] ?? 'ca-app-pub-3940256099942544/9214589741';
+    _interstitialAdUnitId = adConfig['interstitialId'] ?? 'ca-app-pub-3940256099942544/1033173712';
+    _appOpenAdUnitId = adConfig['appOpenId'] ?? 'ca-app-pub-3940256099942544/9257395921';
 
     await MobileAds.instance.initialize();
     _isAdSdkInitialized = true;
