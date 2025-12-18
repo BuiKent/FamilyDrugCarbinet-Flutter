@@ -390,25 +390,14 @@ class _SettingsScreenState extends State<SettingsScreen> with WidgetsBindingObse
   Widget _buildPremiumCard(BuildContext context, AppLocalizations copy, bool isDark) {
     final appState = AppStateScope.of(context);
     
-    return Container(
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: electricOrange.withValues(alpha: 0.5), width: 2),
-        gradient: LinearGradient(
-          colors: [
-            electricOrange.withValues(alpha: 0.1),
-            Colors.transparent,
-          ],
-        ),
-      ),
-      child: SettingsTile(
-        icon: Icons.workspace_premium,
-        iconColor: electricOrange,
-        title: appState.isPremium ? copy.settingsPremiumActive : copy.settingsPremium,
-        subtitle: appState.isPremium ? copy.settingsPremiumActiveDesc : copy.settingsPremiumDesc,
-        showArrow: !appState.isPremium,
-        onTap: appState.isPremium ? null : () => Navigator.of(context).pushNamed(PremiumScreen.routeName),
-      ),
+    // Just use SettingsTile with orange icon - no extra wrapper
+    return SettingsTile(
+      icon: Icons.workspace_premium,
+      iconColor: electricOrange,
+      title: appState.isPremium ? copy.settingsPremiumActive : copy.settingsPremium,
+      subtitle: appState.isPremium ? copy.settingsPremiumActiveDesc : copy.settingsPremiumDesc,
+      showArrow: !appState.isPremium,
+      onTap: appState.isPremium ? null : () => Navigator.of(context).pushNamed(PremiumScreen.routeName),
     );
   }
 }

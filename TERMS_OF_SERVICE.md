@@ -2,7 +2,7 @@
 
 **Last Updated: December 19, 2025**  
 **Developer: Family Drug Cabinet**  
-**Contact: buikent.app@gmail.com**
+**Contact: superkent.bui@gmail.com**
 
 ---
 
@@ -56,7 +56,7 @@ These Terms are governed by the laws of **Vietnam**. Disputes shall be resolved 
 
 ## 9. Contact
 
-Questions about Terms: **buikent.app@gmail.com**
+Questions about Terms: **superkent.bui@gmail.com**
 
 ---
 
@@ -64,7 +64,7 @@ Questions about Terms: **buikent.app@gmail.com**
 
 **Cập nhật lần cuối: 19/12/2025**  
 **Nhà phát triển: Tủ Thuốc Gia Đình**  
-**Liên hệ: buikent.app@gmail.com**
+**Liên hệ: superkent.bui@gmail.com**
 
 ---
 
@@ -118,4 +118,4 @@ Bạn có thể ngừng sử dụng Ứng dụng bất cứ lúc nào và xóa d
 
 ## 9. Liên hệ
 
-Câu hỏi về Điều khoản: **buikent.app@gmail.com**
+Câu hỏi về Điều khoản: **superkent.bui@gmail.com**

@@ -2,7 +2,7 @@
 
 **Last Updated: December 19, 2025**  
 **Developer: Family Drug Cabinet**  
-**Contact: buikent.app@gmail.com**
+**Contact: superkent.bui@gmail.com**
 
 ---
 
@@ -74,7 +74,7 @@ We may update this Policy. Significant changes will be communicated through the 
 
 ## 10. Contact Us
 
-Questions about privacy: **buikent.app@gmail.com**
+Questions about privacy: **superkent.bui@gmail.com**
 
 ---
 
@@ -82,7 +82,7 @@ Questions about privacy: **buikent.app@gmail.com**
 
 **Cập nhật lần cuối: 19/12/2025**  
 **Nhà phát triển: Tủ Thuốc Gia Đình**  
-**Liên hệ: buikent.app@gmail.com**
+**Liên hệ: superkent.bui@gmail.com**
 
 ---
 
@@ -154,4 +154,4 @@ Chúng tôi có thể cập nhật chính sách này. Thay đổi quan trọng s
 
 ## 10. Liên hệ
 
-Câu hỏi về quyền riêng tư: **buikent.app@gmail.com**
+Câu hỏi về quyền riêng tư: **superkent.bui@gmail.com**
