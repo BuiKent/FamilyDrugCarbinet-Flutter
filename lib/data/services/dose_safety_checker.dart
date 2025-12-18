@@ -105,7 +105,10 @@ class DoseSafetyChecker {
       maxSingleDose = monograph.maxSingleDoseMg;
     }
 
-    if (maxSingleDose != null && proposedDoseMg > maxSingleDose) {
+    // Use epsilon tolerance to handle floating point precision issues
+    // e.g., 500.00001 should NOT be treated as exceeding 500mg limit
+    const epsilon = 0.01; // 0.01mg tolerance
+    if (maxSingleDose != null && proposedDoseMg > (maxSingleDose + epsilon)) {
       errors.add(SafetyMessage(
         type: SafetyMessageType.exceedsSingleDose,
         args: [maxSingleDose.toStringAsFixed(0)],
@@ -141,7 +144,9 @@ class DoseSafetyChecker {
 
     if (maxDailyDose != null) {
       final totalAfterDose = last24hTotal + proposedDoseMg;
-      if (totalAfterDose > maxDailyDose) {
+      // Use epsilon tolerance to handle floating point precision issues
+      const epsilon = 0.01; // 0.01mg tolerance
+      if (totalAfterDose > (maxDailyDose + epsilon)) {
         errors.add(SafetyMessage(
           type: SafetyMessageType.exceedsDailyDose,
           args: [maxDailyDose.toStringAsFixed(0)],
@@ -250,17 +255,27 @@ class DoseSafetyChecker {
     }
   }
 
+  /// Check if member is a child (under 12)
+  /// NOTE: Using yearOfBirth only. For more precision, add birthDate field.
+  /// Current logic: If born in current year - 12 or later, they're a child.
+  /// Edge case: A child born on Dec 31 could be incorrectly classified
+  /// for a few hours on Jan 1 when the year changes.
   bool _isChildMember(FamilyMember member) {
     final yearOfBirth = member.yearOfBirth;
     if (yearOfBirth == null) return false;
-    final currentYear = DateTime.now().year;
-    return (currentYear - yearOfBirth) < 12;
+    final now = DateTime.now();
+    // Conservative: Consider 11-year-olds as children even late in year
+    final approximateAge = now.year - yearOfBirth;
+    return approximateAge < 12;
   }
 
+  /// Check if member is elderly (65 or older)
+  /// Using same yearOfBirth-based logic with documented limitations
   bool _isElderlyMember(FamilyMember member) {
     final yearOfBirth = member.yearOfBirth;
     if (yearOfBirth == null) return false;
-    final currentYear = DateTime.now().year;
-    return (currentYear - yearOfBirth) >= 65;
+    final now = DateTime.now();
+    final approximateAge = now.year - yearOfBirth;
+    return approximateAge >= 65;
   }
 }

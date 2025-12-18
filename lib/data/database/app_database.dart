@@ -242,16 +242,37 @@ class AppDatabase {
     _database = null;
   }
 
-  /// Clear all data (for testing)
+  /// Clear all data - respects foreign key constraints
+  /// Delete order: children tables first, then parent tables
   Future<void> clearAllData() async {
     final db = await database;
+    
+    // Enable foreign key enforcement
+    await db.execute('PRAGMA foreign_keys = ON');
+    
+    // Delete in correct order to respect FK constraints:
+    // 1. kit_items depends on emergency_kits and medicines
     await db.delete('kit_items');
+    // 2. emergency_kits is now safe to delete
     await db.delete('emergency_kits');
+    // 3. medication_schedules depends on medicines and members
     await db.delete('medication_schedules');
+    // 4. usage_logs depends on medicines and members
     await db.delete('usage_logs');
+    // 5. inventory_items depends on medicines and cabinets
     await db.delete('inventory_items');
+    // 6. essential_medicine_rules has no FK constraints
+    await db.delete('essential_medicine_rules');
+    // 7. medicines depends on medicine_groups and drug_monographs
     await db.delete('medicines');
+    // 8. members has no FK dependencies
     await db.delete('members');
-    // Keep default cabinet
+    // 9. drug_interactions has no FK constraints
+    await db.delete('drug_interactions');
+    // 10. drug_monographs is now safe
+    await db.delete('drug_monographs');
+    // 11. medicine_groups is now safe
+    await db.delete('medicine_groups');
+    // Keep default cabinet (don't delete cabinets table)
   }
 }

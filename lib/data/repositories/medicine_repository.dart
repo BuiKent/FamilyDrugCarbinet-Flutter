@@ -1,11 +1,17 @@
+import 'package:sqflite/sqflite.dart';
 import '../database/app_database.dart';
 import '../models/models.dart';
+
 
 /// Repository for Medicine and Inventory operations
 class MedicineRepository {
   final AppDatabase _db;
 
   MedicineRepository({AppDatabase? db}) : _db = db ?? AppDatabase.instance;
+
+  /// Expose database for advanced operations like transactions
+  Future<Database> getDatabase() => _db.database;
+
 
   // ============ MEDICINE OPERATIONS ============
 

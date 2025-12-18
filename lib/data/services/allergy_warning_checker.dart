@@ -40,7 +40,8 @@ class AllergyWarningChecker {
 
     final warnings = <SafetyWarning>[];
 
-    // 1. Check allergies
+    // 1. Check allergies - CRITICAL: Use word-boundary matching to prevent
+    // false positives like allergen "Ace" matching drug "Paracetamol"
     if (member.allergies != null && 
         member.allergies!.isNotEmpty && 
         activeIngredient != null && 
@@ -49,13 +50,32 @@ class AllergyWarningChecker {
       final memberAllergies = member.allergies!
           .split(RegExp(r'[,;]'))
           .map((a) => a.trim().toLowerCase())
-          .where((a) => a.isNotEmpty)
+          .where((a) => a.length >= 3) // Minimum 3 chars to be meaningful
           .toList();
       
-      final ingredientLower = activeIngredient.toLowerCase();
+      // Tokenize the ingredient into words for precise matching
+      final ingredientWords = activeIngredient.toLowerCase()
+          .split(RegExp(r'[\s\-_/]+'))
+          .where((w) => w.length >= 3)
+          .toSet();
 
       for (final allergen in memberAllergies) {
-        if (ingredientLower.contains(allergen) || allergen.contains(ingredientLower)) {
+        // Strategy 1: Exact word match (e.g., "penicillin" == "penicillin")
+        if (ingredientWords.contains(allergen)) {
+          warnings.add(SafetyWarning(
+            type: WarningType.allergy,
+            args: [member.name, activeIngredient],
+            severity: WarningSeverity.high,
+          ));
+          break;
+        }
+        
+        // Strategy 2: Word-start match for drug families
+        // e.g., allergen "penicil" matches "penicillin", "penicillamine"
+        final hasWordStartMatch = ingredientWords.any((word) => 
+          word.startsWith(allergen) || allergen.startsWith(word));
+        
+        if (hasWordStartMatch && allergen.length >= 5) {
           warnings.add(SafetyWarning(
             type: WarningType.allergy,
             args: [member.name, activeIngredient],
@@ -65,6 +85,7 @@ class AllergyWarningChecker {
         }
       }
     }
+
 
     // 2. Check pregnancy
     if (member.isPregnant && monograph != null) {

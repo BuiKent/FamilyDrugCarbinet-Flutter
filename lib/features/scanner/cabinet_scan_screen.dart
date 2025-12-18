@@ -183,42 +183,48 @@ class _CabinetScanScreenState extends State<CabinetScanScreen> {
       // Get default cabinet
       final defaultCabinet = await cabinetRepo.getDefault();
       
+      // Use database transaction for atomicity - all or nothing
+      // If any insert fails, everything is rolled back
+      final db = await medicineRepo.getDatabase();
       int savedCount = 0;
       
-      for (final det in selected) {
-        // Try to find matching monograph
-        final monograph = await drugService.getMonographByIngredient(det.text);
-        
-        // Create medicine entry
-        final medicine = Medicine(
-          name: det.text,
-          brandName: null,
-          form: 'Unknown',
-          strength: null,
-          groupId: 'general',
-          monographId: monograph?.id,
-          isPrescription: false,
-          isForChildren: false,
-          notes: 'Added via cabinet scan',
-        );
-        
-        final medicineId = await medicineRepo.insertMedicine(medicine);
-        
-        // Create inventory entry if cabinet exists
-        if (defaultCabinet != null && medicineId > 0) {
-          final inventory = InventoryItem(
-            medicineId: medicineId,
-            cabinetId: defaultCabinet.id!,
-            quantity: 1.0,
-            unit: 'box',
-            expiryDate: DateTime.now().add(const Duration(days: 365)),
-            locationNote: 'Scanned cabinet item',
-          );
-          await medicineRepo.insertInventory(inventory);
+      await db.transaction((txn) async {
+        for (final det in selected) {
+          // Try to find matching monograph
+          final monograph = await drugService.getMonographByIngredient(det.text);
+          
+          // Create medicine entry
+          final medicineMap = {
+            'name': det.text,
+            'brandName': null,
+            'form': 'Unknown',
+            'strength': null,
+            'groupId': 'general',
+            'monographId': monograph?.id,
+            'isPrescription': 0,
+            'isForChildren': 0,
+            'notes': 'Added via cabinet scan',
+          };
+          
+          final medicineId = await txn.insert('medicines', medicineMap);
+          
+          // Create inventory entry if cabinet exists
+          if (defaultCabinet != null && medicineId > 0) {
+            final inventoryMap = {
+              'medicineId': medicineId,
+              'cabinetId': defaultCabinet.id,
+              'quantity': 1.0,
+              'unit': 'box',
+              'expiryDate': DateTime.now().add(const Duration(days: 365)).toIso8601String(),
+              'locationNote': 'Scanned cabinet item',
+            };
+            await txn.insert('inventory_items', inventoryMap);
+          }
+          
+          savedCount++;
         }
-        
-        savedCount++;
-      }
+      });
+
       
       if (mounted) {
         Navigator.pop(context); // Close loading dialog

@@ -62,12 +62,14 @@ class AvatarService extends ChangeNotifier {
     _currentEmail = email;
     _version++; // Increment version to force widget rebuild
     
-    // Clear all image cache to ensure new image is loaded
-    PaintingBinding.instance.imageCache.clear();
-    PaintingBinding.instance.imageCache.clearLiveImages();
+    // OPTIMIZED: Only clear cache for this specific avatar file
+    // instead of clearing the entire app's image cache
+    // This preserves cached icons, banners, and other UI images
+    _clearImageCache(savedFile);
     
     notifyListeners();
     return savedFile;
+
   }
 
   /// Clear image cache for a specific file
