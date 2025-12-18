@@ -818,5 +818,26 @@
   "permissionCameraRequired": "Cần quyền truy cập camera",
   "permissionStorageRequired": "Cần quyền truy cập bộ nhớ",
   "appVersion": "Tủ Thuốc Gia Đình v{version}",
-  "@appVersion": {"placeholders": {"version": {"type": "String"}}}
+  "@appVersion": {"placeholders": {"version": {"type": "String"}}},
+  
+  "prescriptionReviewTitle": "Xem đơn thuốc",
+  "prescriptionFromPrescription": "Từ đơn thuốc",
+  "prescriptionSaveAll": "Lưu tất cả",
+  "prescriptionInfo": "Thông tin đơn thuốc",
+  
+  "cameraPreview": "Xem trước Camera",
+  "selectDate": "Chọn ngày",
+  "selectMedicine": "Chọn thuốc",
+  
+  "healthTwinOtherRecommendations": "Gợi ý khác",
+  "healthTwinHighPriority": "ƯU TIÊN CAO",
+  "healthTwinInStock": "Có sẵn",
+  "healthTwinLowStock": "Sắp hết",
+  "healthTwinNoExpiry": "Không có hạn sử dụng",
+  
+  "premiumBestValue": "GIÁ TỐT NHẤT",
+  "premiumNoAds": "Không quảng cáo",
+  
+  "takeDose": "Uống thuốc",
+  "addStock": "Thêm tồn kho"
 }

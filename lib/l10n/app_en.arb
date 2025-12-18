@@ -1087,14 +1087,6 @@
   "monographMaxDaily": "Max daily dose: {dose}mg",
   "@monographMaxDaily": {"placeholders": {"dose": {"type": "String"}}},
   
-  "groupTitleDefault": "Medicine Group",
-  "groupEmptyTitle": "No medicines yet",
-  "groupEmptyDesc": "Add medicine to '{groupName}' to start managing",
-  "@groupEmptyDesc": {"placeholders": {"groupName": {"type": "String"}}},
-  "groupAddFirst": "Add First Medicine",
-  "groupStatsTotal": "Total",
-  "groupStatsExpiring": "Expiring",
-  "groupStatsExpired": "Expired",
   "groupSortExpiryAsc": "Expiry (Soonest first)",
   "groupSortExpiryDesc": "Expiry (Latest first)",
   "groupSortNameAsc": "Name (A-Z)",
@@ -1123,5 +1115,26 @@
   "permissionCameraRequired": "Camera permission required",
   "permissionStorageRequired": "Storage permission required",
   "appVersion": "Family Drug Cabinet v{version}",
-  "@appVersion": {"placeholders": {"version": {"type": "String"}}}
+  "@appVersion": {"placeholders": {"version": {"type": "String"}}},
+  
+  "prescriptionReviewTitle": "Review Prescription",
+  "prescriptionFromPrescription": "From prescription",
+  "prescriptionSaveAll": "Save All",
+  "prescriptionInfo": "Prescription Info",
+  
+  "cameraPreview": "Camera Preview",
+  "selectDate": "Select date",
+  "selectMedicine": "Select medicine",
+  
+  "healthTwinOtherRecommendations": "Other Recommendations",
+  "healthTwinHighPriority": "HIGH PRIORITY",
+  "healthTwinInStock": "In Stock",
+  "healthTwinLowStock": "Low Stock",
+  "healthTwinNoExpiry": "No expiry",
+  
+  "premiumBestValue": "BEST VALUE",
+  "premiumNoAds": "No Ads",
+  
+  "takeDose": "Take Dose",
+  "addStock": "Add Stock"
 }

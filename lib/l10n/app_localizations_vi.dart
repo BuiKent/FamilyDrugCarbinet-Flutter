@@ -2163,6 +2163,30 @@ class AppLocalizationsVi extends AppLocalizations {
   String get healthTwinComplete => 'Đầy đủ!';
 
   @override
+  String get healthTwinMissingLabel => 'Missing';
+
+  @override
+  String healthTwinAlreadyHave(String items) {
+    return 'Already have: $items';
+  }
+
+  @override
+  String get monographDosage => 'Dosage';
+
+  @override
+  String monographMaxSingle(String dose) {
+    return 'Max single dose: ${dose}mg';
+  }
+
+  @override
+  String monographMaxDaily(String dose) {
+    return 'Max daily dose: ${dose}mg';
+  }
+
+  @override
+  String get scanCabinetScan => 'Scan';
+
+  @override
   String get permissionCameraRequired => 'Cần quyền truy cập camera';
 
   @override
@@ -2172,4 +2196,52 @@ class AppLocalizationsVi extends AppLocalizations {
   String appVersion(String version) {
     return 'Tủ Thuốc Gia Đình v$version';
   }
+
+  @override
+  String get prescriptionReviewTitle => 'Xem đơn thuốc';
+
+  @override
+  String get prescriptionFromPrescription => 'Từ đơn thuốc';
+
+  @override
+  String get prescriptionSaveAll => 'Lưu tất cả';
+
+  @override
+  String get prescriptionInfo => 'Thông tin đơn thuốc';
+
+  @override
+  String get cameraPreview => 'Xem trước Camera';
+
+  @override
+  String get selectDate => 'Chọn ngày';
+
+  @override
+  String get selectMedicine => 'Chọn thuốc';
+
+  @override
+  String get healthTwinOtherRecommendations => 'Gợi ý khác';
+
+  @override
+  String get healthTwinHighPriority => 'ƯU TIÊN CAO';
+
+  @override
+  String get healthTwinInStock => 'Có sẵn';
+
+  @override
+  String get healthTwinLowStock => 'Sắp hết';
+
+  @override
+  String get healthTwinNoExpiry => 'Không có hạn sử dụng';
+
+  @override
+  String get premiumBestValue => 'GIÁ TỐT NHẤT';
+
+  @override
+  String get premiumNoAds => 'Không quảng cáo';
+
+  @override
+  String get takeDose => 'Uống thuốc';
+
+  @override
+  String get addStock => 'Thêm tồn kho';
 }

@@ -742,16 +742,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get healthTwinBack => 'Back';
 
   @override
-  String get healthTwinUrgent => '⚠️ Buy immediately';
+  String get healthTwinUrgent => 'Urgent - Need to Buy';
 
   @override
-  String get healthTwinOther => '📋 Other suggestions';
+  String get healthTwinOther => 'Other Recommendations';
 
   @override
-  String get healthTwinEmpty => 'Add family members to receive suitable medicine recommendations';
+  String get healthTwinEmpty => 'Add family members to get personalized recommendations';
 
   @override
-  String get healthTwinScoreTitle => 'Medicine Cabinet Health Score';
+  String get healthTwinScoreTitle => 'Family Health Score';
 
   @override
   String get healthTwinFulfilled => 'Have';
@@ -765,22 +765,22 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get healthTwinPriorityHigh => '🔴 Important';
+  String get healthTwinPriorityHigh => 'HIGH PRIORITY';
 
   @override
-  String get healthTwinPriorityMedium => '🟡 Should have';
+  String get healthTwinPriorityMedium => 'MEDIUM';
 
   @override
-  String get healthTwinPriorityLow => '🟢 Optional';
+  String get healthTwinPriorityLow => 'LOW';
 
   @override
-  String get healthTwinStatusFulfilled => '✓ Have';
+  String get healthTwinStatusFulfilled => 'In Stock';
 
   @override
-  String get healthTwinStatusPartial => '◐ Partial';
+  String get healthTwinStatusPartial => 'Low Stock';
 
   @override
-  String get healthTwinStatusMissing => '✗ Need to buy';
+  String get healthTwinStatusMissing => 'Missing';
 
   @override
   String get healthTwinNeedBuy => 'Need to buy:';
@@ -798,22 +798,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get groupAdd => 'Add medicine';
 
   @override
-  String get groupSortExpiryAsc => 'Expiring soon first';
+  String get groupSortExpiryAsc => 'Expiry (Soonest first)';
 
   @override
-  String get groupSortExpiryDesc => 'Valid long first';
+  String get groupSortExpiryDesc => 'Expiry (Latest first)';
 
   @override
-  String get groupSortNameAsc => 'Name A-Z';
+  String get groupSortNameAsc => 'Name (A-Z)';
 
   @override
-  String get groupSortNameDesc => 'Name Z-A';
+  String get groupSortNameDesc => 'Name (Z-A)';
 
   @override
-  String get groupSortQtyAsc => 'Least quantity';
+  String get groupSortQtyAsc => 'Quantity (Low-High)';
 
   @override
-  String get groupSortQtyDesc => 'Most quantity';
+  String get groupSortQtyDesc => 'Quantity (High-Low)';
 
   @override
   String get groupEmptyTitle => 'No medicines in group';
@@ -1017,19 +1017,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get kitDeleteConfirm => 'Delete';
 
   @override
-  String get scanCabinetTitle => '📷 Scan Cabinet';
+  String get scanCabinetTitle => 'Cabinet Scan';
 
   @override
   String get scanCabinetBack => 'Back';
 
   @override
-  String get scanCabinetPermission => 'Camera permission required';
+  String get scanCabinetPermission => 'Camera permission is required to scan';
 
   @override
-  String get scanCabinetGrant => 'Grant permission';
+  String get scanCabinetGrant => 'Grant Permission';
 
   @override
-  String get scanCabinetScanning => 'Scanning cabinet…';
+  String get scanCabinetScanning => 'Scanning for medicines...';
 
   @override
   String scanCabinetDetected(int count) {
@@ -1040,10 +1040,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get scanCabinetRescan => 'Rescan';
 
   @override
-  String get scanCabinetNoResults => 'No medicine names detected';
+  String get scanCabinetNoResults => 'No medicines detected';
 
   @override
-  String get scanCabinetAdd => 'Add to cabinet';
+  String get scanCabinetAdd => 'Add Selected';
 
   @override
   String get scannerTitle => 'Scan Medicine';
@@ -1102,28 +1102,28 @@ class AppLocalizationsEn extends AppLocalizations {
   String get scannerUse => 'Use';
 
   @override
-  String get monographDefaultTitle => 'Drug details';
+  String get monographDefaultTitle => 'Drug Information';
 
   @override
   String get monographBack => 'Back';
 
   @override
-  String get monographNotFound => 'Information not found';
+  String get monographNotFound => 'Drug information not found';
 
   @override
   String get monographIndications => 'Indications';
 
   @override
-  String get monographSafety => 'General notes';
+  String get monographSafety => 'Safety Notes';
 
   @override
-  String get monographSideEffects => 'Common side effects';
+  String get monographSideEffects => 'Side Effects';
 
   @override
-  String get monographWarnings => 'Special warnings';
+  String get monographWarnings => 'Warnings';
 
   @override
-  String get monographDisclaimer => 'This information is for reference only. Always consult a doctor or pharmacist before using medication.';
+  String get monographDisclaimer => 'This information is for reference only. Always consult a healthcare professional.';
 
   @override
   String get aboutTitle => 'About';
@@ -1314,14 +1314,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get cabinetFamilyCabinet => 'Family Medicine Cabinet';
 
   @override
-  String get searchUnifiedPlaceholder => 'Search medicine name or ingredient…';
+  String get searchUnifiedPlaceholder => 'Search medicines, drugs...';
 
   @override
-  String get searchUnifiedHint => 'Search for medicines in your cabinet or drug reference';
+  String get searchUnifiedHint => 'Type to search your cabinet and drug reference';
 
   @override
   String searchInCabinet(int count) {
-    return 'In your cabinet ($count)';
+    return 'In Cabinet ($count)';
   }
 
   @override
@@ -2163,6 +2163,30 @@ class AppLocalizationsEn extends AppLocalizations {
   String get healthTwinComplete => 'Fully stocked!';
 
   @override
+  String get healthTwinMissingLabel => 'Missing';
+
+  @override
+  String healthTwinAlreadyHave(String items) {
+    return 'Already have: $items';
+  }
+
+  @override
+  String get monographDosage => 'Dosage';
+
+  @override
+  String monographMaxSingle(String dose) {
+    return 'Max single dose: ${dose}mg';
+  }
+
+  @override
+  String monographMaxDaily(String dose) {
+    return 'Max daily dose: ${dose}mg';
+  }
+
+  @override
+  String get scanCabinetScan => 'Scan';
+
+  @override
   String get permissionCameraRequired => 'Camera permission required';
 
   @override
@@ -2172,4 +2196,52 @@ class AppLocalizationsEn extends AppLocalizations {
   String appVersion(String version) {
     return 'Family Drug Cabinet v$version';
   }
+
+  @override
+  String get prescriptionReviewTitle => 'Review Prescription';
+
+  @override
+  String get prescriptionFromPrescription => 'From prescription';
+
+  @override
+  String get prescriptionSaveAll => 'Save All';
+
+  @override
+  String get prescriptionInfo => 'Prescription Info';
+
+  @override
+  String get cameraPreview => 'Camera Preview';
+
+  @override
+  String get selectDate => 'Select date';
+
+  @override
+  String get selectMedicine => 'Select medicine';
+
+  @override
+  String get healthTwinOtherRecommendations => 'Other Recommendations';
+
+  @override
+  String get healthTwinHighPriority => 'HIGH PRIORITY';
+
+  @override
+  String get healthTwinInStock => 'In Stock';
+
+  @override
+  String get healthTwinLowStock => 'Low Stock';
+
+  @override
+  String get healthTwinNoExpiry => 'No expiry';
+
+  @override
+  String get premiumBestValue => 'BEST VALUE';
+
+  @override
+  String get premiumNoAds => 'No Ads';
+
+  @override
+  String get takeDose => 'Take Dose';
+
+  @override
+  String get addStock => 'Add Stock';
 }

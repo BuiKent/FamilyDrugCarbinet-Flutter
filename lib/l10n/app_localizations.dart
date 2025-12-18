@@ -1484,25 +1484,25 @@ abstract class AppLocalizations {
   /// No description provided for @healthTwinUrgent.
   ///
   /// In en, this message translates to:
-  /// **'⚠️ Buy immediately'**
+  /// **'Urgent - Need to Buy'**
   String get healthTwinUrgent;
 
   /// No description provided for @healthTwinOther.
   ///
   /// In en, this message translates to:
-  /// **'📋 Other suggestions'**
+  /// **'Other Recommendations'**
   String get healthTwinOther;
 
   /// No description provided for @healthTwinEmpty.
   ///
   /// In en, this message translates to:
-  /// **'Add family members to receive suitable medicine recommendations'**
+  /// **'Add family members to get personalized recommendations'**
   String get healthTwinEmpty;
 
   /// No description provided for @healthTwinScoreTitle.
   ///
   /// In en, this message translates to:
-  /// **'Medicine Cabinet Health Score'**
+  /// **'Family Health Score'**
   String get healthTwinScoreTitle;
 
   /// No description provided for @healthTwinFulfilled.
@@ -1526,37 +1526,37 @@ abstract class AppLocalizations {
   /// No description provided for @healthTwinPriorityHigh.
   ///
   /// In en, this message translates to:
-  /// **'🔴 Important'**
+  /// **'HIGH PRIORITY'**
   String get healthTwinPriorityHigh;
 
   /// No description provided for @healthTwinPriorityMedium.
   ///
   /// In en, this message translates to:
-  /// **'🟡 Should have'**
+  /// **'MEDIUM'**
   String get healthTwinPriorityMedium;
 
   /// No description provided for @healthTwinPriorityLow.
   ///
   /// In en, this message translates to:
-  /// **'🟢 Optional'**
+  /// **'LOW'**
   String get healthTwinPriorityLow;
 
   /// No description provided for @healthTwinStatusFulfilled.
   ///
   /// In en, this message translates to:
-  /// **'✓ Have'**
+  /// **'In Stock'**
   String get healthTwinStatusFulfilled;
 
   /// No description provided for @healthTwinStatusPartial.
   ///
   /// In en, this message translates to:
-  /// **'◐ Partial'**
+  /// **'Low Stock'**
   String get healthTwinStatusPartial;
 
   /// No description provided for @healthTwinStatusMissing.
   ///
   /// In en, this message translates to:
-  /// **'✗ Need to buy'**
+  /// **'Missing'**
   String get healthTwinStatusMissing;
 
   /// No description provided for @healthTwinNeedBuy.
@@ -1592,37 +1592,37 @@ abstract class AppLocalizations {
   /// No description provided for @groupSortExpiryAsc.
   ///
   /// In en, this message translates to:
-  /// **'Expiring soon first'**
+  /// **'Expiry (Soonest first)'**
   String get groupSortExpiryAsc;
 
   /// No description provided for @groupSortExpiryDesc.
   ///
   /// In en, this message translates to:
-  /// **'Valid long first'**
+  /// **'Expiry (Latest first)'**
   String get groupSortExpiryDesc;
 
   /// No description provided for @groupSortNameAsc.
   ///
   /// In en, this message translates to:
-  /// **'Name A-Z'**
+  /// **'Name (A-Z)'**
   String get groupSortNameAsc;
 
   /// No description provided for @groupSortNameDesc.
   ///
   /// In en, this message translates to:
-  /// **'Name Z-A'**
+  /// **'Name (Z-A)'**
   String get groupSortNameDesc;
 
   /// No description provided for @groupSortQtyAsc.
   ///
   /// In en, this message translates to:
-  /// **'Least quantity'**
+  /// **'Quantity (Low-High)'**
   String get groupSortQtyAsc;
 
   /// No description provided for @groupSortQtyDesc.
   ///
   /// In en, this message translates to:
-  /// **'Most quantity'**
+  /// **'Quantity (High-Low)'**
   String get groupSortQtyDesc;
 
   /// No description provided for @groupEmptyTitle.
@@ -1994,7 +1994,7 @@ abstract class AppLocalizations {
   /// No description provided for @scanCabinetTitle.
   ///
   /// In en, this message translates to:
-  /// **'📷 Scan Cabinet'**
+  /// **'Cabinet Scan'**
   String get scanCabinetTitle;
 
   /// No description provided for @scanCabinetBack.
@@ -2006,19 +2006,19 @@ abstract class AppLocalizations {
   /// No description provided for @scanCabinetPermission.
   ///
   /// In en, this message translates to:
-  /// **'Camera permission required'**
+  /// **'Camera permission is required to scan'**
   String get scanCabinetPermission;
 
   /// No description provided for @scanCabinetGrant.
   ///
   /// In en, this message translates to:
-  /// **'Grant permission'**
+  /// **'Grant Permission'**
   String get scanCabinetGrant;
 
   /// No description provided for @scanCabinetScanning.
   ///
   /// In en, this message translates to:
-  /// **'Scanning cabinet…'**
+  /// **'Scanning for medicines...'**
   String get scanCabinetScanning;
 
   /// No description provided for @scanCabinetDetected.
@@ -2036,13 +2036,13 @@ abstract class AppLocalizations {
   /// No description provided for @scanCabinetNoResults.
   ///
   /// In en, this message translates to:
-  /// **'No medicine names detected'**
+  /// **'No medicines detected'**
   String get scanCabinetNoResults;
 
   /// No description provided for @scanCabinetAdd.
   ///
   /// In en, this message translates to:
-  /// **'Add to cabinet'**
+  /// **'Add Selected'**
   String get scanCabinetAdd;
 
   /// No description provided for @scannerTitle.
@@ -2144,7 +2144,7 @@ abstract class AppLocalizations {
   /// No description provided for @monographDefaultTitle.
   ///
   /// In en, this message translates to:
-  /// **'Drug details'**
+  /// **'Drug Information'**
   String get monographDefaultTitle;
 
   /// No description provided for @monographBack.
@@ -2156,7 +2156,7 @@ abstract class AppLocalizations {
   /// No description provided for @monographNotFound.
   ///
   /// In en, this message translates to:
-  /// **'Information not found'**
+  /// **'Drug information not found'**
   String get monographNotFound;
 
   /// No description provided for @monographIndications.
@@ -2168,25 +2168,25 @@ abstract class AppLocalizations {
   /// No description provided for @monographSafety.
   ///
   /// In en, this message translates to:
-  /// **'General notes'**
+  /// **'Safety Notes'**
   String get monographSafety;
 
   /// No description provided for @monographSideEffects.
   ///
   /// In en, this message translates to:
-  /// **'Common side effects'**
+  /// **'Side Effects'**
   String get monographSideEffects;
 
   /// No description provided for @monographWarnings.
   ///
   /// In en, this message translates to:
-  /// **'Special warnings'**
+  /// **'Warnings'**
   String get monographWarnings;
 
   /// No description provided for @monographDisclaimer.
   ///
   /// In en, this message translates to:
-  /// **'This information is for reference only. Always consult a doctor or pharmacist before using medication.'**
+  /// **'This information is for reference only. Always consult a healthcare professional.'**
   String get monographDisclaimer;
 
   /// No description provided for @aboutTitle.
@@ -2540,19 +2540,19 @@ abstract class AppLocalizations {
   /// No description provided for @searchUnifiedPlaceholder.
   ///
   /// In en, this message translates to:
-  /// **'Search medicine name or ingredient…'**
+  /// **'Search medicines, drugs...'**
   String get searchUnifiedPlaceholder;
 
   /// No description provided for @searchUnifiedHint.
   ///
   /// In en, this message translates to:
-  /// **'Search for medicines in your cabinet or drug reference'**
+  /// **'Type to search your cabinet and drug reference'**
   String get searchUnifiedHint;
 
   /// No description provided for @searchInCabinet.
   ///
   /// In en, this message translates to:
-  /// **'In your cabinet ({count})'**
+  /// **'In Cabinet ({count})'**
   String searchInCabinet(int count);
 
   /// No description provided for @searchFromReference.
@@ -4151,6 +4151,42 @@ abstract class AppLocalizations {
   /// **'Fully stocked!'**
   String get healthTwinComplete;
 
+  /// No description provided for @healthTwinMissingLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Missing'**
+  String get healthTwinMissingLabel;
+
+  /// No description provided for @healthTwinAlreadyHave.
+  ///
+  /// In en, this message translates to:
+  /// **'Already have: {items}'**
+  String healthTwinAlreadyHave(String items);
+
+  /// No description provided for @monographDosage.
+  ///
+  /// In en, this message translates to:
+  /// **'Dosage'**
+  String get monographDosage;
+
+  /// No description provided for @monographMaxSingle.
+  ///
+  /// In en, this message translates to:
+  /// **'Max single dose: {dose}mg'**
+  String monographMaxSingle(String dose);
+
+  /// No description provided for @monographMaxDaily.
+  ///
+  /// In en, this message translates to:
+  /// **'Max daily dose: {dose}mg'**
+  String monographMaxDaily(String dose);
+
+  /// No description provided for @scanCabinetScan.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan'**
+  String get scanCabinetScan;
+
   /// No description provided for @permissionCameraRequired.
   ///
   /// In en, this message translates to:
@@ -4168,6 +4204,102 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Family Drug Cabinet v{version}'**
   String appVersion(String version);
+
+  /// No description provided for @prescriptionReviewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Review Prescription'**
+  String get prescriptionReviewTitle;
+
+  /// No description provided for @prescriptionFromPrescription.
+  ///
+  /// In en, this message translates to:
+  /// **'From prescription'**
+  String get prescriptionFromPrescription;
+
+  /// No description provided for @prescriptionSaveAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Save All'**
+  String get prescriptionSaveAll;
+
+  /// No description provided for @prescriptionInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Prescription Info'**
+  String get prescriptionInfo;
+
+  /// No description provided for @cameraPreview.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera Preview'**
+  String get cameraPreview;
+
+  /// No description provided for @selectDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Select date'**
+  String get selectDate;
+
+  /// No description provided for @selectMedicine.
+  ///
+  /// In en, this message translates to:
+  /// **'Select medicine'**
+  String get selectMedicine;
+
+  /// No description provided for @healthTwinOtherRecommendations.
+  ///
+  /// In en, this message translates to:
+  /// **'Other Recommendations'**
+  String get healthTwinOtherRecommendations;
+
+  /// No description provided for @healthTwinHighPriority.
+  ///
+  /// In en, this message translates to:
+  /// **'HIGH PRIORITY'**
+  String get healthTwinHighPriority;
+
+  /// No description provided for @healthTwinInStock.
+  ///
+  /// In en, this message translates to:
+  /// **'In Stock'**
+  String get healthTwinInStock;
+
+  /// No description provided for @healthTwinLowStock.
+  ///
+  /// In en, this message translates to:
+  /// **'Low Stock'**
+  String get healthTwinLowStock;
+
+  /// No description provided for @healthTwinNoExpiry.
+  ///
+  /// In en, this message translates to:
+  /// **'No expiry'**
+  String get healthTwinNoExpiry;
+
+  /// No description provided for @premiumBestValue.
+  ///
+  /// In en, this message translates to:
+  /// **'BEST VALUE'**
+  String get premiumBestValue;
+
+  /// No description provided for @premiumNoAds.
+  ///
+  /// In en, this message translates to:
+  /// **'No Ads'**
+  String get premiumNoAds;
+
+  /// No description provided for @takeDose.
+  ///
+  /// In en, this message translates to:
+  /// **'Take Dose'**
+  String get takeDose;
+
+  /// No description provided for @addStock.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Stock'**
+  String get addStock;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
