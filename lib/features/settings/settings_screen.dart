@@ -1,25 +1,20 @@
 import 'dart:io';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:permission_handler/permission_handler.dart';
-import 'package:image_picker/image_picker.dart';
 
 import '../../l10n/app_localizations.dart';
 import '../../shared/widgets/settings_tile.dart';
-import '../../shared/widgets/glass_card.dart';
 import '../../state/app_state.dart';
-import '../../state/auth_state.dart';
-import '../../state/avatar_service.dart';
+import '../../data/database/app_database.dart';
 import '../../theme/app_colors.dart';
 import '../premium/premium_screen.dart';
-import '../profile/profile_screen.dart';
 import '../about/about_screen.dart';
 
-/// Settings Screen matching Kotlin SettingsScreen layout exactly
-/// Cards: Account, Language, Notifications, Warning (when disabled), 
-///        Premium, Rate, Share, About, Privacy, Terms, Version Footer
+/// Settings Screen - Simplified for local-only mode (no auth)
+/// Cards: Language, Notifications, Premium, Rate, Share, About, Privacy, Terms, 
+///        Data Management (Delete All, Reset Consent)
 class SettingsScreen extends StatefulWidget {
   const SettingsScreen({super.key});
 
@@ -31,36 +26,22 @@ class SettingsScreen extends StatefulWidget {
 
 class _SettingsScreenState extends State<SettingsScreen> with WidgetsBindingObserver {
   bool _notificationsEnabled = false;
-  final ImagePicker _picker = ImagePicker();
-  final AvatarService _avatarService = AvatarService();
 
-  // Language-aware URLs (placeholder - will be replaced with actual URLs)
-  static const _privacyPolicyEn = 'https://example.com/privacy-policy.en.html';
-  static const _privacyPolicyVi = 'https://example.com/privacy-policy.vi.html';
-  static const _termsOfServiceEn = 'https://example.com/terms-of-service.en.html';
-  static const _termsOfServiceVi = 'https://example.com/terms-of-service.vi.html';
+  // Privacy Policy and Terms URLs (TODO: Replace with real URLs)
+  static const _privacyPolicyUrl = 'https://buikent.github.io/familydrugcabinet/privacy-policy.html';
+  static const _termsOfServiceUrl = 'https://buikent.github.io/familydrugcabinet/terms-of-service.html';
 
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
-    _avatarService.addListener(_onAvatarChanged);
     _checkNotificationPermission();
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      final auth = AuthStateScope.of(context);
-      _avatarService.loadAvatar(auth.profile?.email);
-    });
   }
 
   @override
   void dispose() {
-    _avatarService.removeListener(_onAvatarChanged);
     WidgetsBinding.instance.removeObserver(this);
     super.dispose();
-  }
-
-  void _onAvatarChanged() {
-    if (mounted) setState(() {});
   }
 
   @override
@@ -77,110 +58,92 @@ class _SettingsScreenState extends State<SettingsScreen> with WidgetsBindingObse
     }
   }
 
-  Future<bool> _requestCameraPermission() async {
-    final status = await Permission.camera.request();
-    return status.isGranted;
-  }
-
-  Future<bool> _requestStoragePermission() async {
-    if (Platform.isAndroid) {
-      final status = await Permission.photos.request();
-      return status.isGranted || status.isLimited;
-    }
-    return true;
-  }
-
-  Future<void> _pickAvatar() async {
-    final auth = AuthStateScope.of(context);
-    final copy = AppLocalizations.of(context)!;
-    showModalBottomSheet(
-      context: context,
-      builder: (ctx) => SafeArea(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            ListTile(
-              leading: const Icon(Icons.camera_alt),
-              title: Text(copy.settingsAvatarCamera),
-              onTap: () async {
-                Navigator.pop(ctx);
-                if (!await _requestCameraPermission()) {
-                  if (mounted) {
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      SnackBar(content: Text(copy.permissionCameraRequired)),
-                    );
-                  }
-                  return;
-                }
-                final image = await _picker.pickImage(source: ImageSource.camera);
-                if (image != null && auth.profile?.email != null) {
-                  await _avatarService.saveAvatar(auth.profile!.email, File(image.path));
-                }
-              },
-            ),
-            ListTile(
-              leading: const Icon(Icons.photo_library),
-              title: Text(copy.settingsAvatarGallery),
-              onTap: () async {
-                Navigator.pop(ctx);
-                if (!await _requestStoragePermission()) {
-                  if (mounted) {
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      SnackBar(content: Text(copy.permissionStorageRequired)),
-                    );
-                  }
-                  return;
-                }
-                final image = await _picker.pickImage(source: ImageSource.gallery);
-                if (image != null && auth.profile?.email != null) {
-                  await _avatarService.saveAvatar(auth.profile!.email, File(image.path));
-                }
-              },
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
   Future<void> _toggleNotifications(bool value) async {
     if (value) {
       final status = await Permission.notification.request();
-      if (mounted) {
-        setState(() => _notificationsEnabled = status.isGranted);
+      setState(() => _notificationsEnabled = status.isGranted);
+      if (!status.isGranted) {
+        _openNotificationSettings();
       }
     } else {
-      // Open notification settings directly (not general settings)
-      await _openNotificationSettings();
+      _openNotificationSettings();
     }
   }
 
   Future<void> _openNotificationSettings() async {
-    // Try to open notification settings directly
-    const channel = MethodChannel('app.channel.shared.data');
-    try {
-      await channel.invokeMethod('openNotificationSettings');
-    } catch (_) {
-      // Fallback to app settings
-      await openAppSettings();
+    await openAppSettings();
+    if (mounted) {
+      await Future.delayed(const Duration(seconds: 1));
+      _checkNotificationPermission();
     }
   }
 
-  String _getPrivacyUrl(BuildContext context) {
-    final locale = Localizations.localeOf(context);
-    return locale.languageCode == 'vi' ? _privacyPolicyVi : _privacyPolicyEn;
+  Future<void> _showDeleteDataDialog(AppLocalizations copy) async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(copy.settingsDeleteDataTitle),
+        content: Text(copy.settingsDeleteDataMessage),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, false),
+            child: Text(copy.dialogCancel),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, true),
+            style: TextButton.styleFrom(foregroundColor: Colors.red),
+            child: Text(copy.settingsDeleteDataConfirm),
+          ),
+        ],
+      ),
+    );
+
+    if (confirmed == true && mounted) {
+      // Delete all data from database
+      await AppDatabase.instance.clearAllData();
+      // Reset consent
+      final appState = AppStateScope.of(context);
+      await appState.resetAll();
+      // Navigate back to welcome/consent screen
+      if (mounted) {
+        Navigator.of(context).pushNamedAndRemoveUntil('/', (route) => false);
+      }
+    }
   }
 
-  String _getTermsUrl(BuildContext context) {
-    final locale = Localizations.localeOf(context);
-    return locale.languageCode == 'vi' ? _termsOfServiceVi : _termsOfServiceEn;
+  Future<void> _showResetConsentDialog(AppLocalizations copy) async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(copy.settingsResetConsentTitle),
+        content: Text(copy.settingsResetConsentMessage),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, false),
+            child: Text(copy.dialogCancel),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, true),
+            child: Text(copy.settingsResetConsentConfirm),
+          ),
+        ],
+      ),
+    );
+
+    if (confirmed == true && mounted) {
+      final appState = AppStateScope.of(context);
+      await appState.resetConsent();
+      // Navigate back to welcome/consent screen
+      if (mounted) {
+        Navigator.of(context).pushNamedAndRemoveUntil('/', (route) => false);
+      }
+    }
   }
 
   @override
   Widget build(BuildContext context) {
     final copy = AppLocalizations.of(context)!;
     final appState = AppStateScope.of(context);
-    final auth = AuthStateScope.of(context);
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final textColor = isDark ? textWhite : lightTextPrimary;
     final subtextColor = isDark ? textGray : lightTextSecondary;
@@ -188,9 +151,7 @@ class _SettingsScreenState extends State<SettingsScreen> with WidgetsBindingObse
     return SafeArea(
       bottom: false,
       child: ListView(
-        padding: const EdgeInsets.only(
-          left: 16, right: 16, top: 16, bottom: 100,
-        ),
+        padding: const EdgeInsets.only(left: 16, right: 16, top: 16, bottom: 100),
         children: [
           // Title
           Text(
@@ -202,107 +163,55 @@ class _SettingsScreenState extends State<SettingsScreen> with WidgetsBindingObse
           ),
           const SizedBox(height: 16),
 
-          // Card 1: Account
-          SettingsAccountCard(
-            name: auth.isAuthenticated
-                ? (auth.profile?.name.isNotEmpty == true
-                    ? auth.profile!.name
-                    : auth.profile?.email ?? copy.profileTitle)
-                : copy.profileTitle,
-            email: auth.isAuthenticated ? auth.profile?.email : null,
-            isAuthenticated: auth.isAuthenticated,
-            editLabel: copy.profileTitle,
-            signOutLabel: copy.settingsLogout,
-            onEditProfile: () => Navigator.of(context).pushNamed(ProfileScreen.routeName),
-            onSignOut: () => auth.signOut(),
-            avatarWidget: GestureDetector(
-              onTap: auth.isAuthenticated ? _pickAvatar : null,
-              child: Stack(
-                key: ValueKey(_avatarService.version),
-                children: [
-                  Container(
-                    width: 72,
-                    height: 72,
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      color: isDark ? glassWhite : Colors.white,
-                      border: Border.all(
-                        color: isDark ? Colors.white24 : Colors.black12,
-                      ),
-                      image: _avatarService.avatarFile != null
-                          ? DecorationImage(
-                              image: FileImage(_avatarService.avatarFile!),
-                              fit: BoxFit.cover,
-                            )
-                          : null,
-                    ),
-                    child: _avatarService.avatarFile == null
-                        ? Icon(Icons.person, size: 36, color: subtextColor)
-                        : null,
-                  ),
-                  if (auth.isAuthenticated)
-                    Positioned(
-                      right: 0,
-                      bottom: 0,
-                      child: Container(
-                        width: 24,
-                        height: 24,
-                        decoration: BoxDecoration(
-                          color: electricCyan,
-                          shape: BoxShape.circle,
-                          border: Border.all(color: isDark ? voidBlack : Colors.white, width: 2),
-                        ),
-                        child: const Icon(Icons.camera_alt, size: 12, color: Colors.white),
-                      ),
-                    ),
-                ],
-              ),
-            ),
-          ),
-          const SizedBox(height: 16),
-
-          // Card 2: Language
+          // Card 1: Language
           _buildLanguageTile(context, copy, appState, isDark),
           const SizedBox(height: 16),
 
-          // Card 3: Notifications
-          SettingsSwitchTile(
-            icon: Icons.notifications,
+          // Card 2: Notifications
+          SettingsTile(
+            icon: Icons.notifications_outlined,
             title: copy.settingsNotifications,
-            subtitle: copy.onboardingNotificationsDesc,
-            value: _notificationsEnabled,
-            onChanged: _toggleNotifications,
+            subtitle: _notificationsEnabled
+                ? copy.settingsNotificationsEnabled
+                : copy.settingsNotificationsDisabled,
+            trailing: Switch(
+              value: _notificationsEnabled,
+              onChanged: _toggleNotifications,
+            ),
           ),
-
-          // Warning card when notifications disabled (matching Kotlin)
+          
+          // Notification warning if disabled
           if (!_notificationsEnabled) ...[
             const SizedBox(height: 12),
             _buildNotificationWarningCard(context, copy, isDark),
           ],
           const SizedBox(height: 16),
 
-          // Card 4: Premium (with orange border like Kotlin)
+          // Card 3: Premium
           _buildPremiumCard(context, copy, isDark),
           const SizedBox(height: 16),
 
-          // Card 5: Rate App
+          // Card 4: Rate App
           SettingsTile(
-            icon: Icons.star,
+            icon: Icons.star_outline,
             title: copy.settingsRateApp,
             subtitle: copy.settingsRateAppDesc,
             showArrow: true,
             onTap: () async {
-              final uri = Uri.parse(
-                'https://play.google.com/store/apps/details?id=com.superkent.familydrugcarbinet',
-              );
-              if (await canLaunchUrl(uri)) {
-                await launchUrl(uri, mode: LaunchMode.externalApplication);
-              }
+              final url = Platform.isAndroid
+                  ? 'market://details?id=com.superkent.familydrugcarbinet'
+                  : 'https://apps.apple.com/app/id...';
+              try {
+                final uri = Uri.parse(url);
+                if (await canLaunchUrl(uri)) {
+                  await launchUrl(uri, mode: LaunchMode.externalApplication);
+                }
+              } catch (_) {}
             },
           ),
           const SizedBox(height: 16),
 
-          // Card 6: Share App
+          // Card 5: Share App
           SettingsTile(
             icon: Icons.share,
             title: copy.settingsShareApp,
@@ -311,14 +220,14 @@ class _SettingsScreenState extends State<SettingsScreen> with WidgetsBindingObse
             onTap: () {
               SharePlus.instance.share(
                 ShareParams(
-                  text: 'Check out Family Drug Carbinet: https://play.google.com/store/apps/details?id=com.superkent.familydrugcarbinet',
+                  text: 'Check out Family Drug Cabinet: https://play.google.com/store/apps/details?id=com.superkent.familydrugcarbinet',
                 ),
               );
             },
           ),
           const SizedBox(height: 16),
 
-          // Card 7: About
+          // Card 6: About
           SettingsTile(
             icon: Icons.info_outline,
             title: copy.settingsAbout,
@@ -328,15 +237,14 @@ class _SettingsScreenState extends State<SettingsScreen> with WidgetsBindingObse
           ),
           const SizedBox(height: 16),
 
-          // Card 8: Privacy Policy (language-aware link)
+          // Card 7: Privacy Policy
           SettingsTile(
             icon: Icons.privacy_tip_outlined,
             title: copy.settingsPrivacyPolicy,
             subtitle: copy.settingsPrivacyPolicyDesc,
             showArrow: true,
             onTap: () async {
-              final url = _getPrivacyUrl(context);
-              final uri = Uri.parse(url);
+              final uri = Uri.parse(_privacyPolicyUrl);
               if (await canLaunchUrl(uri)) {
                 await launchUrl(uri, mode: LaunchMode.externalApplication);
               }
@@ -344,19 +252,49 @@ class _SettingsScreenState extends State<SettingsScreen> with WidgetsBindingObse
           ),
           const SizedBox(height: 16),
 
-          // Card 9: Terms of Service (language-aware link)
+          // Card 8: Terms of Service
           SettingsTile(
             icon: Icons.description_outlined,
             title: copy.settingsTermsOfService,
             subtitle: copy.settingsTermsOfServiceDesc,
             showArrow: true,
             onTap: () async {
-              final url = _getTermsUrl(context);
-              final uri = Uri.parse(url);
+              final uri = Uri.parse(_termsOfServiceUrl);
               if (await canLaunchUrl(uri)) {
                 await launchUrl(uri, mode: LaunchMode.externalApplication);
               }
             },
+          ),
+          const SizedBox(height: 24),
+
+          // ============ DATA MANAGEMENT SECTION ============
+          Text(
+            copy.settingsDataManagement,
+            style: Theme.of(context).textTheme.titleMedium?.copyWith(
+              fontWeight: FontWeight.bold,
+              color: textColor,
+            ),
+          ),
+          const SizedBox(height: 12),
+
+          // Card 9: Reset Consent
+          SettingsTile(
+            icon: Icons.replay,
+            title: copy.settingsResetConsent,
+            subtitle: copy.settingsResetConsentDesc,
+            showArrow: true,
+            onTap: () => _showResetConsentDialog(copy),
+          ),
+          const SizedBox(height: 12),
+
+          // Card 10: Delete All Data (DANGER)
+          SettingsTile(
+            icon: Icons.delete_forever,
+            iconColor: Colors.red,
+            title: copy.settingsDeleteData,
+            subtitle: copy.settingsDeleteDataDesc,
+            showArrow: true,
+            onTap: () => _showDeleteDataDialog(copy),
           ),
           const SizedBox(height: 24),
 
@@ -374,128 +312,102 @@ class _SettingsScreenState extends State<SettingsScreen> with WidgetsBindingObse
     );
   }
 
-  /// Language tile with dropdown
-  Widget _buildLanguageTile(
-    BuildContext context,
-    AppLocalizations copy,
-    AppState appState,
-    bool isDark,
-  ) {
-    final textColor = isDark ? textWhite : lightTextPrimary;
-    final iconColor = isDark ? electricCyan : lightElectricCyan;
+  Widget _buildLanguageTile(BuildContext context, AppLocalizations copy, AppState appState, bool isDark) {
+    final currentLocale = appState.locale?.languageCode ?? 'vi';
 
-    return GlassCard(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-      child: Row(
-        children: [
-          Icon(Icons.translate, color: iconColor, size: 24),
-          const SizedBox(width: 12),
-          Text(
-            copy.settingsLanguage,
-            style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-              color: textColor,
+    return SettingsTile(
+      icon: Icons.language,
+      title: copy.settingsLanguage,
+      subtitle: currentLocale == 'vi' ? 'Tiếng Việt' : 'English',
+      trailing: PopupMenuButton<String>(
+        onSelected: (value) async {
+          await appState.setLocale(Locale(value));
+        },
+        itemBuilder: (ctx) => [
+          PopupMenuItem(
+            value: 'vi',
+            child: Row(
+              children: [
+                const Text('🇻🇳'),
+                const SizedBox(width: 8),
+                const Text('Tiếng Việt'),
+                if (currentLocale == 'vi')
+                  const Padding(
+                    padding: EdgeInsets.only(left: 8),
+                    child: Icon(Icons.check, size: 18, color: Colors.green),
+                  ),
+              ],
             ),
           ),
-          const Spacer(),
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-            decoration: BoxDecoration(
-              color: isDark ? glassWhite : Colors.white70,
-              borderRadius: BorderRadius.circular(12),
-              border: Border.all(color: iconColor.withValues(alpha: 0.5)),
-            ),
-            child: DropdownButtonHideUnderline(
-              child: DropdownButton<Locale?>(
-                value: appState.locale,
-                isDense: true,
-                items: [
-                  DropdownMenuItem(value: null, child: Text(copy.settingsLanguageSystem)),
-                  DropdownMenuItem(value: const Locale('en'), child: Text(copy.settingsLanguageEnglish)),
-                  DropdownMenuItem(value: const Locale('vi'), child: Text(copy.settingsLanguageVietnamese)),
-                ],
-                onChanged: appState.setLocale,
-              ),
+          PopupMenuItem(
+            value: 'en',
+            child: Row(
+              children: [
+                const Text('🇺🇸'),
+                const SizedBox(width: 8),
+                const Text('English'),
+                if (currentLocale == 'en')
+                  const Padding(
+                    padding: EdgeInsets.only(left: 8),
+                    child: Icon(Icons.check, size: 18, color: Colors.green),
+                  ),
+              ],
             ),
           ),
         ],
+        child: const Icon(Icons.arrow_drop_down),
       ),
     );
   }
 
-  /// Notification warning card (red border like Kotlin)
   Widget _buildNotificationWarningCard(BuildContext context, AppLocalizations copy, bool isDark) {
-    final textColor = isDark ? textWhite : lightTextPrimary;
-    
-    return GlassCard(
-      padding: const EdgeInsets.all(16),
-      borderColor: Theme.of(context).colorScheme.error, // Match Kotlin
-      borderAlpha: 0.6, // Match Kotlin: .copy(alpha = 0.6f)
+    return Container(
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(
+        color: Colors.red.withValues(alpha: 0.1),
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: Colors.red.withValues(alpha: 0.3)),
+      ),
       child: Row(
         children: [
-          Icon(Icons.warning, color: Theme.of(context).colorScheme.error, size: 24),
+          const Icon(Icons.warning_amber, color: Colors.red, size: 20),
           const SizedBox(width: 12),
           Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  copy.settingsNotificationsDisabledTitle,
-                  style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                    fontWeight: FontWeight.bold,
-                    color: Theme.of(context).colorScheme.error,
-                  ),
-                ),
-                const SizedBox(height: 4),
-                Text(
-                  copy.settingsNotificationsDisabledDesc,
-                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                    color: textColor.withValues(alpha: 0.8),
-                  ),
-                ),
-              ],
+            child: Text(
+              copy.settingsNotificationsWarning,
+              style: const TextStyle(color: Colors.red, fontSize: 12),
             ),
+          ),
+          TextButton(
+            onPressed: _openNotificationSettings,
+            child: Text(copy.settingsEnable),
           ),
         ],
       ),
     );
   }
 
-  /// Premium card with orange border (like Kotlin)
   Widget _buildPremiumCard(BuildContext context, AppLocalizations copy, bool isDark) {
-    final textColor = isDark ? textWhite : lightTextPrimary;
-    final subtextColor = isDark ? textGray : lightTextSecondary;
-
-    return GlassCard(
-      padding: const EdgeInsets.all(16),
-      borderColor: electricOrange, // Match Kotlin: ElectricOrange
-      borderAlpha: 0.5, // Match Kotlin: .copy(alpha = 0.5f)
-      onTap: () => Navigator.of(context).pushNamed(PremiumScreen.routeName),
-      child: Row(
-        children: [
-          const Icon(Icons.workspace_premium, color: electricOrange, size: 24),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  copy.settingsGoPremium,
-                  style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                    fontWeight: FontWeight.w500,
-                    color: textColor,
-                  ),
-                ),
-                Text(
-                  copy.settingsGoPremiumDesc,
-                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                    color: subtextColor,
-                  ),
-                ),
-              ],
-            ),
-          ),
-          Icon(Icons.arrow_forward_ios, color: subtextColor, size: 16),
-        ],
+    final appState = AppStateScope.of(context);
+    
+    return Container(
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: electricOrange.withValues(alpha: 0.5), width: 2),
+        gradient: LinearGradient(
+          colors: [
+            electricOrange.withValues(alpha: 0.1),
+            Colors.transparent,
+          ],
+        ),
+      ),
+      child: SettingsTile(
+        icon: Icons.workspace_premium,
+        iconColor: electricOrange,
+        title: appState.isPremium ? copy.settingsPremiumActive : copy.settingsPremium,
+        subtitle: appState.isPremium ? copy.settingsPremiumActiveDesc : copy.settingsPremiumDesc,
+        showArrow: !appState.isPremium,
+        onTap: appState.isPremium ? null : () => Navigator.of(context).pushNamed(PremiumScreen.routeName),
       ),
     );
   }

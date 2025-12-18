@@ -87,6 +87,102 @@ class AppLocalizationsVi extends AppLocalizations {
   String get onboardingReadyDesc => 'Đánh giá ứng dụng để ủng hộ, hoặc bắt đầu sắp xếp tủ thuốc ngay bây giờ!';
 
   @override
+  String get onboardingDisclaimerTitle => 'Lưu ý An toàn Y tế';
+
+  @override
+  String get onboardingDisclaimerText => 'Ứng dụng này CHỈ hỗ trợ quản lý thông tin thuốc và nhắc lịch. KHÔNG PHẢI thiết bị y tế, KHÔNG chẩn đoán, điều trị hay tư vấn y khoa. Luôn đọc nhãn thuốc và hỏi bác sĩ/dược sĩ trước khi dùng thuốc, đặc biệt với trẻ em, phụ nữ mang thai, người bệnh gan/thận.';
+
+  @override
+  String get onboardingDisclaimerCheckbox => 'Tôi đã đọc và hiểu lưu ý an toàn';
+
+  @override
+  String get onboardingConsentTitle => 'Dữ liệu sức khỏe & Quyền riêng tư';
+
+  @override
+  String get onboardingConsentText => 'Để cung cấp tính năng quản lý thuốc, nhắc lịch và cảnh báo an toàn, bạn có thể nhập dữ liệu nhạy cảm (dị ứng, tình trạng sức khỏe, lịch sử dùng thuốc). Dữ liệu được lưu TẠI CHỖ trên thiết bị và KHÔNG chia sẻ với bên thứ ba.';
+
+  @override
+  String get onboardingTermsCheckbox => 'Tôi đồng ý Điều khoản sử dụng';
+
+  @override
+  String get onboardingHealthConsentCheckbox => 'Tôi đồng ý cho ứng dụng xử lý dữ liệu sức khỏe theo mô tả trong Chính sách riêng tư';
+
+  @override
+  String get permissionsGranted => 'Đã bật thông báo! Bạn sẽ nhận được nhắc nhở uống thuốc.';
+
+  @override
+  String get permissionsOptional => 'Thông báo là tùy chọn. Bạn có thể bật sau trong Cài đặt.';
+
+  @override
+  String get permissionsEnable => 'Bật';
+
+  @override
+  String get permissionsSkip => 'Bỏ qua';
+
+  @override
+  String get commonContinue => 'Tiếp tục';
+
+  @override
+  String get dialogCancel => 'Hủy';
+
+  @override
+  String get settingsDataManagement => 'Quản lý dữ liệu';
+
+  @override
+  String get settingsDeleteData => 'Xóa toàn bộ dữ liệu';
+
+  @override
+  String get settingsDeleteDataDesc => 'Xóa vĩnh viễn tất cả thuốc, lịch sử và cài đặt';
+
+  @override
+  String get settingsDeleteDataTitle => 'Xóa toàn bộ dữ liệu?';
+
+  @override
+  String get settingsDeleteDataMessage => 'Thao tác này sẽ xóa vĩnh viễn tất cả thuốc, lịch sử, lịch nhắc và cài đặt. Không thể hoàn tác.';
+
+  @override
+  String get settingsDeleteDataConfirm => 'Xóa tất cả';
+
+  @override
+  String get settingsResetConsent => 'Đặt lại đồng ý';
+
+  @override
+  String get settingsResetConsentDesc => 'Quay về màn hình đồng ý và bắt đầu lại';
+
+  @override
+  String get settingsResetConsentTitle => 'Đặt lại đồng ý?';
+
+  @override
+  String get settingsResetConsentMessage => 'Thao tác này sẽ đưa bạn về màn hình đồng ý. Dữ liệu vẫn được giữ nhưng bạn cần đồng ý điều khoản lại.';
+
+  @override
+  String get settingsResetConsentConfirm => 'Đặt lại';
+
+  @override
+  String get settingsNotificationsEnabled => 'Đã bật';
+
+  @override
+  String get settingsNotificationsDisabled => 'Đã tắt';
+
+  @override
+  String get settingsNotificationsWarning => 'Nhắc nhở uống thuốc đã tắt. Bạn có thể bỏ lỡ liều quan trọng.';
+
+  @override
+  String get settingsEnable => 'Bật';
+
+  @override
+  String get settingsPremium => 'Premium';
+
+  @override
+  String get settingsPremiumDesc => 'Bỏ quảng cáo và mở khóa tính năng';
+
+  @override
+  String get settingsPremiumActive => 'Premium đang hoạt động';
+
+  @override
+  String get settingsPremiumActiveDesc => 'Cảm ơn bạn đã ủng hộ!';
+
+  @override
   String get premiumThankYou => 'Cảm ơn bạn!';
 
   @override
@@ -418,9 +514,6 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get dialogConfirm => 'Xác nhận';
-
-  @override
-  String get dialogCancel => 'Hủy';
 
   @override
   String dialogAddTitle(String medicine) {

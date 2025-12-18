@@ -87,6 +87,102 @@ class AppLocalizationsEn extends AppLocalizations {
   String get onboardingReadyDesc => 'Rate the app to support development, or start organizing your cabinet right away!';
 
   @override
+  String get onboardingDisclaimerTitle => 'Medical Safety Notice';
+
+  @override
+  String get onboardingDisclaimerText => 'This app helps manage medication information and reminders ONLY. It is NOT a medical device and does NOT provide diagnosis, treatment, or medical advice. Always read medication labels and consult a doctor or pharmacist before using any medication, especially for children, pregnant women, or those with liver/kidney conditions.';
+
+  @override
+  String get onboardingDisclaimerCheckbox => 'I have read and understand the safety notice';
+
+  @override
+  String get onboardingConsentTitle => 'Health Data & Privacy';
+
+  @override
+  String get onboardingConsentText => 'To provide medication tracking, reminders, and safety alerts, you may enter sensitive health data (allergies, conditions, medication history). This data is stored LOCALLY on your device only and is NOT shared with third parties.';
+
+  @override
+  String get onboardingTermsCheckbox => 'I agree to the Terms of Service';
+
+  @override
+  String get onboardingHealthConsentCheckbox => 'I consent to the app processing my health data as described in the Privacy Policy';
+
+  @override
+  String get permissionsGranted => 'Notifications enabled! You\'ll receive medication reminders.';
+
+  @override
+  String get permissionsOptional => 'Notifications are optional. You can enable them later in Settings.';
+
+  @override
+  String get permissionsEnable => 'Enable';
+
+  @override
+  String get permissionsSkip => 'Skip';
+
+  @override
+  String get commonContinue => 'Continue';
+
+  @override
+  String get dialogCancel => 'Cancel';
+
+  @override
+  String get settingsDataManagement => 'Data Management';
+
+  @override
+  String get settingsDeleteData => 'Delete All Data';
+
+  @override
+  String get settingsDeleteDataDesc => 'Permanently delete all medications, history, and settings';
+
+  @override
+  String get settingsDeleteDataTitle => 'Delete All Data?';
+
+  @override
+  String get settingsDeleteDataMessage => 'This will permanently delete all your medications, history, schedules, and settings. This action cannot be undone.';
+
+  @override
+  String get settingsDeleteDataConfirm => 'Delete Everything';
+
+  @override
+  String get settingsResetConsent => 'Reset Consent';
+
+  @override
+  String get settingsResetConsentDesc => 'Return to consent screen and start fresh';
+
+  @override
+  String get settingsResetConsentTitle => 'Reset Consent?';
+
+  @override
+  String get settingsResetConsentMessage => 'This will return you to the consent screen. Your data will be kept but you\'ll need to agree to terms again.';
+
+  @override
+  String get settingsResetConsentConfirm => 'Reset';
+
+  @override
+  String get settingsNotificationsEnabled => 'Enabled';
+
+  @override
+  String get settingsNotificationsDisabled => 'Disabled';
+
+  @override
+  String get settingsNotificationsWarning => 'Medication reminders are disabled. You may miss important doses.';
+
+  @override
+  String get settingsEnable => 'Enable';
+
+  @override
+  String get settingsPremium => 'Premium';
+
+  @override
+  String get settingsPremiumDesc => 'Remove ads and unlock features';
+
+  @override
+  String get settingsPremiumActive => 'Premium Active';
+
+  @override
+  String get settingsPremiumActiveDesc => 'Thank you for your support!';
+
+  @override
   String get premiumThankYou => 'Thank You!';
 
   @override
@@ -418,9 +514,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get dialogConfirm => 'Confirm';
-
-  @override
-  String get dialogCancel => 'Cancel';
 
   @override
   String dialogAddTitle(String medicine) {

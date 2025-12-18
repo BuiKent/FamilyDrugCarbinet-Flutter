@@ -32,6 +32,45 @@
   "onboardingReadyTitle": "Sẵn sàng bắt đầu?",
   "onboardingReadyDesc": "Đánh giá ứng dụng để ủng hộ, hoặc bắt đầu sắp xếp tủ thuốc ngay bây giờ!",
   
+  "onboardingDisclaimerTitle": "Lưu ý An toàn Y tế",
+  "onboardingDisclaimerText": "Ứng dụng này CHỈ hỗ trợ quản lý thông tin thuốc và nhắc lịch. KHÔNG PHẢI thiết bị y tế, KHÔNG chẩn đoán, điều trị hay tư vấn y khoa. Luôn đọc nhãn thuốc và hỏi bác sĩ/dược sĩ trước khi dùng thuốc, đặc biệt với trẻ em, phụ nữ mang thai, người bệnh gan/thận.",
+  "onboardingDisclaimerCheckbox": "Tôi đã đọc và hiểu lưu ý an toàn",
+  
+  "onboardingConsentTitle": "Dữ liệu sức khỏe & Quyền riêng tư",
+  "onboardingConsentText": "Để cung cấp tính năng quản lý thuốc, nhắc lịch và cảnh báo an toàn, bạn có thể nhập dữ liệu nhạy cảm (dị ứng, tình trạng sức khỏe, lịch sử dùng thuốc). Dữ liệu được lưu TẠI CHỖ trên thiết bị và KHÔNG chia sẻ với bên thứ ba.",
+  "onboardingTermsCheckbox": "Tôi đồng ý Điều khoản sử dụng",
+  "onboardingHealthConsentCheckbox": "Tôi đồng ý cho ứng dụng xử lý dữ liệu sức khỏe theo mô tả trong Chính sách riêng tư",
+  
+  "permissionsGranted": "Đã bật thông báo! Bạn sẽ nhận được nhắc nhở uống thuốc.",
+  "permissionsOptional": "Thông báo là tùy chọn. Bạn có thể bật sau trong Cài đặt.",
+  "permissionsEnable": "Bật",
+  "permissionsSkip": "Bỏ qua",
+  
+  "commonContinue": "Tiếp tục",
+  "dialogCancel": "Hủy",
+  
+  "settingsDataManagement": "Quản lý dữ liệu",
+  "settingsDeleteData": "Xóa toàn bộ dữ liệu",
+  "settingsDeleteDataDesc": "Xóa vĩnh viễn tất cả thuốc, lịch sử và cài đặt",
+  "settingsDeleteDataTitle": "Xóa toàn bộ dữ liệu?",
+  "settingsDeleteDataMessage": "Thao tác này sẽ xóa vĩnh viễn tất cả thuốc, lịch sử, lịch nhắc và cài đặt. Không thể hoàn tác.",
+  "settingsDeleteDataConfirm": "Xóa tất cả",
+  
+  "settingsResetConsent": "Đặt lại đồng ý",
+  "settingsResetConsentDesc": "Quay về màn hình đồng ý và bắt đầu lại",
+  "settingsResetConsentTitle": "Đặt lại đồng ý?",
+  "settingsResetConsentMessage": "Thao tác này sẽ đưa bạn về màn hình đồng ý. Dữ liệu vẫn được giữ nhưng bạn cần đồng ý điều khoản lại.",
+  "settingsResetConsentConfirm": "Đặt lại",
+  
+  "settingsNotificationsEnabled": "Đã bật",
+  "settingsNotificationsDisabled": "Đã tắt",
+  "settingsNotificationsWarning": "Nhắc nhở uống thuốc đã tắt. Bạn có thể bỏ lỡ liều quan trọng.",
+  "settingsEnable": "Bật",
+  "settingsPremium": "Premium",
+  "settingsPremiumDesc": "Bỏ quảng cáo và mở khóa tính năng",
+  "settingsPremiumActive": "Premium đang hoạt động",
+  "settingsPremiumActiveDesc": "Cảm ơn bạn đã ủng hộ!",
+
   "premiumThankYou": "Cảm ơn bạn!",
   "premiumUnlocked": "Bạn đã mở khóa Premium trọn đời",
   "premiumEnjoy": "Tận hưởng Tủ Thuốc Gia Đình không quảng cáo với mọi tính năng cao cấp!",

@@ -251,6 +251,198 @@ abstract class AppLocalizations {
   /// **'Rate the app to support development, or start organizing your cabinet right away!'**
   String get onboardingReadyDesc;
 
+  /// No description provided for @onboardingDisclaimerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Medical Safety Notice'**
+  String get onboardingDisclaimerTitle;
+
+  /// No description provided for @onboardingDisclaimerText.
+  ///
+  /// In en, this message translates to:
+  /// **'This app helps manage medication information and reminders ONLY. It is NOT a medical device and does NOT provide diagnosis, treatment, or medical advice. Always read medication labels and consult a doctor or pharmacist before using any medication, especially for children, pregnant women, or those with liver/kidney conditions.'**
+  String get onboardingDisclaimerText;
+
+  /// No description provided for @onboardingDisclaimerCheckbox.
+  ///
+  /// In en, this message translates to:
+  /// **'I have read and understand the safety notice'**
+  String get onboardingDisclaimerCheckbox;
+
+  /// No description provided for @onboardingConsentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Health Data & Privacy'**
+  String get onboardingConsentTitle;
+
+  /// No description provided for @onboardingConsentText.
+  ///
+  /// In en, this message translates to:
+  /// **'To provide medication tracking, reminders, and safety alerts, you may enter sensitive health data (allergies, conditions, medication history). This data is stored LOCALLY on your device only and is NOT shared with third parties.'**
+  String get onboardingConsentText;
+
+  /// No description provided for @onboardingTermsCheckbox.
+  ///
+  /// In en, this message translates to:
+  /// **'I agree to the Terms of Service'**
+  String get onboardingTermsCheckbox;
+
+  /// No description provided for @onboardingHealthConsentCheckbox.
+  ///
+  /// In en, this message translates to:
+  /// **'I consent to the app processing my health data as described in the Privacy Policy'**
+  String get onboardingHealthConsentCheckbox;
+
+  /// No description provided for @permissionsGranted.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications enabled! You\'ll receive medication reminders.'**
+  String get permissionsGranted;
+
+  /// No description provided for @permissionsOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications are optional. You can enable them later in Settings.'**
+  String get permissionsOptional;
+
+  /// No description provided for @permissionsEnable.
+  ///
+  /// In en, this message translates to:
+  /// **'Enable'**
+  String get permissionsEnable;
+
+  /// No description provided for @permissionsSkip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get permissionsSkip;
+
+  /// No description provided for @commonContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get commonContinue;
+
+  /// No description provided for @dialogCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get dialogCancel;
+
+  /// No description provided for @settingsDataManagement.
+  ///
+  /// In en, this message translates to:
+  /// **'Data Management'**
+  String get settingsDataManagement;
+
+  /// No description provided for @settingsDeleteData.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete All Data'**
+  String get settingsDeleteData;
+
+  /// No description provided for @settingsDeleteDataDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Permanently delete all medications, history, and settings'**
+  String get settingsDeleteDataDesc;
+
+  /// No description provided for @settingsDeleteDataTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete All Data?'**
+  String get settingsDeleteDataTitle;
+
+  /// No description provided for @settingsDeleteDataMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'This will permanently delete all your medications, history, schedules, and settings. This action cannot be undone.'**
+  String get settingsDeleteDataMessage;
+
+  /// No description provided for @settingsDeleteDataConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete Everything'**
+  String get settingsDeleteDataConfirm;
+
+  /// No description provided for @settingsResetConsent.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset Consent'**
+  String get settingsResetConsent;
+
+  /// No description provided for @settingsResetConsentDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Return to consent screen and start fresh'**
+  String get settingsResetConsentDesc;
+
+  /// No description provided for @settingsResetConsentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset Consent?'**
+  String get settingsResetConsentTitle;
+
+  /// No description provided for @settingsResetConsentMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'This will return you to the consent screen. Your data will be kept but you\'ll need to agree to terms again.'**
+  String get settingsResetConsentMessage;
+
+  /// No description provided for @settingsResetConsentConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset'**
+  String get settingsResetConsentConfirm;
+
+  /// No description provided for @settingsNotificationsEnabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Enabled'**
+  String get settingsNotificationsEnabled;
+
+  /// No description provided for @settingsNotificationsDisabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Disabled'**
+  String get settingsNotificationsDisabled;
+
+  /// No description provided for @settingsNotificationsWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'Medication reminders are disabled. You may miss important doses.'**
+  String get settingsNotificationsWarning;
+
+  /// No description provided for @settingsEnable.
+  ///
+  /// In en, this message translates to:
+  /// **'Enable'**
+  String get settingsEnable;
+
+  /// No description provided for @settingsPremium.
+  ///
+  /// In en, this message translates to:
+  /// **'Premium'**
+  String get settingsPremium;
+
+  /// No description provided for @settingsPremiumDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove ads and unlock features'**
+  String get settingsPremiumDesc;
+
+  /// No description provided for @settingsPremiumActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Premium Active'**
+  String get settingsPremiumActive;
+
+  /// No description provided for @settingsPremiumActiveDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Thank you for your support!'**
+  String get settingsPremiumActiveDesc;
+
   /// No description provided for @premiumThankYou.
   ///
   /// In en, this message translates to:
@@ -892,12 +1084,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Confirm'**
   String get dialogConfirm;
-
-  /// No description provided for @dialogCancel.
-  ///
-  /// In en, this message translates to:
-  /// **'Cancel'**
-  String get dialogCancel;
 
   /// No description provided for @dialogAddTitle.
   ///

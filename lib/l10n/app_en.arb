@@ -32,6 +32,45 @@
   "onboardingReadyTitle": "Ready to Start?",
   "onboardingReadyDesc": "Rate the app to support development, or start organizing your cabinet right away!",
   
+  "onboardingDisclaimerTitle": "Medical Safety Notice",
+  "onboardingDisclaimerText": "This app helps manage medication information and reminders ONLY. It is NOT a medical device and does NOT provide diagnosis, treatment, or medical advice. Always read medication labels and consult a doctor or pharmacist before using any medication, especially for children, pregnant women, or those with liver/kidney conditions.",
+  "onboardingDisclaimerCheckbox": "I have read and understand the safety notice",
+  
+  "onboardingConsentTitle": "Health Data & Privacy",
+  "onboardingConsentText": "To provide medication tracking, reminders, and safety alerts, you may enter sensitive health data (allergies, conditions, medication history). This data is stored LOCALLY on your device only and is NOT shared with third parties.",
+  "onboardingTermsCheckbox": "I agree to the Terms of Service",
+  "onboardingHealthConsentCheckbox": "I consent to the app processing my health data as described in the Privacy Policy",
+  
+  "permissionsGranted": "Notifications enabled! You'll receive medication reminders.",
+  "permissionsOptional": "Notifications are optional. You can enable them later in Settings.",
+  "permissionsEnable": "Enable",
+  "permissionsSkip": "Skip",
+  
+  "commonContinue": "Continue",
+  "dialogCancel": "Cancel",
+  
+  "settingsDataManagement": "Data Management",
+  "settingsDeleteData": "Delete All Data",
+  "settingsDeleteDataDesc": "Permanently delete all medications, history, and settings",
+  "settingsDeleteDataTitle": "Delete All Data?",
+  "settingsDeleteDataMessage": "This will permanently delete all your medications, history, schedules, and settings. This action cannot be undone.",
+  "settingsDeleteDataConfirm": "Delete Everything",
+  
+  "settingsResetConsent": "Reset Consent",
+  "settingsResetConsentDesc": "Return to consent screen and start fresh",
+  "settingsResetConsentTitle": "Reset Consent?",
+  "settingsResetConsentMessage": "This will return you to the consent screen. Your data will be kept but you'll need to agree to terms again.",
+  "settingsResetConsentConfirm": "Reset",
+  
+  "settingsNotificationsEnabled": "Enabled",
+  "settingsNotificationsDisabled": "Disabled",
+  "settingsNotificationsWarning": "Medication reminders are disabled. You may miss important doses.",
+  "settingsEnable": "Enable",
+  "settingsPremium": "Premium",
+  "settingsPremiumDesc": "Remove ads and unlock features",
+  "settingsPremiumActive": "Premium Active",
+  "settingsPremiumActiveDesc": "Thank you for your support!",
+
   "premiumThankYou": "Thank You!",
   "premiumUnlocked": "You've unlocked Lifetime Premium",
   "premiumEnjoy": "Enjoy Family Drug Cabinet ad-free with all premium features!",
