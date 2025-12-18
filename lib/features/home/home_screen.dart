@@ -420,16 +420,21 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
           ),
         ),
-        // Main FAB
-        FloatingActionButton(
-          onPressed: () => setState(() => _fabExpanded = !_fabExpanded),
-          backgroundColor: theme.colorScheme.primary,
-          child: AnimatedRotation(
-            duration: const Duration(milliseconds: 200),
-            turns: _fabExpanded ? 0.125 : 0,
-            child: Icon(
-              _fabExpanded ? Icons.close : Icons.add,
-              color: Colors.white,
+        // Main FAB - Wrapped with Semantics for TalkBack/VoiceOver
+        Semantics(
+          button: true,
+          label: _fabExpanded ? copy.homeFabClose : copy.homeFabAddMedicine,
+          hint: _fabExpanded ? 'Double tap to close menu' : 'Double tap to open add medicine menu',
+          child: FloatingActionButton(
+            onPressed: () => setState(() => _fabExpanded = !_fabExpanded),
+            backgroundColor: theme.colorScheme.primary,
+            child: AnimatedRotation(
+              duration: const Duration(milliseconds: 200),
+              turns: _fabExpanded ? 0.125 : 0,
+              child: Icon(
+                _fabExpanded ? Icons.close : Icons.add,
+                color: Colors.white,
+              ),
             ),
           ),
         ),

@@ -203,4 +203,55 @@ class HistoryRepository {
     final result = await db.rawQuery(query, args);
     return (result.first['total'] as num?)?.toDouble() ?? 0.0;
   }
+
+  /// Get cumulative dose of an active ingredient across ALL medicines in last 24 hours
+  /// Critical for hepatotoxic drugs like Paracetamol that appear in multiple products
+  /// (e.g., Panadol, Tylenol, cold medicines all contain Paracetamol)
+  Future<double> getCumulativeDoseByIngredient(
+    String activeIngredient,
+    int? memberId,
+  ) async {
+    final db = await _db.database;
+    final since = DateTime.now().subtract(const Duration(hours: 24));
+    
+    // Join usage_logs with medicines and drug_monographs to find all doses
+    // of medicines containing the specified active ingredient
+    String query = '''
+      SELECT SUM(ul.amount) as total
+      FROM usage_logs ul
+      INNER JOIN medicines m ON ul.medicineId = m.id
+      LEFT JOIN drug_monographs dm ON m.monographId = dm.id
+      WHERE ul.actionType = 'TOOK_DOSE' 
+        AND ul.at >= ?
+        AND (
+          LOWER(m.name) LIKE ? 
+          OR LOWER(dm.activeIngredient) LIKE ?
+        )
+    ''';
+    
+    final ingredientPattern = '%${activeIngredient.toLowerCase()}%';
+    List<dynamic> args = [since.toIso8601String(), ingredientPattern, ingredientPattern];
+    
+    if (memberId != null) {
+      query += ' AND ul.memberId = ?';
+      args.add(memberId);
+    }
+
+    final result = await db.rawQuery(query, args);
+    return (result.first['total'] as num?)?.toDouble() ?? 0.0;
+  }
+
+  /// Check if cumulative Paracetamol dose is approaching daily limit (4000mg)
+  /// Returns warning level: 0 = safe, 1 = caution (>3000mg), 2 = danger (>3500mg)
+  Future<int> checkParacetamolSafetyLevel(int? memberId) async {
+    final total = await getCumulativeDoseByIngredient('paracetamol', memberId);
+    // Also check acetaminophen (US name for paracetamol)
+    final totalAcetaminophen = await getCumulativeDoseByIngredient('acetaminophen', memberId);
+    final combined = total + totalAcetaminophen;
+    
+    if (combined >= 3500) return 2; // DANGER - near max 4000mg
+    if (combined >= 3000) return 1; // CAUTION
+    return 0; // Safe
+  }
 }
+
