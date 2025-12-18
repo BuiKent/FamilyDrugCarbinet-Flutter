@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:mobile_scanner/mobile_scanner.dart';
+import 'package:permission_handler/permission_handler.dart';
 import '../../data/data.dart';
 import '../../l10n/app_localizations.dart';
 import '../../shared/widgets/glass_scaffold.dart';
@@ -41,6 +43,9 @@ class _CabinetScanScreenState extends State<CabinetScanScreen> {
   bool _isScanning = true;
   bool _scanComplete = false;
   bool _hasCameraPermission = false;
+  bool _checkingPermission = true;
+  MobileScannerController? _scannerController;
+  final Set<String> _detectedTexts = {}; // For deduplication
 
   @override
   void initState() {
@@ -48,11 +53,51 @@ class _CabinetScanScreenState extends State<CabinetScanScreen> {
     _checkCameraPermission();
   }
 
+  @override
+  void dispose() {
+    _scannerController?.dispose();
+    super.dispose();
+  }
+
   Future<void> _checkCameraPermission() async {
-    // TODO: Implement permission check with permission_handler
-    setState(() {
-      _hasCameraPermission = true; // Placeholder
-    });
+    setState(() => _checkingPermission = true);
+    
+    final status = await Permission.camera.status;
+    
+    if (status.isGranted) {
+      _initScanner();
+      setState(() {
+        _hasCameraPermission = true;
+        _checkingPermission = false;
+      });
+    } else if (status.isDenied) {
+      final result = await Permission.camera.request();
+      if (result.isGranted) {
+        _initScanner();
+        setState(() {
+          _hasCameraPermission = true;
+          _checkingPermission = false;
+        });
+      } else {
+        setState(() {
+          _hasCameraPermission = false;
+          _checkingPermission = false;
+        });
+      }
+    } else {
+      setState(() {
+        _hasCameraPermission = false;
+        _checkingPermission = false;
+      });
+    }
+  }
+
+  void _initScanner() {
+    _scannerController = MobileScannerController(
+      detectionSpeed: DetectionSpeed.normal,
+      facing: CameraFacing.back,
+      torchEnabled: false,
+    );
   }
 
   void _onTextDetected(List<String> texts) {
@@ -75,7 +120,29 @@ class _CabinetScanScreenState extends State<CabinetScanScreen> {
     }
   }
 
+  void _processDetectedTexts() {
+    if (_detectedTexts.isEmpty) return;
+
+    final medicines = _detectedTexts
+        .where((t) => t.length >= 3 && t.length <= 40)
+        .where((t) => !t.split('').every((c) => int.tryParse(c) != null))
+        .take(15)
+        .map((t) => DetectedMedicine(text: t))
+        .toList();
+
+    if (medicines.isNotEmpty) {
+      setState(() {
+        _detectedMedicines = medicines;
+        _isScanning = false;
+        _scanComplete = true;
+      });
+      _scannerController?.stop();
+    }
+  }
+
   void _rescan() {
+    _detectedTexts.clear();
+    _scannerController?.start();
     setState(() {
       _isScanning = true;
       _scanComplete = false;
@@ -252,38 +319,41 @@ class _CabinetScanScreenState extends State<CabinetScanScreen> {
   Widget _buildCameraPreview(AppLocalizations copy, bool isDarkTheme) {
     return Stack(
       children: [
-        // Camera preview placeholder
-        Container(
-          color: Colors.black,
-          child: Center(
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Icon(
-                  Icons.camera_alt,
-                  size: 80,
-                  color: Colors.white.withValues(alpha: 0.5),
-                ),
-                const SizedBox(height: 16),
-                Text(
-                  'Camera Preview',
-                  style: TextStyle(
-                    color: Colors.white.withValues(alpha: 0.7),
-                    fontSize: 16,
-                  ),
-                ),
-                const SizedBox(height: 8),
-                Text(
-                  'Point camera at medicine cabinet',
-                  style: TextStyle(
-                    color: Colors.white.withValues(alpha: 0.5),
-                    fontSize: 14,
-                  ),
-                ),
-              ],
+        // Live camera preview with MobileScanner
+        if (_scannerController != null && !_scanComplete)
+          MobileScanner(
+            controller: _scannerController!,
+            onDetect: (capture) {
+              if (!_isScanning || _scanComplete) return;
+              
+              final barcodes = capture.barcodes;
+              for (final barcode in barcodes) {
+                final rawValue = barcode.rawValue;
+                if (rawValue != null && 
+                    rawValue.length >= 3 && 
+                    rawValue.length <= 50 &&
+                    !_detectedTexts.contains(rawValue)) {
+                  _detectedTexts.add(rawValue);
+                }
+              }
+              
+              // Process after gathering some results
+              if (_detectedTexts.length >= 3 || 
+                  (_detectedTexts.isNotEmpty && !_isScanning)) {
+                _processDetectedTexts();
+              }
+            },
+          )
+        else
+          Container(
+            color: Colors.black87,
+            child: Center(
+              child: Text(
+                _scanComplete ? copy.scanCabinetDetected(_detectedMedicines.length) : 'Ready to scan',
+                style: TextStyle(color: Colors.white.withValues(alpha: 0.7)),
+              ),
             ),
           ),
-        ),
         // Scanning overlay
         if (_isScanning)
           Center(
