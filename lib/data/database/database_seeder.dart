@@ -39,6 +39,12 @@ class DatabaseSeeder {
   /// Seed drug monographs from JSON
   static Future<void> _seedDrugMonographs(Database db) async {
     try {
+      // Check if already seeded to prevent duplicates
+      final count = Sqflite.firstIntValue(await db.rawQuery('SELECT COUNT(*) FROM drug_monographs'));
+      if (count != null && count > 0) {
+        return; // Already seeded
+      }
+      
       final jsonString = await rootBundle.loadString('assets/data/drug_monographs.json');
       final List<dynamic> monographs = json.decode(jsonString);
       
@@ -71,6 +77,10 @@ class DatabaseSeeder {
   /// Seed drug interactions from JSON
   static Future<void> _seedDrugInteractions(Database db) async {
     try {
+      // Check if already seeded
+      final count = Sqflite.firstIntValue(await db.rawQuery('SELECT COUNT(*) FROM drug_interactions'));
+      if (count != null && count > 0) return;
+      
       final jsonString = await rootBundle.loadString('assets/data/drug_interactions.json');
       final List<dynamic> interactions = json.decode(jsonString);
       
@@ -96,6 +106,10 @@ class DatabaseSeeder {
   /// Seed essential medicine rules from JSON
   static Future<void> _seedEssentialMedicineRules(Database db) async {
     try {
+      // Check if already seeded
+      final count = Sqflite.firstIntValue(await db.rawQuery('SELECT COUNT(*) FROM essential_medicine_rules'));
+      if (count != null && count > 0) return;
+      
       final jsonString = await rootBundle.loadString('assets/data/essential_medicine_rules.json');
       final List<dynamic> rules = json.decode(jsonString);
       

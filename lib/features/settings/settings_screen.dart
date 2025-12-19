@@ -27,9 +27,9 @@ class SettingsScreen extends StatefulWidget {
 class _SettingsScreenState extends State<SettingsScreen> with WidgetsBindingObserver {
   bool _notificationsEnabled = false;
 
-  // Privacy Policy and Terms URLs (TODO: Replace with real URLs)
-  static const _privacyPolicyUrl = 'https://buikent.github.io/familydrugcabinet/privacy-policy.html';
-  static const _termsOfServiceUrl = 'https://buikent.github.io/familydrugcabinet/terms-of-service.html';
+  // Privacy Policy and Terms URLs
+  static const _privacyPolicyUrl = 'https://superkentbui-web.github.io/drugcarbinet_privacy/privacy_policy_en.html';
+  static const _termsOfServiceUrl = 'https://superkentbui-web.github.io/drugcarbinet_privacy/terms_of_use_en.html';
 
   @override
   void initState() {
