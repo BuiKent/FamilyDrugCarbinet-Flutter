@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../../data/data.dart';
 import '../../l10n/app_localizations.dart';
 import '../../theme/app_colors.dart';
+import 'emergency_kit_detail_screen.dart';
 
 /// Emergency Kits Screen - Manage travel/baby/car kits
 class EmergencyKitsScreen extends StatefulWidget {
@@ -34,6 +35,99 @@ class _EmergencyKitsScreenState extends State<EmergencyKitsScreen> {
     setState(() => _isLoading = false);
   }
 
+  Future<void> _navigateToDetail(EmergencyKitWithItems kitWithItems) async {
+    final result = await Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (_) => EmergencyKitDetailScreen(kitId: kitWithItems.kit.id),
+      ),
+    );
+    if (result == true) {
+      _loadData();
+    }
+  }
+
+  Future<void> _createNewKit() async {
+    final copy = AppLocalizations.of(context)!;
+    
+    // Show kit type picker
+    final kitType = await showModalBottomSheet<KitType>(
+      context: context,
+      builder: (context) => SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                copy.emergencySelectType,
+                style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+              ),
+              const SizedBox(height: 16),
+              _buildKitTypeOption(Icons.flight, copy.kitTravelName, KitType.travel, Colors.blue),
+              _buildKitTypeOption(Icons.directions_car, copy.kitCarName, KitType.car, Colors.green),
+              _buildKitTypeOption(Icons.child_care, copy.kitKidsName, KitType.kids, Colors.pink),
+              _buildKitTypeOption(Icons.elderly, copy.kitElderlyName, KitType.elderly, Colors.orange),
+              _buildKitTypeOption(Icons.medical_services, copy.kitCustomName, KitType.custom, Colors.purple),
+            ],
+          ),
+        ),
+      ),
+    );
+
+    if (kitType != null) {
+      try {
+        final kitRepo = EmergencyKitRepository();
+        List<String> presets;
+        String name;
+        
+        switch (kitType) {
+          case KitType.travel:
+            name = copy.kitTravelName;
+            presets = [copy.kitPresetPainRelief, copy.kitPresetBandages, copy.kitPresetAntiseptic];
+            break;
+          case KitType.car:
+            name = copy.kitCarName;
+            presets = [copy.kitPresetPainRelief, copy.kitPresetBandages];
+            break;
+          case KitType.kids:
+            name = copy.kitKidsName;
+            presets = [copy.kitPresetFeverReducer, copy.kitPresetBandages];
+            break;
+          case KitType.elderly:
+            name = copy.kitElderlyName;
+            presets = [copy.kitPresetPainRelief];
+            break;
+          case KitType.custom:
+            name = copy.kitCustomName;
+            presets = [];
+            break;
+        }
+        
+        await kitRepo.createKitWithPresetItems(name, kitType, presets);
+        _loadData();
+      } catch (e) {
+        debugPrint('Error creating kit: $e');
+      }
+    }
+  }
+
+  Widget _buildKitTypeOption(IconData icon, String label, KitType type, Color color) {
+    return ListTile(
+      leading: Container(
+        padding: const EdgeInsets.all(8),
+        decoration: BoxDecoration(
+          color: color.withValues(alpha: 0.15),
+          borderRadius: BorderRadius.circular(8),
+        ),
+        child: Icon(icon, color: color),
+      ),
+      title: Text(label),
+      onTap: () => Navigator.pop(context, type),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final copy = AppLocalizations.of(context)!;
@@ -57,15 +151,7 @@ class _EmergencyKitsScreenState extends State<EmergencyKitsScreen> {
               ? _buildEmptyState(copy, textColor)
               : _buildKitsList(isDark, copy),
       floatingActionButton: FloatingActionButton.extended(
-        onPressed: () async {
-          final kitRepo = EmergencyKitRepository();
-          await kitRepo.createKitWithPresetItems(
-            copy.kitTravelName, 
-            KitType.travel, 
-            [copy.kitPresetPainRelief, copy.kitPresetBandages, copy.kitPresetAntiseptic],
-          );
-          _loadData();
-        },
+        onPressed: _createNewKit,
         icon: const Icon(Icons.add),
         label: Text(copy.emergencyAdd),
       ),
@@ -80,6 +166,12 @@ class _EmergencyKitsScreenState extends State<EmergencyKitsScreen> {
           Icon(Icons.medical_services_outlined, size: 64, color: textColor.withValues(alpha: 0.3)),
           const SizedBox(height: 16),
           Text(copy.emergencyEmpty, style: TextStyle(color: textColor.withValues(alpha: 0.5))),
+          const SizedBox(height: 24),
+          FilledButton.icon(
+            onPressed: _createNewKit,
+            icon: const Icon(Icons.add),
+            label: Text(copy.emergencyAdd),
+          ),
         ],
       ),
     );
@@ -93,7 +185,12 @@ class _EmergencyKitsScreenState extends State<EmergencyKitsScreen> {
         itemCount: _kits.length,
         itemBuilder: (context, index) {
           final kitWithItems = _kits[index];
-          return _KitCard(kitWithItems: kitWithItems, isDark: isDark, copy: copy);
+          return _KitCard(
+            kitWithItems: kitWithItems, 
+            isDark: isDark, 
+            copy: copy,
+            onTap: () => _navigateToDetail(kitWithItems),
+          );
         },
       ),
     );
@@ -104,8 +201,14 @@ class _KitCard extends StatelessWidget {
   final EmergencyKitWithItems kitWithItems;
   final bool isDark;
   final AppLocalizations copy;
+  final VoidCallback onTap;
 
-  const _KitCard({required this.kitWithItems, required this.isDark, required this.copy});
+  const _KitCard({
+    required this.kitWithItems, 
+    required this.isDark, 
+    required this.copy,
+    required this.onTap,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -141,47 +244,53 @@ class _KitCard extends StatelessWidget {
       margin: const EdgeInsets.only(bottom: 12),
       color: (isDark ? Colors.white : Colors.black).withValues(alpha: 0.06),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Row(
-          children: [
-            Container(
-              padding: const EdgeInsets.all(12),
-              decoration: BoxDecoration(
-                color: color.withValues(alpha: 0.15),
-                borderRadius: BorderRadius.circular(12),
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(16),
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Row(
+            children: [
+              Container(
+                padding: const EdgeInsets.all(12),
+                decoration: BoxDecoration(
+                  color: color.withValues(alpha: 0.15),
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: Icon(icon, color: color, size: 28),
               ),
-              child: Icon(icon, color: color, size: 28),
-            ),
-            const SizedBox(width: 16),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    kit.name,
-                    style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
-                  ),
-                  const SizedBox(height: 4),
-                  Text(
-                    copy.emergencyItems(kitWithItems.items.length),
-                    style: TextStyle(color: (isDark ? Colors.white : Colors.black).withValues(alpha: 0.6)),
-                  ),
-                ],
-              ),
-            ),
-            if (kitWithItems.items.isNotEmpty)
-              SizedBox(
-                width: 40,
-                height: 40,
-                child: CircularProgressIndicator(
-                  value: kitWithItems.progress,
-                  strokeWidth: 4,
-                  backgroundColor: Colors.grey.withValues(alpha: 0.2),
-                  color: kitWithItems.progress == 1.0 ? Colors.green : color,
+              const SizedBox(width: 16),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      kit.name,
+                      style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      copy.emergencyItems(kitWithItems.items.length),
+                      style: TextStyle(color: (isDark ? Colors.white : Colors.black).withValues(alpha: 0.6)),
+                    ),
+                  ],
                 ),
               ),
-          ],
+              if (kitWithItems.items.isNotEmpty)
+                SizedBox(
+                  width: 40,
+                  height: 40,
+                  child: CircularProgressIndicator(
+                    value: kitWithItems.progress,
+                    strokeWidth: 4,
+                    backgroundColor: Colors.grey.withValues(alpha: 0.2),
+                    color: kitWithItems.progress == 1.0 ? Colors.green : color,
+                  ),
+                ),
+              const SizedBox(width: 8),
+              Icon(Icons.chevron_right, color: (isDark ? Colors.white : Colors.black).withValues(alpha: 0.3)),
+            ],
+          ),
         ),
       ),
     );

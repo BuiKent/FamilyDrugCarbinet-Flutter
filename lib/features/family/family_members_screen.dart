@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../../data/data.dart';
 import '../../l10n/app_localizations.dart';
 import '../../theme/app_colors.dart';
+import 'add_family_member_screen.dart';
 
 /// Family Members Screen - Manage family health profiles
 class FamilyMembersScreen extends StatefulWidget {
@@ -34,6 +35,26 @@ class _FamilyMembersScreenState extends State<FamilyMembersScreen> {
     setState(() => _isLoading = false);
   }
 
+  Future<void> _navigateToAdd() async {
+    final result = await Navigator.push(
+      context,
+      MaterialPageRoute(builder: (_) => const AddFamilyMemberScreen()),
+    );
+    if (result == true) {
+      _loadData();
+    }
+  }
+
+  Future<void> _navigateToEdit(FamilyMember member) async {
+    final result = await Navigator.push(
+      context,
+      MaterialPageRoute(builder: (_) => AddFamilyMemberScreen(memberToEdit: member)),
+    );
+    if (result == true) {
+      _loadData();
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final copy = AppLocalizations.of(context)!;
@@ -57,11 +78,7 @@ class _FamilyMembersScreenState extends State<FamilyMembersScreen> {
               ? _buildEmptyState(copy, textColor)
               : _buildMembersList(isDark, copy),
       floatingActionButton: FloatingActionButton.extended(
-        onPressed: () {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text(copy.familyAddComingSoon)),
-          );
-        },
+        onPressed: _navigateToAdd,
         icon: const Icon(Icons.person_add),
         label: Text(copy.familyAdd),
       ),
@@ -76,6 +93,12 @@ class _FamilyMembersScreenState extends State<FamilyMembersScreen> {
           Icon(Icons.family_restroom, size: 64, color: textColor.withValues(alpha: 0.3)),
           const SizedBox(height: 16),
           Text(copy.familyEmpty, style: TextStyle(color: textColor.withValues(alpha: 0.5))),
+          const SizedBox(height: 24),
+          FilledButton.icon(
+            onPressed: _navigateToAdd,
+            icon: const Icon(Icons.person_add),
+            label: Text(copy.familyAdd),
+          ),
         ],
       ),
     );
@@ -89,7 +112,12 @@ class _FamilyMembersScreenState extends State<FamilyMembersScreen> {
         itemCount: _members.length,
         itemBuilder: (context, index) {
           final member = _members[index];
-          return _MemberCard(member: member, isDark: isDark, copy: copy);
+          return _MemberCard(
+            member: member, 
+            isDark: isDark, 
+            copy: copy,
+            onTap: () => _navigateToEdit(member),
+          );
         },
       ),
     );
@@ -100,8 +128,14 @@ class _MemberCard extends StatelessWidget {
   final FamilyMember member;
   final bool isDark;
   final AppLocalizations copy;
+  final VoidCallback onTap;
 
-  const _MemberCard({required this.member, required this.isDark, required this.copy});
+  const _MemberCard({
+    required this.member, 
+    required this.isDark, 
+    required this.copy,
+    required this.onTap,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -111,52 +145,76 @@ class _MemberCard extends StatelessWidget {
       margin: const EdgeInsets.only(bottom: 12),
       color: (isDark ? Colors.white : Colors.black).withValues(alpha: 0.06),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Row(
-          children: [
-            CircleAvatar(
-              radius: 28,
-              backgroundColor: theme.colorScheme.primary.withValues(alpha: 0.15),
-              child: Text(
-                member.name.isNotEmpty ? member.name[0].toUpperCase() : '?',
-                style: TextStyle(
-                  fontSize: 24,
-                  fontWeight: FontWeight.bold,
-                  color: theme.colorScheme.primary,
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(16),
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Row(
+            children: [
+              CircleAvatar(
+                radius: 28,
+                backgroundColor: theme.colorScheme.primary.withValues(alpha: 0.15),
+                child: Text(
+                  member.name.isNotEmpty ? member.name[0].toUpperCase() : '?',
+                  style: TextStyle(
+                    fontSize: 24,
+                    fontWeight: FontWeight.bold,
+                    color: theme.colorScheme.primary,
+                  ),
                 ),
               ),
-            ),
-            const SizedBox(width: 16),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    member.name,
-                    style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
-                  ),
-                  const SizedBox(height: 4),
-                  Row(
-                    children: [
-                      if (member.age != null) ...[
-                        Text(
-                          copy.familyAge(member.age!),
-                          style: TextStyle(color: (isDark ? Colors.white : Colors.black).withValues(alpha: 0.6)),
-                        ),
-                        const SizedBox(width: 12),
+              const SizedBox(width: 16),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      member.name,
+                      style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
+                    ),
+                    const SizedBox(height: 4),
+                    Row(
+                      children: [
+                        if (member.age != null) ...[
+                          Text(
+                            copy.familyAge(member.age!),
+                            style: TextStyle(color: (isDark ? Colors.white : Colors.black).withValues(alpha: 0.6)),
+                          ),
+                          const SizedBox(width: 12),
+                        ],
+                        if (member.isChild)
+                          _buildTag(copy.familyChild, Colors.blue)
+                        else if (member.isElderly)
+                          _buildTag(copy.familyElderly, Colors.orange),
                       ],
-                      if (member.isChild)
-                        _buildTag(copy.familyChild, Colors.blue)
-                      else if (member.isElderly)
-                        _buildTag(copy.familyElderly, Colors.orange),
+                    ),
+                    if (member.allergies != null && member.allergies!.isNotEmpty) ...[
+                      const SizedBox(height: 4),
+                      Row(
+                        children: [
+                          Icon(Icons.warning_amber, size: 14, color: Colors.orange.withValues(alpha: 0.8)),
+                          const SizedBox(width: 4),
+                          Expanded(
+                            child: Text(
+                              member.allergies!,
+                              style: TextStyle(
+                                fontSize: 12, 
+                                color: Colors.orange.withValues(alpha: 0.8),
+                              ),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                          ),
+                        ],
+                      ),
                     ],
-                  ),
-                ],
+                  ],
+                ),
               ),
-            ),
-            Icon(Icons.chevron_right, color: (isDark ? Colors.white : Colors.black).withValues(alpha: 0.3)),
-          ],
+              Icon(Icons.chevron_right, color: (isDark ? Colors.white : Colors.black).withValues(alpha: 0.3)),
+            ],
+          ),
         ),
       ),
     );

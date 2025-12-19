@@ -1087,7 +1087,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get kitDelete => 'Delete kit';
 
   @override
-  String get kitAddItem => 'Add item';
+  String get kitAddItem => 'Add Item';
 
   @override
   String get kitProgress => 'Preparation progress';
@@ -1096,7 +1096,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get kitMarkChecked => 'Mark as checked';
 
   @override
-  String get kitEmptyItems => 'No items yet. Add some!';
+  String get kitEmptyItems => 'No items in this kit';
 
   @override
   String get kitCreateTitle => 'Create emergency kit';
@@ -1120,11 +1120,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get kitAdd => 'Add';
 
   @override
-  String get kitDeleteTitle => 'Delete kit?';
+  String get kitDeleteTitle => 'Delete Kit?';
 
   @override
   String kitDeleteMessage(String name) {
-    return 'Are you sure you want to delete \"$name\"? This action cannot be undone.';
+    return 'Are you sure you want to delete $name? All items will be removed.';
   }
 
   @override
@@ -2149,7 +2149,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get familyAdd => 'Add Member';
 
   @override
-  String get familyEmpty => 'No family members yet';
+  String get familyEmpty => 'No family members added yet';
 
   @override
   String familyAge(int age) {
@@ -2180,7 +2180,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get scannerComingSoon => 'Camera integration coming soon';
 
   @override
-  String get familyAddComingSoon => 'Add member coming soon';
+  String get familyAddComingSoon => 'Coming soon';
 
   @override
   String get familyChild => 'Child';
@@ -2195,7 +2195,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get kitTravelName => 'Travel Kit';
 
   @override
-  String get kitPresetPainRelief => 'Pain reliever';
+  String get kitPresetPainRelief => 'Pain Relief';
 
   @override
   String get kitPresetBandages => 'Bandages';
@@ -2415,4 +2415,169 @@ class AppLocalizationsEn extends AppLocalizations {
   String alertRemainingQty(String qty) {
     return '$qty remaining';
   }
+
+  @override
+  String get familyAddTitle => 'Add Family Member';
+
+  @override
+  String get familyEditTitle => 'Edit Family Member';
+
+  @override
+  String get familyName => 'Name';
+
+  @override
+  String get familyAgeLabel => 'Age';
+
+  @override
+  String get familyRelationship => 'Relationship';
+
+  @override
+  String get familyRelSelf => 'Self';
+
+  @override
+  String get familyRelSpouse => 'Spouse';
+
+  @override
+  String get familyRelChild => 'Child';
+
+  @override
+  String get familyRelParent => 'Parent';
+
+  @override
+  String get familyRelSibling => 'Sibling';
+
+  @override
+  String get familyRelGrandparent => 'Grandparent';
+
+  @override
+  String get familyRelOther => 'Other';
+
+  @override
+  String get familyIsChild => 'Is a child';
+
+  @override
+  String get familyIsChildHint => 'Under 12 years old, needs special dosage';
+
+  @override
+  String get familyIsElderly => 'Is elderly';
+
+  @override
+  String get familyIsElderlyHint => '65+ years old, may need dosage adjustment';
+
+  @override
+  String get familyHealthInfo => 'Health Information';
+
+  @override
+  String get familyAllergies => 'Allergies';
+
+  @override
+  String get familyAllergiesHint => 'e.g. Penicillin, Aspirin';
+
+  @override
+  String get familyConditions => 'Chronic Conditions';
+
+  @override
+  String get familyConditionsHint => 'e.g. Diabetes, Hypertension';
+
+  @override
+  String get familyNotes => 'Notes';
+
+  @override
+  String get familySave => 'Save Changes';
+
+  @override
+  String get familyAddButton => 'Add Member';
+
+  @override
+  String get familyDeleteTitle => 'Delete Member?';
+
+  @override
+  String familyDeleteMessage(String name) {
+    return 'Are you sure you want to delete $name? This cannot be undone.';
+  }
+
+  @override
+  String get familyDeleteConfirm => 'Delete';
+
+  @override
+  String get kitDetailTitle => 'Kit Details';
+
+  @override
+  String get kitNotFound => 'Kit not found';
+
+  @override
+  String get kitItems => 'Items';
+
+  @override
+  String get kitItemNameHint => 'Item name (e.g. Paracetamol)';
+
+  @override
+  String get kitDeleteItemTitle => 'Delete Item?';
+
+  @override
+  String kitDeleteItemMessage(String name) {
+    return 'Remove $name from this kit?';
+  }
+
+  @override
+  String get kitFullyPacked => 'Fully Packed!';
+
+  @override
+  String get kitPackingProgress => 'Packing Progress';
+
+  @override
+  String get kitReadyToGo => 'Ready to go';
+
+  @override
+  String kitItemsRemaining(int count) {
+    return '$count items remaining';
+  }
+
+  @override
+  String get emergencySelectType => 'Select Kit Type';
+
+  @override
+  String get kitCarName => 'Car Kit';
+
+  @override
+  String get kitKidsName => 'Kids Kit';
+
+  @override
+  String get kitElderlyName => 'Elderly Kit';
+
+  @override
+  String get kitCustomName => 'Custom Kit';
+
+  @override
+  String get kitPresetFeverReducer => 'Fever Reducer';
+
+  @override
+  String get familyYearOfBirth => 'Year of Birth';
+
+  @override
+  String get familyWeight => 'Weight (kg)';
+
+  @override
+  String get familyLiverIssue => 'Liver Issue';
+
+  @override
+  String get familyLiverIssueHint => 'Has liver disease or hepatic impairment';
+
+  @override
+  String get familyKidneyIssue => 'Kidney Issue';
+
+  @override
+  String get familyKidneyIssueHint => 'Has kidney disease or renal impairment';
+
+  @override
+  String get familyPregnant => 'Pregnant';
+
+  @override
+  String get familyPregnantHint => 'Currently pregnant';
+
+  @override
+  String get familyBreastfeeding => 'Breastfeeding';
+
+  @override
+  String get familyBreastfeedingHint => 'Currently breastfeeding';
 }

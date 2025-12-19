@@ -2138,7 +2138,7 @@ abstract class AppLocalizations {
   /// No description provided for @kitAddItem.
   ///
   /// In en, this message translates to:
-  /// **'Add item'**
+  /// **'Add Item'**
   String get kitAddItem;
 
   /// No description provided for @kitProgress.
@@ -2156,7 +2156,7 @@ abstract class AppLocalizations {
   /// No description provided for @kitEmptyItems.
   ///
   /// In en, this message translates to:
-  /// **'No items yet. Add some!'**
+  /// **'No items in this kit'**
   String get kitEmptyItems;
 
   /// No description provided for @kitCreateTitle.
@@ -2204,13 +2204,13 @@ abstract class AppLocalizations {
   /// No description provided for @kitDeleteTitle.
   ///
   /// In en, this message translates to:
-  /// **'Delete kit?'**
+  /// **'Delete Kit?'**
   String get kitDeleteTitle;
 
   /// No description provided for @kitDeleteMessage.
   ///
   /// In en, this message translates to:
-  /// **'Are you sure you want to delete \"{name}\"? This action cannot be undone.'**
+  /// **'Are you sure you want to delete {name}? All items will be removed.'**
   String kitDeleteMessage(String name);
 
   /// No description provided for @kitDeleteConfirm.
@@ -4178,7 +4178,7 @@ abstract class AppLocalizations {
   /// No description provided for @familyEmpty.
   ///
   /// In en, this message translates to:
-  /// **'No family members yet'**
+  /// **'No family members added yet'**
   String get familyEmpty;
 
   /// No description provided for @familyAge.
@@ -4232,7 +4232,7 @@ abstract class AppLocalizations {
   /// No description provided for @familyAddComingSoon.
   ///
   /// In en, this message translates to:
-  /// **'Add member coming soon'**
+  /// **'Coming soon'**
   String get familyAddComingSoon;
 
   /// No description provided for @familyChild.
@@ -4262,7 +4262,7 @@ abstract class AppLocalizations {
   /// No description provided for @kitPresetPainRelief.
   ///
   /// In en, this message translates to:
-  /// **'Pain reliever'**
+  /// **'Pain Relief'**
   String get kitPresetPainRelief;
 
   /// No description provided for @kitPresetBandages.
@@ -4630,6 +4630,324 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{qty} remaining'**
   String alertRemainingQty(String qty);
+
+  /// No description provided for @familyAddTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Family Member'**
+  String get familyAddTitle;
+
+  /// No description provided for @familyEditTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Family Member'**
+  String get familyEditTitle;
+
+  /// No description provided for @familyName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get familyName;
+
+  /// No description provided for @familyAgeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Age'**
+  String get familyAgeLabel;
+
+  /// No description provided for @familyRelationship.
+  ///
+  /// In en, this message translates to:
+  /// **'Relationship'**
+  String get familyRelationship;
+
+  /// No description provided for @familyRelSelf.
+  ///
+  /// In en, this message translates to:
+  /// **'Self'**
+  String get familyRelSelf;
+
+  /// No description provided for @familyRelSpouse.
+  ///
+  /// In en, this message translates to:
+  /// **'Spouse'**
+  String get familyRelSpouse;
+
+  /// No description provided for @familyRelChild.
+  ///
+  /// In en, this message translates to:
+  /// **'Child'**
+  String get familyRelChild;
+
+  /// No description provided for @familyRelParent.
+  ///
+  /// In en, this message translates to:
+  /// **'Parent'**
+  String get familyRelParent;
+
+  /// No description provided for @familyRelSibling.
+  ///
+  /// In en, this message translates to:
+  /// **'Sibling'**
+  String get familyRelSibling;
+
+  /// No description provided for @familyRelGrandparent.
+  ///
+  /// In en, this message translates to:
+  /// **'Grandparent'**
+  String get familyRelGrandparent;
+
+  /// No description provided for @familyRelOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get familyRelOther;
+
+  /// No description provided for @familyIsChild.
+  ///
+  /// In en, this message translates to:
+  /// **'Is a child'**
+  String get familyIsChild;
+
+  /// No description provided for @familyIsChildHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Under 12 years old, needs special dosage'**
+  String get familyIsChildHint;
+
+  /// No description provided for @familyIsElderly.
+  ///
+  /// In en, this message translates to:
+  /// **'Is elderly'**
+  String get familyIsElderly;
+
+  /// No description provided for @familyIsElderlyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'65+ years old, may need dosage adjustment'**
+  String get familyIsElderlyHint;
+
+  /// No description provided for @familyHealthInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Health Information'**
+  String get familyHealthInfo;
+
+  /// No description provided for @familyAllergies.
+  ///
+  /// In en, this message translates to:
+  /// **'Allergies'**
+  String get familyAllergies;
+
+  /// No description provided for @familyAllergiesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Penicillin, Aspirin'**
+  String get familyAllergiesHint;
+
+  /// No description provided for @familyConditions.
+  ///
+  /// In en, this message translates to:
+  /// **'Chronic Conditions'**
+  String get familyConditions;
+
+  /// No description provided for @familyConditionsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Diabetes, Hypertension'**
+  String get familyConditionsHint;
+
+  /// No description provided for @familyNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes'**
+  String get familyNotes;
+
+  /// No description provided for @familySave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save Changes'**
+  String get familySave;
+
+  /// No description provided for @familyAddButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Member'**
+  String get familyAddButton;
+
+  /// No description provided for @familyDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete Member?'**
+  String get familyDeleteTitle;
+
+  /// No description provided for @familyDeleteMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to delete {name}? This cannot be undone.'**
+  String familyDeleteMessage(String name);
+
+  /// No description provided for @familyDeleteConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get familyDeleteConfirm;
+
+  /// No description provided for @kitDetailTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Kit Details'**
+  String get kitDetailTitle;
+
+  /// No description provided for @kitNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Kit not found'**
+  String get kitNotFound;
+
+  /// No description provided for @kitItems.
+  ///
+  /// In en, this message translates to:
+  /// **'Items'**
+  String get kitItems;
+
+  /// No description provided for @kitItemNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Item name (e.g. Paracetamol)'**
+  String get kitItemNameHint;
+
+  /// No description provided for @kitDeleteItemTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete Item?'**
+  String get kitDeleteItemTitle;
+
+  /// No description provided for @kitDeleteItemMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove {name} from this kit?'**
+  String kitDeleteItemMessage(String name);
+
+  /// No description provided for @kitFullyPacked.
+  ///
+  /// In en, this message translates to:
+  /// **'Fully Packed!'**
+  String get kitFullyPacked;
+
+  /// No description provided for @kitPackingProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Packing Progress'**
+  String get kitPackingProgress;
+
+  /// No description provided for @kitReadyToGo.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready to go'**
+  String get kitReadyToGo;
+
+  /// No description provided for @kitItemsRemaining.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} items remaining'**
+  String kitItemsRemaining(int count);
+
+  /// No description provided for @emergencySelectType.
+  ///
+  /// In en, this message translates to:
+  /// **'Select Kit Type'**
+  String get emergencySelectType;
+
+  /// No description provided for @kitCarName.
+  ///
+  /// In en, this message translates to:
+  /// **'Car Kit'**
+  String get kitCarName;
+
+  /// No description provided for @kitKidsName.
+  ///
+  /// In en, this message translates to:
+  /// **'Kids Kit'**
+  String get kitKidsName;
+
+  /// No description provided for @kitElderlyName.
+  ///
+  /// In en, this message translates to:
+  /// **'Elderly Kit'**
+  String get kitElderlyName;
+
+  /// No description provided for @kitCustomName.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom Kit'**
+  String get kitCustomName;
+
+  /// No description provided for @kitPresetFeverReducer.
+  ///
+  /// In en, this message translates to:
+  /// **'Fever Reducer'**
+  String get kitPresetFeverReducer;
+
+  /// No description provided for @familyYearOfBirth.
+  ///
+  /// In en, this message translates to:
+  /// **'Year of Birth'**
+  String get familyYearOfBirth;
+
+  /// No description provided for @familyWeight.
+  ///
+  /// In en, this message translates to:
+  /// **'Weight (kg)'**
+  String get familyWeight;
+
+  /// No description provided for @familyLiverIssue.
+  ///
+  /// In en, this message translates to:
+  /// **'Liver Issue'**
+  String get familyLiverIssue;
+
+  /// No description provided for @familyLiverIssueHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Has liver disease or hepatic impairment'**
+  String get familyLiverIssueHint;
+
+  /// No description provided for @familyKidneyIssue.
+  ///
+  /// In en, this message translates to:
+  /// **'Kidney Issue'**
+  String get familyKidneyIssue;
+
+  /// No description provided for @familyKidneyIssueHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Has kidney disease or renal impairment'**
+  String get familyKidneyIssueHint;
+
+  /// No description provided for @familyPregnant.
+  ///
+  /// In en, this message translates to:
+  /// **'Pregnant'**
+  String get familyPregnant;
+
+  /// No description provided for @familyPregnantHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Currently pregnant'**
+  String get familyPregnantHint;
+
+  /// No description provided for @familyBreastfeeding.
+  ///
+  /// In en, this message translates to:
+  /// **'Breastfeeding'**
+  String get familyBreastfeeding;
+
+  /// No description provided for @familyBreastfeedingHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Currently breastfeeding'**
+  String get familyBreastfeedingHint;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

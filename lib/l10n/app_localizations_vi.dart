@@ -1087,7 +1087,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get kitDelete => 'Xóa kit';
 
   @override
-  String get kitAddItem => 'Thêm item';
+  String get kitAddItem => 'Thêm vật phẩm';
 
   @override
   String get kitProgress => 'Tiến độ chuẩn bị';
@@ -1096,7 +1096,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get kitMarkChecked => 'Đánh dấu đã kiểm tra';
 
   @override
-  String get kitEmptyItems => 'Chưa có item nào. Thêm mới!';
+  String get kitEmptyItems => 'Chưa có vật phẩm';
 
   @override
   String get kitCreateTitle => 'Tạo túi cấp cứu';
@@ -1124,7 +1124,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String kitDeleteMessage(String name) {
-    return 'Bạn có chắc muốn xóa \"$name\"? Hành động này không thể hoàn tác.';
+    return 'Bạn có chắc muốn xóa $name? Tất cả vật phẩm sẽ bị xóa.';
   }
 
   @override
@@ -2143,13 +2143,13 @@ class AppLocalizationsVi extends AppLocalizations {
   String get scannerCameraHint => 'Hướng camera vào mã vạch hoặc nhãn thuốc';
 
   @override
-  String get familyTitle => 'Thành viên Gia đình';
+  String get familyTitle => 'Thành viên gia đình';
 
   @override
   String get familyAdd => 'Thêm thành viên';
 
   @override
-  String get familyEmpty => 'Chưa có thành viên';
+  String get familyEmpty => 'Chưa có thành viên nào';
 
   @override
   String familyAge(int age) {
@@ -2180,7 +2180,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get scannerComingSoon => 'Tính năng camera sẽ sớm có';
 
   @override
-  String get familyAddComingSoon => 'Thêm thành viên sẽ sớm có';
+  String get familyAddComingSoon => 'Sắp ra mắt';
 
   @override
   String get familyChild => 'Trẻ em';
@@ -2192,16 +2192,16 @@ class AppLocalizationsVi extends AppLocalizations {
   String get commonHours => 'giờ';
 
   @override
-  String get kitTravelName => 'Bộ du lịch';
+  String get kitTravelName => 'Kit du lịch';
 
   @override
-  String get kitPresetPainRelief => 'Thuốc giảm đau';
+  String get kitPresetPainRelief => 'Giảm đau';
 
   @override
   String get kitPresetBandages => 'Băng gạc';
 
   @override
-  String get kitPresetAntiseptic => 'Thuốc sát trùng';
+  String get kitPresetAntiseptic => 'Sát trùng';
 
   @override
   String get safetyWarningTitle => 'Cảnh báo An toàn';
@@ -2415,4 +2415,169 @@ class AppLocalizationsVi extends AppLocalizations {
   String alertRemainingQty(String qty) {
     return 'Còn $qty';
   }
+
+  @override
+  String get familyAddTitle => 'Thêm thành viên';
+
+  @override
+  String get familyEditTitle => 'Chỉnh sửa thành viên';
+
+  @override
+  String get familyName => 'Tên';
+
+  @override
+  String get familyAgeLabel => 'Tuổi';
+
+  @override
+  String get familyRelationship => 'Quan hệ';
+
+  @override
+  String get familyRelSelf => 'Bản thân';
+
+  @override
+  String get familyRelSpouse => 'Vợ/Chồng';
+
+  @override
+  String get familyRelChild => 'Con';
+
+  @override
+  String get familyRelParent => 'Cha/Mẹ';
+
+  @override
+  String get familyRelSibling => 'Anh/Chị/Em';
+
+  @override
+  String get familyRelGrandparent => 'Ông/Bà';
+
+  @override
+  String get familyRelOther => 'Khác';
+
+  @override
+  String get familyIsChild => 'Là trẻ em';
+
+  @override
+  String get familyIsChildHint => 'Dưới 12 tuổi, cần liều lượng đặc biệt';
+
+  @override
+  String get familyIsElderly => 'Là người cao tuổi';
+
+  @override
+  String get familyIsElderlyHint => 'Từ 65 tuổi, có thể cần điều chỉnh liều';
+
+  @override
+  String get familyHealthInfo => 'Thông tin sức khỏe';
+
+  @override
+  String get familyAllergies => 'Dị ứng';
+
+  @override
+  String get familyAllergiesHint => 'VD: Penicillin, Aspirin';
+
+  @override
+  String get familyConditions => 'Bệnh mãn tính';
+
+  @override
+  String get familyConditionsHint => 'VD: Tiểu đường, Cao huyết áp';
+
+  @override
+  String get familyNotes => 'Ghi chú';
+
+  @override
+  String get familySave => 'Lưu thay đổi';
+
+  @override
+  String get familyAddButton => 'Thêm thành viên';
+
+  @override
+  String get familyDeleteTitle => 'Xóa thành viên?';
+
+  @override
+  String familyDeleteMessage(String name) {
+    return 'Bạn có chắc muốn xóa $name? Thao tác này không thể hoàn tác.';
+  }
+
+  @override
+  String get familyDeleteConfirm => 'Xóa';
+
+  @override
+  String get kitDetailTitle => 'Chi tiết bộ kit';
+
+  @override
+  String get kitNotFound => 'Không tìm thấy kit';
+
+  @override
+  String get kitItems => 'Danh sách';
+
+  @override
+  String get kitItemNameHint => 'Tên vật phẩm (VD: Paracetamol)';
+
+  @override
+  String get kitDeleteItemTitle => 'Xóa vật phẩm?';
+
+  @override
+  String kitDeleteItemMessage(String name) {
+    return 'Xóa $name khỏi kit?';
+  }
+
+  @override
+  String get kitFullyPacked => 'Đã đóng gói!';
+
+  @override
+  String get kitPackingProgress => 'Tiến độ đóng gói';
+
+  @override
+  String get kitReadyToGo => 'Sẵn sàng lên đường';
+
+  @override
+  String kitItemsRemaining(int count) {
+    return 'Còn $count vật phẩm';
+  }
+
+  @override
+  String get emergencySelectType => 'Chọn loại kit';
+
+  @override
+  String get kitCarName => 'Kit ô tô';
+
+  @override
+  String get kitKidsName => 'Kit trẻ em';
+
+  @override
+  String get kitElderlyName => 'Kit người cao tuổi';
+
+  @override
+  String get kitCustomName => 'Kit tùy chỉnh';
+
+  @override
+  String get kitPresetFeverReducer => 'Hạ sốt';
+
+  @override
+  String get familyYearOfBirth => 'Năm sinh';
+
+  @override
+  String get familyWeight => 'Cân nặng (kg)';
+
+  @override
+  String get familyLiverIssue => 'Vấn đề gan';
+
+  @override
+  String get familyLiverIssueHint => 'Có bệnh gan hoặc suy gan';
+
+  @override
+  String get familyKidneyIssue => 'Vấn đề thận';
+
+  @override
+  String get familyKidneyIssueHint => 'Có bệnh thận hoặc suy thận';
+
+  @override
+  String get familyPregnant => 'Đang mang thai';
+
+  @override
+  String get familyPregnantHint => 'Hiện đang mang thai';
+
+  @override
+  String get familyBreastfeeding => 'Đang cho con bú';
+
+  @override
+  String get familyBreastfeedingHint => 'Hiện đang cho con bú';
 }

@@ -18,8 +18,8 @@ class _HistoryListScreenState extends State<HistoryListScreen> {
   bool _isLoading = true;
   UsageActionType? _filterType;
   
-  List<UsageLog> _allLogs = [];
-  Map<String, List<UsageLog>> _groupedLogs = {};
+  List<UsageLogWithMedicine> _allLogs = [];
+  Map<String, List<UsageLogWithMedicine>> _groupedLogs = {};
 
   @override
   void initState() {
@@ -31,7 +31,7 @@ class _HistoryListScreenState extends State<HistoryListScreen> {
     setState(() => _isLoading = true);
     try {
       final historyRepo = HistoryRepository();
-      _allLogs = await historyRepo.getAll(limit: 200);
+      _allLogs = await historyRepo.getAllWithMedicine(limit: 200);
       _applyFilter();
     } catch (e) {
       debugPrint('Error loading history: $e');
@@ -167,7 +167,7 @@ class _HistoryListScreenState extends State<HistoryListScreen> {
                   ),
                 ),
               ),
-              ...logs.map((log) => _HistoryLogCard(log: log, isDark: isDark)),
+              ...logs.map((log) => _HistoryLogCard(logWithMedicine: log, isDark: isDark)),
             ],
           );
         },
@@ -192,10 +192,10 @@ class _HistoryListScreenState extends State<HistoryListScreen> {
 }
 
 class _HistoryLogCard extends StatelessWidget {
-  final UsageLog log;
+  final UsageLogWithMedicine logWithMedicine;
   final bool isDark;
 
-  const _HistoryLogCard({required this.log, required this.isDark});
+  const _HistoryLogCard({required this.logWithMedicine, required this.isDark});
 
   @override
   Widget build(BuildContext context) {
@@ -205,7 +205,7 @@ class _HistoryLogCard extends StatelessWidget {
     Color color;
     String actionLabel;
     
-    switch (log.actionType) {
+    switch (logWithMedicine.actionType) {
       case UsageActionType.tookDose:
         icon = Icons.medication;
         color = Colors.green;
@@ -255,7 +255,7 @@ class _HistoryLogCard extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Medicine #${log.medicineId}',
+                  logWithMedicine.medicineName,
                   style: const TextStyle(fontWeight: FontWeight.w600),
                 ),
                 const SizedBox(height: 2),
@@ -265,10 +265,10 @@ class _HistoryLogCard extends StatelessWidget {
                       actionLabel,
                       style: TextStyle(color: color, fontSize: 13, fontWeight: FontWeight.w500),
                     ),
-                    if (log.amount != null) ...[
+                    if (logWithMedicine.amount != null) ...[
                       const SizedBox(width: 4),
                       Text(
-                        '${log.amount!.toStringAsFixed(0)} ${log.unit ?? ''}',
+                        '${logWithMedicine.amount!.toStringAsFixed(0)} ${logWithMedicine.unit ?? ''}',
                         style: TextStyle(
                           color: (isDark ? Colors.white : Colors.black).withValues(alpha: 0.6),
                           fontSize: 13,
@@ -281,7 +281,7 @@ class _HistoryLogCard extends StatelessWidget {
             ),
           ),
           Text(
-            DateFormat('HH:mm').format(log.at),
+            DateFormat('HH:mm').format(logWithMedicine.at),
             style: TextStyle(
               color: (isDark ? Colors.white : Colors.black).withValues(alpha: 0.5),
               fontSize: 13,

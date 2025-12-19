@@ -18,6 +18,25 @@ class HistoryRepository {
     return maps.map((m) => UsageLog.fromMap(m)).toList();
   }
 
+  /// Get all usage logs with medicine names
+  Future<List<UsageLogWithMedicine>> getAllWithMedicine({int? limit}) async {
+    final db = await _db.database;
+    final result = await db.rawQuery('''
+      SELECT ul.*, m.name as medicineName, fm.name as memberName
+      FROM usage_logs ul
+      LEFT JOIN medicines m ON ul.medicineId = m.id
+      LEFT JOIN family_members fm ON ul.memberId = fm.id
+      ORDER BY ul.at DESC
+      ${limit != null ? 'LIMIT $limit' : ''}
+    ''');
+    
+    return result.map((row) => UsageLogWithMedicine(
+      log: UsageLog.fromMap(row),
+      medicineName: (row['medicineName'] as String?) ?? 'Unknown Medicine',
+      memberName: row['memberName'] as String?,
+    )).toList();
+  }
+
   /// Get logs by date range
   Future<List<UsageLog>> getByDateRange(DateTime start, DateTime end) async {
     final db = await _db.database;
