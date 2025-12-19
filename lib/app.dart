@@ -3,13 +3,17 @@ import 'package:flutter/material.dart';
 import 'features/about/about_screen.dart';
 import 'features/cabinet/group_cabinet_screen.dart';
 import 'features/emergency/emergency_kits_screen.dart';
+import 'features/emergency/emergency_kit_detail_screen.dart';
 import 'features/family/family_members_screen.dart';
+import 'features/family/add_family_member_screen.dart';
 import 'features/health_twin/health_twin_screen.dart';
 import 'features/history/history_screen.dart';
 import 'features/history/history_list_screen.dart';
 import 'features/home/home_screen.dart';
 import 'features/home/home_shell.dart';
 import 'features/medicine/add_medicine_screen.dart';
+import 'features/medicine/edit_medicine_screen.dart';
+import 'features/medicine/medicine_detail_screen.dart';
 import 'features/onboarding/welcome_screen.dart';
 import 'features/onboarding/permissions_screen.dart';
 import 'features/premium/premium_screen.dart';
@@ -101,6 +105,45 @@ class _FamilyDrugCarbinetState extends State<FamilyDrugCarbinet> {
     };
   }
 
+  Route<dynamic>? _onGenerateRoute(RouteSettings settings) {
+    // Handle routes that need arguments
+    switch (settings.name) {
+      case MedicineDetailScreen.routeName:
+        final args = settings.arguments as Map<String, dynamic>?;
+        return MaterialPageRoute(
+          builder: (_) => MedicineDetailScreen(inventoryId: args?['inventoryId'] as int?),
+          settings: settings,
+        );
+      case EditMedicineScreen.routeName:
+        final args = settings.arguments as Map<String, dynamic>?;
+        return MaterialPageRoute(
+          builder: (_) => EditMedicineScreen(medicineId: args?['medicineId'] as int? ?? 0),
+          settings: settings,
+        );
+      case GroupCabinetScreen.routeName:
+        final args = settings.arguments as Map<String, dynamic>?;
+        return MaterialPageRoute(
+          builder: (_) => GroupCabinetScreen(
+            groupId: args?['groupId'] as String? ?? '',
+            groupLabel: args?['groupLabel'] as String?,
+          ),
+          settings: settings,
+        );
+      case EmergencyKitDetailScreen.routeName:
+        final args = settings.arguments as Map<String, dynamic>?;
+        return MaterialPageRoute(
+          builder: (_) => EmergencyKitDetailScreen(kitId: args?['kitId'] as int? ?? 0),
+          settings: settings,
+        );
+      case AddFamilyMemberScreen.routeName:
+        return MaterialPageRoute(
+          builder: (_) => const AddFamilyMemberScreen(),
+          settings: settings,
+        );
+    }
+    return null; // Fall through to static routes
+  }
+
   @override
   Widget build(BuildContext context) {
     return AnimatedBuilder(
@@ -120,6 +163,7 @@ class _FamilyDrugCarbinetState extends State<FamilyDrugCarbinet> {
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           initialRoute: _getInitialRoute(),
+          onGenerateRoute: _onGenerateRoute,
           builder: (context, child) {
             final isDark = Theme.of(context).brightness == Brightness.dark;
             final typography = isDark 
