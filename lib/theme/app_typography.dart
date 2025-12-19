@@ -47,23 +47,23 @@ class AppTypography {
     
     return TextTheme(
       // ===== DISPLAY - Hero headlines =====
-      // Material: 57/45/36 | iOS: 34 (largeTitle)
+      // Material: 57/45/36 | iOS: 34 (largeTitle) - REDUCED for compact UI
       displayLarge: TextStyle(
-        fontSize: isLargeDevice ? 57 : (isIOS ? 34 : 52),
+        fontSize: isLargeDevice ? 48 : (isIOS ? 30 : 44),
         fontWeight: FontWeight.w400,
         letterSpacing: isIOS ? 0.37 : -0.25,
         height: 1.12,
         color: primaryColor,
       ),
       displayMedium: TextStyle(
-        fontSize: isLargeDevice ? 45 : 40,
+        fontSize: isLargeDevice ? 36 : 32,
         fontWeight: FontWeight.w400,
         letterSpacing: 0,
         height: 1.16,
         color: primaryColor,
       ),
       displaySmall: TextStyle(
-        fontSize: isLargeDevice ? 36 : 32,
+        fontSize: isLargeDevice ? 28 : 26,
         fontWeight: FontWeight.w400,
         letterSpacing: 0,
         height: 1.22,
@@ -71,23 +71,23 @@ class AppTypography {
       ),
 
       // ===== HEADLINE - Section titles =====
-      // Material: 32/28/24 | iOS: 28/22/20 (title/title2/title3)
+      // Material: 32/28/24 | iOS: 28/22/20 - REDUCED
       headlineLarge: TextStyle(
-        fontSize: isLargeDevice ? 32 : (isIOS ? 28 : 28),
+        fontSize: isLargeDevice ? 26 : (isIOS ? 24 : 24),
         fontWeight: FontWeight.w400,
         letterSpacing: 0,
         height: 1.25,
         color: primaryColor,
       ),
       headlineMedium: TextStyle(
-        fontSize: isLargeDevice ? 28 : (isIOS ? 22 : 24),
+        fontSize: isLargeDevice ? 22 : (isIOS ? 20 : 20),
         fontWeight: FontWeight.w400,
         letterSpacing: 0,
         height: 1.29,
         color: primaryColor,
       ),
       headlineSmall: TextStyle(
-        fontSize: isLargeDevice ? 24 : (isIOS ? 20 : 20),
+        fontSize: isLargeDevice ? 18 : (isIOS ? 17 : 17),
         fontWeight: FontWeight.w400,
         letterSpacing: 0,
         height: 1.33,
@@ -95,23 +95,23 @@ class AppTypography {
       ),
 
       // ===== TITLE - Card headers, list items =====
-      // Material: 22/16/14 | iOS: 17 headline (semibold)
+      // Material: 22/16/14 | iOS: 17 headline - REDUCED
       titleLarge: TextStyle(
-        fontSize: isLargeDevice ? 22 : (isIOS ? 17 : 20),
+        fontSize: isLargeDevice ? 18 : (isIOS ? 16 : 17),
         fontWeight: isIOS ? FontWeight.w600 : FontWeight.w500,
         letterSpacing: isIOS ? -0.41 : 0,
         height: 1.27,
         color: primaryColor,
       ),
       titleMedium: TextStyle(
-        fontSize: 16,
+        fontSize: 14,
         fontWeight: FontWeight.w500,
         letterSpacing: 0.15,
         height: 1.5,
         color: primaryColor,
       ),
       titleSmall: TextStyle(
-        fontSize: 14,
+        fontSize: 12,
         fontWeight: FontWeight.w500,
         letterSpacing: 0.1,
         height: 1.43,
@@ -119,23 +119,23 @@ class AppTypography {
       ),
 
       // ===== BODY - Main content text =====
-      // Material: 16/14/12 | iOS: 17/15/13 (body/subhead/footnote)
+      // Material: 16/14/12 | iOS: 17/15/13 - REDUCED
       bodyLarge: TextStyle(
-        fontSize: bodyBase,
+        fontSize: bodyBase - 2,  // 15 iOS, 14 Android
         fontWeight: FontWeight.w400,
         letterSpacing: isIOS ? -0.41 : 0.5,
         height: 1.5,
         color: primaryColor,
       ),
       bodyMedium: TextStyle(
-        fontSize: bodySmallBase,
+        fontSize: bodySmallBase - 2,  // 13 iOS, 12 Android
         fontWeight: FontWeight.w400,
         letterSpacing: isIOS ? -0.24 : 0.25,
         height: 1.43,
         color: primaryColor,
       ),
       bodySmall: TextStyle(
-        fontSize: isIOS ? 13 : 12,
+        fontSize: isIOS ? 11 : 10,
         fontWeight: FontWeight.w400,
         letterSpacing: isIOS ? -0.08 : 0.4,
         height: 1.33,
@@ -143,23 +143,23 @@ class AppTypography {
       ),
 
       // ===== LABEL - Buttons, badges, captions =====
-      // Material: 14/12/11 | iOS: 12/11 (caption/caption2)
+      // Material: 14/12/11 | iOS: 12/11 - REDUCED
       labelLarge: TextStyle(
-        fontSize: 14,
+        fontSize: 12,
         fontWeight: FontWeight.w500,
         letterSpacing: 0.1,
         height: 1.43,
         color: primaryColor,
       ),
       labelMedium: TextStyle(
-        fontSize: 12,
+        fontSize: 10,
         fontWeight: FontWeight.w500,
         letterSpacing: 0.5,
         height: 1.33,
         color: primaryColor,
       ),
       labelSmall: TextStyle(
-        fontSize: 11,
+        fontSize: 9,
         fontWeight: FontWeight.w500,
         letterSpacing: 0.5,
         height: 1.45,

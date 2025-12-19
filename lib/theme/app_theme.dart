@@ -6,51 +6,51 @@ import 'app_dimensions.dart';
 /// Base sizes - use ResponsiveHelper for adaptive sizing
 TextTheme _buildLightTextTheme() {
   return const TextTheme(
-    // Display - Hero headlines
-    displayLarge: TextStyle(fontSize: 57, fontWeight: FontWeight.w400, letterSpacing: -0.25, color: lightTextPrimary),
-    displayMedium: TextStyle(fontSize: 45, fontWeight: FontWeight.w400, color: lightTextPrimary),
-    displaySmall: TextStyle(fontSize: 36, fontWeight: FontWeight.w400, color: lightTextPrimary),
-    // Headline - Section titles
-    headlineLarge: TextStyle(fontSize: 32, fontWeight: FontWeight.w400, color: lightTextPrimary),
-    headlineMedium: TextStyle(fontSize: 28, fontWeight: FontWeight.w400, color: lightTextPrimary),
-    headlineSmall: TextStyle(fontSize: 24, fontWeight: FontWeight.w400, color: lightTextPrimary),
-    // Title - Card headers
-    titleLarge: TextStyle(fontSize: 22, fontWeight: FontWeight.w500, color: lightTextPrimary),
-    titleMedium: TextStyle(fontSize: 16, fontWeight: FontWeight.w500, letterSpacing: 0.15, color: lightTextPrimary),
-    titleSmall: TextStyle(fontSize: 14, fontWeight: FontWeight.w500, letterSpacing: 0.1, color: lightTextPrimary),
+    // Display - Hero headlines (reduced for compact UI)
+    displayLarge: TextStyle(fontSize: 48, fontWeight: FontWeight.w400, letterSpacing: -0.25, color: lightTextPrimary),
+    displayMedium: TextStyle(fontSize: 36, fontWeight: FontWeight.w400, color: lightTextPrimary),
+    displaySmall: TextStyle(fontSize: 28, fontWeight: FontWeight.w400, color: lightTextPrimary),
+    // Headline - Section titles (reduced)
+    headlineLarge: TextStyle(fontSize: 26, fontWeight: FontWeight.w400, color: lightTextPrimary),
+    headlineMedium: TextStyle(fontSize: 22, fontWeight: FontWeight.w400, color: lightTextPrimary),
+    headlineSmall: TextStyle(fontSize: 18, fontWeight: FontWeight.w400, color: lightTextPrimary),
+    // Title - Card headers (reduced)
+    titleLarge: TextStyle(fontSize: 18, fontWeight: FontWeight.w500, color: lightTextPrimary),
+    titleMedium: TextStyle(fontSize: 15, fontWeight: FontWeight.w500, letterSpacing: 0.15, color: lightTextPrimary),
+    titleSmall: TextStyle(fontSize: 13, fontWeight: FontWeight.w500, letterSpacing: 0.1, color: lightTextPrimary),
     // Body - Content text
-    bodyLarge: TextStyle(fontSize: 16, fontWeight: FontWeight.w400, letterSpacing: 0.5, color: lightTextPrimary),
-    bodyMedium: TextStyle(fontSize: 14, fontWeight: FontWeight.w400, letterSpacing: 0.25, color: lightTextPrimary),
-    bodySmall: TextStyle(fontSize: 12, fontWeight: FontWeight.w400, letterSpacing: 0.4, color: lightTextSecondary),
+    bodyLarge: TextStyle(fontSize: 15, fontWeight: FontWeight.w400, letterSpacing: 0.5, color: lightTextPrimary),
+    bodyMedium: TextStyle(fontSize: 13, fontWeight: FontWeight.w400, letterSpacing: 0.25, color: lightTextPrimary),
+    bodySmall: TextStyle(fontSize: 11, fontWeight: FontWeight.w400, letterSpacing: 0.4, color: lightTextSecondary),
     // Label - Buttons, badges
-    labelLarge: TextStyle(fontSize: 14, fontWeight: FontWeight.w500, letterSpacing: 0.1, color: lightTextPrimary),
-    labelMedium: TextStyle(fontSize: 12, fontWeight: FontWeight.w500, letterSpacing: 0.5, color: lightTextPrimary),
-    labelSmall: TextStyle(fontSize: 11, fontWeight: FontWeight.w500, letterSpacing: 0.5, color: lightTextSecondary),
+    labelLarge: TextStyle(fontSize: 13, fontWeight: FontWeight.w500, letterSpacing: 0.1, color: lightTextPrimary),
+    labelMedium: TextStyle(fontSize: 11, fontWeight: FontWeight.w500, letterSpacing: 0.5, color: lightTextPrimary),
+    labelSmall: TextStyle(fontSize: 10, fontWeight: FontWeight.w500, letterSpacing: 0.5, color: lightTextSecondary),
   );
 }
 
 TextTheme _buildDarkTextTheme() {
   return const TextTheme(
-    // Display - Hero headlines
-    displayLarge: TextStyle(fontSize: 57, fontWeight: FontWeight.w400, letterSpacing: -0.25, color: textWhite),
-    displayMedium: TextStyle(fontSize: 45, fontWeight: FontWeight.w400, color: textWhite),
-    displaySmall: TextStyle(fontSize: 36, fontWeight: FontWeight.w400, color: textWhite),
-    // Headline - Section titles
-    headlineLarge: TextStyle(fontSize: 32, fontWeight: FontWeight.w400, color: textWhite),
-    headlineMedium: TextStyle(fontSize: 28, fontWeight: FontWeight.w400, color: textWhite),
-    headlineSmall: TextStyle(fontSize: 24, fontWeight: FontWeight.w400, color: textWhite),
-    // Title - Card headers
-    titleLarge: TextStyle(fontSize: 22, fontWeight: FontWeight.w500, color: textWhite),
-    titleMedium: TextStyle(fontSize: 16, fontWeight: FontWeight.w500, letterSpacing: 0.15, color: textWhite),
-    titleSmall: TextStyle(fontSize: 14, fontWeight: FontWeight.w500, letterSpacing: 0.1, color: textWhite),
+    // Display - Hero headlines (reduced for compact UI)
+    displayLarge: TextStyle(fontSize: 48, fontWeight: FontWeight.w400, letterSpacing: -0.25, color: textWhite),
+    displayMedium: TextStyle(fontSize: 36, fontWeight: FontWeight.w400, color: textWhite),
+    displaySmall: TextStyle(fontSize: 28, fontWeight: FontWeight.w400, color: textWhite),
+    // Headline - Section titles (reduced)
+    headlineLarge: TextStyle(fontSize: 26, fontWeight: FontWeight.w400, color: textWhite),
+    headlineMedium: TextStyle(fontSize: 22, fontWeight: FontWeight.w400, color: textWhite),
+    headlineSmall: TextStyle(fontSize: 18, fontWeight: FontWeight.w400, color: textWhite),
+    // Title - Card headers (reduced)
+    titleLarge: TextStyle(fontSize: 18, fontWeight: FontWeight.w500, color: textWhite),
+    titleMedium: TextStyle(fontSize: 15, fontWeight: FontWeight.w500, letterSpacing: 0.15, color: textWhite),
+    titleSmall: TextStyle(fontSize: 13, fontWeight: FontWeight.w500, letterSpacing: 0.1, color: textWhite),
     // Body - Content text
-    bodyLarge: TextStyle(fontSize: 16, fontWeight: FontWeight.w400, letterSpacing: 0.5, color: textWhite),
-    bodyMedium: TextStyle(fontSize: 14, fontWeight: FontWeight.w400, letterSpacing: 0.25, color: textWhite),
-    bodySmall: TextStyle(fontSize: 12, fontWeight: FontWeight.w400, letterSpacing: 0.4, color: textGray),
+    bodyLarge: TextStyle(fontSize: 15, fontWeight: FontWeight.w400, letterSpacing: 0.5, color: textWhite),
+    bodyMedium: TextStyle(fontSize: 13, fontWeight: FontWeight.w400, letterSpacing: 0.25, color: textWhite),
+    bodySmall: TextStyle(fontSize: 11, fontWeight: FontWeight.w400, letterSpacing: 0.4, color: textGray),
     // Label - Buttons, badges
-    labelLarge: TextStyle(fontSize: 14, fontWeight: FontWeight.w500, letterSpacing: 0.1, color: textWhite),
-    labelMedium: TextStyle(fontSize: 12, fontWeight: FontWeight.w500, letterSpacing: 0.5, color: textWhite),
-    labelSmall: TextStyle(fontSize: 11, fontWeight: FontWeight.w500, letterSpacing: 0.5, color: textGray),
+    labelLarge: TextStyle(fontSize: 13, fontWeight: FontWeight.w500, letterSpacing: 0.1, color: textWhite),
+    labelMedium: TextStyle(fontSize: 11, fontWeight: FontWeight.w500, letterSpacing: 0.5, color: textWhite),
+    labelSmall: TextStyle(fontSize: 10, fontWeight: FontWeight.w500, letterSpacing: 0.5, color: textGray),
   );
 }
 
