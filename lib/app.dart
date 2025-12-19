@@ -110,14 +110,20 @@ class _FamilyDrugCarbinetState extends State<FamilyDrugCarbinet> {
     switch (settings.name) {
       case MedicineDetailScreen.routeName:
         final args = settings.arguments as Map<String, dynamic>?;
+        // Accept either inventoryId or medicineId for flexibility
         return MaterialPageRoute(
-          builder: (_) => MedicineDetailScreen(inventoryId: args?['inventoryId'] as int?),
+          builder: (_) => MedicineDetailScreen(
+            inventoryId: args?['inventoryId'] as int? ?? args?['medicineId'] as int?,
+          ),
           settings: settings,
         );
       case EditMedicineScreen.routeName:
         final args = settings.arguments as Map<String, dynamic>?;
+        // Accept either medicineId or inventoryId for flexibility
         return MaterialPageRoute(
-          builder: (_) => EditMedicineScreen(medicineId: args?['medicineId'] as int? ?? 0),
+          builder: (_) => EditMedicineScreen(
+            medicineId: args?['medicineId'] as int? ?? args?['inventoryId'] as int? ?? 0,
+          ),
           settings: settings,
         );
       case GroupCabinetScreen.routeName:
@@ -138,6 +144,13 @@ class _FamilyDrugCarbinetState extends State<FamilyDrugCarbinet> {
       case AddFamilyMemberScreen.routeName:
         return MaterialPageRoute(
           builder: (_) => const AddFamilyMemberScreen(),
+          settings: settings,
+        );
+      // Route aliases for backward compatibility
+      case '/add-medicine':
+        final args = settings.arguments as Map<String, dynamic>?;
+        return MaterialPageRoute(
+          builder: (_) => AddMedicineScreen(cabinetId: args?['cabinetId'] as int?),
           settings: settings,
         );
     }
