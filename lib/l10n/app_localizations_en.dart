@@ -87,7 +87,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get onboardingReadyDesc => 'Rate the app to support development, or start organizing your cabinet right away!';
 
   @override
-  String get onboardingDisclaimerTitle => 'Medical Safety Notice';
+  String get disclaimerMedicalTitle => 'Medical Safety Notice';
+
+  @override
+  String get onboardingDisclaimerTitle => 'Important Information';
 
   @override
   String get onboardingDisclaimerText => 'This app helps manage medication information and reminders ONLY. It is NOT a medical device and does NOT provide diagnosis, treatment, or medical advice. Always read medication labels and consult a doctor or pharmacist before using any medication, especially for children, pregnant women, or those with liver/kidney conditions.';

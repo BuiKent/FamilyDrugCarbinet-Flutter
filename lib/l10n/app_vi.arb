@@ -32,7 +32,8 @@
   "onboardingReadyTitle": "Sẵn sàng bắt đầu?",
   "onboardingReadyDesc": "Đánh giá ứng dụng để ủng hộ, hoặc bắt đầu sắp xếp tủ thuốc ngay bây giờ!",
   
-  "onboardingDisclaimerTitle": "Lưu ý An toàn Y tế",
+  "disclaimerMedicalTitle": "Lưu ý An toàn Y tế",
+  "onboardingDisclaimerTitle": "Thông tin quan trọng",
   "onboardingDisclaimerText": "Ứng dụng này CHỈ hỗ trợ quản lý thông tin thuốc và nhắc lịch. KHÔNG PHẢI thiết bị y tế, KHÔNG chẩn đoán, điều trị hay tư vấn y khoa. Luôn đọc nhãn thuốc và hỏi bác sĩ/dược sĩ trước khi dùng thuốc, đặc biệt với trẻ em, phụ nữ mang thai, người bệnh gan/thận.",
   "onboardingDisclaimerCheckbox": "Tôi đã đọc và hiểu lưu ý an toàn",
   

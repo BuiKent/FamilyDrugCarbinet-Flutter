@@ -87,7 +87,10 @@ class AppLocalizationsVi extends AppLocalizations {
   String get onboardingReadyDesc => 'Đánh giá ứng dụng để ủng hộ, hoặc bắt đầu sắp xếp tủ thuốc ngay bây giờ!';
 
   @override
-  String get onboardingDisclaimerTitle => 'Lưu ý An toàn Y tế';
+  String get disclaimerMedicalTitle => 'Lưu ý An toàn Y tế';
+
+  @override
+  String get onboardingDisclaimerTitle => 'Thông tin quan trọng';
 
   @override
   String get onboardingDisclaimerText => 'Ứng dụng này CHỈ hỗ trợ quản lý thông tin thuốc và nhắc lịch. KHÔNG PHẢI thiết bị y tế, KHÔNG chẩn đoán, điều trị hay tư vấn y khoa. Luôn đọc nhãn thuốc và hỏi bác sĩ/dược sĩ trước khi dùng thuốc, đặc biệt với trẻ em, phụ nữ mang thai, người bệnh gan/thận.';

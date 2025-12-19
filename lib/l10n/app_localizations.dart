@@ -251,10 +251,16 @@ abstract class AppLocalizations {
   /// **'Rate the app to support development, or start organizing your cabinet right away!'**
   String get onboardingReadyDesc;
 
-  /// No description provided for @onboardingDisclaimerTitle.
+  /// No description provided for @disclaimerMedicalTitle.
   ///
   /// In en, this message translates to:
   /// **'Medical Safety Notice'**
+  String get disclaimerMedicalTitle;
+
+  /// No description provided for @onboardingDisclaimerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Important Information'**
   String get onboardingDisclaimerTitle;
 
   /// No description provided for @onboardingDisclaimerText.

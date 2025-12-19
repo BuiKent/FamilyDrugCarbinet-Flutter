@@ -15,6 +15,8 @@ import 'features/medicine/add_medicine_screen.dart';
 import 'features/medicine/edit_medicine_screen.dart';
 import 'features/medicine/medicine_detail_screen.dart';
 import 'features/onboarding/welcome_screen.dart';
+import 'features/onboarding/onboarding_welcome_screen.dart';
+import 'features/onboarding/disclaimer_screen.dart';
 import 'features/onboarding/permissions_screen.dart';
 import 'features/premium/premium_screen.dart';
 import 'features/reference/drug_reference_screen.dart';
@@ -98,8 +100,8 @@ class _FamilyDrugCarbinetState extends State<FamilyDrugCarbinet> {
 
   String _getInitialRoute() {
     return switch (_calculateDestination()) {
-      AppDestination.loading => WelcomeScreen.routeName,
-      AppDestination.welcome => WelcomeScreen.routeName,
+      AppDestination.loading => OnboardingWelcomeScreen.routeName,
+      AppDestination.welcome => OnboardingWelcomeScreen.routeName,
       AppDestination.permissions => PermissionsScreen.routeName,
       AppDestination.home => HomeShell.routeName,
     };
@@ -151,6 +153,17 @@ class _FamilyDrugCarbinetState extends State<FamilyDrugCarbinet> {
         final args = settings.arguments as Map<String, dynamic>?;
         return MaterialPageRoute(
           builder: (_) => AddMedicineScreen(cabinetId: args?['cabinetId'] as int?),
+          settings: settings,
+        );
+      // Onboarding screens
+      case OnboardingWelcomeScreen.routeName:
+        return MaterialPageRoute(
+          builder: (_) => const OnboardingWelcomeScreen(),
+          settings: settings,
+        );
+      case DisclaimerScreen.routeName:
+        return MaterialPageRoute(
+          builder: (_) => const DisclaimerScreen(),
           settings: settings,
         );
     }
