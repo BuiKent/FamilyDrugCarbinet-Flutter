@@ -443,6 +443,48 @@ abstract class AppLocalizations {
   /// **'Thank you for your support!'**
   String get settingsPremiumActiveDesc;
 
+  /// No description provided for @notificationsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get notificationsTitle;
+
+  /// No description provided for @notificationsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No notifications'**
+  String get notificationsEmpty;
+
+  /// No description provided for @notificationsMarkAllRead.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark all read'**
+  String get notificationsMarkAllRead;
+
+  /// No description provided for @notificationExpiringSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Expiring soon'**
+  String get notificationExpiringSoon;
+
+  /// No description provided for @notificationLowStock.
+  ///
+  /// In en, this message translates to:
+  /// **'Low stock'**
+  String get notificationLowStock;
+
+  /// No description provided for @notificationScheduledDose.
+  ///
+  /// In en, this message translates to:
+  /// **'Scheduled dose'**
+  String get notificationScheduledDose;
+
+  /// No description provided for @notificationInteraction.
+  ///
+  /// In en, this message translates to:
+  /// **'Drug interaction'**
+  String get notificationInteraction;
+
   /// No description provided for @premiumThankYou.
   ///
   /// In en, this message translates to:
@@ -1316,7 +1358,7 @@ abstract class AppLocalizations {
   /// No description provided for @editTitle.
   ///
   /// In en, this message translates to:
-  /// **'Edit medicine'**
+  /// **'Edit Medicine'**
   String get editTitle;
 
   /// No description provided for @editBack.
@@ -1370,19 +1412,19 @@ abstract class AppLocalizations {
   /// No description provided for @editSave.
   ///
   /// In en, this message translates to:
-  /// **'Save changes'**
+  /// **'Save Changes'**
   String get editSave;
 
   /// No description provided for @editDeleteTitle.
   ///
   /// In en, this message translates to:
-  /// **'Delete medicine?'**
+  /// **'Delete Medicine?'**
   String get editDeleteTitle;
 
   /// No description provided for @editDeleteMessage.
   ///
   /// In en, this message translates to:
-  /// **'Are you sure you want to delete \"{name}\" from your cabinet?'**
+  /// **'Are you sure you want to delete {name}? This action cannot be undone.'**
   String editDeleteMessage(String name);
 
   /// No description provided for @editDeleteConfirm.
@@ -4504,6 +4546,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Low Stock'**
   String get alertLowStock;
+
+  /// No description provided for @editName.
+  ///
+  /// In en, this message translates to:
+  /// **'Medicine Name'**
+  String get editName;
+
+  /// No description provided for @editBrand.
+  ///
+  /// In en, this message translates to:
+  /// **'Brand Name'**
+  String get editBrand;
+
+  /// No description provided for @editStrength.
+  ///
+  /// In en, this message translates to:
+  /// **'Strength'**
+  String get editStrength;
+
+  /// No description provided for @editForm.
+  ///
+  /// In en, this message translates to:
+  /// **'Form'**
+  String get editForm;
+
+  /// No description provided for @editGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get editGroup;
+
+  /// No description provided for @editNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes'**
+  String get editNotes;
+
+  /// No description provided for @editPrescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Prescription Required'**
+  String get editPrescription;
+
+  /// No description provided for @editPrescriptionHint.
+  ///
+  /// In en, this message translates to:
+  /// **'This medicine requires a doctor\'s prescription'**
+  String get editPrescriptionHint;
+
+  /// No description provided for @editForChildren.
+  ///
+  /// In en, this message translates to:
+  /// **'Safe for Children'**
+  String get editForChildren;
+
+  /// No description provided for @editForChildrenHint.
+  ///
+  /// In en, this message translates to:
+  /// **'This medicine is suitable for children'**
+  String get editForChildrenHint;
+
+  /// No description provided for @editSaveSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Medicine updated successfully'**
+  String get editSaveSuccess;
 
   /// No description provided for @alertExpiresInDays.
   ///

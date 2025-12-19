@@ -183,6 +183,27 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsPremiumActiveDesc => 'Thank you for your support!';
 
   @override
+  String get notificationsTitle => 'Notifications';
+
+  @override
+  String get notificationsEmpty => 'No notifications';
+
+  @override
+  String get notificationsMarkAllRead => 'Mark all read';
+
+  @override
+  String get notificationExpiringSoon => 'Expiring soon';
+
+  @override
+  String get notificationLowStock => 'Low stock';
+
+  @override
+  String get notificationScheduledDose => 'Scheduled dose';
+
+  @override
+  String get notificationInteraction => 'Drug interaction';
+
+  @override
   String get premiumThankYou => 'Thank You!';
 
   @override
@@ -636,7 +657,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get dialogOk => 'OK';
 
   @override
-  String get editTitle => 'Edit medicine';
+  String get editTitle => 'Edit Medicine';
 
   @override
   String get editBack => 'Back';
@@ -663,14 +684,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get editLocationPlaceholder => 'Example: Top cabinet shelf';
 
   @override
-  String get editSave => 'Save changes';
+  String get editSave => 'Save Changes';
 
   @override
-  String get editDeleteTitle => 'Delete medicine?';
+  String get editDeleteTitle => 'Delete Medicine?';
 
   @override
   String editDeleteMessage(String name) {
-    return 'Are you sure you want to delete \"$name\" from your cabinet?';
+    return 'Are you sure you want to delete $name? This action cannot be undone.';
   }
 
   @override
@@ -2346,6 +2367,39 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get alertLowStock => 'Low Stock';
+
+  @override
+  String get editName => 'Medicine Name';
+
+  @override
+  String get editBrand => 'Brand Name';
+
+  @override
+  String get editStrength => 'Strength';
+
+  @override
+  String get editForm => 'Form';
+
+  @override
+  String get editGroup => 'Category';
+
+  @override
+  String get editNotes => 'Notes';
+
+  @override
+  String get editPrescription => 'Prescription Required';
+
+  @override
+  String get editPrescriptionHint => 'This medicine requires a doctor\'s prescription';
+
+  @override
+  String get editForChildren => 'Safe for Children';
+
+  @override
+  String get editForChildrenHint => 'This medicine is suitable for children';
+
+  @override
+  String get editSaveSuccess => 'Medicine updated successfully';
 
   @override
   String alertExpiresInDays(int days) {

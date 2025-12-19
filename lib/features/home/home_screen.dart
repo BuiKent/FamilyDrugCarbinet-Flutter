@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../l10n/app_localizations.dart';
+import '../../shared/widgets/notification_bell.dart';
 import '../../theme/app_colors.dart';
 import 'home_state.dart';
 import 'widgets/health_twin_widget.dart';
@@ -127,20 +128,8 @@ class _HomeScreenState extends State<HomeScreen> {
           },
           tooltip: copy.homeSearch,
         ),
-        // Alert button with badge
-        Badge(
-          isLabelVisible: _state.hasAlerts,
-          backgroundColor: Colors.red,
-          child: IconButton(
-            icon: Icon(Icons.notifications_rounded, color: textColor),
-            onPressed: () {
-              ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(content: Text('Alerts - Coming soon')),
-              );
-            },
-            tooltip: copy.homeAlerts,
-          ),
-        ),
+        // Notification bell with dropdown
+        NotificationBell(iconColor: textColor),
         const SizedBox(width: 8),
       ],
     );

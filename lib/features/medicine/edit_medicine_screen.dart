@@ -3,14 +3,14 @@ import '../../data/data.dart';
 import '../../l10n/app_localizations.dart';
 import '../../theme/app_colors.dart';
 
-/// Edit Medicine Screen - Edit inventory item details
+/// Edit Medicine Screen - Edit medicine details
 class EditMedicineScreen extends StatefulWidget {
   const EditMedicineScreen({
     super.key,
-    required this.inventoryId,
+    required this.medicineId,
   });
 
-  final int inventoryId;
+  final int medicineId;
   static const routeName = '/medicine/edit';
 
   @override
@@ -22,20 +22,33 @@ class _EditMedicineScreenState extends State<EditMedicineScreen> {
   bool _isSaving = false;
   bool _notFound = false;
 
-  // Medicine info (readonly)
-  String _medicineName = '';
-  String _brandName = '';
-  String _strength = '';
-  String _form = '';
-
-  // Editable inventory data
-  double _quantity = 0;
-  String _unit = 'pills';
-  DateTime? _expiryDate;
-  String _locationNote = '';
-
-  InventoryItem? _inventory;
+  // Form controllers
+  final _formKey = GlobalKey<FormState>();
+  final _nameController = TextEditingController();
+  final _brandController = TextEditingController();
+  final _strengthController = TextEditingController();
+  final _notesController = TextEditingController();
+  
+  String _selectedForm = 'Viên nén';
+  String _selectedGroupId = 'general';
+  bool _isPrescription = false;
+  bool _isForChildren = false;
+  
   Medicine? _medicine;
+  List<MedicineGroup> _groups = [];
+
+  static const _medicineFormOptions = [
+    'Viên nén',
+    'Viên nang',
+    'Siro',
+    'Thuốc bột',
+    'Thuốc mỡ',
+    'Thuốc nhỏ mắt',
+    'Thuốc xịt',
+    'Thuốc tiêm',
+    'Gel',
+    'Khác',
+  ];
 
   @override
   void initState() {
@@ -43,37 +56,51 @@ class _EditMedicineScreenState extends State<EditMedicineScreen> {
     _loadData();
   }
 
+  @override
+  void dispose() {
+    _nameController.dispose();
+    _brandController.dispose();
+    _strengthController.dispose();
+    _notesController.dispose();
+    super.dispose();
+  }
+
   Future<void> _loadData() async {
     try {
-      final inventoryRepo = InventoryRepository();
       final medicineRepo = MedicineRepository();
-
-      final inventory = await inventoryRepo.getById(widget.inventoryId);
-      if (inventory == null) {
+      final drugRef = DrugReferenceService();
+      
+      // Load medicine
+      final medicine = await medicineRepo.getMedicineById(widget.medicineId);
+      if (medicine == null) {
         setState(() {
           _isLoading = false;
           _notFound = true;
         });
         return;
       }
-
-      final medicine = await medicineRepo.getById(inventory.medicineId);
+      
+      // Load groups
+      final groups = await drugRef.getAllGroups();
 
       setState(() {
-        _inventory = inventory;
         _medicine = medicine;
-        _medicineName = medicine?.name ?? 'Unknown';
-        _brandName = medicine?.brandName ?? '';
-        _strength = medicine?.strength ?? '';
-        _form = medicine?.form ?? '';
-        _quantity = inventory.quantity;
-        _unit = inventory.unit;
-        _expiryDate = inventory.expiryDate;
-        _locationNote = inventory.locationNote ?? '';
+        _groups = groups;
+        
+        // Populate form
+        _nameController.text = medicine.name;
+        _brandController.text = medicine.brandName ?? '';
+        _strengthController.text = medicine.strength ?? '';
+        _notesController.text = medicine.notes ?? '';
+        _selectedForm = medicine.form;
+        _selectedGroupId = medicine.groupId;
+        _isPrescription = medicine.isPrescription;
+        _isForChildren = medicine.isForChildren;
+        
         _isLoading = false;
       });
     } catch (e) {
-      debugPrint('Error loading inventory: $e');
+      debugPrint('Error loading medicine: $e');
       setState(() {
         _isLoading = false;
         _notFound = true;
@@ -82,27 +109,47 @@ class _EditMedicineScreenState extends State<EditMedicineScreen> {
   }
 
   Future<void> _save() async {
+    if (!_formKey.currentState!.validate()) return;
+    
     setState(() => _isSaving = true);
     try {
-      final inventoryRepo = InventoryRepository();
-
-      await inventoryRepo.update(
-        _inventory!.copyWith(
-          quantity: _quantity,
-          unit: _unit,
-          expiryDate: _expiryDate,
-          locationNote: _locationNote.isEmpty ? null : _locationNote,
-        ),
-      );
+      final medicineRepo = MedicineRepository();
+      
+      if (_medicine != null) {
+        await medicineRepo.updateMedicine(
+          _medicine!.copyWith(
+            name: _nameController.text.trim(),
+            brandName: _brandController.text.trim().isEmpty 
+                ? null 
+                : _brandController.text.trim(),
+            form: _selectedForm,
+            strength: _strengthController.text.trim().isEmpty 
+                ? null 
+                : _strengthController.text.trim(),
+            groupId: _selectedGroupId,
+            isPrescription: _isPrescription,
+            isForChildren: _isForChildren,
+            notes: _notesController.text.trim().isEmpty 
+                ? null 
+                : _notesController.text.trim(),
+          ),
+        );
+      }
 
       if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(AppLocalizations.of(context)!.editSaveSuccess),
+            backgroundColor: Colors.green,
+          ),
+        );
         Navigator.of(context).pop(true);
       }
     } catch (e) {
       debugPrint('Error saving: $e');
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Error: $e')),
+          SnackBar(content: Text('Error: $e'), backgroundColor: Colors.red),
         );
       }
     }
@@ -116,7 +163,7 @@ class _EditMedicineScreenState extends State<EditMedicineScreen> {
       builder: (context) => AlertDialog(
         icon: const Icon(Icons.warning, color: Colors.red, size: 48),
         title: Text(copy.editDeleteTitle),
-        content: Text(copy.editDeleteMessage(_medicineName)),
+        content: Text(copy.editDeleteMessage(_nameController.text)),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
@@ -133,26 +180,19 @@ class _EditMedicineScreenState extends State<EditMedicineScreen> {
 
     if (confirmed == true) {
       try {
-        final inventoryRepo = InventoryRepository();
-        await inventoryRepo.delete(widget.inventoryId);
+        final medicineRepo = MedicineRepository();
+        await medicineRepo.deleteMedicine(widget.medicineId);
         if (mounted) {
           Navigator.of(context).pop(true);
         }
       } catch (e) {
         debugPrint('Error deleting: $e');
+        if (mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Text('Error: $e'), backgroundColor: Colors.red),
+          );
+        }
       }
-    }
-  }
-
-  Future<void> _pickExpiryDate() async {
-    final date = await showDatePicker(
-      context: context,
-      initialDate: _expiryDate ?? DateTime.now().add(const Duration(days: 365)),
-      firstDate: DateTime.now(),
-      lastDate: DateTime.now().add(const Duration(days: 365 * 10)),
-    );
-    if (date != null) {
-      setState(() => _expiryDate = date);
     }
   }
 
@@ -194,213 +234,219 @@ class _EditMedicineScreenState extends State<EditMedicineScreen> {
 
     if (_notFound) {
       return Center(
-        child: Text(
-          copy.editNotFound,
-          style: TextStyle(color: Colors.grey),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Icon(Icons.search_off, size: 64, color: Colors.grey),
+            const SizedBox(height: 16),
+            Text(
+              copy.editNotFound,
+              style: TextStyle(color: Colors.grey, fontSize: 16),
+            ),
+          ],
         ),
       );
     }
 
-    return SingleChildScrollView(
-      padding: const EdgeInsets.all(16),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          // Medicine info (readonly)
-          _buildMedicineInfoCard(copy, isDark, textColor),
-          const SizedBox(height: 24),
-
-          // Quantity
-          _buildTextField(
-            label: copy.editQuantity,
-            value: _quantity.toStringAsFixed(0),
-            onChanged: (v) => setState(() => _quantity = double.tryParse(v) ?? 0),
-            keyboardType: TextInputType.number,
-            suffix: _unit,
-          ),
-          const SizedBox(height: 16),
-
-          // Expiry Date
-          _buildDateField(
-            label: copy.editExpiry,
-            value: _expiryDate,
-            onTap: _pickExpiryDate,
-          ),
-          const SizedBox(height: 16),
-
-          // Location Note
-          _buildTextField(
-            label: copy.editLocation,
-            value: _locationNote,
-            onChanged: (v) => setState(() => _locationNote = v),
-            hint: copy.editLocationPlaceholder,
-          ),
-          const SizedBox(height: 32),
-
-          // Save button
-          FilledButton(
-            onPressed: _isSaving ? null : _save,
-            style: FilledButton.styleFrom(
-              minimumSize: const Size.fromHeight(56),
-              shape: RoundedCornerShape(12),
+    return Form(
+      key: _formKey,
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            // Name
+            _buildTextInput(
+              label: copy.editName,
+              controller: _nameController,
+              required: true,
+              icon: Icons.medication,
             ),
-            child: _isSaving
-                ? const SizedBox(
-                    width: 24,
-                    height: 24,
-                    child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white),
-                  )
-                : Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      const Icon(Icons.save),
-                      const SizedBox(width: 8),
-                      Text(copy.editSave),
-                    ],
-                  ),
-          ),
-        ],
-      ),
-    );
-  }
+            const SizedBox(height: 16),
 
-  Widget _buildMedicineInfoCard(AppLocalizations copy, bool isDark, Color textColor) {
-    return Container(
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: (isDark ? Colors.white : Colors.black).withValues(alpha: 0.08),
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(
-          color: (isDark ? Colors.white : Colors.black).withValues(alpha: 0.12),
+            // Brand Name
+            _buildTextInput(
+              label: copy.editBrand,
+              controller: _brandController,
+              icon: Icons.business,
+            ),
+            const SizedBox(height: 16),
+
+            // Strength
+            _buildTextInput(
+              label: copy.editStrength,
+              controller: _strengthController,
+              hint: 'VD: 500mg, 10ml',
+              icon: Icons.scale,
+            ),
+            const SizedBox(height: 16),
+
+            // Form dropdown
+            _buildDropdown(
+              label: copy.editForm,
+              value: _selectedForm,
+              items: _medicineFormOptions,
+              onChanged: (v) => setState(() => _selectedForm = v!),
+              icon: Icons.category,
+            ),
+            const SizedBox(height: 16),
+
+            // Group dropdown
+            if (_groups.isNotEmpty)
+              _buildDropdown(
+                label: copy.editGroup,
+                value: _selectedGroupId,
+                items: _groups.map((g) => g.id).toList(),
+                itemLabels: {for (var g in _groups) g.id: g.label},
+                onChanged: (v) => setState(() => _selectedGroupId = v!),
+                icon: Icons.folder,
+              ),
+            const SizedBox(height: 16),
+
+            // Checkboxes
+            _buildCheckboxTile(
+              title: copy.editPrescription,
+              subtitle: copy.editPrescriptionHint,
+              value: _isPrescription,
+              onChanged: (v) => setState(() => _isPrescription = v!),
+              icon: Icons.receipt_long,
+            ),
+            _buildCheckboxTile(
+              title: copy.editForChildren,
+              subtitle: copy.editForChildrenHint,
+              value: _isForChildren,
+              onChanged: (v) => setState(() => _isForChildren = v!),
+              icon: Icons.child_care,
+            ),
+            const SizedBox(height: 16),
+
+            // Notes
+            _buildTextInput(
+              label: copy.editNotes,
+              controller: _notesController,
+              maxLines: 3,
+              icon: Icons.notes,
+            ),
+            const SizedBox(height: 32),
+
+            // Save button
+            FilledButton(
+              onPressed: _isSaving ? null : _save,
+              style: FilledButton.styleFrom(
+                minimumSize: const Size.fromHeight(56),
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+              ),
+              child: _isSaving
+                  ? const SizedBox(
+                      width: 24,
+                      height: 24,
+                      child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white),
+                    )
+                  : Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        const Icon(Icons.save),
+                        const SizedBox(width: 8),
+                        Text(copy.editSave),
+                      ],
+                    ),
+            ),
+            const SizedBox(height: 32),
+          ],
         ),
       ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            copy.editMedicineName,
-            style: TextStyle(
-              fontSize: 12,
-              color: Colors.grey,
-            ),
-          ),
-          const SizedBox(height: 4),
-          Text(
-            _medicineName,
-            style: TextStyle(
-              fontSize: 18,
-              fontWeight: FontWeight.bold,
-              color: textColor,
-            ),
-          ),
-          if (_strength.isNotEmpty || _form.isNotEmpty) ...[
-            const SizedBox(height: 4),
-            Text(
-              [_form, _strength].where((s) => s.isNotEmpty).join(' - '),
-              style: TextStyle(color: Colors.grey),
-            ),
-          ],
-        ],
-      ),
     );
   }
 
-  Widget _buildTextField({
+  Widget _buildTextInput({
+    required String label,
+    required TextEditingController controller,
+    IconData? icon,
+    String? hint,
+    bool required = false,
+    int maxLines = 1,
+  }) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    
+    return TextFormField(
+      controller: controller,
+      maxLines: maxLines,
+      decoration: InputDecoration(
+        labelText: label + (required ? ' *' : ''),
+        hintText: hint,
+        prefixIcon: icon != null ? Icon(icon) : null,
+        filled: true,
+        fillColor: (isDark ? Colors.white : Colors.black).withValues(alpha: 0.05),
+        border: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(12),
+          borderSide: BorderSide.none,
+        ),
+        enabledBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(12),
+          borderSide: BorderSide(
+            color: (isDark ? Colors.white : Colors.black).withValues(alpha: 0.1),
+          ),
+        ),
+      ),
+      validator: required 
+          ? (v) => v == null || v.trim().isEmpty ? 'Required' : null
+          : null,
+    );
+  }
+
+  Widget _buildDropdown({
     required String label,
     required String value,
-    required ValueChanged<String> onChanged,
-    String? hint,
-    String? suffix,
-    TextInputType keyboardType = TextInputType.text,
+    required List<String> items,
+    Map<String, String>? itemLabels,
+    required ValueChanged<String?> onChanged,
+    IconData? icon,
   }) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
-
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          label,
-          style: TextStyle(
-            fontWeight: FontWeight.w500,
-            color: (isDark ? Colors.white : Colors.black).withValues(alpha: 0.8),
-          ),
-        ),
-        const SizedBox(height: 8),
-        TextFormField(
-          initialValue: value,
-          onChanged: onChanged,
-          keyboardType: keyboardType,
-          decoration: InputDecoration(
-            hintText: hint,
-            suffixText: suffix,
-            filled: true,
-            fillColor: (isDark ? Colors.white : Colors.black).withValues(alpha: 0.08),
-            border: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(12),
-              borderSide: BorderSide.none,
-            ),
-            contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-          ),
-        ),
-      ],
-    );
-  }
-
-  Widget _buildDateField({
-    required String label,
-    required DateTime? value,
-    required VoidCallback onTap,
-  }) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          label,
-          style: TextStyle(
-            fontWeight: FontWeight.w500,
-            color: (isDark ? Colors.white : Colors.black).withValues(alpha: 0.8),
-          ),
-        ),
-        const SizedBox(height: 8),
-        InkWell(
-          onTap: onTap,
+    
+    return DropdownButtonFormField<String>(
+      value: items.contains(value) ? value : items.first,
+      items: items.map((item) => DropdownMenuItem(
+        value: item,
+        child: Text(itemLabels?[item] ?? item),
+      )).toList(),
+      onChanged: onChanged,
+      decoration: InputDecoration(
+        labelText: label,
+        prefixIcon: icon != null ? Icon(icon) : null,
+        filled: true,
+        fillColor: (isDark ? Colors.white : Colors.black).withValues(alpha: 0.05),
+        border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
-          child: Container(
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-            decoration: BoxDecoration(
-              color: (isDark ? Colors.white : Colors.black).withValues(alpha: 0.08),
-              borderRadius: BorderRadius.circular(12),
-            ),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Text(
-                  value != null
-                      ? '${value.day}/${value.month}/${value.year}'
-                      : 'Select date',
-                  style: TextStyle(
-                    color: value != null
-                        ? (isDark ? Colors.white : Colors.black)
-                        : (isDark ? Colors.white : Colors.black).withValues(alpha: 0.5),
-                  ),
-                ),
-                Icon(
-                  Icons.calendar_today,
-                  size: 20,
-                  color: (isDark ? Colors.white : Colors.black).withValues(alpha: 0.5),
-                ),
-              ],
-            ),
-          ),
+          borderSide: BorderSide.none,
         ),
-      ],
+      ),
     );
   }
-}
 
-/// Helper extension for RoundedCornerShape shorthand
-RoundedRectangleBorder RoundedCornerShape(double radius) {
-  return RoundedRectangleBorder(borderRadius: BorderRadius.circular(radius));
+  Widget _buildCheckboxTile({
+    required String title,
+    required String subtitle,
+    required bool value,
+    required ValueChanged<bool?> onChanged,
+    IconData? icon,
+  }) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    
+    return Container(
+      margin: const EdgeInsets.only(bottom: 8),
+      decoration: BoxDecoration(
+        color: (isDark ? Colors.white : Colors.black).withValues(alpha: 0.05),
+        borderRadius: BorderRadius.circular(12),
+      ),
+      child: CheckboxListTile(
+        title: Text(title),
+        subtitle: Text(subtitle, style: const TextStyle(fontSize: 12)),
+        value: value,
+        onChanged: onChanged,
+        secondary: icon != null ? Icon(icon) : null,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+      ),
+    );
+  }
 }

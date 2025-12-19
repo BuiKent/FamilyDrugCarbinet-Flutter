@@ -183,6 +183,27 @@ class AppLocalizationsVi extends AppLocalizations {
   String get settingsPremiumActiveDesc => 'Cảm ơn bạn đã ủng hộ!';
 
   @override
+  String get notificationsTitle => 'Thông báo';
+
+  @override
+  String get notificationsEmpty => 'Không có thông báo';
+
+  @override
+  String get notificationsMarkAllRead => 'Đọc tất cả';
+
+  @override
+  String get notificationExpiringSoon => 'Sắp hết hạn';
+
+  @override
+  String get notificationLowStock => 'Sắp hết';
+
+  @override
+  String get notificationScheduledDose => 'Lịch uống thuốc';
+
+  @override
+  String get notificationInteraction => 'Tương tác thuốc';
+
+  @override
   String get premiumThankYou => 'Cảm ơn bạn!';
 
   @override
@@ -670,7 +691,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String editDeleteMessage(String name) {
-    return 'Bạn có chắc muốn xóa \"$name\" khỏi tủ thuốc?';
+    return 'Bạn có chắc muốn xóa $name? Thao tác này không thể hoàn tác.';
   }
 
   @override
@@ -2346,6 +2367,39 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get alertLowStock => 'Sắp hết';
+
+  @override
+  String get editName => 'Tên thuốc';
+
+  @override
+  String get editBrand => 'Tên thương hiệu';
+
+  @override
+  String get editStrength => 'Hàm lượng';
+
+  @override
+  String get editForm => 'Dạng bào chế';
+
+  @override
+  String get editGroup => 'Nhóm thuốc';
+
+  @override
+  String get editNotes => 'Ghi chú';
+
+  @override
+  String get editPrescription => 'Cần đơn thuốc';
+
+  @override
+  String get editPrescriptionHint => 'Thuốc này cần đơn của bác sĩ';
+
+  @override
+  String get editForChildren => 'An toàn cho trẻ em';
+
+  @override
+  String get editForChildrenHint => 'Thuốc này phù hợp với trẻ em';
+
+  @override
+  String get editSaveSuccess => 'Đã cập nhật thuốc';
 
   @override
   String alertExpiresInDays(int days) {
