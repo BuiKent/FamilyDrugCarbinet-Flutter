@@ -14,7 +14,6 @@ import 'features/home/home_shell.dart';
 import 'features/medicine/add_medicine_screen.dart';
 import 'features/medicine/edit_medicine_screen.dart';
 import 'features/medicine/medicine_detail_screen.dart';
-import 'features/onboarding/welcome_screen.dart';
 import 'features/onboarding/onboarding_welcome_screen.dart';
 import 'features/onboarding/onboarding_medical_screen.dart';
 import 'features/onboarding/onboarding_consent_screen.dart';
@@ -91,8 +90,8 @@ class _FamilyDrugCarbinetState extends State<FamilyDrugCarbinet> {
     if (nav == null) return;
 
     final targetRoute = switch (destination) {
-      AppDestination.loading => WelcomeScreen.routeName,
-      AppDestination.welcome => WelcomeScreen.routeName,
+      AppDestination.loading => OnboardingWelcomeScreen.routeName,
+      AppDestination.welcome => OnboardingWelcomeScreen.routeName,
       AppDestination.permissions => PermissionsScreen.routeName,
       AppDestination.home => HomeShell.routeName,
     };
@@ -213,7 +212,6 @@ class _FamilyDrugCarbinetState extends State<FamilyDrugCarbinet> {
             );
           },
           routes: {
-            WelcomeScreen.routeName: (_) => const WelcomeScreen(),
             OnboardingFinalScreen.routeName: (_) => const OnboardingFinalScreen(),
             PermissionsScreen.routeName: (_) => const PermissionsScreen(),
             SettingsScreen.routeName: (_) => const SettingsScreen(),

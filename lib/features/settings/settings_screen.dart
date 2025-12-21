@@ -2,6 +2,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
+import 'package:flutter/services.dart';
 import 'package:permission_handler/permission_handler.dart';
 
 import '../../l10n/app_localizations.dart';
@@ -78,9 +79,16 @@ class _SettingsScreenState extends State<SettingsScreen> with WidgetsBindingObse
   }
 
   Future<void> _openNotificationSettings() async {
-    await openAppSettings();
+    const platform = MethodChannel('com.superkent.familydrugcarbinet/config');
+    try {
+      await platform.invokeMethod('openNotificationSettings');
+    } on PlatformException catch (_) {
+      // Fallback if platform method fails
+      await openAppSettings();
+    }
+    
     if (mounted) {
-      await Future.delayed(const Duration(seconds: 1));
+      await Future.delayed(const Duration(milliseconds: 500));
       _checkNotificationPermission();
     }
   }
@@ -111,10 +119,7 @@ class _SettingsScreenState extends State<SettingsScreen> with WidgetsBindingObse
       // Reset consent
       final appState = AppStateScope.of(context);
       await appState.resetAll();
-      // Navigate back to welcome/consent screen
-      if (mounted) {
-        Navigator.of(context).pushNamedAndRemoveUntil('/', (route) => false);
-      }
+      // No manual navigation here - root FamilyDrugCarbinet will handle it via listener
     }
   }
 
@@ -140,10 +145,7 @@ class _SettingsScreenState extends State<SettingsScreen> with WidgetsBindingObse
     if (confirmed == true && mounted) {
       final appState = AppStateScope.of(context);
       await appState.resetConsent();
-      // Navigate back to welcome/consent screen
-      if (mounted) {
-        Navigator.of(context).pushNamedAndRemoveUntil('/', (route) => false);
-      }
+      // No manual navigation here - root FamilyDrugCarbinet will handle it via listener
     }
   }
 
@@ -384,10 +386,6 @@ class _SettingsScreenState extends State<SettingsScreen> with WidgetsBindingObse
               copy.settingsNotificationsWarning,
               style: const TextStyle(color: Colors.red, fontSize: 12),
             ),
-          ),
-          TextButton(
-            onPressed: _openNotificationSettings,
-            child: Text(copy.settingsEnable),
           ),
         ],
       ),
