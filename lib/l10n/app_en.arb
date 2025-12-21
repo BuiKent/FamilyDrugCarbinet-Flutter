@@ -12,6 +12,14 @@
   "navHistory": "History",
   "navSettings": "Settings",
   "navScan": "Scan",
+  "scanModeMedicine": "Medicine",
+  "scanModePrescription": "Prescription",
+  "scanPrescriptionParsed": "Prescription details detected",
+  "scanPrescriptionPatient": "Patient",
+  "scanPrescriptionDoctor": "Doctor",
+  "scanPrescriptionDate": "Prescription Date",
+  "scanManufacturer": "Manufacturer",
+  "scanIngredient": "Active Ingredient",
   
   "historyTitle": "History List",
   

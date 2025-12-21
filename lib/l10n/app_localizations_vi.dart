@@ -36,6 +36,30 @@ class AppLocalizationsVi extends AppLocalizations {
   String get navScan => 'Quét';
 
   @override
+  String get scanModeMedicine => 'Thuốc';
+
+  @override
+  String get scanModePrescription => 'Đơn thuốc';
+
+  @override
+  String get scanPrescriptionParsed => 'Thông tin đơn thuốc';
+
+  @override
+  String get scanPrescriptionPatient => 'Bệnh nhân';
+
+  @override
+  String get scanPrescriptionDoctor => 'Bác sĩ';
+
+  @override
+  String get scanPrescriptionDate => 'Ngày đơn';
+
+  @override
+  String get scanManufacturer => 'Nhà sản xuất';
+
+  @override
+  String get scanIngredient => 'Dược chất';
+
+  @override
   String get historyTitle => 'Danh sách lịch sử';
 
   @override

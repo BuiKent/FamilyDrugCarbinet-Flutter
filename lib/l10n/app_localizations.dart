@@ -149,6 +149,54 @@ abstract class AppLocalizations {
   /// **'Scan'**
   String get navScan;
 
+  /// No description provided for @scanModeMedicine.
+  ///
+  /// In en, this message translates to:
+  /// **'Medicine'**
+  String get scanModeMedicine;
+
+  /// No description provided for @scanModePrescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Prescription'**
+  String get scanModePrescription;
+
+  /// No description provided for @scanPrescriptionParsed.
+  ///
+  /// In en, this message translates to:
+  /// **'Prescription details detected'**
+  String get scanPrescriptionParsed;
+
+  /// No description provided for @scanPrescriptionPatient.
+  ///
+  /// In en, this message translates to:
+  /// **'Patient'**
+  String get scanPrescriptionPatient;
+
+  /// No description provided for @scanPrescriptionDoctor.
+  ///
+  /// In en, this message translates to:
+  /// **'Doctor'**
+  String get scanPrescriptionDoctor;
+
+  /// No description provided for @scanPrescriptionDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Prescription Date'**
+  String get scanPrescriptionDate;
+
+  /// No description provided for @scanManufacturer.
+  ///
+  /// In en, this message translates to:
+  /// **'Manufacturer'**
+  String get scanManufacturer;
+
+  /// No description provided for @scanIngredient.
+  ///
+  /// In en, this message translates to:
+  /// **'Active Ingredient'**
+  String get scanIngredient;
+
   /// No description provided for @historyTitle.
   ///
   /// In en, this message translates to:

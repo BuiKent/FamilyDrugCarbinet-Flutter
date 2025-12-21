@@ -36,6 +36,30 @@ class AppLocalizationsEn extends AppLocalizations {
   String get navScan => 'Scan';
 
   @override
+  String get scanModeMedicine => 'Medicine';
+
+  @override
+  String get scanModePrescription => 'Prescription';
+
+  @override
+  String get scanPrescriptionParsed => 'Prescription details detected';
+
+  @override
+  String get scanPrescriptionPatient => 'Patient';
+
+  @override
+  String get scanPrescriptionDoctor => 'Doctor';
+
+  @override
+  String get scanPrescriptionDate => 'Prescription Date';
+
+  @override
+  String get scanManufacturer => 'Manufacturer';
+
+  @override
+  String get scanIngredient => 'Active Ingredient';
+
+  @override
   String get historyTitle => 'History List';
 
   @override

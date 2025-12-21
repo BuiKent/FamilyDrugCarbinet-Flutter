@@ -12,6 +12,14 @@
   "navHistory": "Lịch sử",
   "navSettings": "Cài đặt",
   "navScan": "Quét",
+  "scanModeMedicine": "Thuốc",
+  "scanModePrescription": "Đơn thuốc",
+  "scanPrescriptionParsed": "Thông tin đơn thuốc",
+  "scanPrescriptionPatient": "Bệnh nhân",
+  "scanPrescriptionDoctor": "Bác sĩ",
+  "scanPrescriptionDate": "Ngày đơn",
+  "scanManufacturer": "Nhà sản xuất",
+  "scanIngredient": "Dược chất",
   
   "historyTitle": "Danh sách lịch sử",
   
