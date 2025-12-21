@@ -44,8 +44,6 @@
   "onboardingLegalAgreement": "By continuing, you agree to our {privacyPolicy} and {termsOfService}",
   "privacyPolicy": "Privacy Policy",
   "termsOfService": "Terms of Service",
-  "privacyPolicyUrl": "https://sites.google.com/view/family-drug-cabinet/privacy-policy",
-  "termsOfServiceUrl": "https://sites.google.com/view/family-drug-cabinet/terms-of-service",
   
   "permissionsGranted": "Notifications enabled! You'll receive medication reminders.",
   "permissionsOptional": "Notifications are optional. You can enable them later in Settings.",
@@ -552,6 +550,14 @@
     }
   },
   "kitDeleteConfirm": "Delete",
+  "kitSync": "Sync with cabinet",
+  "kitSyncSuccess": "Matched {count} items with cabinet inventory",
+  "@kitSyncSuccess": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+
   
   "scanCabinetTitle": "📷 Scan Cabinet",
   "scanCabinetBack": "Back",

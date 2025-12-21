@@ -5,7 +5,18 @@ import '../../theme/app_colors.dart';
 import 'add_family_member_screen.dart';
 import '../../shared/widgets/glass_scaffold.dart';
 
+/// Family Members Screen - View and manage family member profiles
+class FamilyMembersScreen extends StatefulWidget {
+  const FamilyMembersScreen({super.key});
+
+  static const routeName = '/family-members';
+
+  @override
+  State<FamilyMembersScreen> createState() => _FamilyMembersScreenState();
+}
+
 class _FamilyMembersScreenState extends State<FamilyMembersScreen> {
+
   bool _isLoading = true;
   List<FamilyMember> _members = [];
 
@@ -19,7 +30,7 @@ class _FamilyMembersScreenState extends State<FamilyMembersScreen> {
     setState(() => _isLoading = true);
     try {
       final memberRepo = FamilyMemberRepository();
-      _members = await memberRepo.getAllMembers();
+      _members = await memberRepo.getAll();
     } catch (e) {
       debugPrint('Error loading members: $e');
     }

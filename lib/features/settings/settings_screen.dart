@@ -27,9 +27,6 @@ class SettingsScreen extends StatefulWidget {
 class _SettingsScreenState extends State<SettingsScreen> with WidgetsBindingObserver {
   bool _notificationsEnabled = false;
 
-  static const _privacyPolicyUrl = 'https://superkentbui-web.github.io/drugcarbinet_privacy/privacy_policy_en.html';
-  static const _termsOfServiceUrl = 'https://superkentbui-web.github.io/drugcarbinet_privacy/terms_of_use_en.html';
-
   @override
   void initState() {
     super.initState();
@@ -246,7 +243,7 @@ class _SettingsScreenState extends State<SettingsScreen> with WidgetsBindingObse
             subtitle: copy.settingsPrivacyPolicyDesc,
             showArrow: true,
             onTap: () async {
-              final uri = Uri.parse(_privacyPolicyUrl);
+              final uri = Uri.parse(copy.privacyPolicyUrl);
               if (await canLaunchUrl(uri)) {
                 await launchUrl(uri, mode: LaunchMode.externalApplication);
               }
@@ -261,7 +258,7 @@ class _SettingsScreenState extends State<SettingsScreen> with WidgetsBindingObse
             subtitle: copy.settingsTermsOfServiceDesc,
             showArrow: true,
             onTap: () async {
-              final uri = Uri.parse(_termsOfServiceUrl);
+              final uri = Uri.parse(copy.termsOfServiceUrl);
               if (await canLaunchUrl(uri)) {
                 await launchUrl(uri, mode: LaunchMode.externalApplication);
               }

@@ -1,5 +1,6 @@
 import '../database/app_database.dart';
 import '../models/models.dart';
+import '../services/drug_matcher.dart';
 
 /// Repository for Emergency Kit operations
 class EmergencyKitRepository {
@@ -77,15 +78,35 @@ class EmergencyKitRepository {
 
   // ============ KIT ITEM OPERATIONS ============
 
-  /// Get items for a kit
+  /// Get items for a kit with real stock status
   Future<List<KitItem>> getItemsByKit(int kitId) async {
     final db = await _db.database;
-    final maps = await db.query(
-      'kit_items',
-      where: 'kitId = ?',
-      whereArgs: [kitId],
-    );
-    return maps.map((m) => KitItem.fromMap(m)).toList();
+    
+    // Join with inventory_items to check real stock
+    final maps = await db.rawQuery('''
+      SELECT ki.*, 
+             (SELECT SUM(quantity) FROM inventory_items WHERE medicineId = ki.medicineId) as totalQty,
+             (SELECT MIN(expiryDate) FROM inventory_items WHERE medicineId = ki.medicineId) as minExpiry
+      FROM kit_items ki
+      WHERE ki.kitId = ?
+    ''', [kitId]);
+    
+    final now = DateTime.now();
+    
+    return maps.map((m) {
+      final baseItem = KitItem.fromMap(m);
+      
+      if (baseItem.medicineId == null) return baseItem;
+      
+      final totalQty = (m['totalQty'] as num?)?.toDouble() ?? 0.0;
+      final minExpiryStr = m['minExpiry'] as String?;
+      final isExpired = minExpiryStr != null && DateTime.parse(minExpiryStr).isBefore(now);
+      
+      return baseItem.copyWith(
+        isInStock: totalQty >= baseItem.requiredQuantity,
+        isExpired: isExpired,
+      );
+    }).toList();
   }
 
   /// Get item by ID
@@ -206,5 +227,46 @@ class EmergencyKitRepository {
       case KitType.custom:
         return '🎒';
     }
+  }
+
+  // ============ KIT INTELLIGENCE ============
+
+  /// Sync kit items with cabinet inventory by matching labels to medicine names/ingredients
+  Future<int> syncKitWithCabinet(int kitId) async {
+    final db = await _db.database;
+    
+    // 1. Get all medicines in the cabinet (name and ID)
+    final medMaps = await db.query('medicines', columns: ['id', 'name']);
+    if (medMaps.isEmpty) return 0;
+    
+    final medNames = medMaps.map((m) => m['name'] as String).toList();
+    final medIdMap = {for (var m in medMaps) m['name'] as String: m['id'] as int};
+    
+    // 2. Get all items in this kit
+    final items = await getItemsByKit(kitId);
+    if (items.isEmpty) return 0;
+    
+    final matcher = DrugMatcher();
+    int syncCount = 0;
+    
+    for (final item in items) {
+      // Find best match for the categoryLabel (e.g., "Paracetamol") in our cabinet
+      final match = matcher.findBestMatch(item.categoryLabel, medNames, minConfidence: 0.7);
+      
+      if (match != null) {
+        final matchedId = medIdMap[match.matchedName];
+        if (matchedId != null && matchedId != item.medicineId) {
+          await db.update(
+            'kit_items',
+            {'medicineId': matchedId},
+            where: 'id = ?',
+            whereArgs: [item.id],
+          );
+          syncCount++;
+        }
+      }
+    }
+    
+    return syncCount;
   }
 }

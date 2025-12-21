@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../../data/data.dart';
 import '../../l10n/app_localizations.dart';
 import '../../theme/app_colors.dart';
+import '../../shared/widgets/glass_scaffold.dart';
 
 /// Emergency Kit Detail Screen - View and manage kit items
 class EmergencyKitDetailScreen extends StatefulWidget {
@@ -159,6 +160,28 @@ class _EmergencyKitDetailScreenState extends State<EmergencyKitDetailScreen> {
     }
   }
 
+  Future<void> _syncWithCabinet() async {
+    final copy = AppLocalizations.of(context)!;
+    setState(() => _isLoading = true);
+    try {
+      final repo = EmergencyKitRepository();
+      final count = await repo.syncKitWithCabinet(widget.kitId);
+      
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(copy.kitSyncSuccess(count)),
+            behavior: SnackBarBehavior.floating,
+          ),
+        );
+      }
+      await _loadData();
+    } catch (e) {
+      debugPrint('Error syncing kit: $e');
+      setState(() => _isLoading = false);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final copy = AppLocalizations.of(context)!;
@@ -166,16 +189,24 @@ class _EmergencyKitDetailScreenState extends State<EmergencyKitDetailScreen> {
     final isDark = theme.brightness == Brightness.dark;
     final textColor = isDark ? textWhite : lightTextPrimary;
 
-    return Scaffold(
-      backgroundColor: isDark ? voidBlack : Colors.grey.shade100,
+    return GlassScaffold(
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
+        leading: IconButton(
+          icon: Icon(Icons.arrow_back, color: textColor),
+          onPressed: () => Navigator.pop(context),
+        ),
         title: Text(
           _kitWithItems?.kit.name ?? copy.kitDetailTitle,
           style: TextStyle(color: textColor, fontWeight: FontWeight.bold),
         ),
         actions: [
+          IconButton(
+            icon: const Icon(Icons.sync, color: Colors.blue),
+            tooltip: copy.kitSync,
+            onPressed: _syncWithCabinet,
+          ),
           IconButton(
             icon: const Icon(Icons.delete, color: Colors.red),
             onPressed: _deleteKit,
@@ -191,6 +222,8 @@ class _EmergencyKitDetailScreenState extends State<EmergencyKitDetailScreen> {
         onPressed: _addItem,
         icon: const Icon(Icons.add),
         label: Text(copy.kitAddItem),
+        backgroundColor: Theme.of(context).colorScheme.primary,
+        foregroundColor: Colors.white,
       ),
     );
   }
@@ -226,7 +259,7 @@ class _EmergencyKitDetailScreenState extends State<EmergencyKitDetailScreen> {
                 Text(
                   '${items.where((i) => i.isChecked).length}/${items.length}',
                   style: TextStyle(
-                    color: textColor.withValues(alpha: 0.6),
+                    color: textColor.withOpacity(0.6),
                   ),
                 ),
               ],
@@ -240,11 +273,11 @@ class _EmergencyKitDetailScreenState extends State<EmergencyKitDetailScreen> {
                   padding: const EdgeInsets.all(32),
                   child: Column(
                     children: [
-                      Icon(Icons.inventory_2_outlined, size: 48, color: textColor.withValues(alpha: 0.3)),
+                      Icon(Icons.inventory_2_outlined, size: 48, color: textColor.withOpacity(0.3)),
                       const SizedBox(height: 8),
                       Text(
                         copy.kitEmptyItems,
-                        style: TextStyle(color: textColor.withValues(alpha: 0.5)),
+                        style: TextStyle(color: textColor.withOpacity(0.5)),
                       ),
                     ],
                   ),
@@ -266,10 +299,10 @@ class _EmergencyKitDetailScreenState extends State<EmergencyKitDetailScreen> {
     return Container(
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        color: (isDark ? Colors.white : Colors.black).withValues(alpha: 0.06),
-        borderRadius: BorderRadius.circular(16),
+        color: (isDark ? Colors.white : Colors.black).withOpacity(0.08),
+        borderRadius: BorderRadius.circular(20),
         border: Border.all(
-          color: color.withValues(alpha: 0.3),
+          color: color.withOpacity(0.3),
         ),
       ),
       child: Row(
@@ -283,7 +316,7 @@ class _EmergencyKitDetailScreenState extends State<EmergencyKitDetailScreen> {
                 CircularProgressIndicator(
                   value: progress,
                   strokeWidth: 8,
-                  backgroundColor: Colors.grey.withValues(alpha: 0.2),
+                  backgroundColor: (isDark ? Colors.white : Colors.black).withOpacity(0.1),
                   color: color,
                 ),
                 Text(
@@ -327,6 +360,9 @@ class _EmergencyKitDetailScreenState extends State<EmergencyKitDetailScreen> {
   }
 
   Widget _buildItemTile(KitItem item, bool isDark) {
+    final hasWarning = !item.isInStock || item.isExpired;
+    final warningColor = item.isExpired ? Colors.red : Colors.orange;
+
     return Dismissible(
       key: Key('item_${item.id}'),
       direction: DismissDirection.endToStart,
@@ -336,36 +372,69 @@ class _EmergencyKitDetailScreenState extends State<EmergencyKitDetailScreen> {
         padding: const EdgeInsets.only(right: 16),
         decoration: BoxDecoration(
           color: Colors.red,
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(16),
         ),
         child: const Icon(Icons.delete, color: Colors.white),
       ),
       child: Container(
         margin: const EdgeInsets.only(bottom: 8),
         decoration: BoxDecoration(
-          color: (isDark ? Colors.white : Colors.black).withValues(alpha: 0.06),
-          borderRadius: BorderRadius.circular(12),
+          color: (isDark ? Colors.white : Colors.black).withOpacity(0.08),
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(
+            color: hasWarning 
+                ? warningColor.withOpacity(0.5)
+                : (isDark ? Colors.white : Colors.black).withOpacity(0.1),
+            width: hasWarning ? 2 : 1,
+          ),
         ),
         child: CheckboxListTile(
           value: item.isChecked,
           onChanged: (_) => _toggleItemChecked(item),
-          title: Text(
-            item.categoryLabel,
-            style: TextStyle(
-              decoration: item.isChecked ? TextDecoration.lineThrough : null,
-              color: item.isChecked 
-                  ? (isDark ? Colors.white : Colors.black).withValues(alpha: 0.4)
-                  : null,
-            ),
+          activeColor: Theme.of(context).colorScheme.primary,
+          title: Row(
+            children: [
+              Expanded(
+                child: Text(
+                  item.categoryLabel,
+                  style: TextStyle(
+                    fontWeight: FontWeight.w600,
+                    decoration: item.isChecked ? TextDecoration.lineThrough : null,
+                    color: item.isChecked 
+                        ? (isDark ? Colors.white : Colors.black).withOpacity(0.4)
+                        : (isDark ? Colors.white : Colors.black),
+                  ),
+                ),
+              ),
+              if (hasWarning)
+                Tooltip(
+                  message: item.isExpired ? 'Expired in cabinet' : 'Low stock in cabinet',
+                  child: Icon(
+                    Icons.warning_amber_rounded,
+                    color: warningColor,
+                    size: 20,
+                  ),
+                ),
+            ],
           ),
-          subtitle: item.requiredQuantity > 1 
-              ? Text('Qty: ${item.requiredQuantity}')
+          subtitle: item.requiredQuantity > 1 || hasWarning
+              ? Text(
+                  item.isExpired 
+                      ? 'Expired' 
+                      : !item.isInStock 
+                          ? 'Out of stock in cabinet'
+                          : 'Required: ${item.requiredQuantity}',
+                  style: TextStyle(
+                    color: hasWarning ? warningColor : null,
+                    fontSize: 12,
+                  ),
+                )
               : null,
           secondary: Icon(
             item.isChecked ? Icons.check_circle : Icons.circle_outlined,
-            color: item.isChecked ? Colors.green : Colors.grey,
+            color: item.isChecked ? Colors.green : (isDark ? Colors.white : Colors.black).withOpacity(0.2),
           ),
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
         ),
       ),
     );

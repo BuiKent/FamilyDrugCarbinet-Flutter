@@ -547,15 +547,16 @@ class _MedicineDetailScreenState extends State<MedicineDetailScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        if (_monograph!.indications != null)
-          _buildMonographRow(copy.detailIndications, _monograph!.indications!, textColor),
-        if (_monograph!.sideEffects != null)
-          _buildMonographRow(copy.detailSideEffects, _monograph!.sideEffects!, textColor),
-        if (_monograph!.safetyNotes != null)
-          _buildMonographRow(copy.detailSafetyNotes, _monograph!.safetyNotes!, textColor),
+        if (_monograph!.indicationsSummary.isNotEmpty)
+          _buildMonographRow(copy.detailIndications, _monograph!.indicationsSummary, textColor),
+        if (_monograph!.commonSideEffects != null)
+          _buildMonographRow(copy.detailSideEffects, _monograph!.commonSideEffects!, textColor),
+        if (_monograph!.safetySummary.isNotEmpty)
+          _buildMonographRow(copy.detailSafetyNotes, _monograph!.safetySummary, textColor),
       ],
     );
   }
+
 
   Widget _buildMonographRow(String label, String content, Color textColor) {
     return Padding(

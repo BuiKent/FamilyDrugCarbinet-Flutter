@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:share_plus/share_plus.dart';
 import '../../data/data.dart';
 import '../../l10n/app_localizations.dart';
 import '../../theme/app_colors.dart';
+import '../../shared/widgets/glass_scaffold.dart';
 
 /// History List Screen - Shows medication usage history
 class HistoryListScreen extends StatefulWidget {
@@ -35,13 +37,12 @@ class _HistoryListScreenState extends State<HistoryListScreen> {
       final historyRepo = HistoryRepository();
       final memberRepo = FamilyMemberRepository();
       
-      final results = await Future.wait([
-        historyRepo.getAllWithMedicine(limit: 500),
-        memberRepo.getAllMembers(),
-      ]);
+      final logsFuture = historyRepo.getAllWithMedicine(limit: 500);
+      final membersFuture = memberRepo.getAll();
       
-      _allLogs = results[0] as List<UsageLogWithMedicine>;
-      _members = results[1] as List<FamilyMember>;
+      _allLogs = await logsFuture;
+      _members = await membersFuture;
+
       
       _applyFilter();
     } catch (e) {
@@ -83,15 +84,25 @@ class _HistoryListScreenState extends State<HistoryListScreen> {
     final isDark = theme.brightness == Brightness.dark;
     final textColor = isDark ? textWhite : lightTextPrimary;
 
-    return Scaffold(
-      backgroundColor: isDark ? voidBlack : Colors.grey.shade100,
+    return GlassScaffold(
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
+        leading: IconButton(
+          icon: Icon(Icons.arrow_back, color: textColor),
+          onPressed: () => Navigator.pop(context),
+        ),
         title: Text(
           copy.historyTitle,
           style: TextStyle(color: textColor, fontWeight: FontWeight.bold),
         ),
+        actions: [
+          IconButton(
+            icon: Icon(Icons.share_rounded, color: textColor),
+            onPressed: _exportHistory,
+            tooltip: 'Export History',
+          ),
+        ],
       ),
       body: Column(
         children: [
@@ -154,14 +165,14 @@ class _HistoryListScreenState extends State<HistoryListScreen> {
                   avatar: Icon(Icons.people, size: 16, color: _filterMemberId == null ? Colors.white : Colors.grey),
                   label: Text('All Members'),
                   onPressed: () => setState(() { _filterMemberId = null; _applyFilter(); }),
-                  backgroundColor: _filterMemberId == null ? electricCyan.withValues(alpha: 0.2) : null,
+                  backgroundColor: _filterMemberId == null ? electricCyan.withOpacity(0.2) : null,
                 ),
                 ..._members.map((m) => Padding(
                   padding: const EdgeInsets.only(left: 8),
                   child: ActionChip(
                     label: Text(m.name),
                     onPressed: () => setState(() { _filterMemberId = m.id; _applyFilter(); }),
-                    backgroundColor: _filterMemberId == m.id ? electricCyan.withValues(alpha: 0.2) : null,
+                    backgroundColor: _filterMemberId == m.id ? electricCyan.withOpacity(0.2) : null,
                     side: _filterMemberId == m.id ? BorderSide(color: electricCyan) : null,
                   ),
                 )),
@@ -177,9 +188,9 @@ class _HistoryListScreenState extends State<HistoryListScreen> {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Icon(Icons.history_outlined, size: 64, color: textColor.withValues(alpha: 0.3)),
+          Icon(Icons.history_outlined, size: 64, color: textColor.withOpacity(0.3)),
           const SizedBox(height: 16),
-          Text(copy.historyEmpty, style: TextStyle(color: textColor.withValues(alpha: 0.5))),
+          Text(copy.historyEmpty, style: TextStyle(color: textColor.withOpacity(0.5))),
         ],
       ),
     );
@@ -207,7 +218,7 @@ class _HistoryListScreenState extends State<HistoryListScreen> {
                   _formatDateHeader(date, copy),
                   style: TextStyle(
                     fontWeight: FontWeight.bold,
-                    color: textColor.withValues(alpha: 0.6),
+                    color: textColor.withOpacity(0.6),
                     fontSize: 14,
                   ),
                 ),
@@ -216,6 +227,30 @@ class _HistoryListScreenState extends State<HistoryListScreen> {
             ],
           );
         },
+      ),
+    );
+  }
+
+  Future<void> _exportHistory() async {
+    if (_allLogs.isEmpty) return;
+    
+    final copy = AppLocalizations.of(context)!;
+    
+    // Create CSV content
+    final buffer = StringBuffer();
+    buffer.writeln('Date,Time,Medicine,Action,Amount,Unit');
+    
+    for (final log in _allLogs) {
+      final date = DateFormat('yyyy-MM-dd').format(log.at);
+      final time = DateFormat('HH:mm').format(log.at);
+      final action = log.actionType.name;
+      buffer.writeln('$date,$time,"${log.medicineName}",$action,${log.amount ?? ''},${log.unit ?? ''}');
+    }
+    
+    await SharePlus.instance.share(
+      ShareParams(
+        text: buffer.toString(),
+        subject: 'Family Drug Cabinet History - ${DateFormat('yyyy-MM-dd').format(DateTime.now())}',
       ),
     );
   }
@@ -281,15 +316,18 @@ class _HistoryLogCard extends StatelessWidget {
       margin: const EdgeInsets.only(bottom: 8),
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: (isDark ? Colors.white : Colors.black).withValues(alpha: 0.06),
-        borderRadius: BorderRadius.circular(12),
+        color: (isDark ? Colors.white : Colors.black).withOpacity(0.08),
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(
+          color: (isDark ? Colors.white : Colors.black).withOpacity(0.12),
+        ),
       ),
       child: Row(
         children: [
           Container(
             padding: const EdgeInsets.all(8),
             decoration: BoxDecoration(
-              color: color.withValues(alpha: 0.15),
+              color: color.withOpacity(0.15),
               borderRadius: BorderRadius.circular(10),
             ),
             child: Icon(icon, color: color, size: 20),
@@ -317,7 +355,7 @@ class _HistoryLogCard extends StatelessWidget {
                       Text(
                         '${logWithMedicine.amount!.toStringAsFixed(0)} ${logWithMedicine.unit ?? ''}',
                         style: TextStyle(
-                          color: (isDark ? Colors.white : Colors.black).withValues(alpha: 0.6),
+                          color: (isDark ? Colors.white : Colors.black).withOpacity(0.6),
                           fontSize: 13,
                         ),
                       ),
@@ -330,7 +368,7 @@ class _HistoryLogCard extends StatelessWidget {
           Text(
             DateFormat('HH:mm').format(logWithMedicine.at),
             style: TextStyle(
-              color: (isDark ? Colors.white : Colors.black).withValues(alpha: 0.5),
+              color: (isDark ? Colors.white : Colors.black).withOpacity(0.5),
               fontSize: 13,
             ),
           ),

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../../data/data.dart';
 import '../../l10n/app_localizations.dart';
 import '../../theme/app_colors.dart';
+import '../../shared/widgets/glass_scaffold.dart';
 import 'emergency_kit_detail_screen.dart';
 
 /// Emergency Kits Screen - Manage travel/baby/car kits
@@ -118,7 +119,7 @@ class _EmergencyKitsScreenState extends State<EmergencyKitsScreen> {
       leading: Container(
         padding: const EdgeInsets.all(8),
         decoration: BoxDecoration(
-          color: color.withValues(alpha: 0.15),
+          color: color.withOpacity(0.15),
           borderRadius: BorderRadius.circular(8),
         ),
         child: Icon(icon, color: color),
@@ -135,11 +136,14 @@ class _EmergencyKitsScreenState extends State<EmergencyKitsScreen> {
     final isDark = theme.brightness == Brightness.dark;
     final textColor = isDark ? textWhite : lightTextPrimary;
 
-    return Scaffold(
-      backgroundColor: isDark ? voidBlack : Colors.grey.shade100,
+    return GlassScaffold(
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
+        leading: IconButton(
+          icon: Icon(Icons.arrow_back, color: textColor),
+          onPressed: () => Navigator.pop(context),
+        ),
         title: Text(
           copy.emergencyTitle,
           style: TextStyle(color: textColor, fontWeight: FontWeight.bold),
@@ -154,6 +158,8 @@ class _EmergencyKitsScreenState extends State<EmergencyKitsScreen> {
         onPressed: _createNewKit,
         icon: const Icon(Icons.add),
         label: Text(copy.emergencyAdd),
+        backgroundColor: Theme.of(context).colorScheme.primary,
+        foregroundColor: Colors.white,
       ),
     );
   }
@@ -163,9 +169,9 @@ class _EmergencyKitsScreenState extends State<EmergencyKitsScreen> {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Icon(Icons.medical_services_outlined, size: 64, color: textColor.withValues(alpha: 0.3)),
+          Icon(Icons.medical_services_outlined, size: 64, color: textColor.withOpacity(0.3)),
           const SizedBox(height: 16),
-          Text(copy.emergencyEmpty, style: TextStyle(color: textColor.withValues(alpha: 0.5))),
+          Text(copy.emergencyEmpty, style: TextStyle(color: textColor.withOpacity(0.5))),
           const SizedBox(height: 24),
           FilledButton.icon(
             onPressed: _createNewKit,
@@ -240,57 +246,70 @@ class _KitCard extends StatelessWidget {
         break;
     }
 
-    return Card(
-      margin: const EdgeInsets.only(bottom: 12),
-      color: (isDark ? Colors.white : Colors.black).withValues(alpha: 0.06),
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(16),
-        child: Padding(
-          padding: const EdgeInsets.all(16),
-          child: Row(
-            children: [
-              Container(
-                padding: const EdgeInsets.all(12),
-                decoration: BoxDecoration(
-                  color: color.withValues(alpha: 0.15),
-                  borderRadius: BorderRadius.circular(12),
-                ),
-                child: Icon(icon, color: color, size: 28),
-              ),
-              const SizedBox(width: 16),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      kit.name,
-                      style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
-                    ),
-                    const SizedBox(height: 4),
-                    Text(
-                      copy.emergencyItems(kitWithItems.items.length),
-                      style: TextStyle(color: (isDark ? Colors.white : Colors.black).withValues(alpha: 0.6)),
-                    ),
-                  ],
-                ),
-              ),
-              if (kitWithItems.items.isNotEmpty)
-                SizedBox(
-                  width: 40,
-                  height: 40,
-                  child: CircularProgressIndicator(
-                    value: kitWithItems.progress,
-                    strokeWidth: 4,
-                    backgroundColor: Colors.grey.withValues(alpha: 0.2),
-                    color: kitWithItems.progress == 1.0 ? Colors.green : color,
-                  ),
-                ),
-              const SizedBox(width: 8),
-              Icon(Icons.chevron_right, color: (isDark ? Colors.white : Colors.black).withValues(alpha: 0.3)),
-            ],
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        margin: const EdgeInsets.only(bottom: 12),
+        padding: const EdgeInsets.all(16),
+        decoration: BoxDecoration(
+          color: (isDark ? Colors.white : Colors.black).withOpacity(0.08),
+          borderRadius: BorderRadius.circular(20),
+          border: Border.all(
+            color: (isDark ? Colors.white : Colors.black).withOpacity(0.12),
           ),
+        ),
+        child: Row(
+          children: [
+            Container(
+              padding: const EdgeInsets.all(12),
+              decoration: BoxDecoration(
+                color: color.withOpacity(0.15),
+                borderRadius: BorderRadius.circular(16),
+              ),
+              child: Icon(icon, color: color, size: 28),
+            ),
+            const SizedBox(width: 16),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    kit.name,
+                    style: TextStyle(
+                      fontWeight: FontWeight.bold, 
+                      fontSize: 18,
+                      color: isDark ? Colors.white : Colors.black,
+                    ),
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    copy.emergencyItems(kitWithItems.items.length),
+                    style: TextStyle(color: (isDark ? Colors.white : Colors.black).withOpacity(0.6)),
+                  ),
+                ],
+              ),
+            ),
+            if (kitWithItems.items.isNotEmpty)
+              Stack(
+                alignment: Alignment.center,
+                children: [
+                  SizedBox(
+                    width: 44,
+                    height: 44,
+                    child: CircularProgressIndicator(
+                      value: kitWithItems.progress,
+                      strokeWidth: 4,
+                      backgroundColor: (isDark ? Colors.white : Colors.black).withOpacity(0.1),
+                      color: kitWithItems.progress == 1.0 ? Colors.green : color,
+                    ),
+                  ),
+                  if (kitWithItems.progress == 1.0)
+                    const Icon(Icons.check, color: Colors.green, size: 20),
+                ],
+              ),
+            const SizedBox(width: 4),
+            Icon(Icons.chevron_right, color: (isDark ? Colors.white : Colors.black).withOpacity(0.3)),
+          ],
         ),
       ),
     );

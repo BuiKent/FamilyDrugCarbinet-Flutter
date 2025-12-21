@@ -44,8 +44,6 @@
   "onboardingLegalAgreement": "Bằng cách tiếp tục, bạn đồng ý với {privacyPolicy} và {termsOfService}",
   "privacyPolicy": "Chính sách bảo mật",
   "termsOfService": "Điều khoản dịch vụ",
-  "privacyPolicyUrl": "https://sites.google.com/view/family-drug-cabinet/privacy-policy",
-  "termsOfServiceUrl": "https://sites.google.com/view/family-drug-cabinet/terms-of-service",
   
   "permissionsGranted": "Đã bật thông báo! Bạn sẽ nhận được nhắc nhở uống thuốc.",
   "permissionsOptional": "Thông báo là tùy chọn. Bạn có thể bật sau trong Cài đặt.",
@@ -402,6 +400,14 @@
   "kitDeleteTitle": "Xóa kit?",
   "kitDeleteMessage": "Bạn có chắc muốn xóa \"{name}\"? Hành động này không thể hoàn tác.",
   "kitDeleteConfirm": "Xóa",
+  "kitSync": "Đồng bộ từ tủ",
+  "kitSyncSuccess": "Đã tìm thấy {count} thuốc tương ứng trong tủ",
+  "@kitSyncSuccess": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+
   
   "scanCabinetTitle": "📷 Quét tủ thuốc",
   "scanCabinetBack": "Quay lại",

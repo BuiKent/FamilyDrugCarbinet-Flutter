@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../data/data.dart';
+import '../../data/services/drug_suggestion_service.dart';
 import '../../l10n/app_localizations.dart';
 import '../../theme/app_colors.dart';
 import '../../shared/widgets/glass_scaffold.dart';
@@ -61,15 +62,14 @@ class _AddMedicineScreenState extends State<AddMedicineScreen> {
       final cabinetRepo = CabinetRepository();
       final memberRepo = FamilyMemberRepository();
       
-      final res = await Future.wait([
-        drugRef.getAllGroups(),
-        cabinetRepo.getAll(),
-        memberRepo.getAllMembers(),
-      ]);
+      final groupsFuture = drugRef.getAllGroups();
+      final cabinetsFuture = cabinetRepo.getAll();
+      final membersFuture = memberRepo.getAll();
 
-      _groups = res[0] as List<MedicineGroup>;
-      _cabinets = res[1] as List<Cabinet>;
-      _members = res[2] as List<FamilyMember>;
+      _groups = await groupsFuture;
+      _cabinets = await cabinetsFuture;
+      _members = await membersFuture;
+
       
       if (_selectedCabinetId == null && _cabinets.isNotEmpty) {
         _selectedCabinetId = _cabinets.first.id;
@@ -443,11 +443,11 @@ class _AddMedicineScreenState extends State<AddMedicineScreen> {
   Widget _buildStep2Review(AppLocalizations copy, bool isDark, Color textColor) {
     final selectedCabinet = _cabinets.firstWhere(
       (c) => c.id == _selectedCabinetId,
-      orElse: () => Cabinet(id: 0, name: 'Unknown', isDefault: false),
+      orElse: () => Cabinet(id: 0, name: 'Unknown', isDefault: false, createdAt: DateTime.now()),
     );
     final selectedGroup = _groups.firstWhere(
       (g) => g.id == _groupId,
-      orElse: () => MedicineGroup(id: '', label: 'Unknown', iconKey: '', colorKey: ''),
+      orElse: () => const MedicineGroup(id: '', label: 'Unknown', iconKey: 'pill', colorKey: 'blue'),
     );
 
     return SingleChildScrollView(

@@ -58,7 +58,7 @@ class DrugSuggestionService {
       return {
         'ingredient': monograph.first.activeIngredient,
         'monographId': monograph.first.id,
-        'groupHint': monograph.first.tagNameList.firstOrNull,
+        'groupHint': monograph.first.tagList.firstOrNull,
         'therapeuticClass': monograph.first.therapeuticClass,
       };
     }

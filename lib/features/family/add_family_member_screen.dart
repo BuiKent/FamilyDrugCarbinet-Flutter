@@ -83,8 +83,6 @@ class _AddFamilyMemberScreenState extends State<AddFamilyMemberScreen> {
         hasKidneyIssue: _hasKidneyIssue,
         isPregnant: _isPregnant,
         isBreastfeeding: _isBreastfeeding,
-        isChild: _isChild,
-        isElderly: _isElderly,
         allergies: _allergiesController.text.trim().isEmpty 
             ? null 
             : _allergiesController.text.trim(),

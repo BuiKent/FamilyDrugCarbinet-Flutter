@@ -317,18 +317,6 @@ abstract class AppLocalizations {
   /// **'Terms of Service'**
   String get termsOfService;
 
-  /// No description provided for @privacyPolicyUrl.
-  ///
-  /// In en, this message translates to:
-  /// **'https://superkentbui-web.github.io/drugcarbinet_privacy/privacy_policy_en.html'**
-  String get privacyPolicyUrl;
-
-  /// No description provided for @termsOfServiceUrl.
-  ///
-  /// In en, this message translates to:
-  /// **'https://superkentbui-web.github.io/drugcarbinet_privacy/terms_of_use_en.html'**
-  String get termsOfServiceUrl;
-
   /// No description provided for @permissionsGranted.
   ///
   /// In en, this message translates to:
@@ -838,6 +826,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Pharmaceutical data referenced from DrugBank, FDA, MIMS Vietnam.'**
   String get disclaimerSource;
+
+  /// No description provided for @privacyPolicyUrl.
+  ///
+  /// In en, this message translates to:
+  /// **'https://superkentbui-web.github.io/drugcarbinet_privacy/privacy_policy_en.html'**
+  String get privacyPolicyUrl;
+
+  /// No description provided for @termsOfServiceUrl.
+  ///
+  /// In en, this message translates to:
+  /// **'https://superkentbui-web.github.io/drugcarbinet_privacy/terms_of_use_en.html'**
+  String get termsOfServiceUrl;
 
   /// No description provided for @drugInteractionWarning.
   ///
@@ -2242,6 +2242,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Delete'**
   String get kitDeleteConfirm;
+
+  /// No description provided for @kitSync.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync with cabinet'**
+  String get kitSync;
+
+  /// No description provided for @kitSyncSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Matched {count} items with cabinet inventory'**
+  String kitSyncSuccess(int count);
 
   /// No description provided for @scanCabinetTitle.
   ///

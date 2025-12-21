@@ -156,6 +156,7 @@ class _HealthTwinScreenState extends State<HealthTwinScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final copy = AppLocalizations.of(context)!;
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final textColor = isDark ? textWhite : lightTextPrimary;
 

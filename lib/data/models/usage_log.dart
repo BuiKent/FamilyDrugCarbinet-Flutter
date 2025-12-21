@@ -89,4 +89,17 @@ class UsageLogWithMedicine {
   String? get unit => log.unit;
   DateTime get at => log.at;
   String? get notes => log.notes;
+
+  Map<String, dynamic> toJson() {
+    return {
+      'id': id,
+      'medicineName': medicineName,
+      'memberName': memberName,
+      'actionType': actionType.name,
+      'amount': amount,
+      'unit': unit,
+      'at': at.toIso8601String(),
+      'notes': notes,
+    };
+  }
 }

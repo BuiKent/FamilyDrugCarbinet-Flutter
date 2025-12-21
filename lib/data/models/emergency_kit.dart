@@ -76,6 +76,10 @@ class KitItem {
   final bool isChecked; // Packed/ready status
   final int requiredQuantity;
   final String? notes;
+  
+  // Dynamic status (not in DB)
+  final bool isInStock;
+  final bool isExpired;
 
   const KitItem({
     this.id = 0,
@@ -85,6 +89,8 @@ class KitItem {
     this.isChecked = false,
     this.requiredQuantity = 1,
     this.notes,
+    this.isInStock = true,
+    this.isExpired = false,
   });
 
   KitItem copyWith({
@@ -95,6 +101,8 @@ class KitItem {
     bool? isChecked,
     int? requiredQuantity,
     String? notes,
+    bool? isInStock,
+    bool? isExpired,
   }) {
     return KitItem(
       id: id ?? this.id,
@@ -104,6 +112,8 @@ class KitItem {
       isChecked: isChecked ?? this.isChecked,
       requiredQuantity: requiredQuantity ?? this.requiredQuantity,
       notes: notes ?? this.notes,
+      isInStock: isInStock ?? this.isInStock,
+      isExpired: isExpired ?? this.isExpired,
     );
   }
 

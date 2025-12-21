@@ -122,12 +122,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String get termsOfService => 'Điều khoản dịch vụ';
 
   @override
-  String get privacyPolicyUrl => 'https://superkentbui-web.github.io/drugcarbinet_privacy/privacy_policy_vi.html';
-
-  @override
-  String get termsOfServiceUrl => 'https://superkentbui-web.github.io/drugcarbinet_privacy/terms_of_use_vi.html';
-
-  @override
   String get permissionsGranted => 'Đã bật thông báo! Bạn sẽ nhận được nhắc nhở uống thuốc.';
 
   @override
@@ -385,6 +379,12 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get disclaimerSource => 'Dữ liệu dược phẩm tham khảo từ DrugBank, FDA, MIMS Vietnam.';
+
+  @override
+  String get privacyPolicyUrl => 'https://superkentbui-web.github.io/drugcarbinet_privacy/privacy_policy_vi.html';
+
+  @override
+  String get termsOfServiceUrl => 'https://superkentbui-web.github.io/drugcarbinet_privacy/terms_of_use_vi.html';
 
   @override
   String get drugInteractionWarning => 'Cảnh báo tương tác thuốc';
@@ -1143,6 +1143,14 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get kitDeleteConfirm => 'Xóa';
+
+  @override
+  String get kitSync => 'Đồng bộ từ tủ';
+
+  @override
+  String kitSyncSuccess(int count) {
+    return 'Đã tìm thấy $count thuốc tương ứng trong tủ';
+  }
 
   @override
   String get scanCabinetTitle => '📷 Quét tủ thuốc';

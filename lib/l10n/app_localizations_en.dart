@@ -122,12 +122,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get termsOfService => 'Terms of Service';
 
   @override
-  String get privacyPolicyUrl => 'https://superkentbui-web.github.io/drugcarbinet_privacy/privacy_policy_en.html';
-
-  @override
-  String get termsOfServiceUrl => 'https://superkentbui-web.github.io/drugcarbinet_privacy/terms_of_use_en.html';
-
-  @override
   String get permissionsGranted => 'Notifications enabled! You\'ll receive medication reminders.';
 
   @override
@@ -385,6 +379,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get disclaimerSource => 'Pharmaceutical data referenced from DrugBank, FDA, MIMS Vietnam.';
+
+  @override
+  String get privacyPolicyUrl => 'https://superkentbui-web.github.io/drugcarbinet_privacy/privacy_policy_en.html';
+
+  @override
+  String get termsOfServiceUrl => 'https://superkentbui-web.github.io/drugcarbinet_privacy/terms_of_use_en.html';
 
   @override
   String get drugInteractionWarning => 'Drug Interaction Warning';
@@ -1143,6 +1143,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get kitDeleteConfirm => 'Delete';
+
+  @override
+  String get kitSync => 'Sync with cabinet';
+
+  @override
+  String kitSyncSuccess(int count) {
+    return 'Matched $count items with cabinet inventory';
+  }
 
   @override
   String get scanCabinetTitle => 'Cabinet Scan';

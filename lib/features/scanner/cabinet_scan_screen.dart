@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
 import 'package:permission_handler/permission_handler.dart';
 import '../../data/data.dart';
+import '../../data/services/medicine_extractor.dart';
 import '../../l10n/app_localizations.dart';
 import '../../shared/widgets/glass_scaffold.dart';
 import '../../theme/app_colors.dart';
