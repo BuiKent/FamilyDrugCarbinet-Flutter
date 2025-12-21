@@ -16,7 +16,8 @@ import 'features/medicine/edit_medicine_screen.dart';
 import 'features/medicine/medicine_detail_screen.dart';
 import 'features/onboarding/welcome_screen.dart';
 import 'features/onboarding/onboarding_welcome_screen.dart';
-import 'features/onboarding/disclaimer_screen.dart';
+import 'features/onboarding/onboarding_medical_screen.dart';
+import 'features/onboarding/onboarding_consent_screen.dart';
 import 'features/onboarding/permissions_screen.dart';
 import 'features/premium/premium_screen.dart';
 import 'features/reference/drug_reference_screen.dart';
@@ -155,15 +156,19 @@ class _FamilyDrugCarbinetState extends State<FamilyDrugCarbinet> {
           builder: (_) => AddMedicineScreen(cabinetId: args?['cabinetId'] as int?),
           settings: settings,
         );
-      // Onboarding screens
       case OnboardingWelcomeScreen.routeName:
         return MaterialPageRoute(
           builder: (_) => const OnboardingWelcomeScreen(),
           settings: settings,
         );
-      case DisclaimerScreen.routeName:
+      case OnboardingMedicalScreen.routeName:
         return MaterialPageRoute(
-          builder: (_) => const DisclaimerScreen(),
+          builder: (_) => const OnboardingMedicalScreen(),
+          settings: settings,
+        );
+      case OnboardingConsentScreen.routeName:
+        return MaterialPageRoute(
+          builder: (_) => const OnboardingConsentScreen(),
           settings: settings,
         );
     }

@@ -107,7 +107,7 @@ class OnboardingWelcomeScreen extends StatelessWidget {
                   width: double.infinity,
                   child: FilledButton(
                     onPressed: () {
-                      Navigator.of(context).pushReplacementNamed('/onboarding/disclaimer');
+                      Navigator.of(context).pushReplacementNamed('/onboarding/medical');
                     },
                     style: FilledButton.styleFrom(
                       backgroundColor: electricCyan,
