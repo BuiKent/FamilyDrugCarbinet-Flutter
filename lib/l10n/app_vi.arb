@@ -41,6 +41,11 @@
   "onboardingConsentText": "Để cung cấp tính năng quản lý thuốc, nhắc lịch và cảnh báo an toàn, bạn có thể nhập dữ liệu nhạy cảm (dị ứng, tình trạng sức khỏe, lịch sử dùng thuốc). Dữ liệu được lưu TẠI CHỖ trên thiết bị và KHÔNG chia sẻ với bên thứ ba.",
   "onboardingTermsCheckbox": "Tôi đồng ý Điều khoản sử dụng",
   "onboardingHealthConsentCheckbox": "Tôi đồng ý cho ứng dụng xử lý dữ liệu sức khỏe theo mô tả trong Chính sách riêng tư",
+  "onboardingLegalAgreement": "Bằng cách tiếp tục, bạn đồng ý với {privacyPolicy} và {termsOfService}",
+  "privacyPolicy": "Chính sách bảo mật",
+  "termsOfService": "Điều khoản dịch vụ",
+  "privacyPolicyUrl": "https://sites.google.com/view/family-drug-cabinet/privacy-policy",
+  "termsOfServiceUrl": "https://sites.google.com/view/family-drug-cabinet/terms-of-service",
   
   "permissionsGranted": "Đã bật thông báo! Bạn sẽ nhận được nhắc nhở uống thuốc.",
   "permissionsOptional": "Thông báo là tùy chọn. Bạn có thể bật sau trong Cài đặt.",

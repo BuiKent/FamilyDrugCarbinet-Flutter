@@ -299,6 +299,36 @@ abstract class AppLocalizations {
   /// **'I consent to the app processing my health data as described in the Privacy Policy'**
   String get onboardingHealthConsentCheckbox;
 
+  /// No description provided for @onboardingLegalAgreement.
+  ///
+  /// In en, this message translates to:
+  /// **'By continuing, you agree to our {privacyPolicy} and {termsOfService}'**
+  String onboardingLegalAgreement(Object privacyPolicy, Object termsOfService);
+
+  /// No description provided for @privacyPolicy.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy Policy'**
+  String get privacyPolicy;
+
+  /// No description provided for @termsOfService.
+  ///
+  /// In en, this message translates to:
+  /// **'Terms of Service'**
+  String get termsOfService;
+
+  /// No description provided for @privacyPolicyUrl.
+  ///
+  /// In en, this message translates to:
+  /// **'https://superkentbui-web.github.io/drugcarbinet_privacy/privacy_policy_en.html'**
+  String get privacyPolicyUrl;
+
+  /// No description provided for @termsOfServiceUrl.
+  ///
+  /// In en, this message translates to:
+  /// **'https://superkentbui-web.github.io/drugcarbinet_privacy/terms_of_use_en.html'**
+  String get termsOfServiceUrl;
+
   /// No description provided for @permissionsGranted.
   ///
   /// In en, this message translates to:
@@ -808,18 +838,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Pharmaceutical data referenced from DrugBank, FDA, MIMS Vietnam.'**
   String get disclaimerSource;
-
-  /// No description provided for @privacyPolicyUrl.
-  ///
-  /// In en, this message translates to:
-  /// **'https://superkentbui-web.github.io/drugcarbinet_privacy/privacy_policy_en.html'**
-  String get privacyPolicyUrl;
-
-  /// No description provided for @termsOfServiceUrl.
-  ///
-  /// In en, this message translates to:
-  /// **'https://superkentbui-web.github.io/drugcarbinet_privacy/terms_of_use_en.html'**
-  String get termsOfServiceUrl;
 
   /// No description provided for @drugInteractionWarning.
   ///

@@ -41,6 +41,11 @@
   "onboardingConsentText": "To provide medication tracking, reminders, and safety alerts, you may enter sensitive health data (allergies, conditions, medication history). This data is stored LOCALLY on your device only and is NOT shared with third parties.",
   "onboardingTermsCheckbox": "I agree to the Terms of Service",
   "onboardingHealthConsentCheckbox": "I consent to the app processing my health data as described in the Privacy Policy",
+  "onboardingLegalAgreement": "By continuing, you agree to our {privacyPolicy} and {termsOfService}",
+  "privacyPolicy": "Privacy Policy",
+  "termsOfService": "Terms of Service",
+  "privacyPolicyUrl": "https://sites.google.com/view/family-drug-cabinet/privacy-policy",
+  "termsOfServiceUrl": "https://sites.google.com/view/family-drug-cabinet/terms-of-service",
   
   "permissionsGranted": "Notifications enabled! You'll receive medication reminders.",
   "permissionsOptional": "Notifications are optional. You can enable them later in Settings.",

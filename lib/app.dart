@@ -18,6 +18,7 @@ import 'features/onboarding/welcome_screen.dart';
 import 'features/onboarding/onboarding_welcome_screen.dart';
 import 'features/onboarding/onboarding_medical_screen.dart';
 import 'features/onboarding/onboarding_consent_screen.dart';
+import 'features/onboarding/onboarding_final_screen.dart';
 import 'features/onboarding/permissions_screen.dart';
 import 'features/premium/premium_screen.dart';
 import 'features/reference/drug_reference_screen.dart';
@@ -171,6 +172,11 @@ class _FamilyDrugCarbinetState extends State<FamilyDrugCarbinet> {
           builder: (_) => const OnboardingConsentScreen(),
           settings: settings,
         );
+      case OnboardingFinalScreen.routeName:
+        return MaterialPageRoute(
+          builder: (_) => const OnboardingFinalScreen(),
+          settings: settings,
+        );
     }
     return null; // Fall through to static routes
   }
@@ -208,6 +214,7 @@ class _FamilyDrugCarbinetState extends State<FamilyDrugCarbinet> {
           },
           routes: {
             WelcomeScreen.routeName: (_) => const WelcomeScreen(),
+            OnboardingFinalScreen.routeName: (_) => const OnboardingFinalScreen(),
             PermissionsScreen.routeName: (_) => const PermissionsScreen(),
             SettingsScreen.routeName: (_) => const SettingsScreen(),
             PremiumScreen.routeName: (_) => const PremiumScreen(),

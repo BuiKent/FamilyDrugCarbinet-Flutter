@@ -111,6 +111,23 @@ class AppLocalizationsEn extends AppLocalizations {
   String get onboardingHealthConsentCheckbox => 'I consent to the app processing my health data as described in the Privacy Policy';
 
   @override
+  String onboardingLegalAgreement(Object privacyPolicy, Object termsOfService) {
+    return 'By continuing, you agree to our $privacyPolicy and $termsOfService';
+  }
+
+  @override
+  String get privacyPolicy => 'Privacy Policy';
+
+  @override
+  String get termsOfService => 'Terms of Service';
+
+  @override
+  String get privacyPolicyUrl => 'https://superkentbui-web.github.io/drugcarbinet_privacy/privacy_policy_en.html';
+
+  @override
+  String get termsOfServiceUrl => 'https://superkentbui-web.github.io/drugcarbinet_privacy/terms_of_use_en.html';
+
+  @override
   String get permissionsGranted => 'Notifications enabled! You\'ll receive medication reminders.';
 
   @override
@@ -368,12 +385,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get disclaimerSource => 'Pharmaceutical data referenced from DrugBank, FDA, MIMS Vietnam.';
-
-  @override
-  String get privacyPolicyUrl => 'https://superkentbui-web.github.io/drugcarbinet_privacy/privacy_policy_en.html';
-
-  @override
-  String get termsOfServiceUrl => 'https://superkentbui-web.github.io/drugcarbinet_privacy/terms_of_use_en.html';
 
   @override
   String get drugInteractionWarning => 'Drug Interaction Warning';

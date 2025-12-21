@@ -7,6 +7,7 @@ import '../../shared/widgets/glass_scaffold.dart';
 import '../../state/app_state.dart';
 import '../../theme/app_colors.dart';
 import '../home/home_shell.dart';
+import 'onboarding_final_screen.dart';
 
 /// Stage 2: Permissions Screen with notification permission request
 /// Simplified to just notification permission for medication reminders
@@ -68,10 +69,10 @@ class _PermissionsScreenState extends State<PermissionsScreen> {
                 height: 100,
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
-                  color: electricOrange.withValues(alpha: 0.15),
-                  border: Border.all(color: electricOrange.withValues(alpha: 0.5), width: 2),
+                  color: electricCyan.withValues(alpha: 0.1),
+                  border: Border.all(color: electricCyan.withValues(alpha: 0.3), width: 2),
                 ),
-                child: const Icon(Icons.notifications_active, size: 48, color: electricOrange),
+                child: const Icon(Icons.notifications_active_rounded, size: 48, color: electricCyan),
               ),
               const SizedBox(height: 32),
               
@@ -98,50 +99,35 @@ class _PermissionsScreenState extends State<PermissionsScreen> {
               
               const Spacer(),
               
-              // Status card
-              GlassCard(
-                padding: const EdgeInsets.all(16),
-                child: Row(
-                  children: [
-                    Icon(
-                      _notificationGranted ? Icons.check_circle : Icons.info_outline,
-                      color: _notificationGranted ? Colors.green : electricCyan,
-                    ),
-                    const SizedBox(width: 12),
-                    Expanded(
-                      child: Text(
-                        _notificationGranted
-                            ? copy.permissionsGranted
-                            : copy.permissionsOptional,
-                        style: TextStyle(color: textColor),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              
-              const SizedBox(height: 24),
-              
-              // Action buttons
+              // Action buttons (Align with Kotlin: Back and Next)
               Row(
                 children: [
-                  if (!_notificationGranted)
-                    Expanded(
-                      child: OutlinedButton(
-                        onPressed: _requestPermission,
-                        child: Text(copy.permissionsEnable),
+                  Expanded(
+                    child: OutlinedButton(
+                      onPressed: () => Navigator.of(context).pop(), // Correctly pops back to previous onboarding stage
+                      style: OutlinedButton.styleFrom(
+                        padding: const EdgeInsets.symmetric(vertical: 16),
+                        side: BorderSide(color: textColor.withValues(alpha: 0.3)),
+                        foregroundColor: textColor,
                       ),
+                      child: Text(copy.back),
                     ),
-                  if (!_notificationGranted) const SizedBox(width: 12),
+                  ),
+                  const SizedBox(width: 12),
                   Expanded(
                     child: FilledButton(
-                      onPressed: _finishOnboarding,
+                      onPressed: () async {
+                        await _requestPermission();
+                        if (mounted) {
+                          Navigator.of(context).pushReplacementNamed(OnboardingFinalScreen.routeName);
+                        }
+                      },
                       style: FilledButton.styleFrom(
                         backgroundColor: electricCyan,
                         foregroundColor: Colors.black,
                         padding: const EdgeInsets.symmetric(vertical: 16),
                       ),
-                      child: Text(_notificationGranted ? copy.commonContinue : copy.permissionsSkip),
+                      child: Text(copy.next),
                     ),
                   ),
                 ],
