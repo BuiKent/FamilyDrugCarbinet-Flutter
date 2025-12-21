@@ -47,7 +47,10 @@ class _SettingsScreenState extends State<SettingsScreen> with WidgetsBindingObse
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state == AppLifecycleState.resumed) {
-      _checkNotificationPermission();
+      // Small delay to allow system status to settle (especially on OEM devices)
+      Future.delayed(const Duration(milliseconds: 300), () {
+        if (mounted) _checkNotificationPermission();
+      });
     }
   }
 
@@ -61,11 +64,15 @@ class _SettingsScreenState extends State<SettingsScreen> with WidgetsBindingObse
   Future<void> _toggleNotifications(bool value) async {
     if (value) {
       final status = await Permission.notification.request();
-      setState(() => _notificationsEnabled = status.isGranted);
+      if (mounted) {
+        setState(() => _notificationsEnabled = status.isGranted);
+      }
       if (!status.isGranted) {
         _openNotificationSettings();
       }
     } else {
+      // Kotlin behavior: Toggle OFF opens system settings immediately
+      // Application cannot revoke its own permission programmatically
       _openNotificationSettings();
     }
   }
@@ -169,7 +176,7 @@ class _SettingsScreenState extends State<SettingsScreen> with WidgetsBindingObse
 
           // Card 2: Notifications
           SettingsTile(
-            icon: Icons.notifications_outlined,
+            icon: Icons.notifications, // Use Filled Icon matching Kotlin
             title: copy.settingsNotifications,
             subtitle: _notificationsEnabled
                 ? copy.settingsNotificationsEnabled
@@ -370,7 +377,7 @@ class _SettingsScreenState extends State<SettingsScreen> with WidgetsBindingObse
       ),
       child: Row(
         children: [
-          const Icon(Icons.warning_amber, color: Colors.red, size: 20),
+          const Icon(Icons.warning_rounded, color: Colors.red, size: 20),
           const SizedBox(width: 12),
           Expanded(
             child: Text(
