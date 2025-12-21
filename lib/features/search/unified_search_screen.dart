@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'package:flutter/material.dart';
 import '../../data/data.dart';
 import '../../l10n/app_localizations.dart';
@@ -20,6 +21,7 @@ class _UnifiedSearchScreenState extends State<UnifiedSearchScreen> {
   final _drugService = DrugReferenceService();
   final _medicineRepo = MedicineRepository();
   
+  Timer? _debounce;
   String _query = '';
   List<Medicine> _cabinetResults = [];
   List<DrugMonograph> _referenceResults = [];
@@ -35,40 +37,50 @@ class _UnifiedSearchScreenState extends State<UnifiedSearchScreen> {
   void dispose() {
     _searchController.dispose();
     _focusNode.dispose();
+    _debounce?.cancel();
     super.dispose();
   }
 
   Future<void> _performSearch(String query) async {
+    _debounce?.cancel();
     if (query.trim().isEmpty) {
       setState(() {
         _query = '';
         _cabinetResults = [];
         _referenceResults = [];
+        _isSearching = false;
       });
       return;
     }
 
     setState(() {
       _query = query;
-      _isSearching = true;
     });
 
-    try {
-      // Search in cabinet
-      final medicines = await _medicineRepo.searchMedicines(query);
-      
-      // Search in drug reference
-      final monographs = await _drugService.searchMonographs(query);
+    _debounce = Timer(const Duration(milliseconds: 300), () async {
+      final currentQuery = query.trim();
+      setState(() => _isSearching = true);
 
-      setState(() {
-        _cabinetResults = medicines;
-        _referenceResults = monographs;
-        _isSearching = false;
-      });
-    } catch (e) {
-      debugPrint('Search error: $e');
-      setState(() => _isSearching = false);
-    }
+      try {
+        // Parallel execution
+        final results = await Future.wait([
+          _medicineRepo.searchMedicines(currentQuery),
+          _drugService.searchMonographs(currentQuery),
+        ]);
+
+        // Guard against out-of-order results
+        if (query != _searchController.text) return;
+
+        setState(() {
+          _cabinetResults = results[0] as List<Medicine>;
+          _referenceResults = results[1] as List<DrugMonograph>;
+          _isSearching = false;
+        });
+      } catch (e) {
+        if (query != _searchController.text) return;
+        setState(() => _isSearching = false);
+      }
+    });
   }
 
   @override
@@ -170,8 +182,11 @@ class _UnifiedSearchScreenState extends State<UnifiedSearchScreen> {
             children: [
               Container(
                 padding: const EdgeInsets.all(10),
-                decoration: BoxDecoration(color: electricCyan.withValues(alpha: 0.2), borderRadius: BorderRadius.circular(8)),
-                child: Icon(Icons.medication, color: electricCyan),
+                decoration: BoxDecoration(
+                  color: Theme.of(context).colorScheme.primary.withValues(alpha: 0.15), 
+                  borderRadius: BorderRadius.circular(8)
+                ),
+                child: Icon(Icons.medication, color: Theme.of(context).colorScheme.primary),
               ),
               const SizedBox(width: 12),
               Expanded(
@@ -180,7 +195,7 @@ class _UnifiedSearchScreenState extends State<UnifiedSearchScreen> {
                   children: [
                     Text(medicine.name, style: TextStyle(fontWeight: FontWeight.bold, color: textColor)),
                     if (medicine.strength?.isNotEmpty == true)
-                      Text(medicine.strength!, style: TextStyle(fontSize: 12, color: electricCyan)),
+                      Text(medicine.strength!, style: TextStyle(fontSize: 12, color: Theme.of(context).colorScheme.secondary)),
                   ],
                 ),
               ),
@@ -218,8 +233,11 @@ class _UnifiedSearchScreenState extends State<UnifiedSearchScreen> {
             children: [
               Container(
                 padding: const EdgeInsets.all(10),
-                decoration: BoxDecoration(color: Colors.purple.withValues(alpha: 0.2), borderRadius: BorderRadius.circular(8)),
-                child: Icon(Icons.science, color: Colors.purple),
+                decoration: BoxDecoration(
+                  color: Colors.deepPurple.withValues(alpha: 0.15), 
+                  borderRadius: BorderRadius.circular(8)
+                ),
+                child: const Icon(Icons.science, color: Colors.deepPurple),
               ),
               const SizedBox(width: 12),
               Expanded(
@@ -227,7 +245,7 @@ class _UnifiedSearchScreenState extends State<UnifiedSearchScreen> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(monograph.activeIngredient, style: TextStyle(fontWeight: FontWeight.bold, color: textColor)),
-                    Text(monograph.therapeuticClass, style: TextStyle(fontSize: 12, color: Colors.purple)),
+                    Text(monograph.therapeuticClass, style: TextStyle(fontSize: 12, color: Colors.deepPurple.withValues(alpha: 0.8))),
                   ],
                 ),
               ),

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../../data/data.dart';
 import '../../l10n/app_localizations.dart';
 import '../../theme/app_colors.dart';
+import '../../shared/widgets/glass_scaffold.dart';
 
 /// Add Medicine Screen - Multi-step form
 class AddMedicineScreen extends StatefulWidget {
@@ -37,10 +38,12 @@ class _AddMedicineScreenState extends State<AddMedicineScreen> {
   DateTime? _expiryDate;
   String? _locationNote;
   int? _selectedCabinetId;
+  int? _ownerMemberId;
   
   // Data
   List<MedicineGroup> _groups = [];
   List<Cabinet> _cabinets = [];
+  List<FamilyMember> _members = [];
 
   @override
   void initState() {
@@ -54,9 +57,17 @@ class _AddMedicineScreenState extends State<AddMedicineScreen> {
     try {
       final drugRef = DrugReferenceService();
       final cabinetRepo = CabinetRepository();
+      final memberRepo = FamilyMemberRepository();
       
-      _groups = await drugRef.getAllGroups();
-      _cabinets = await cabinetRepo.getAll();
+      final res = await Future.wait([
+        drugRef.getAllGroups(),
+        cabinetRepo.getAll(),
+        memberRepo.getAllMembers(),
+      ]);
+
+      _groups = res[0] as List<MedicineGroup>;
+      _cabinets = res[1] as List<Cabinet>;
+      _members = res[2] as List<FamilyMember>;
       
       if (_selectedCabinetId == null && _cabinets.isNotEmpty) {
         _selectedCabinetId = _cabinets.first.id;
@@ -137,6 +148,7 @@ class _AddMedicineScreenState extends State<AddMedicineScreen> {
         unit: _unit,
         expiryDate: _expiryDate,
         locationNote: _locationNote?.trim(),
+        ownerMemberId: _ownerMemberId,
       );
       
       if (mounted) {
@@ -171,8 +183,7 @@ class _AddMedicineScreenState extends State<AddMedicineScreen> {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final textColor = isDark ? textWhite : lightTextPrimary;
 
-    return Scaffold(
-      backgroundColor: isDark ? voidBlack : Colors.grey.shade100,
+    return GlassScaffold(
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
@@ -358,6 +369,18 @@ class _AddMedicineScreenState extends State<AddMedicineScreen> {
             onChanged: (v) => setState(() => _selectedCabinetId = int.tryParse(v ?? '')),
           ),
           const SizedBox(height: 16),
+
+          // Member selection (Owner)
+          if (_members.isNotEmpty) ...[
+            _buildDropdown(
+              label: copy.familyTitle, // Use "Thành viên" or similar
+              value: _ownerMemberId?.toString() ?? '',
+              items: ['', ..._members.map((m) => m.id.toString())],
+              itemLabels: ['Unassigned', ..._members.map((m) => m.name)],
+              onChanged: (v) => setState(() => _ownerMemberId = int.tryParse(v ?? '')),
+            ),
+            const SizedBox(height: 16),
+          ],
           
           // Quantity
           Row(

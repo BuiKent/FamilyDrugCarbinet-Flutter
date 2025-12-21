@@ -17,6 +17,8 @@ class HistoryListScreen extends StatefulWidget {
 class _HistoryListScreenState extends State<HistoryListScreen> {
   bool _isLoading = true;
   UsageActionType? _filterType;
+  int? _filterMemberId;
+  List<FamilyMember> _members = [];
   
   List<UsageLogWithMedicine> _allLogs = [];
   Map<String, List<UsageLogWithMedicine>> _groupedLogs = {};
@@ -31,7 +33,16 @@ class _HistoryListScreenState extends State<HistoryListScreen> {
     setState(() => _isLoading = true);
     try {
       final historyRepo = HistoryRepository();
-      _allLogs = await historyRepo.getAllWithMedicine(limit: 200);
+      final memberRepo = FamilyMemberRepository();
+      
+      final results = await Future.wait([
+        historyRepo.getAllWithMedicine(limit: 500),
+        memberRepo.getAllMembers(),
+      ]);
+      
+      _allLogs = results[0] as List<UsageLogWithMedicine>;
+      _members = results[1] as List<FamilyMember>;
+      
       _applyFilter();
     } catch (e) {
       debugPrint('Error loading history: $e');
@@ -43,7 +54,11 @@ class _HistoryListScreenState extends State<HistoryListScreen> {
     var filtered = _allLogs;
     
     if (_filterType != null) {
-      filtered = _allLogs.where((log) => log.actionType == _filterType).toList();
+      filtered = filtered.where((log) => log.actionType == _filterType).toList();
+    }
+
+    if (_filterMemberId != null) {
+      filtered = filtered.where((log) => log.log.memberId == _filterMemberId).toList();
     }
     
     // Group by date
@@ -94,36 +109,66 @@ class _HistoryListScreenState extends State<HistoryListScreen> {
   }
 
   Widget _buildFilterChips(AppLocalizations copy, bool isDark) {
-    return SingleChildScrollView(
-      scrollDirection: Axis.horizontal,
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-      child: Row(
-        children: [
-          FilterChip(
-            label: Text(copy.historyFilterAll),
-            selected: _filterType == null,
-            onSelected: (selected) => _setFilter(null),
+    return Column(
+      children: [
+        // Action Type Filters
+        SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          padding: const EdgeInsets.fromLTRB(16, 8, 16, 4),
+          child: Row(
+            children: [
+              FilterChip(
+                label: Text(copy.historyFilterAll),
+                selected: _filterType == null,
+                onSelected: (selected) => _setFilter(null),
+              ),
+              const SizedBox(width: 8),
+              FilterChip(
+                label: Text(copy.historyFilterTake),
+                selected: _filterType == UsageActionType.tookDose,
+                onSelected: (selected) => _setFilter(selected ? UsageActionType.tookDose : null),
+              ),
+              const SizedBox(width: 8),
+              FilterChip(
+                label: Text(copy.historyFilterAdd),
+                selected: _filterType == UsageActionType.addedStock,
+                onSelected: (selected) => _setFilter(selected ? UsageActionType.addedStock : null),
+              ),
+              const SizedBox(width: 8),
+              FilterChip(
+                label: Text(copy.historyFilterDispose),
+                selected: _filterType == UsageActionType.removedExpired,
+                onSelected: (selected) => _setFilter(selected ? UsageActionType.removedExpired : null),
+              ),
+            ],
           ),
-          const SizedBox(width: 8),
-          FilterChip(
-            label: Text(copy.historyFilterTake),
-            selected: _filterType == UsageActionType.tookDose,
-            onSelected: (selected) => _setFilter(selected ? UsageActionType.tookDose : null),
+        ),
+        // Member Filters
+        if (_members.isNotEmpty)
+          SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+            child: Row(
+              children: [
+                ActionChip(
+                  avatar: Icon(Icons.people, size: 16, color: _filterMemberId == null ? Colors.white : Colors.grey),
+                  label: Text('All Members'),
+                  onPressed: () => setState(() { _filterMemberId = null; _applyFilter(); }),
+                  backgroundColor: _filterMemberId == null ? electricCyan.withValues(alpha: 0.2) : null,
+                ),
+                ..._members.map((m) => Padding(
+                  padding: const EdgeInsets.only(left: 8),
+                  child: ActionChip(
+                    label: Text(m.name),
+                    onPressed: () => setState(() { _filterMemberId = m.id; _applyFilter(); }),
+                    backgroundColor: _filterMemberId == m.id ? electricCyan.withValues(alpha: 0.2) : null,
+                    side: _filterMemberId == m.id ? BorderSide(color: electricCyan) : null,
+                  ),
+                )),
+              ],
+            ),
           ),
-          const SizedBox(width: 8),
-          FilterChip(
-            label: Text(copy.historyFilterAdd),
-            selected: _filterType == UsageActionType.addedStock,
-            onSelected: (selected) => _setFilter(selected ? UsageActionType.addedStock : null),
-          ),
-          const SizedBox(width: 8),
-          FilterChip(
-            label: Text(copy.historyFilterDispose),
-            selected: _filterType == UsageActionType.removedExpired,
-            onSelected: (selected) => _setFilter(selected ? UsageActionType.removedExpired : null),
-          ),
-        ],
-      ),
+      ],
     );
   }
 
@@ -257,6 +302,8 @@ class _HistoryLogCard extends StatelessWidget {
                 Text(
                   logWithMedicine.medicineName,
                   style: const TextStyle(fontWeight: FontWeight.w600),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
                 ),
                 const SizedBox(height: 2),
                 Row(

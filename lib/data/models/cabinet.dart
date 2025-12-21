@@ -5,6 +5,7 @@ class Cabinet {
   final String? description;
   final bool isDefault;
   final int sortOrder;
+  final DateTime createdAt;
 
   const Cabinet({
     this.id = 0,
@@ -12,6 +13,7 @@ class Cabinet {
     this.description,
     this.isDefault = false,
     this.sortOrder = 0,
+    required this.createdAt,
   });
 
   Cabinet copyWith({
@@ -20,6 +22,7 @@ class Cabinet {
     String? description,
     bool? isDefault,
     int? sortOrder,
+    DateTime? createdAt,
   }) {
     return Cabinet(
       id: id ?? this.id,
@@ -27,6 +30,7 @@ class Cabinet {
       description: description ?? this.description,
       isDefault: isDefault ?? this.isDefault,
       sortOrder: sortOrder ?? this.sortOrder,
+      createdAt: createdAt ?? this.createdAt,
     );
   }
 
@@ -37,6 +41,7 @@ class Cabinet {
       'description': description,
       'isDefault': isDefault ? 1 : 0,
       'sortOrder': sortOrder,
+      'createdAt': createdAt.toIso8601String(),
     };
   }
 
@@ -47,6 +52,9 @@ class Cabinet {
       description: map['description'] as String?,
       isDefault: (map['isDefault'] as int?) == 1,
       sortOrder: map['sortOrder'] as int? ?? 0,
+      createdAt: map['createdAt'] != null 
+          ? DateTime.parse(map['createdAt'] as String)
+          : DateTime.now(),
     );
   }
 }

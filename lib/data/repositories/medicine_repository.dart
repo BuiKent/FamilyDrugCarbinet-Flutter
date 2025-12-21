@@ -169,6 +169,17 @@ class MedicineRepository {
 
     return maps.map((m) {
       final medicine = Medicine.fromMap(m);
+      
+      // FIX: Robust date parsing to prevent crashes on corrupted entries
+      DateTime? expiryDate;
+      try {
+        if (m['expiryDate'] != null) {
+          expiryDate = DateTime.parse(m['expiryDate'] as String);
+        }
+      } catch (e) {
+        debugPrint('Invalid expiry date format for medicine ID ${medicine.id}: ${m['expiryDate']}');
+      }
+
       final inventory = InventoryItem(
         id: m['invId'] as int,
         medicineId: medicine.id,
@@ -176,9 +187,7 @@ class MedicineRepository {
         ownerMemberId: m['ownerMemberId'] as int?,
         quantity: (m['quantity'] as num).toDouble(),
         unit: m['unit'] as String,
-        expiryDate: m['expiryDate'] != null
-            ? DateTime.parse(m['expiryDate'] as String)
-            : null,
+        expiryDate: expiryDate,
         locationNote: m['locationNote'] as String?,
       );
       return MedicineWithInventory(medicine: medicine, inventory: inventory);
@@ -283,6 +292,7 @@ class MedicineRepository {
   }
 
   /// Add medicine with inventory (combined operation)
+  /// Prevents duplication if medicine already exists
   Future<int> addMedicineWithInventory({
     required Medicine medicine,
     required int cabinetId,
@@ -294,8 +304,21 @@ class MedicineRepository {
   }) async {
     final db = await _db.database;
     return db.transaction((txn) async {
-      // Insert medicine
-      final medicineId = await txn.insert('medicines', medicine.toMap()..remove('id'));
+      // Check if medicine already exists (name + form + strength)
+      final existing = await txn.query(
+        'medicines',
+        where: 'name = ? AND form = ? AND strength = ?',
+        whereArgs: [medicine.name, medicine.form, medicine.strength],
+        limit: 1,
+      );
+
+      int medicineId;
+      if (existing.isNotEmpty) {
+        medicineId = existing.first['id'] as int;
+      } else {
+        // Insert new medicine
+        medicineId = await txn.insert('medicines', medicine.toMap()..remove('id'));
+      }
       
       // Insert inventory item
       await txn.insert('inventory_items', {

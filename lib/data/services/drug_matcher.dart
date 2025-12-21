@@ -69,15 +69,24 @@ class DrugMatcher {
     List<String> knownNames, {
     double minConfidence = 0.5,
   }) {
-    if (query.trim().isEmpty || query.length < 3) return null;
+    final trimmed = query.trim();
+    if (trimmed.isEmpty || trimmed.length < 3) return null;
 
-    final normalizedQuery = normalize(query);
+    final normalizedQuery = normalize(trimmed);
     MatchResult? bestMatch;
 
     for (final name in knownNames) {
+      if (name.length < 3) continue;
+      
+      // OPTIMIZATION: Length-based pre-filter
+      // If length difference is too large, it can't be a good Levenshtein match
       final normalizedName = normalize(name);
+      final lenDiff = (normalizedQuery.length - normalizedName.length).abs();
+      if (lenDiff > 3 && !normalizedName.contains(normalizedQuery) && !normalizedQuery.contains(normalizedName)) {
+        continue;
+      }
 
-      // 1. Exact match (after normalization)
+      // 1. Exact match (after normalization) - Case sensitive check first for speed
       if (normalizedQuery == normalizedName) {
         return MatchResult(
           matchedName: name,
@@ -98,23 +107,28 @@ class DrugMatcher {
         if (bestMatch == null || result.confidence > bestMatch.confidence) {
           bestMatch = result;
         }
+        // EARLY EXIT for high confidence
+        if (result.confidence >= 0.98) break; 
         continue;
       }
 
       // 3. Levenshtein distance (for typos)
-      final distance = levenshteinDistance(normalizedQuery, normalizedName);
-      final maxLen = max(normalizedQuery.length, normalizedName.length);
-      if (distance <= 2 && maxLen >= 5) {
-        final confidence = 1.0 - (distance / maxLen);
-        if (confidence >= 0.85) {
-          final result = MatchResult(
-            matchedName: name,
-            originalQuery: query,
-            confidence: confidence,
-            matchType: MatchType.levenshtein,
-          );
-          if (bestMatch == null || result.confidence > bestMatch.confidence) {
-            bestMatch = result;
+      // Only run if lengths are close enough
+      if (lenDiff <= 2) {
+        final distance = levenshteinDistance(normalizedQuery, normalizedName);
+        final maxLen = max(normalizedQuery.length, normalizedName.length);
+        if (distance <= 2 && maxLen >= 5) {
+          final confidence = 1.0 - (distance / maxLen);
+          if (confidence >= 0.85) {
+            final result = MatchResult(
+              matchedName: name,
+              originalQuery: query,
+              confidence: confidence,
+              matchType: MatchType.levenshtein,
+            );
+            if (bestMatch == null || result.confidence > bestMatch.confidence) {
+              bestMatch = result;
+            }
           }
         }
       }
@@ -122,9 +136,7 @@ class DrugMatcher {
       // 4. Prefix matching
       final prefixLen = min(normalizedQuery.length, min(normalizedName.length, 5));
       if (prefixLen >= 4) {
-        final queryPrefix = normalizedQuery.substring(0, prefixLen).toLowerCase();
-        final namePrefix = normalizedName.substring(0, prefixLen).toLowerCase();
-        if (queryPrefix == namePrefix) {
+        if (normalizedName.toLowerCase().startsWith(normalizedQuery.substring(0, prefixLen).toLowerCase())) {
           final confidence = prefixLen / normalizedName.length;
           if (confidence >= 0.6) {
             final result = MatchResult(
@@ -140,8 +152,9 @@ class DrugMatcher {
         }
       }
 
-      // 5. Contains match
-      if (normalizedName.toLowerCase().contains(normalizedQuery.toLowerCase()) && 
+      // 5. Contains match (Substring)
+      if (normalizedName.length > normalizedQuery.length && 
+          normalizedName.toLowerCase().contains(normalizedQuery.toLowerCase()) && 
           normalizedQuery.length >= 4) {
         final confidence = normalizedQuery.length / normalizedName.length;
         if (confidence >= 0.5) {
@@ -156,37 +169,32 @@ class DrugMatcher {
           }
         }
       }
-
-      // 6. Name contains query
-      if (normalizedQuery.toLowerCase().contains(normalizedName.toLowerCase()) && 
-          normalizedName.length >= 4) {
-        final confidence = normalizedName.length / normalizedQuery.length;
-        if (confidence >= 0.5) {
-          final result = MatchResult(
-            matchedName: name,
-            originalQuery: query,
-            confidence: confidence * 0.75,
-            matchType: MatchType.contains,
-          );
-          if (bestMatch == null || result.confidence > bestMatch.confidence) {
-            bestMatch = result;
-          }
-        }
-      }
     }
 
     return bestMatch != null && bestMatch.confidence >= minConfidence ? bestMatch : null;
   }
 
   /// Normalize text: lowercase, remove diacritics, keep alphanumeric only
+  /// Optimized to avoid character list splitting/joining
   String normalize(String text) {
-    return text
-        .toLowerCase()
-        .split('')
-        .map((c) => _diacriticsMap[c] ?? c)
-        .join()
-        .replaceAll(RegExp(r'[^a-z0-9]'), '')
-        .trim();
+    if (text.isEmpty) return '';
+    final buffer = StringBuffer();
+    final lower = text.toLowerCase();
+    
+    for (var i = 0; i < lower.length; i++) {
+      final char = lower[i];
+      final mapped = _diacriticsMap[char];
+      if (mapped != null) {
+        buffer.write(mapped);
+      } else {
+        // Only keep a-z and 0-9
+        final code = lower.codeUnitAt(i);
+        if ((code >= 97 && code <= 122) || (code >= 48 && code <= 57)) {
+          buffer.write(char);
+        }
+      }
+    }
+    return buffer.toString();
   }
 
   /// Apply common OCR corrections

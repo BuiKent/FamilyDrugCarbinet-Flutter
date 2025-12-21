@@ -22,23 +22,48 @@ class DrugInteractionResult {
 /// Checks drug interactions between multiple ingredients
 class DrugInteractionChecker {
   final List<DrugInteraction> _interactions;
+  late final Map<String, DrugInteraction> _interactionMap;
 
-  DrugInteractionChecker(this._interactions);
+  DrugInteractionChecker(this._interactions) {
+    _interactionMap = _buildInteractionMap();
+  }
+
+  /// Build an optimized lookup map: "drug1|drug2" -> interaction
+  Map<String, DrugInteraction> _buildInteractionMap() {
+    final map = <String, DrugInteraction>{};
+    for (final interaction in _interactions) {
+      final a = interaction.drugA.toLowerCase().trim();
+      final b = interaction.drugB.toLowerCase().trim();
+      // Store with sorted keys to handle symmetry
+      final key = a.hashCode < b.hashCode ? '$a|$b' : '$b|$a';
+      map[key] = interaction;
+    }
+    return map;
+  }
 
   /// Check interactions between a list of ingredients
   /// Returns list of interactions sorted by severity (HIGH first)
   List<DrugInteractionResult> checkInteractions(List<String> ingredients) {
     if (ingredients.length < 2) return [];
 
+    // Remove duplicates and normalize
+    final uniqueIngredients = ingredients
+        .map((e) => e.trim().toLowerCase())
+        .where((e) => e.isNotEmpty)
+        .toSet()
+        .toList();
+
+    if (uniqueIngredients.length < 2) return [];
+
     final found = <DrugInteractionResult>[];
 
-    // Check each pair of ingredients
-    for (var i = 0; i < ingredients.length; i++) {
-      for (var j = i + 1; j < ingredients.length; j++) {
-        final interaction = _findInteraction(
-          ingredients[i].trim().toLowerCase(),
-          ingredients[j].trim().toLowerCase(),
-        );
+    // Check each pair of ingredients (O(N^2) lookups)
+    for (var i = 0; i < uniqueIngredients.length; i++) {
+      for (var j = i + 1; j < uniqueIngredients.length; j++) {
+        final drugA = uniqueIngredients[i];
+        final drugB = uniqueIngredients[j];
+        
+        final interaction = _findInteraction(drugA, drugB);
         if (interaction != null) {
           found.add(interaction);
         }
@@ -52,7 +77,7 @@ class DrugInteractionChecker {
         InteractionSeverity.moderate: 1,
         InteractionSeverity.low: 2,
       };
-      return severityOrder[a.severity]!.compareTo(severityOrder[b.severity]!);
+      return (severityOrder[a.severity] ?? 3).compareTo(severityOrder[b.severity] ?? 3);
     });
 
     return found;
@@ -63,24 +88,19 @@ class DrugInteractionChecker {
     return interactions.any((i) => i.severity == InteractionSeverity.high);
   }
 
-  /// Find interaction between two ingredients in database
+  /// Find interaction between two ingredients using the pre-indexed Map
   DrugInteractionResult? _findInteraction(String drugA, String drugB) {
-    for (final interaction in _interactions) {
-      final interactionDrugA = interaction.drugA.toLowerCase();
-      final interactionDrugB = interaction.drugB.toLowerCase();
+    final key = drugA.hashCode < drugB.hashCode ? '$drugA|$drugB' : '$drugB|$drugA';
+    final interaction = _interactionMap[key];
 
-      final match = (interactionDrugA.contains(drugA) && interactionDrugB.contains(drugB)) ||
-          (interactionDrugA.contains(drugB) && interactionDrugB.contains(drugA));
-
-      if (match) {
-        return DrugInteractionResult(
-          drugA: drugA,
-          drugB: drugB,
-          severity: _parseSeverityEnum(interaction.severity),
-          description: interaction.description,
-          recommendation: interaction.recommendation,
-        );
-      }
+    if (interaction != null) {
+      return DrugInteractionResult(
+        drugA: drugA,
+        drugB: drugB,
+        severity: _parseSeverityEnum(interaction.severity),
+        description: interaction.description,
+        recommendation: interaction.recommendation,
+      );
     }
     return null;
   }

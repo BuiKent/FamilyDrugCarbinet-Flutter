@@ -40,10 +40,14 @@ class CabinetRepository {
     return Cabinet.fromMap(maps.first);
   }
 
-  /// Insert a new cabinet
+  /// Insert a new cabinet with createdAt
   Future<int> insert(Cabinet cabinet) async {
     final db = await _db.database;
-    return db.insert('cabinets', cabinet.toMap()..remove('id'));
+    final data = cabinet.toMap()..remove('id');
+    if (data['createdAt'] == null) {
+      data['createdAt'] = DateTime.now().toIso8601String();
+    }
+    return db.insert('cabinets', data);
   }
 
   /// Update a cabinet

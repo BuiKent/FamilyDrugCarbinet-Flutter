@@ -3,6 +3,7 @@ import '../../core/core.dart';
 import '../../data/data.dart';
 import '../../l10n/app_localizations.dart';
 import '../../theme/app_colors.dart';
+import '../../shared/widgets/glass_scaffold.dart';
 
 /// Medicine Detail Screen - Shows medicine info with actions
 class MedicineDetailScreen extends StatefulWidget {
@@ -119,83 +120,6 @@ class _MedicineDetailScreenState extends State<MedicineDetailScreen> {
     }
   }
 
-  Future<bool?> _showSafetyWarningDialog(SafetyCheckResult result) {
-    final copy = AppLocalizations.of(context)!;
-    final allMessages = [...result.errors, ...result.warnings];
-    
-    return showDialog<bool>(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: Row(
-          children: [
-            Icon(
-              result.hasErrors ? Icons.error : Icons.warning_amber,
-              color: result.hasErrors ? Colors.red : Colors.orange,
-            ),
-            const SizedBox(width: 8),
-            Text(copy.safetyWarningTitle),
-          ],
-        ),
-        content: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: allMessages.map((msg) => Padding(
-            padding: const EdgeInsets.symmetric(vertical: 4),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Icon(
-                  Icons.circle,
-                  size: 8,
-                  color: result.errors.contains(msg) ? Colors.red : Colors.orange,
-                ),
-                const SizedBox(width: 8),
-                Expanded(
-                  child: Text(_getSafetyMessageText(copy, msg)),
-                ),
-              ],
-            ),
-          )).toList(),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(context).pop(false),
-            child: Text(copy.safetyWarningCancel),
-          ),
-          if (!result.hasErrors)
-            TextButton(
-              onPressed: () => Navigator.of(context).pop(true),
-              child: Text(copy.safetyWarningProceed),
-            ),
-        ],
-      ),
-    );
-  }
-
-  String _getSafetyMessageText(AppLocalizations copy, SafetyMessage msg) {
-    switch (msg.type) {
-      case SafetyMessageType.exceedsSingleDose:
-        return copy.safetyExceedsSingleDose(msg.args.isNotEmpty ? msg.args[0] : '?');
-      case SafetyMessageType.exceedsDailyDose:
-        return copy.safetyExceedsDailyDose(msg.args.isNotEmpty ? msg.args[0] : '?');
-      case SafetyMessageType.intervalTooShort:
-        return copy.safetyIntervalTooShort(
-          msg.args.isNotEmpty ? msg.args[0] : '?',
-          msg.args.length > 1 ? msg.args[1] : '?',
-        );
-      case SafetyMessageType.exceedsChildDose:
-        return copy.safetyExceedsChildDose(msg.args.length > 2 ? msg.args[2] : '?');
-      case SafetyMessageType.exceedsElderlyDose:
-        return copy.safetyExceedsElderlyDose(msg.detailArgs.isNotEmpty ? msg.detailArgs[0] : '?');
-      case SafetyMessageType.missingWeight:
-        return copy.safetyMissingWeight(msg.args.isNotEmpty ? msg.args[0] : '?');
-      case SafetyMessageType.noMonograph:
-        return copy.safetyNoMonograph;
-      case SafetyMessageType.generalWarning:
-        return msg.args.isNotEmpty ? msg.args[0] : 'Warning';
-    }
-  }
-
   Future<void> _addStock() async {
     if (_inventory == null) return;
     
@@ -218,70 +142,6 @@ class _MedicineDetailScreenState extends State<MedicineDetailScreen> {
         debugPrint('Error adding stock: $e');
       }
     }
-  }
-
-  Future<double?> _showQuantityDialog({
-    required String title,
-    required double maxQuantity,
-  }) async {
-    double quantity = 1;
-    
-    return showDialog<double>(
-      context: context,
-      builder: (context) {
-        return StatefulBuilder(
-          builder: (context, setDialogState) {
-            return AlertDialog(
-              title: Text(title),
-              content: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      IconButton(
-                        onPressed: quantity > 1
-                            ? () => setDialogState(() => quantity--)
-                            : null,
-                        icon: const Icon(Icons.remove_circle_outline),
-                      ),
-                      Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 16),
-                        child: Text(
-                          quantity.toStringAsFixed(0),
-                          style: Theme.of(context).textTheme.headlineMedium,
-                        ),
-                      ),
-                      IconButton(
-                        onPressed: quantity < maxQuantity
-                            ? () => setDialogState(() => quantity++)
-                            : null,
-                        icon: const Icon(Icons.add_circle_outline),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 8),
-                  Text(
-                    _inventory?.unit ?? '',
-                    style: Theme.of(context).textTheme.bodyMedium,
-                  ),
-                ],
-              ),
-              actions: [
-                TextButton(
-                  onPressed: () => Navigator.of(context).pop(),
-                  child: const Text('Cancel'),
-                ),
-                FilledButton(
-                  onPressed: () => Navigator.of(context).pop(quantity),
-                  child: const Text('Confirm'),
-                ),
-              ],
-            );
-          },
-        );
-      },
-    );
   }
 
   Future<void> _deleteMedicine() async {
@@ -311,7 +171,7 @@ class _MedicineDetailScreenState extends State<MedicineDetailScreen> {
       try {
         final medicineRepo = MedicineRepository();
         await medicineRepo.deleteMedicine(_medicine!.id);
-        if (mounted) Navigator.of(context).pop();
+        if (mounted) Navigator.of(context).of(context).pop(); // Go back
       } catch (e) {
         debugPrint('Error deleting: $e');
       }
@@ -325,8 +185,7 @@ class _MedicineDetailScreenState extends State<MedicineDetailScreen> {
     final isDark = theme.brightness == Brightness.dark;
     final textColor = isDark ? textWhite : lightTextPrimary;
 
-    return Scaffold(
-      backgroundColor: isDark ? voidBlack : Colors.grey.shade100,
+    return GlassScaffold(
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
@@ -514,5 +373,151 @@ class _MedicineDetailScreenState extends State<MedicineDetailScreen> {
         ),
       ),
     );
+  }
+
+  String _getSafetyMessageText(AppLocalizations copy, SafetyMessage msg) {
+    switch (msg.type) {
+      case SafetyMessageType.exceedsSingleDose:
+        return copy.safetyExceedsSingleDose(msg.args.isNotEmpty ? msg.args[0] : '?');
+      case SafetyMessageType.exceedsDailyDose:
+        return copy.safetyExceedsDailyDose(msg.args.isNotEmpty ? msg.args[0] : '?');
+      case SafetyMessageType.intervalTooShort:
+        return copy.safetyIntervalTooShort(
+          msg.args.isNotEmpty ? msg.args[0] : '?',
+          msg.args.length > 1 ? msg.args[1] : '?',
+        );
+      case SafetyMessageType.exceedsChildDose:
+        return copy.safetyExceedsChildDose(msg.args.length > 2 ? msg.args[2] : '?');
+      case SafetyMessageType.exceedsElderlyDose:
+        return copy.safetyExceedsElderlyDose(msg.detailArgs.isNotEmpty ? msg.detailArgs[0] : '?');
+      case SafetyMessageType.missingWeight:
+        return copy.safetyMissingWeight(msg.args.isNotEmpty ? msg.args[0] : '?');
+      case SafetyMessageType.noMonograph:
+        return copy.safetyNoMonograph;
+      case SafetyMessageType.generalWarning:
+        return msg.args.isNotEmpty ? msg.args[0] : 'Warning';
+    }
+  }
+
+  Future<bool?> _showSafetyWarningDialog(SafetyCheckResult result) {
+    final copy = AppLocalizations.of(context)!;
+    final allMessages = [...result.errors, ...result.warnings];
+    
+    return showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Row(
+          children: [
+            Icon(
+              result.hasErrors ? Icons.error : Icons.warning_amber,
+              color: result.hasErrors ? Colors.red : Colors.orange,
+            ),
+            const SizedBox(width: 8),
+            Text(copy.safetyWarningTitle),
+          ],
+        ),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: allMessages.map((msg) => Padding(
+            padding: const EdgeInsets.symmetric(vertical: 4),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Icon(
+                  Icons.circle,
+                  size: 8,
+                  color: result.errors.contains(msg) ? Colors.red : Colors.orange,
+                ),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Text(_getSafetyMessageText(copy, msg)),
+                ),
+              ],
+            ),
+          )).toList(),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(false),
+            child: Text(copy.safetyWarningCancel),
+          ),
+          if (!result.hasErrors)
+            TextButton(
+              onPressed: () => Navigator.of(context).pop(true),
+              child: Text(copy.safetyWarningProceed),
+            ),
+        ],
+      ),
+    );
+  }
+
+  Future<double?> _showQuantityDialog({
+    required String title,
+    required double maxQuantity,
+  }) async {
+    double quantity = 1;
+    
+    return showDialog<double>(
+      context: context,
+      builder: (context) {
+        return StatefulBuilder(
+          builder: (context, setDialogState) {
+            return AlertDialog(
+              title: Text(title),
+              content: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      IconButton(
+                        onPressed: quantity > 1
+                            ? () => setDialogState(() => quantity--)
+                            : null,
+                        icon: const Icon(Icons.remove_circle_outline),
+                      ),
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 16),
+                        child: Text(
+                          quantity.toStringAsFixed(0),
+                          style: Theme.of(context).textTheme.headlineMedium,
+                        ),
+                      ),
+                      IconButton(
+                        onPressed: quantity < maxQuantity
+                            ? () => setDialogState(() => quantity++)
+                            : null,
+                        icon: const Icon(Icons.add_circle_outline),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 8),
+                  Text(
+                    _inventory?.unit ?? '',
+                    style: Theme.of(context).textTheme.bodyMedium,
+                  ),
+                ],
+              ),
+              actions: [
+                TextButton(
+                  onPressed: () => Navigator.of(context).pop(),
+                  child: const Text('Cancel'),
+                ),
+                FilledButton(
+                  onPressed: () => Navigator.of(context).pop(quantity),
+                  child: const Text('Confirm'),
+                ),
+              ],
+            );
+          },
+        );
+      },
+    );
+  }
+
+  @override
+  void dispose() {
+    super.dispose();
   }
 }

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../../data/data.dart';
 import '../../l10n/app_localizations.dart';
 import '../../theme/app_colors.dart';
+import '../../shared/widgets/glass_scaffold.dart';
 
 /// Add Family Member Screen - Form to add family member profile
 class AddFamilyMemberScreen extends StatefulWidget {
@@ -27,6 +28,8 @@ class _AddFamilyMemberScreenState extends State<AddFamilyMemberScreen> {
   bool _hasKidneyIssue = false;
   bool _isPregnant = false;
   bool _isBreastfeeding = false;
+  bool _isChild = false;
+  bool _isElderly = false;
   bool _isSaving = false;
   
   bool get _isEditing => widget.memberToEdit != null;
@@ -46,6 +49,8 @@ class _AddFamilyMemberScreenState extends State<AddFamilyMemberScreen> {
       _hasKidneyIssue = m.hasKidneyIssue;
       _isPregnant = m.isPregnant;
       _isBreastfeeding = m.isBreastfeeding;
+      _isChild = m.isChild;
+      _isElderly = m.isElderly;
     }
   }
 
@@ -78,6 +83,8 @@ class _AddFamilyMemberScreenState extends State<AddFamilyMemberScreen> {
         hasKidneyIssue: _hasKidneyIssue,
         isPregnant: _isPregnant,
         isBreastfeeding: _isBreastfeeding,
+        isChild: _isChild,
+        isElderly: _isElderly,
         allergies: _allergiesController.text.trim().isEmpty 
             ? null 
             : _allergiesController.text.trim(),
@@ -150,8 +157,7 @@ class _AddFamilyMemberScreenState extends State<AddFamilyMemberScreen> {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final textColor = isDark ? textWhite : lightTextPrimary;
 
-    return Scaffold(
-      backgroundColor: isDark ? voidBlack : Colors.grey.shade100,
+    return GlassScaffold(
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
@@ -230,6 +236,20 @@ class _AddFamilyMemberScreenState extends State<AddFamilyMemberScreen> {
                 icon: Icons.cake,
                 keyboardType: TextInputType.number,
                 hint: 'VD: 1990',
+                onChanged: (val) {
+                  final year = int.tryParse(val);
+                  if (year != null) {
+                    final age = DateTime.now().year - year;
+                    setState(() {
+                      _isChild = age < 12;
+                      _isElderly = age >= 65;
+                      if (_isChild || _isElderly) {
+                        _isPregnant = false;
+                        _isBreastfeeding = false;
+                      }
+                    });
+                  }
+                },
               ),
               const SizedBox(height: 16),
 

@@ -3,6 +3,7 @@ import 'package:mobile_scanner/mobile_scanner.dart';
 import 'package:permission_handler/permission_handler.dart';
 import '../../l10n/app_localizations.dart';
 import '../../theme/app_colors.dart';
+import '../../shared/widgets/glass_scaffold.dart';
 
 /// Scanner Screen - Scan medicine barcode or text
 class ScannerScreen extends StatefulWidget {
@@ -121,8 +122,7 @@ class _ScannerScreenState extends State<ScannerScreen> {
     final isDark = theme.brightness == Brightness.dark;
     final textColor = isDark ? textWhite : lightTextPrimary;
 
-    return Scaffold(
-      backgroundColor: isDark ? voidBlack : Colors.grey.shade100,
+    return GlassScaffold(
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
@@ -130,14 +130,24 @@ class _ScannerScreenState extends State<ScannerScreen> {
           copy.scannerTitle,
           style: TextStyle(color: textColor, fontWeight: FontWeight.bold),
         ),
+        leading: IconButton(
+          icon: Icon(Icons.arrow_back, color: textColor),
+          onPressed: () => Navigator.pop(context),
+        ),
         actions: [
           if (_scannerController != null)
-            IconButton(
-              icon: Icon(
-                _scannerController!.torchEnabled ? Icons.flash_on : Icons.flash_off,
-                color: textColor,
-              ),
-              onPressed: () => _scannerController?.toggleTorch(),
+            ValueListenableBuilder(
+              valueListenable: _scannerController!,
+              builder: (context, state, child) {
+                final isTorchOn = state.torchState == TorchState.on;
+                return IconButton(
+                  icon: Icon(
+                    isTorchOn ? Icons.flash_on : Icons.flash_off,
+                    color: isTorchOn ? electricCyan : textColor,
+                  ),
+                  onPressed: () => _scannerController?.toggleTorch(),
+                );
+              },
             ),
         ],
       ),
@@ -159,10 +169,15 @@ class _ScannerScreenState extends State<ScannerScreen> {
                 const SizedBox(width: 12),
                 Expanded(
                   child: _ModeButton(
-                    label: copy.scannerText,
-                    icon: Icons.document_scanner,
+                    label: copy.scannerText, // Relabel in arb or here if needed
+                    icon: Icons.auto_graph,
                     isSelected: _selectedMode == 1,
-                    onTap: () => setState(() => _selectedMode = 1),
+                    onTap: () {
+                      setState(() => _selectedMode = 1);
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        const SnackBar(content: Text('Visual text recognition coming soon. Use Barcode for now.')),
+                      );
+                    },
                   ),
                 ),
               ],

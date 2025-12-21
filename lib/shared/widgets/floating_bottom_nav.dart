@@ -71,7 +71,7 @@ class FloatingBottomNav extends StatelessWidget {
               onPressed: () => onTap(index),
               icon: Icon(
                 isSelected ? item.selectedIcon : item.icon,
-                size: 28,
+                size: 32,
                 color: isSelected 
                     ? activeIconTint 
                     : iconColor.withValues(alpha: 0.5),

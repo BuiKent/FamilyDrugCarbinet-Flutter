@@ -35,7 +35,8 @@ class AppDatabase {
         name TEXT NOT NULL,
         description TEXT,
         isDefault INTEGER DEFAULT 0,
-        sortOrder INTEGER DEFAULT 0
+        sortOrder INTEGER DEFAULT 0,
+        createdAt TEXT NOT NULL
       )
     ''');
 
@@ -120,6 +121,7 @@ class AppDatabase {
     ''');
     await db.execute('CREATE INDEX idx_medicines_groupId ON medicines(groupId)');
     await db.execute('CREATE INDEX idx_medicines_monographId ON medicines(monographId)');
+    await db.execute('CREATE INDEX idx_medicines_name ON medicines(name)');
 
     // Create inventory_items table
     await db.execute('''

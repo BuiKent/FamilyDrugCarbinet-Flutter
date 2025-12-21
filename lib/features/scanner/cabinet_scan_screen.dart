@@ -123,21 +123,12 @@ class _CabinetScanScreenState extends State<CabinetScanScreen> {
   void _processDetectedTexts() {
     if (_detectedTexts.isEmpty) return;
 
-    final medicines = _detectedTexts
-        .where((t) => t.length >= 3 && t.length <= 40)
-        .where((t) => !t.split('').every((c) => int.tryParse(c) != null))
-        .take(15)
-        .map((t) => DetectedMedicine(text: t))
-        .toList();
-
-    if (medicines.isNotEmpty) {
-      setState(() {
-        _detectedMedicines = medicines;
-        _isScanning = false;
-        _scanComplete = true;
-      });
-      _scannerController?.stop();
-    }
+    setState(() {
+      _detectedMedicines = _detectedTexts
+          .map((t) => DetectedMedicine(text: t))
+          .toList();
+      _scanComplete = _detectedMedicines.isNotEmpty;
+    });
   }
 
   void _rescan() {
@@ -183,9 +174,7 @@ class _CabinetScanScreenState extends State<CabinetScanScreen> {
       // Get default cabinet
       final defaultCabinet = await cabinetRepo.getDefault();
       
-      // Use database transaction for atomicity - all or nothing
-      // If any insert fails, everything is rolled back
-      final db = await medicineRepo.getDatabase();
+      final db = await AppDatabase.instance.database;
       int savedCount = 0;
       
       await db.transaction((txn) async {
@@ -384,32 +373,23 @@ class _CabinetScanScreenState extends State<CabinetScanScreen> {
               ],
             ),
           ),
-        // Demo button to simulate detection
-        Positioned(
-          bottom: 16,
-          left: 0,
-          right: 0,
-          child: Center(
-            child: ElevatedButton.icon(
-              onPressed: () {
-                // Simulate detected medicines for demo
-                _onTextDetected([
-                  'Paracetamol 500mg',
-                  'Vitamin C 1000mg',
-                  'Ibuprofen 200mg',
-                  'Amoxicillin 500mg',
-                  'Aspirin 100mg',
-                ]);
-              },
-              icon: const Icon(Icons.document_scanner),
-              label: const Text('Scan'),
-              style: ElevatedButton.styleFrom(
-                backgroundColor: electricCyan,
-                foregroundColor: Colors.white,
+        if (_isScanning && _detectedTexts.isNotEmpty)
+          Positioned(
+            bottom: 16,
+            left: 0,
+            right: 0,
+            child: Center(
+              child: ElevatedButton.icon(
+                onPressed: () => setState(() => _isScanning = false),
+                icon: const Icon(Icons.check),
+                label: const Text('Finish Scan'),
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: electricCyan,
+                  foregroundColor: Colors.white,
+                ),
               ),
             ),
           ),
-        ),
       ],
     );
   }

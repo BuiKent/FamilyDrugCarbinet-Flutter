@@ -3,16 +3,7 @@ import '../../data/data.dart';
 import '../../l10n/app_localizations.dart';
 import '../../theme/app_colors.dart';
 import 'add_family_member_screen.dart';
-
-/// Family Members Screen - Manage family health profiles
-class FamilyMembersScreen extends StatefulWidget {
-  const FamilyMembersScreen({super.key});
-
-  static const routeName = '/family';
-
-  @override
-  State<FamilyMembersScreen> createState() => _FamilyMembersScreenState();
-}
+import '../../shared/widgets/glass_scaffold.dart';
 
 class _FamilyMembersScreenState extends State<FamilyMembersScreen> {
   bool _isLoading = true;
@@ -28,7 +19,7 @@ class _FamilyMembersScreenState extends State<FamilyMembersScreen> {
     setState(() => _isLoading = true);
     try {
       final memberRepo = FamilyMemberRepository();
-      _members = await memberRepo.getAll();
+      _members = await memberRepo.getAllMembers();
     } catch (e) {
       debugPrint('Error loading members: $e');
     }
@@ -62,14 +53,17 @@ class _FamilyMembersScreenState extends State<FamilyMembersScreen> {
     final isDark = theme.brightness == Brightness.dark;
     final textColor = isDark ? textWhite : lightTextPrimary;
 
-    return Scaffold(
-      backgroundColor: isDark ? voidBlack : Colors.grey.shade100,
+    return GlassScaffold(
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
         title: Text(
           copy.familyTitle,
           style: TextStyle(color: textColor, fontWeight: FontWeight.bold),
+        ),
+        leading: IconButton(
+          icon: Icon(Icons.arrow_back, color: textColor),
+          onPressed: () => Navigator.pop(context),
         ),
       ),
       body: _isLoading

@@ -182,58 +182,59 @@ class _FamilyDrugCarbinetState extends State<FamilyDrugCarbinet> {
 
   @override
   Widget build(BuildContext context) {
-    return AnimatedBuilder(
-      animation: widget.appState,
-      builder: (context, _) {
-        final baseLight = buildLightTheme();
-        final baseDark = buildDarkTheme();
-        
-        return MaterialApp(
-          navigatorKey: _navigatorKey,
-          title: 'Family Drug Cabinet',
-          debugShowCheckedModeBanner: false,
-          theme: baseLight,
-          darkTheme: baseDark,
-          themeMode: widget.appState.themeMode,
-          locale: widget.appState.locale,
-          localizationsDelegates: AppLocalizations.localizationsDelegates,
-          supportedLocales: AppLocalizations.supportedLocales,
-          initialRoute: _getInitialRoute(),
-          onGenerateRoute: _onGenerateRoute,
-          builder: (context, child) {
+    return MaterialApp(
+      navigatorKey: _navigatorKey,
+      title: 'Family Drug Cabinet',
+      debugShowCheckedModeBanner: false,
+      // Wrap only the theme/locale properties with AnimatedBuilder
+      theme: buildLightTheme(),
+      darkTheme: buildDarkTheme(),
+      themeMode: widget.appState.themeMode,
+      locale: widget.appState.locale,
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
+      initialRoute: _getInitialRoute(),
+      onGenerateRoute: _onGenerateRoute,
+      builder: (context, child) {
+        // Only rebuild typography and theme wrapper when needed
+        return ListenableBuilder(
+          listenable: widget.appState,
+          builder: (context, _) {
             final isDark = Theme.of(context).brightness == Brightness.dark;
             final typography = isDark 
                 ? AppTypography.dark(context)
                 : AppTypography.light(context);
             
             return Theme(
-              data: Theme.of(context).copyWith(textTheme: typography),
+              data: Theme.of(context).copyWith(
+                textTheme: typography,
+              ),
               child: child ?? const SizedBox(),
             );
           },
-          routes: {
-            OnboardingFinalScreen.routeName: (_) => const OnboardingFinalScreen(),
-            PermissionsScreen.routeName: (_) => const PermissionsScreen(),
-            SettingsScreen.routeName: (_) => const SettingsScreen(),
-            PremiumScreen.routeName: (_) => const PremiumScreen(),
-            AboutScreen.routeName: (_) => const AboutScreen(),
-            HomeShell.routeName: (_) => const HomeShell(),
-            HomeScreen.routeName: (_) => const HomeScreen(),
-            HistoryScreen.routeName: (_) => const HistoryScreen(),
-            AddMedicineScreen.routeName: (_) => const AddMedicineScreen(),
-            ScheduleListScreen.routeName: (_) => const ScheduleListScreen(),
-            AddScheduleScreen.routeName: (_) => const AddScheduleScreen(),
-            HistoryListScreen.routeName: (_) => const HistoryListScreen(),
-            DrugReferenceScreen.routeName: (_) => const DrugReferenceScreen(),
-            ScannerScreen.routeName: (_) => const ScannerScreen(),
-            FamilyMembersScreen.routeName: (_) => const FamilyMembersScreen(),
-            EmergencyKitsScreen.routeName: (_) => const EmergencyKitsScreen(),
-            CabinetScanScreen.routeName: (_) => const CabinetScanScreen(),
-            UnifiedSearchScreen.routeName: (_) => const UnifiedSearchScreen(),
-            GroupCabinetScreen.routeName: (_) => const GroupCabinetScreen(groupId: ''),
-            HealthTwinScreen.routeName: (_) => const HealthTwinScreen(),
-          },
         );
+      },
+      routes: {
+        OnboardingFinalScreen.routeName: (_) => const OnboardingFinalScreen(),
+        PermissionsScreen.routeName: (_) => const PermissionsScreen(),
+        SettingsScreen.routeName: (_) => const SettingsScreen(),
+        PremiumScreen.routeName: (_) => const PremiumScreen(),
+        AboutScreen.routeName: (_) => const AboutScreen(),
+        HomeShell.routeName: (_) => const HomeShell(),
+        HomeScreen.routeName: (_) => const HomeScreen(),
+        HistoryScreen.routeName: (_) => const HistoryScreen(),
+        AddMedicineScreen.routeName: (_) => const AddMedicineScreen(),
+        ScheduleListScreen.routeName: (_) => const ScheduleListScreen(),
+        AddScheduleScreen.routeName: (_) => const AddScheduleScreen(),
+        HistoryListScreen.routeName: (_) => const HistoryListScreen(),
+        DrugReferenceScreen.routeName: (_) => const DrugReferenceScreen(),
+        ScannerScreen.routeName: (_) => const ScannerScreen(),
+        FamilyMembersScreen.routeName: (_) => const FamilyMembersScreen(),
+        EmergencyKitsScreen.routeName: (_) => const EmergencyKitsScreen(),
+        CabinetScanScreen.routeName: (_) => const CabinetScanScreen(),
+        UnifiedSearchScreen.routeName: (_) => const UnifiedSearchScreen(),
+        GroupCabinetScreen.routeName: (_) => const GroupCabinetScreen(groupId: ''),
+        HealthTwinScreen.routeName: (_) => const HealthTwinScreen(),
       },
     );
   }

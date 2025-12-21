@@ -7,6 +7,7 @@ import 'package:permission_handler/permission_handler.dart';
 
 import '../../l10n/app_localizations.dart';
 import '../../shared/widgets/settings_tile.dart';
+import '../../shared/widgets/glass_scaffold.dart';
 import '../../state/app_state.dart';
 import '../../data/database/app_database.dart';
 import '../../theme/app_colors.dart';
@@ -14,8 +15,6 @@ import '../premium/premium_screen.dart';
 import '../about/about_screen.dart';
 
 /// Settings Screen - Simplified for local-only mode (no auth)
-/// Cards: Language, Notifications, Premium, Rate, Share, About, Privacy, Terms, 
-///        Data Management (Delete All, Reset Consent)
 class SettingsScreen extends StatefulWidget {
   const SettingsScreen({super.key});
 
@@ -28,7 +27,6 @@ class SettingsScreen extends StatefulWidget {
 class _SettingsScreenState extends State<SettingsScreen> with WidgetsBindingObserver {
   bool _notificationsEnabled = false;
 
-  // Privacy Policy and Terms URLs
   static const _privacyPolicyUrl = 'https://superkentbui-web.github.io/drugcarbinet_privacy/privacy_policy_en.html';
   static const _termsOfServiceUrl = 'https://superkentbui-web.github.io/drugcarbinet_privacy/terms_of_use_en.html';
 
@@ -48,7 +46,6 @@ class _SettingsScreenState extends State<SettingsScreen> with WidgetsBindingObse
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state == AppLifecycleState.resumed) {
-      // Small delay to allow system status to settle (especially on OEM devices)
       Future.delayed(const Duration(milliseconds: 300), () {
         if (mounted) _checkNotificationPermission();
       });
@@ -72,8 +69,6 @@ class _SettingsScreenState extends State<SettingsScreen> with WidgetsBindingObse
         _openNotificationSettings();
       }
     } else {
-      // Kotlin behavior: Toggle OFF opens system settings immediately
-      // Application cannot revoke its own permission programmatically
       _openNotificationSettings();
     }
   }
@@ -83,7 +78,6 @@ class _SettingsScreenState extends State<SettingsScreen> with WidgetsBindingObse
     try {
       await platform.invokeMethod('openNotificationSettings');
     } on PlatformException catch (_) {
-      // Fallback if platform method fails
       await openAppSettings();
     }
     
@@ -114,12 +108,9 @@ class _SettingsScreenState extends State<SettingsScreen> with WidgetsBindingObse
     );
 
     if (confirmed == true && mounted) {
-      // Delete all data from database
       await AppDatabase.instance.clearAllData();
-      // Reset consent
       final appState = AppStateScope.of(context);
       await appState.resetAll();
-      // No manual navigation here - root FamilyDrugCarbinet will handle it via listener
     }
   }
 
@@ -145,7 +136,6 @@ class _SettingsScreenState extends State<SettingsScreen> with WidgetsBindingObse
     if (confirmed == true && mounted) {
       final appState = AppStateScope.of(context);
       await appState.resetConsent();
-      // No manual navigation here - root FamilyDrugCarbinet will handle it via listener
     }
   }
 
@@ -157,28 +147,25 @@ class _SettingsScreenState extends State<SettingsScreen> with WidgetsBindingObse
     final textColor = isDark ? textWhite : lightTextPrimary;
     final subtextColor = isDark ? textGray : lightTextSecondary;
 
-    return SafeArea(
-      bottom: false,
-      child: ListView(
+    return GlassScaffold(
+      appBar: AppBar(
+        backgroundColor: Colors.transparent,
+        elevation: 0,
+        title: Text(
+          copy.settingsTitle,
+          style: TextStyle(color: textColor, fontWeight: FontWeight.bold),
+        ),
+      ),
+      body: ListView(
         padding: const EdgeInsets.only(left: 16, right: 16, top: 12, bottom: 100),
         children: [
-          // Title
-          Text(
-            copy.settingsTitle,
-            style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-              fontWeight: FontWeight.bold,
-              color: textColor,
-            ),
-          ),
-          const SizedBox(height: 12),
-
           // Card 1: Language
           _buildLanguageTile(context, copy, appState, isDark),
           const SizedBox(height: 12),
 
           // Card 2: Notifications
           SettingsTile(
-            icon: Icons.notifications, // Use Filled Icon matching Kotlin
+            icon: Icons.notifications,
             title: copy.settingsNotifications,
             subtitle: _notificationsEnabled
                 ? copy.settingsNotificationsEnabled
@@ -189,7 +176,6 @@ class _SettingsScreenState extends State<SettingsScreen> with WidgetsBindingObse
             ),
           ),
           
-          // Notification warning if disabled
           if (!_notificationsEnabled) ...[
             const SizedBox(height: 12),
             _buildNotificationWarningCard(context, copy, isDark),
@@ -209,11 +195,17 @@ class _SettingsScreenState extends State<SettingsScreen> with WidgetsBindingObse
             onTap: () async {
               final url = Platform.isAndroid
                   ? 'market://details?id=com.superkent.familydrugcarbinet'
-                  : 'https://apps.apple.com/app/id...';
+                  : 'https://apps.apple.com/app/id6449413204'; // Example ID
               try {
                 final uri = Uri.parse(url);
                 if (await canLaunchUrl(uri)) {
                   await launchUrl(uri, mode: LaunchMode.externalApplication);
+                } else {
+                  // Fallback to web URL if market link fails
+                  final webUrl = Platform.isAndroid 
+                    ? 'https://play.google.com/store/apps/details?id=com.superkent.familydrugcarbinet'
+                    : url;
+                  await launchUrl(Uri.parse(webUrl), mode: LaunchMode.externalApplication);
                 }
               } catch (_) {}
             },
@@ -227,10 +219,11 @@ class _SettingsScreenState extends State<SettingsScreen> with WidgetsBindingObse
             subtitle: copy.settingsShareAppDesc,
             showArrow: true,
             onTap: () {
-              SharePlus.instance.share(
-                ShareParams(
-                  text: 'Check out Family Drug Cabinet: https://play.google.com/store/apps/details?id=com.superkent.familydrugcarbinet',
-                ),
+              final box = context.findRenderObject() as RenderBox?;
+              Share.share(
+                copy.shareText('com.superkent.familydrugcarbinet'),
+                subject: copy.shareSubject,
+                sharePositionOrigin: box != null ? box.localToGlobal(Offset.zero) & box.size : null,
               );
             },
           ),
@@ -395,7 +388,6 @@ class _SettingsScreenState extends State<SettingsScreen> with WidgetsBindingObse
   Widget _buildPremiumCard(BuildContext context, AppLocalizations copy, bool isDark) {
     final appState = AppStateScope.of(context);
     
-    // Just use SettingsTile with orange icon - no extra wrapper
     return SettingsTile(
       icon: Icons.workspace_premium,
       iconColor: electricOrange,
