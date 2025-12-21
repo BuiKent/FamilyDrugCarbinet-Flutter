@@ -21,6 +21,9 @@ class _MedicineDetailScreenState extends State<MedicineDetailScreen> {
   InventoryItem? _inventory;
   Medicine? _medicine;
   MedicineGroup? _group;
+  FamilyMember? _owner;
+  DrugMonograph? _monograph;
+  List<DrugInteractionResult> _interactions = [];
 
   @override
   void initState() {
@@ -39,12 +42,29 @@ class _MedicineDetailScreenState extends State<MedicineDetailScreen> {
       _inventory = await medicineRepo.getInventoryById(widget.inventoryId!);
       if (_inventory != null) {
         _medicine = await medicineRepo.getMedicineById(_inventory!.medicineId);
+        
         if (_medicine != null) {
+          // 1. Get Group
           final groups = await drugRef.getAllGroups();
           _group = groups.cast<MedicineGroup?>().firstWhere(
             (g) => g?.id == _medicine!.groupId,
             orElse: () => null,
           );
+
+          // 2. Get Monograph
+          final monographs = await drugRef.searchMonographs(_medicine!.name);
+          if (monographs.isNotEmpty) {
+            _monograph = monographs.first;
+          }
+
+          // 3. Get Owner if exists
+          if (_inventory!.ownerMemberId != null) {
+            final familyRepo = FamilyMemberRepository();
+            _owner = await familyRepo.getById(_inventory!.ownerMemberId!);
+          }
+
+          // 4. Get Drug Interactions
+          await _checkInteractions();
         }
       }
     } catch (e) {
@@ -171,10 +191,44 @@ class _MedicineDetailScreenState extends State<MedicineDetailScreen> {
       try {
         final medicineRepo = MedicineRepository();
         await medicineRepo.deleteMedicine(_medicine!.id);
-        if (mounted) Navigator.of(context).of(context).pop(); // Go back
+        if (mounted) Navigator.of(context).pop(); // Go back
       } catch (e) {
         debugPrint('Error deleting: $e');
       }
+    }
+  }
+
+  Future<void> _checkInteractions() async {
+    if (_medicine == null) return;
+    try {
+      final medicineRepo = MedicineRepository();
+      final drugRef = DrugReferenceService();
+      
+      // Get all active ingredients in cabinet
+      final allMedicine = await medicineRepo.getAllMedicines();
+      final currentIngredients = _medicine!.name.split(' ').where((s) => s.length > 3).toList();
+      
+      if (currentIngredients.isEmpty) return;
+
+      final allInteractions = await drugRef.getAllInteractions();
+      final checker = DrugInteractionChecker(allInteractions);
+      
+      final results = <DrugInteractionResult>[];
+      for (final other in allMedicine) {
+        if (other.id == _medicine!.id) continue;
+        
+        // Find interactions between current medicine and other medicines in cabinet
+        final interaction = checker.checkInteractions([_medicine!.name, other.name]);
+        if (interaction.isNotEmpty) {
+          results.addAll(interaction);
+        }
+      }
+      
+      setState(() {
+        _interactions = results;
+      });
+    } catch (e) {
+      debugPrint('Error checking interactions: $e');
     }
   }
 
@@ -242,7 +296,7 @@ class _MedicineDetailScreenState extends State<MedicineDetailScreen> {
                 const SizedBox(height: 8),
                 Text(
                   '${_medicine!.form}${_medicine!.strength != null ? ' • ${_medicine!.strength}' : ''}',
-                  style: TextStyle(color: textColor.withValues(alpha: 0.7), fontSize: 16),
+                  style: TextStyle(color: textColor.withOpacity(0.7), fontSize: 16),
                 ),
                 if (_group != null) ...[
                   const SizedBox(height: 8),
@@ -307,6 +361,211 @@ class _MedicineDetailScreenState extends State<MedicineDetailScreen> {
               ),
             ),
           ],
+          const SizedBox(height: 24),
+
+          // Family Warnings Section
+          if (_owner != null || _monograph != null) ...[
+            _buildSectionTitle(copy.detailFamilyWarnings, textColor),
+            const SizedBox(height: 8),
+            _buildFamilyWarnings(copy, textColor),
+            const SizedBox(height: 24),
+          ],
+
+          // Drug Interactions Section
+          if (_interactions.isNotEmpty) ...[
+            _buildSectionTitle(copy.detailDrugInteractions, textColor),
+            const SizedBox(height: 8),
+            _buildInteractionsList(textColor),
+            const SizedBox(height: 24),
+          ],
+
+          // Drug Info / Monograph Section
+          if (_monograph != null) ...[
+            _buildSectionTitle(copy.detailDrugInfo, textColor),
+            const SizedBox(height: 8),
+            _buildMonographDetails(copy, textColor),
+            const SizedBox(height: 24),
+          ],
+
+          // Notes
+          if (_medicine!.notes != null && _medicine!.notes!.isNotEmpty) ...[
+            _buildSectionTitle(copy.detailNotes, textColor),
+            const SizedBox(height: 8),
+            Text(_medicine!.notes!, style: TextStyle(color: textColor.withOpacity(0.8))),
+            const SizedBox(height: 24),
+          ],
+        ],
+      ),
+    );
+  }
+
+  Widget _buildSectionTitle(String title, Color textColor) {
+    return Text(
+      title,
+      style: TextStyle(
+        color: textColor,
+        fontWeight: FontWeight.bold,
+        fontSize: 18,
+      ),
+    );
+  }
+
+  Widget _buildFamilyWarnings(AppLocalizations copy, Color textColor) {
+    final warnings = <Widget>[];
+
+    if (_owner != null && _medicine != null) {
+      // Check allergy
+      if (_owner!.allergies != null) {
+        final allergies = _owner!.allergies!.toLowerCase();
+        final name = _medicine!.name.toLowerCase();
+        if (allergies.contains(name) || name.contains(allergies)) {
+          warnings.add(_buildWarningTile(
+            copy.warningAllergy(_owner!.name, _medicine!.name),
+            Colors.red,
+          ));
+        }
+      }
+
+      // Check age-based warnings
+      if (_owner!.isChild && !_medicine!.isForChildren) {
+        warnings.add(_buildWarningTile(
+          'Caution: This medicine is not marked as child-safe.',
+          Colors.orange,
+        ));
+      }
+      if (_owner!.isElderly) {
+        warnings.add(_buildWarningTile(
+          'Elderly: Monitor for dizziness or confusion with this medicine.',
+          Colors.orange,
+        ));
+      }
+
+      // Pregnancy/Breastfeeding
+      if (_owner!.isPregnant) {
+        warnings.add(_buildWarningTile(copy.warningPregnancy, Colors.red));
+      }
+      if (_owner!.isBreastfeeding) {
+        warnings.add(_buildWarningTile(copy.warningBreastfeeding, Colors.orange));
+      }
+      
+      // Liver/Kidney
+      if (_owner!.hasLiverIssue) {
+        warnings.add(_buildWarningTile(copy.warningLiver(_owner!.name), Colors.red));
+      }
+      if (_owner!.hasKidneyIssue) {
+        warnings.add(_buildWarningTile(copy.warningKidney(_owner!.name), Colors.red));
+      }
+    }
+
+    if (warnings.isEmpty) {
+      return Text(
+        'No specific risks found for ${_owner?.name ?? 'your profile'}.',
+        style: TextStyle(color: textColor.withValues(alpha: 0.6), fontSize: 14),
+      );
+    }
+
+    return Column(children: warnings);
+  }
+
+  Widget _buildWarningTile(String message, Color color) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 8),
+      child: Container(
+        padding: const EdgeInsets.all(12),
+        decoration: BoxDecoration(
+          color: color.withValues(alpha: 0.1),
+          borderRadius: BorderRadius.circular(10),
+          border: Border.all(color: color.withValues(alpha: 0.3)),
+        ),
+        child: Row(
+          children: [
+            Icon(Icons.warning_amber_rounded, color: color, size: 20),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Text(
+                message,
+                style: TextStyle(color: color, fontSize: 13, fontWeight: FontWeight.w500),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildInteractionsList(Color textColor) {
+    return Column(
+      children: _interactions.map((inter) {
+        final color = inter.severity == InteractionSeverity.high ? Colors.red : Colors.orange;
+        return Padding(
+          padding: const EdgeInsets.only(bottom: 12),
+          child: Container(
+            padding: const EdgeInsets.all(12),
+            decoration: BoxDecoration(
+              color: color.withValues(alpha: 0.05),
+              borderRadius: BorderRadius.circular(12),
+              border: Border.all(color: color.withValues(alpha: 0.2)),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    Icon(Icons.swap_horiz, color: color, size: 20),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Text(
+                        'Interacts with: ${inter.drugB}',
+                        style: TextStyle(color: color, fontWeight: FontWeight.bold),
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  inter.description,
+                  style: TextStyle(color: textColor.withOpacity(0.8), fontSize: 13),
+                ),
+                if (inter.recommendation.isNotEmpty) ...[
+                  const SizedBox(height: 4),
+                  Text(
+                    'Note: ${inter.recommendation}',
+                    style: TextStyle(color: textColor.withOpacity(0.7), fontSize: 12, fontStyle: FontStyle.italic),
+                  ),
+                ],
+              ],
+            ),
+          ),
+        );
+      }).toList(),
+    );
+  }
+
+  Widget _buildMonographDetails(AppLocalizations copy, Color textColor) {
+    if (_monograph == null) return const SizedBox();
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        if (_monograph!.indications != null)
+          _buildMonographRow(copy.detailIndications, _monograph!.indications!, textColor),
+        if (_monograph!.sideEffects != null)
+          _buildMonographRow(copy.detailSideEffects, _monograph!.sideEffects!, textColor),
+        if (_monograph!.safetyNotes != null)
+          _buildMonographRow(copy.detailSafetyNotes, _monograph!.safetyNotes!, textColor),
+      ],
+    );
+  }
+
+  Widget _buildMonographRow(String label, String content, Color textColor) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 12),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(label, style: TextStyle(color: textColor.withOpacity(0.5), fontSize: 13, fontWeight: FontWeight.w600)),
+          const SizedBox(height: 4),
+          Text(content, style: TextStyle(color: textColor, fontSize: 14)),
         ],
       ),
     );

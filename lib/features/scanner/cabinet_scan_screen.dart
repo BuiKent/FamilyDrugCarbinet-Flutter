@@ -9,11 +9,15 @@ import '../../theme/app_colors.dart';
 /// Detected medicine item from cabinet scan
 class DetectedMedicine {
   final String text;
+  final String? ingredient;
+  final String? strength;
   final double confidence;
   bool isSelected;
 
   DetectedMedicine({
     required this.text,
+    this.ingredient,
+    this.strength,
     this.confidence = 0.8,
     this.isSelected = true,
   });
@@ -21,6 +25,8 @@ class DetectedMedicine {
   DetectedMedicine copyWith({bool? isSelected}) {
     return DetectedMedicine(
       text: text,
+      ingredient: ingredient,
+      strength: strength,
       confidence: confidence,
       isSelected: isSelected ?? this.isSelected,
     );
@@ -46,6 +52,7 @@ class _CabinetScanScreenState extends State<CabinetScanScreen> {
   bool _checkingPermission = true;
   MobileScannerController? _scannerController;
   final Set<String> _detectedTexts = {}; // For deduplication
+  final _extractor = MedicineExtractor();
 
   @override
   void initState() {
@@ -120,15 +127,26 @@ class _CabinetScanScreenState extends State<CabinetScanScreen> {
     }
   }
 
-  void _processDetectedTexts() {
+  Future<void> _processDetectedTexts() async {
     if (_detectedTexts.isEmpty) return;
 
-    setState(() {
-      _detectedMedicines = _detectedTexts
-          .map((t) => DetectedMedicine(text: t))
-          .toList();
-      _scanComplete = _detectedMedicines.isNotEmpty;
-    });
+    final extractedList = await _extractor.extract(_detectedTexts.toList());
+    
+    if (mounted) {
+      setState(() {
+        _detectedMedicines = extractedList.map((e) {
+          final label = e.matchedName ?? e.rawText;
+          return DetectedMedicine(
+            text: label,
+            ingredient: e.ingredient,
+            strength: e.strength,
+            confidence: e.confidence,
+            isSelected: e.confidence >= 0.5, // Auto-select high confidence ones
+          );
+        }).toList();
+        _scanComplete = _detectedMedicines.isNotEmpty;
+      });
+    }
   }
 
   void _rescan() {
@@ -362,7 +380,7 @@ class _CabinetScanScreenState extends State<CabinetScanScreen> {
                 Container(
                   padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                   decoration: BoxDecoration(
-                    color: Colors.black.withValues(alpha: 0.5),
+                    color: Colors.black.withOpacity(0.5),
                     borderRadius: BorderRadius.circular(8),
                   ),
                   child: Text(
@@ -491,12 +509,12 @@ class _DetectedMedicineItem extends StatelessWidget {
         padding: const EdgeInsets.all(12),
         decoration: BoxDecoration(
           color: medicine.isSelected
-              ? Theme.of(context).colorScheme.primary.withValues(alpha: 0.1)
+              ? Theme.of(context).colorScheme.primary.withOpacity(0.1)
               : Colors.transparent,
           border: Border.all(
             color: medicine.isSelected
                 ? Theme.of(context).colorScheme.primary
-                : Colors.grey.withValues(alpha: 0.3),
+                : Colors.grey.withOpacity(0.3),
           ),
           borderRadius: BorderRadius.circular(8),
         ),
@@ -508,11 +526,25 @@ class _DetectedMedicineItem extends StatelessWidget {
             ),
             const SizedBox(width: 8),
             Expanded(
-              child: Text(
-                medicine.text,
-                style: TextStyle(
-                  color: isDarkTheme ? Colors.white : Colors.black,
-                ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    medicine.text,
+                    style: TextStyle(
+                      color: isDarkTheme ? Colors.white : Colors.black,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                  if (medicine.strength != null || medicine.confidence > 0)
+                    Text(
+                      '${medicine.strength ?? ''} ${medicine.confidence > 0 ? '(${(medicine.confidence * 100).round()}% match)' : ''}',
+                      style: TextStyle(
+                        fontSize: 11,
+                        color: (isDarkTheme ? Colors.white70 : Colors.black54),
+                      ),
+                    ),
+                ],
               ),
             ),
           ],

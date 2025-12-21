@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../../data/data.dart';
 import '../../l10n/app_localizations.dart';
 import '../../theme/app_colors.dart';
+import '../../shared/widgets/glass_scaffold.dart';
 
 /// Recommendation status
 enum RecommendationStatus { fulfilled, partial, missing }
@@ -74,18 +75,11 @@ class _HealthTwinScreenState extends State<HealthTwinScreen> {
   }
 
   Future<void> _loadAnalysis() async {
+    setState(() => _isLoading = true);
     try {
-      // Get family health summary (simplified - you'd get this from FamilyMemberRepository)
-      final familySummary = <String, dynamic>{
-        'hasChildUnder6': false,
-        'hasChildUnder12': false,
-        'hasElderly': false,
-        'hasPregnant': false,
-        'hasBreastfeeding': false,
-        'hasLiverIssue': false,
-        'hasKidneyIssue': false,
-        'chronicConditions': <String>[],
-      };
+      // Get family health summary from repository
+      final familyRepo = FamilyMemberRepository();
+      final familySummary = await familyRepo.getFamilyHealthSummary();
 
       // Get relevant rules based on family
       final rules = await _drugService.getRelevantRules(familySummary);
@@ -162,12 +156,10 @@ class _HealthTwinScreenState extends State<HealthTwinScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final copy = AppLocalizations.of(context)!;
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    final textColor = isDark ? Colors.white : Colors.black;
+    final textColor = isDark ? textWhite : lightTextPrimary;
 
-    return Scaffold(
-      backgroundColor: isDark ? voidBlack : Colors.grey.shade100,
+    return GlassScaffold(
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
@@ -191,7 +183,7 @@ class _HealthTwinScreenState extends State<HealthTwinScreen> {
 
     if (_analysis == null) {
       return Center(
-        child: Text(copy.healthTwinEmpty, style: TextStyle(color: textColor.withValues(alpha: 0.6))),
+        child: Text(copy.healthTwinEmpty, style: TextStyle(color: textColor.withOpacity(0.6))),
       );
     }
 
@@ -243,16 +235,16 @@ class _HealthTwinScreenState extends State<HealthTwinScreen> {
       padding: const EdgeInsets.all(24),
       decoration: BoxDecoration(
         gradient: LinearGradient(
-          colors: [scoreColor.withValues(alpha: 0.2), scoreColor.withValues(alpha: 0.05)],
+          colors: [scoreColor.withOpacity(0.2), scoreColor.withOpacity(0.05)],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: scoreColor.withValues(alpha: 0.4)),
+        border: Border.all(color: scoreColor.withOpacity(0.4)),
       ),
       child: Column(
         children: [
-          Text('Family Health Score', style: TextStyle(fontSize: 16, color: textColor.withValues(alpha: 0.7))),
+          Text('Family Health Score', style: TextStyle(fontSize: 16, color: textColor.withOpacity(0.7))),
           const SizedBox(height: 16),
           Stack(
             alignment: Alignment.center,
@@ -262,7 +254,7 @@ class _HealthTwinScreenState extends State<HealthTwinScreen> {
                 child: CircularProgressIndicator(
                   value: score / 100,
                   strokeWidth: 12,
-                  backgroundColor: scoreColor.withValues(alpha: 0.2),
+                  backgroundColor: scoreColor.withOpacity(0.2),
                   color: scoreColor,
                 ),
               ),
@@ -291,7 +283,7 @@ class _HealthTwinScreenState extends State<HealthTwinScreen> {
       children: [
         Icon(icon, color: color, size: 24),
         Text(count, style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: textColor)),
-        Text(label, style: TextStyle(fontSize: 12, color: textColor.withValues(alpha: 0.6))),
+        Text(label, style: TextStyle(fontSize: 12, color: textColor.withOpacity(0.6))),
       ],
     );
   }
@@ -318,9 +310,9 @@ class _HealthTwinScreenState extends State<HealthTwinScreen> {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: (isDark ? Colors.white : Colors.black).withValues(alpha: 0.08),
+        color: (isDark ? Colors.white : Colors.black).withOpacity(0.08),
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: statusColor.withValues(alpha: 0.3)),
+        border: Border.all(color: statusColor.withOpacity(0.3)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -332,7 +324,7 @@ class _HealthTwinScreenState extends State<HealthTwinScreen> {
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                 decoration: BoxDecoration(
-                  color: statusColor.withValues(alpha: 0.15),
+                  color: statusColor.withOpacity(0.15),
                   borderRadius: BorderRadius.circular(8),
                 ),
                 child: Text(statusText, style: TextStyle(fontSize: 12, color: statusColor)),
@@ -345,7 +337,7 @@ class _HealthTwinScreenState extends State<HealthTwinScreen> {
             style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600, color: textColor),
           ),
           const SizedBox(height: 4),
-          Text(rec.reason, style: TextStyle(fontSize: 12, color: textColor.withValues(alpha: 0.7))),
+          Text(rec.reason, style: TextStyle(fontSize: 12, color: textColor.withOpacity(0.7))),
           if (rec.missingMedicines.isNotEmpty) ...[
             const SizedBox(height: 12),
             Row(

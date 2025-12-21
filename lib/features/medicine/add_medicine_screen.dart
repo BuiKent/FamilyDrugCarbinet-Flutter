@@ -44,6 +44,8 @@ class _AddMedicineScreenState extends State<AddMedicineScreen> {
   List<MedicineGroup> _groups = [];
   List<Cabinet> _cabinets = [];
   List<FamilyMember> _members = [];
+  final _suggestionService = DrugSuggestionService();
+  final _nameController = TextEditingController();
 
   @override
   void initState() {
@@ -201,7 +203,7 @@ class _AddMedicineScreenState extends State<AddMedicineScreen> {
             child: Center(
               child: Text(
                 copy.addStepIndicator(_currentStep + 1),
-                style: TextStyle(color: textColor.withValues(alpha: 0.7)),
+                style: TextStyle(color: textColor.withOpacity(0.7)),
               ),
             ),
           ),
@@ -275,14 +277,24 @@ class _AddMedicineScreenState extends State<AddMedicineScreen> {
           const SizedBox(height: 8),
           Text(
             copy.addStep1Desc,
-            style: TextStyle(color: textColor.withValues(alpha: 0.7)),
+            style: TextStyle(color: textColor.withOpacity(0.7)),
           ),
           const SizedBox(height: 24),
           
-          // Medicine Name
-          _buildTextField(
+          // Medicine Name with Autocomplete
+          _buildAutocompleteField(
             label: copy.addFieldName,
-            value: _name,
+            controller: _nameController,
+            onSelected: (v) async {
+              setState(() => _name = v);
+              final details = await _suggestionService.getDetailsForName(v);
+              if (details.isNotEmpty && mounted) {
+                // If we found a monograph mapping, try to auto-select group
+                if (details['monographId'] != null) {
+                   // Logic to find best group...
+                }
+              }
+            },
             onChanged: (v) => setState(() => _name = v),
             required: true,
           ),
@@ -356,7 +368,7 @@ class _AddMedicineScreenState extends State<AddMedicineScreen> {
           const SizedBox(height: 8),
           Text(
             copy.addStep2Desc,
-            style: TextStyle(color: textColor.withValues(alpha: 0.7)),
+            style: TextStyle(color: textColor.withOpacity(0.7)),
           ),
           const SizedBox(height: 24),
           
@@ -453,7 +465,7 @@ class _AddMedicineScreenState extends State<AddMedicineScreen> {
           const SizedBox(height: 8),
           Text(
             copy.addStep3Desc,
-            style: TextStyle(color: textColor.withValues(alpha: 0.7)),
+            style: TextStyle(color: textColor.withOpacity(0.7)),
           ),
           const SizedBox(height: 24),
           
@@ -461,10 +473,10 @@ class _AddMedicineScreenState extends State<AddMedicineScreen> {
           Container(
             padding: const EdgeInsets.all(20),
             decoration: BoxDecoration(
-              color: (isDark ? Colors.white : Colors.black).withValues(alpha: 0.08),
+              color: (isDark ? Colors.white : Colors.black).withOpacity(0.08),
               borderRadius: BorderRadius.circular(16),
               border: Border.all(
-                color: (isDark ? Colors.white : Colors.black).withValues(alpha: 0.12),
+                color: (isDark ? Colors.white : Colors.black).withOpacity(0.12),
               ),
             ),
             child: Column(
@@ -510,7 +522,7 @@ class _AddMedicineScreenState extends State<AddMedicineScreen> {
           Text(
             label,
             style: TextStyle(
-              color: (isDark ? Colors.white : Colors.black).withValues(alpha: 0.6),
+              color: (isDark ? Colors.white : Colors.black).withOpacity(0.6),
             ),
           ),
           Text(
@@ -568,7 +580,7 @@ class _AddMedicineScreenState extends State<AddMedicineScreen> {
           required ? '$label *' : label,
           style: TextStyle(
             fontWeight: FontWeight.w500,
-            color: (isDark ? Colors.white : Colors.black).withValues(alpha: 0.8),
+            color: (isDark ? Colors.white : Colors.black).withOpacity(0.8),
           ),
         ),
         const SizedBox(height: 8),
@@ -579,7 +591,7 @@ class _AddMedicineScreenState extends State<AddMedicineScreen> {
           decoration: InputDecoration(
             hintText: hint,
             filled: true,
-            fillColor: (isDark ? Colors.white : Colors.black).withValues(alpha: 0.08),
+            fillColor: (isDark ? Colors.white : Colors.black).withOpacity(0.08),
             border: OutlineInputBorder(
               borderRadius: BorderRadius.circular(12),
               borderSide: BorderSide.none,
@@ -608,14 +620,14 @@ class _AddMedicineScreenState extends State<AddMedicineScreen> {
           label,
           style: TextStyle(
             fontWeight: FontWeight.w500,
-            color: (isDark ? Colors.white : Colors.black).withValues(alpha: 0.8),
+            color: (isDark ? Colors.white : Colors.black).withOpacity(0.8),
           ),
         ),
         const SizedBox(height: 8),
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 16),
           decoration: BoxDecoration(
-            color: (isDark ? Colors.white : Colors.black).withValues(alpha: 0.08),
+            color: (isDark ? Colors.white : Colors.black).withOpacity(0.08),
             borderRadius: BorderRadius.circular(12),
           ),
           child: DropdownButtonHideUnderline(
@@ -652,7 +664,7 @@ class _AddMedicineScreenState extends State<AddMedicineScreen> {
             label,
             style: TextStyle(
               fontWeight: FontWeight.w500,
-              color: (isDark ? Colors.white : Colors.black).withValues(alpha: 0.8),
+              color: (isDark ? Colors.white : Colors.black).withOpacity(0.8),
             ),
           ),
           Switch(
@@ -678,7 +690,7 @@ class _AddMedicineScreenState extends State<AddMedicineScreen> {
           label,
           style: TextStyle(
             fontWeight: FontWeight.w500,
-            color: (isDark ? Colors.white : Colors.black).withValues(alpha: 0.8),
+            color: (isDark ? Colors.white : Colors.black).withOpacity(0.8),
           ),
         ),
         const SizedBox(height: 8),
@@ -688,7 +700,7 @@ class _AddMedicineScreenState extends State<AddMedicineScreen> {
           child: Container(
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
             decoration: BoxDecoration(
-              color: (isDark ? Colors.white : Colors.black).withValues(alpha: 0.08),
+              color: (isDark ? Colors.white : Colors.black).withOpacity(0.08),
               borderRadius: BorderRadius.circular(12),
             ),
             child: Row(
@@ -701,13 +713,13 @@ class _AddMedicineScreenState extends State<AddMedicineScreen> {
                   style: TextStyle(
                     color: value != null 
                         ? (isDark ? Colors.white : Colors.black)
-                        : (isDark ? Colors.white : Colors.black).withValues(alpha: 0.5),
+                        : (isDark ? Colors.white : Colors.black).withOpacity(0.5),
                   ),
                 ),
                 Icon(
                   Icons.calendar_today,
                   size: 20,
-                  color: (isDark ? Colors.white : Colors.black).withValues(alpha: 0.5),
+                  color: (isDark ? Colors.white : Colors.black).withOpacity(0.5),
                 ),
               ],
             ),
@@ -717,9 +729,84 @@ class _AddMedicineScreenState extends State<AddMedicineScreen> {
     );
   }
 
+  Widget _buildAutocompleteField({
+    required String label,
+    required TextEditingController controller,
+    required ValueSelected<String> onSelected,
+    required ValueChanged<String> onChanged,
+    bool required = false,
+  }) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          required ? '$label *' : label,
+          style: TextStyle(
+            fontWeight: FontWeight.w500,
+            color: (isDark ? Colors.white : Colors.black).withOpacity(0.8),
+          ),
+        ),
+        const SizedBox(height: 8),
+        Autocomplete<String>(
+          optionsBuilder: (textEditingValue) {
+            if (textEditingValue.text == '') return const Iterable<String>.empty();
+            return _suggestionService.getSuggestions(textEditingValue.text);
+          },
+          onSelected: onSelected,
+          fieldViewBuilder: (context, controller, focusNode, onFieldSubmitted) {
+            return TextFormField(
+              controller: controller,
+              focusNode: focusNode,
+              onChanged: onChanged,
+              decoration: InputDecoration(
+                filled: true,
+                fillColor: (isDark ? Colors.white : Colors.black).withOpacity(0.08),
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(12),
+                  borderSide: BorderSide.none,
+                ),
+                contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+              ),
+            );
+          },
+          optionsViewBuilder: (context, onSelected, options) {
+            return Align(
+              alignment: Alignment.topLeft,
+              child: Material(
+                elevation: 4,
+                borderRadius: BorderRadius.circular(12),
+                color: isDark ? const Color(0xFF1E1E1E) : Colors.white,
+                child: SizedBox(
+                   width: MediaQuery.of(context).size.width - 48,
+                   height: 200,
+                   child: ListView.builder(
+                     padding: EdgeInsets.zero,
+                     itemCount: options.length,
+                     itemBuilder: (context, index) {
+                       final option = options.elementAt(index);
+                       return ListTile(
+                         title: Text(option),
+                         onTap: () => onSelected(option),
+                       );
+                     },
+                   ),
+                ),
+              ),
+            );
+          },
+        ),
+      ],
+    );
+  }
+
   @override
   void dispose() {
     _pageController.dispose();
+    _nameController.dispose();
     super.dispose();
   }
 }
+
+typedef ValueSelected<T> = void Function(T value);
