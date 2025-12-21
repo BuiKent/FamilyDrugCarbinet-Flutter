@@ -160,7 +160,7 @@ class _SettingsScreenState extends State<SettingsScreen> with WidgetsBindingObse
     return SafeArea(
       bottom: false,
       child: ListView(
-        padding: const EdgeInsets.only(left: 16, right: 16, top: 16, bottom: 100),
+        padding: const EdgeInsets.only(left: 16, right: 16, top: 12, bottom: 100),
         children: [
           // Title
           Text(
@@ -170,11 +170,11 @@ class _SettingsScreenState extends State<SettingsScreen> with WidgetsBindingObse
               color: textColor,
             ),
           ),
-          const SizedBox(height: 16),
+          const SizedBox(height: 12),
 
           // Card 1: Language
           _buildLanguageTile(context, copy, appState, isDark),
-          const SizedBox(height: 16),
+          const SizedBox(height: 12),
 
           // Card 2: Notifications
           SettingsTile(
@@ -194,11 +194,11 @@ class _SettingsScreenState extends State<SettingsScreen> with WidgetsBindingObse
             const SizedBox(height: 12),
             _buildNotificationWarningCard(context, copy, isDark),
           ],
-          const SizedBox(height: 16),
+          const SizedBox(height: 12),
 
           // Card 3: Premium
           _buildPremiumCard(context, copy, isDark),
-          const SizedBox(height: 16),
+          const SizedBox(height: 12),
 
           // Card 4: Rate App
           SettingsTile(
@@ -218,7 +218,7 @@ class _SettingsScreenState extends State<SettingsScreen> with WidgetsBindingObse
               } catch (_) {}
             },
           ),
-          const SizedBox(height: 16),
+          const SizedBox(height: 12),
 
           // Card 5: Share App
           SettingsTile(
@@ -234,7 +234,7 @@ class _SettingsScreenState extends State<SettingsScreen> with WidgetsBindingObse
               );
             },
           ),
-          const SizedBox(height: 16),
+          const SizedBox(height: 12),
 
           // Card 6: About
           SettingsTile(
@@ -244,7 +244,7 @@ class _SettingsScreenState extends State<SettingsScreen> with WidgetsBindingObse
             showArrow: true,
             onTap: () => Navigator.of(context).pushNamed(AboutScreen.routeName),
           ),
-          const SizedBox(height: 16),
+          const SizedBox(height: 12),
 
           // Card 7: Privacy Policy
           SettingsTile(
@@ -259,7 +259,7 @@ class _SettingsScreenState extends State<SettingsScreen> with WidgetsBindingObse
               }
             },
           ),
-          const SizedBox(height: 16),
+          const SizedBox(height: 12),
 
           // Card 8: Terms of Service
           SettingsTile(

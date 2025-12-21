@@ -8,7 +8,7 @@ class GlassCard extends StatelessWidget {
   const GlassCard({
     super.key,
     required this.child,
-    this.padding = const EdgeInsets.all(16),
+    this.padding = const EdgeInsets.all(12),
     this.borderRadius = 24.0,
     this.onTap,
     this.elevation = 0.0,
@@ -204,7 +204,7 @@ class GlassBadge extends StatelessWidget {
         HSLColor.fromColor(primaryColor).withLightness(0.5).toColor();
 
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
       decoration: BoxDecoration(
         gradient: LinearGradient(colors: [primaryColor, secondary]),
         borderRadius: BorderRadius.circular(20),
@@ -262,7 +262,7 @@ class GlassFeatureCard extends StatelessWidget {
     final subtextColor = isDark ? Colors.white70 : Colors.black54;
 
     return GlassCard(
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.all(12),
       onTap: onTap,
       borderColor: accentColor,
       borderAlpha: 0.4,

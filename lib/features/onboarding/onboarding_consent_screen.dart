@@ -32,7 +32,7 @@ class _OnboardingConsentScreenState extends State<OnboardingConsentScreen> {
     return GlassScaffold(
       body: SafeArea(
         child: Padding(
-          padding: const EdgeInsets.all(20),
+          padding: const EdgeInsets.all(16),
           child: Column(
             children: [
               Expanded(
@@ -74,7 +74,7 @@ class _OnboardingConsentScreenState extends State<OnboardingConsentScreen> {
 
                       // Consent Card
                       GlassCard(
-                        padding: const EdgeInsets.all(20),
+                        padding: const EdgeInsets.all(16),
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [

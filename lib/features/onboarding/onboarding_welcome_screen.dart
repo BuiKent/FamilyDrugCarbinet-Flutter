@@ -27,7 +27,7 @@ class OnboardingWelcomeScreen extends StatelessWidget {
       child: GlassScaffold(
         body: SafeArea(
           child: Padding(
-            padding: const EdgeInsets.all(20),
+            padding: const EdgeInsets.all(16),
             child: Column(
               children: [
                 const Spacer(flex: 2),

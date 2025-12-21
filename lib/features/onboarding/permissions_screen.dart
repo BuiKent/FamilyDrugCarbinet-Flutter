@@ -58,7 +58,7 @@ class _PermissionsScreenState extends State<PermissionsScreen> {
     return GlassScaffold(
       body: SafeArea(
         child: Padding(
-          padding: const EdgeInsets.all(24),
+          padding: const EdgeInsets.all(16),
           child: Column(
             children: [
               const Spacer(),

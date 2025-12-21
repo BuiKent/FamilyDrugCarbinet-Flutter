@@ -29,7 +29,7 @@ class _OnboardingMedicalScreenState extends State<OnboardingMedicalScreen> {
     return GlassScaffold(
       body: SafeArea(
         child: Padding(
-          padding: const EdgeInsets.all(20),
+          padding: const EdgeInsets.all(16),
           child: Column(
             children: [
               Expanded(
@@ -71,7 +71,7 @@ class _OnboardingMedicalScreenState extends State<OnboardingMedicalScreen> {
 
                       // Medical Disclaimer Card
                       GlassCard(
-                        padding: const EdgeInsets.all(20),
+                        padding: const EdgeInsets.all(16),
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [

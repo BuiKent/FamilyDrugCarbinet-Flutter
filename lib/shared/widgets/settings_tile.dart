@@ -8,7 +8,7 @@ class SettingsGlassCard extends StatelessWidget {
   const SettingsGlassCard({
     super.key,
     required this.child,
-    this.padding = const EdgeInsets.all(16),
+    this.padding = const EdgeInsets.all(12),
     this.borderRadius = 20.0,
     this.onTap,
   });
@@ -69,7 +69,7 @@ class SettingsTile extends StatelessWidget {
     final defaultIconColor = isDark ? electricCyan : lightElectricCyan;
 
     return SettingsGlassCard(
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.all(12),
       onTap: onTap,
       child: Row(
         children: [
@@ -138,7 +138,7 @@ class SettingsSwitchTile extends StatelessWidget {
     final defaultIconColor = isDark ? electricCyan : lightElectricCyan;
 
     return SettingsGlassCard(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
       child: Row(
         children: [
           Icon(
@@ -209,7 +209,7 @@ class SettingsAccountCard extends StatelessWidget {
     final subtextColor = isDark ? textGray : lightTextSecondary;
 
     return SettingsGlassCard(
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.all(12),
       child: Column(
         children: [
           Row(
