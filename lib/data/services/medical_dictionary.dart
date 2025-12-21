@@ -37,7 +37,9 @@ class MedicalDictionary {
     // Medical entities
     'bác sĩ', 'bs', 'bệnh viện', 'bv', 'phòng khám', 'pk', 'bệnh nhân', 'bn', 'họ tên', 
     'tuổi', 'năm sinh', 'giới tính', 'nam', 'nữ', 'chẩn đoán', 'điều trị', 'kê đơn',
-    'số lượng', 'liều dùng', 'cách dùng',
+    'số lượng', 'liều dùng', 'cách dùng', 'chỉ định', 'tình trạng', 'tiền sử',
+    'địa chỉ', 'điện thoại', 'mã số', 'sổ khám', 'tái khám', 'hẹn',
+    'đơn thuốc', 'toa thuốc', 'phiếu khám', 'kết quả',
   };
 
   /// Check if a word is a known medical keyword

@@ -46,15 +46,16 @@ class PrescriptionParser {
   final MedicalDictionary _dictionary = MedicalDictionary();
 
   // Regex patterns for patient info
-  final _namePattern = RegExp(r'(Họ tên|Bệnh nhân|Họ và tên):\s*([A-ZÀÁẢÃẠÂẦẤẨẪẬĂẰẮẲẴẶÈÉẺẼẸÊỀẾỂỄỆÌÍỈĨỊÒÓỎÕỌÔỒỐỔỖỘƠỜỚỞỠỢÙÚỦŨỤƯỪỨỬỮỰỲÝỶỸỴ\s]+)', caseSensitive: false);
-  final _agePattern = RegExp(r'(Tuổi|Sinh năm):\s*(\d+)', caseSensitive: false);
-  final _genderPattern = RegExp(r'(Giới tính|Giới):\s*(Nam|Nữ)', caseSensitive: false);
-  final _weightPattern = RegExp(r'(Cân nặng|Trọng lượng|Weight):\s*(\d+)\s*(kg|kg\.|kí)?', caseSensitive: false);
+  final _namePattern = RegExp(r'(Họ tên|Bệnh nhân|Họ và tên|Họ và tên BN|BN):\s*([A-ZÀÁẢÃẠÂẦẤẨẪẬĂẰẮẲẴẶÈÉẺẼẸÊỀẾỂỄỆÌÍỈĨỊÒÓỎÕỌÔỒỐỔỖỘƠỜỚỞỠỢÙÚỦŨỤƯỪỨỬỮỰỲÝỶỸỴ\s]+)', caseSensitive: false);
+  final _agePattern = RegExp(r'(Tuổi|Sinh năm|NS):\s*(\d+)', caseSensitive: false);
+  final _genderPattern = RegExp(r'(Giới tính|Giới|Phái):\s*(Nam|Nữ)', caseSensitive: false);
+  final _weightPattern = RegExp(r'(Cân nặng|Trọng lượng|Weight|CN):\s*(\d+)\s*(kg|kg\.|kí)?', caseSensitive: false);
   
   // Regex for clinical info
-  final _doctorPattern = RegExp(r'(Bác sĩ|BS|BS\.|BS\s*Điều\s*trị):\s*(.*)', caseSensitive: false);
-  final _hospitalPattern = RegExp(r'(Bệnh viện|BV|Phòng khám|PK):\s*(.*)', caseSensitive: false);
-  final _datePattern = RegExp(r'(Ngày|Kê ngày):\s*(\d{1,2})[/-](\d{1,2})[/-](\d{2,4})', caseSensitive: false);
+  final _doctorPattern = RegExp(r'(Bác sĩ|BS|BS\.|BS\s*Điều\s*trị|BSCK):\s*(.*)', caseSensitive: false);
+  final _hospitalPattern = RegExp(r'(Bệnh viện|BV|Phòng khám|PK|Khoa):\s*(.*)', caseSensitive: false);
+  final _datePattern = RegExp(r'(Ngày|Kê ngày|Ngày kê đơn):\s*(\d{1,2})[/-](\d{1,2})[/-](\d{2,4})', caseSensitive: false);
+  final _dateVietPattern = RegExp(r'Ngày\s*(\d{1,2})\s*tháng\s*(\d{1,2})\s*năm\s*(\d{2,4})', caseSensitive: false);
 
   /// Parse text blocks into structured PrescriptionData
   Future<PrescriptionData> parse(List<String> textBlocks) async {
@@ -96,12 +97,24 @@ class PrescriptionParser {
       final hospMatch = _hospitalPattern.firstMatch(line);
       if (hospMatch != null) hospital = hospMatch.group(2)?.trim();
 
-      // Check for date
+      // Check for standard date
       final dMatch = _datePattern.firstMatch(line);
       if (dMatch != null) {
         final day = int.tryParse(dMatch.group(2) ?? '');
         final month = int.tryParse(dMatch.group(3) ?? '');
         var year = int.tryParse(dMatch.group(4) ?? '');
+        if (year != null && year < 100) year += 2000;
+        if (day != null && month != null && year != null) {
+          date = DateTime(year, month, day);
+        }
+      }
+
+      // Check for Vietnamese-style date: Ngày ... tháng ... năm ...
+      final dvMatch = _dateVietPattern.firstMatch(line);
+      if (dvMatch != null) {
+        final day = int.tryParse(dvMatch.group(1) ?? '');
+        final month = int.tryParse(dvMatch.group(2) ?? '');
+        var year = int.tryParse(dvMatch.group(3) ?? '');
         if (year != null && year < 100) year += 2000;
         if (day != null && month != null && year != null) {
           date = DateTime(year, month, day);

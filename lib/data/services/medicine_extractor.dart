@@ -38,6 +38,9 @@ class MedicineExtractor {
   MedicineExtractor({DrugReferenceService? drugRef}) 
       : _drugRef = drugRef ?? DrugReferenceService();
 
+  /// Initialize the medical dictionary (load known drug names)
+  Future<void> initializeDictionary() => _dictionary.init();
+
   /// Normalize text commonly found on blister packs (repetitive names)
   String normalizeBlisterText(String input) {
     // Split by common delimiters and remove duplicates

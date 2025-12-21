@@ -67,6 +67,7 @@ class _CabinetScanScreenState extends State<CabinetScanScreen> {
   void initState() {
     super.initState();
     _checkCameraPermission();
+    _extractor.initializeDictionary(); // New method wrapper
   }
 
   @override
