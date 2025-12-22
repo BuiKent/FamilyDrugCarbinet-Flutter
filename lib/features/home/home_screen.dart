@@ -49,63 +49,61 @@ class _HomeScreenState extends State<HomeScreen> {
           return Scaffold(
             backgroundColor: Colors.transparent,
             floatingActionButton: _buildExpandableFAB(context, copy),
-            body: SafeArea(
-              child: _state.isLoading
-                  ? const Center(child: CircularProgressIndicator())
-                  : RefreshIndicator(
-                      onRefresh: _state.refresh,
-                      child: CustomScrollView(
-                        slivers: [
-                          // App Bar
-                          _buildAppBar(context, copy, isDark, textColor),
-                          
-                          // Content
-                          SliverPadding(
-                            padding: EdgeInsets.symmetric(horizontal: AppSpacing.lg),
-                            sliver: SliverList(
-                              delegate: SliverChildListDelegate([
-                                SizedBox(height: AppSpacing.sm),
-                                
-                                // NEW Hero Dashboard (Consolidated)
-                                _buildHeroSection(context, copy, isDark),
-                                
+            body: _state.isLoading
+                ? const Center(child: CircularProgressIndicator())
+                : RefreshIndicator(
+                    onRefresh: _state.refresh,
+                    child: CustomScrollView(
+                      slivers: [
+                        // App Bar
+                        _buildAppBar(context, copy, isDark, textColor),
+                        
+                        // Content
+                        SliverPadding(
+                          padding: EdgeInsets.symmetric(horizontal: AppSpacing.lg),
+                          sliver: SliverList(
+                            delegate: SliverChildListDelegate([
+                              SizedBox(height: AppSpacing.sm),
+                              
+                              // NEW Hero Dashboard (Consolidated)
+                              _buildHeroSection(context, copy, isDark),
+                              
+                              SizedBox(height: AppSpacing.md),
+                              
+                              // Quick Services (Polished)
+                              _buildQuickServices(context, copy, isDark),
+                              
+                              SizedBox(height: AppSpacing.md),
+                              
+                              // Smart Alerts (Expiring/Low Stock) - High priority
+                              const SmartAlertsWidget(),
+                              
+                              SizedBox(height: AppSpacing.md),
+                              
+                              // Cabinet Selector
+                              if (_state.cabinets.isNotEmpty) ...[
+                                _buildCabinetSelector(context, copy),
                                 SizedBox(height: AppSpacing.md),
-                                
-                                // Quick Services (Polished)
-                                _buildQuickServices(context, copy, isDark),
-                                
-                                SizedBox(height: AppSpacing.md),
-                                
-                                // Smart Alerts (Expiring/Low Stock) - High priority
-                                const SmartAlertsWidget(),
-                                
-                                SizedBox(height: AppSpacing.md),
-                                
-                                // Cabinet Selector
-                                if (_state.cabinets.isNotEmpty) ...[
-                                  _buildCabinetSelector(context, copy),
-                                  SizedBox(height: AppSpacing.md),
-                                ],
-                                
-                                // Filter Chips
-                                _buildFilterChips(context, copy, isDark),
-                                
-                                SizedBox(height: AppSpacing.lg),
-                              ]),
-                            ),
+                              ],
+                              
+                              // Filter Chips
+                              _buildFilterChips(context, copy, isDark),
+                              
+                              SizedBox(height: AppSpacing.lg),
+                            ]),
                           ),
-                          
-                          // Medicine Groups Grid
-                          _buildGroupsGrid(context, copy, isDark),
-                          
-                          // Bottom padding for FAB
-                          const SliverToBoxAdapter(
-                            child: SizedBox(height: 100),
-                          ),
-                        ],
-                      ),
+                        ),
+                        
+                        // Medicine Groups Grid
+                        _buildGroupsGrid(context, copy, isDark),
+                        
+                        // Bottom padding for FAB
+                        const SliverToBoxAdapter(
+                          child: SizedBox(height: 100),
+                        ),
+                      ],
                     ),
-            ),
+                  ),
           );
         },
       ),

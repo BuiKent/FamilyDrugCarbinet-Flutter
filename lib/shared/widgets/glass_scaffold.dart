@@ -15,6 +15,10 @@ class GlassScaffold extends StatefulWidget {
     this.extendBody = false,
     this.extendBodyBehindAppBar = true,
     this.enableAnimation = true, // Toggle animation for testing
+    this.safeAreaTop = true,
+    this.safeAreaBottom = true,
+    this.safeAreaLeft = true,
+    this.safeAreaRight = true,
   });
 
   final Widget body;
@@ -26,6 +30,10 @@ class GlassScaffold extends StatefulWidget {
   final bool extendBody;
   final bool extendBodyBehindAppBar;
   final bool enableAnimation;
+  final bool safeAreaTop;
+  final bool safeAreaBottom;
+  final bool safeAreaLeft;
+  final bool safeAreaRight;
 
   @override
   State<GlassScaffold> createState() => _GlassScaffoldState();
@@ -71,7 +79,13 @@ class _GlassScaffoldState extends State<GlassScaffold>
           extendBody: widget.extendBody,
           extendBodyBehindAppBar: widget.extendBodyBehindAppBar,
           appBar: widget.appBar,
-          body: widget.body,
+          body: SafeArea(
+            top: widget.safeAreaTop,
+            bottom: widget.safeAreaBottom,
+            left: widget.safeAreaLeft,
+            right: widget.safeAreaRight,
+            child: widget.body,
+          ),
           bottomNavigationBar: widget.bottomNavigationBar,
           floatingActionButton: widget.floatingActionButton,
           floatingActionButtonLocation: widget.floatingActionButtonLocation,

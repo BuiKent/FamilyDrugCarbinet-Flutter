@@ -86,6 +86,7 @@ class _HomeShellState extends State<HomeShell> {
     
     return GlassScaffold(
       extendBody: false, // Ensure body is pushed up by bottomNavigationBar
+      safeAreaBottom: _index == 2, // Only need bottom safe area if we HIDE the navbar (Scanner)
       body: pages[_index],
       // Custom bottom section with Banner + Nav
       // Hide bottom bar when on Scanner tab (index 2) as per user request
