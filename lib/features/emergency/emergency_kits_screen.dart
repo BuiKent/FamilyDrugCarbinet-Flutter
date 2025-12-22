@@ -1,4 +1,3 @@
-```
 import 'package:flutter/material.dart';
 import '../../data/data.dart';
 import '../../l10n/app_localizations.dart';
@@ -69,8 +68,8 @@ class _EmergencyKitsScreenState extends State<EmergencyKitsScreen> {
             const SizedBox(height: 24),
             _buildKitTypeOption(Icons.flight, copy.kitTravelName, KitType.travel, Colors.blue),
             _buildKitTypeOption(Icons.directions_car, copy.kitCarName, KitType.car, Colors.green),
-            _buildKitTypeOption(Icons.home, copy.kitHomeName, KitType.home, Colors.orange),
-            _buildKitTypeOption(Icons.hiking, copy.kitSportsName, KitType.outdoor, Colors.purple),
+            _buildKitTypeOption(Icons.child_care, copy.kitKidsName, KitType.kids, Colors.pink),
+            _buildKitTypeOption(Icons.elderly, copy.kitElderlyName, KitType.elderly, Colors.orange),
             _buildKitTypeOption(Icons.medical_services, copy.kitCustomName, KitType.custom, Colors.purple),
           ],
         ),
