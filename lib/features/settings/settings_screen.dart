@@ -183,6 +183,36 @@ class _SettingsScreenState extends State<SettingsScreen> with WidgetsBindingObse
           _buildPremiumCard(context, copy, isDark),
           const SizedBox(height: 12),
 
+          // Family Members
+          SettingsTile(
+            icon: Icons.people_outline_rounded,
+            title: copy.settingsFamilyMembers,
+            subtitle: copy.settingsFamilyMembersDesc,
+            showArrow: true,
+            onTap: () => Navigator.pushNamed(context, '/family-members'),
+          ),
+          const SizedBox(height: 12),
+
+          // Emergency Kits
+          SettingsTile(
+            icon: Icons.backpack_outlined,
+            title: copy.settingsEmergencyKits,
+            subtitle: copy.settingsEmergencyKitsDesc,
+            showArrow: true,
+            onTap: () => Navigator.pushNamed(context, '/emergency-kits'),
+          ),
+          const SizedBox(height: 12),
+
+          // Drug Reference
+          SettingsTile(
+            icon: Icons.menu_book_outlined,
+            title: copy.drugRefTitle,
+            subtitle: copy.aboutFeatureReferenceDesc,
+            showArrow: true,
+            onTap: () => Navigator.pushNamed(context, '/drug-reference'),
+          ),
+          const SizedBox(height: 12),
+
           // Card 4: Rate App
           SettingsTile(
             icon: Icons.star_outline,

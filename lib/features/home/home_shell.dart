@@ -10,6 +10,7 @@ import '../history/history_screen.dart';
 import '../home/home_screen.dart';
 import '../schedule/schedule_list_screen.dart';
 import '../scanner/scanner_screen.dart';
+import '../scanner/cabinet_scan_screen.dart';
 import '../settings/settings_screen.dart';
 
 class HomeShell extends StatefulWidget {
@@ -46,7 +47,7 @@ class _HomeShellState extends State<HomeShell> {
     final pages = const [
       HomeScreen(),
       ScheduleListScreen(),
-      ScannerScreen(),
+      CabinetScanScreen(),
       HistoryScreen(),
       SettingsScreen(),
     ];

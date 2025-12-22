@@ -69,6 +69,13 @@ class _HomeScreenState extends State<HomeScreen> {
                                 // Summary Card
                                 _buildSummaryCard(context, copy, isDark),
                                 
+                                SizedBox(height: AppSpacing.md),
+                                
+                                // Quick Services
+                                _buildQuickServices(context, copy, isDark),
+                                
+                                SizedBox(height: AppSpacing.md),
+                                
                                 // Smart Alerts (Expiring/Low Stock)
                                 const SmartAlertsWidget(),
                                 
@@ -212,6 +219,42 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
         ],
       ),
+    );
+  }
+
+  Widget _buildQuickServices(BuildContext context, AppLocalizations copy, bool isDark) {
+    return Row(
+      children: [
+        Expanded(
+          child: _ServiceCard(
+            label: copy.settingsFamilyMembers,
+            icon: Icons.people_outline_rounded,
+            color: Colors.blue,
+            isDark: isDark,
+            onTap: () => Navigator.pushNamed(context, '/family-members'),
+          ),
+        ),
+        SizedBox(width: AppSpacing.sm),
+        Expanded(
+          child: _ServiceCard(
+            label: copy.settingsEmergencyKits,
+            icon: Icons.backpack_outlined,
+            color: Colors.orange,
+            isDark: isDark,
+            onTap: () => Navigator.pushNamed(context, '/emergency-kits'),
+          ),
+        ),
+        SizedBox(width: AppSpacing.sm),
+        Expanded(
+          child: _ServiceCard(
+            label: copy.drugRefTitle,
+            icon: Icons.menu_book_outlined,
+            color: Colors.teal,
+            isDark: isDark,
+            onTap: () => Navigator.pushNamed(context, '/drug-reference'),
+          ),
+        ),
+      ],
     );
   }
 
@@ -659,6 +702,60 @@ class _FabOption extends StatelessWidget {
           child: Icon(icon, color: Colors.white, size: 20),
         ),
       ],
+    );
+  }
+}
+
+class _ServiceCard extends StatelessWidget {
+  final String label;
+  final IconData icon;
+  final Color color;
+  final bool isDark;
+  final VoidCallback onTap;
+
+  const _ServiceCard({
+    required this.label,
+    required this.icon,
+    required this.color,
+    required this.isDark,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        padding: const EdgeInsets.symmetric(vertical: AppSpacing.sm + 2, horizontal: AppSpacing.xs),
+        decoration: BoxDecoration(
+          color: (isDark ? glassWhite : glassDark),
+          borderRadius: BorderRadius.circular(AppRadius.md),
+          border: Border.all(
+            color: (isDark ? Colors.white : Colors.black).withValues(alpha: 0.12),
+          ),
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(
+              icon,
+              color: color,
+              size: AppIconSize.md,
+            ),
+            const SizedBox(height: 6),
+            Text(
+              label.split(' ').first, // Use first word for compactness
+              style: const TextStyle(
+                fontSize: 11,
+                fontWeight: FontWeight.w600,
+              ),
+              textAlign: TextAlign.center,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+            ),
+          ],
+        ),
+      ),
     );
   }
 }
