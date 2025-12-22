@@ -153,7 +153,7 @@ class _HealthTwinWidgetState extends State<HealthTwinWidget> {
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Icon(Icons.warning_amber, size: 16, color: Colors.red),
+                  Icon(Icons.warning_amber, size: 8, color: Colors.red),
                   const SizedBox(width: 4),
                   Text(
                     '${_analysis!.criticalMissing.length}',

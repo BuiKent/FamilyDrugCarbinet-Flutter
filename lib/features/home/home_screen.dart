@@ -159,7 +159,7 @@ class _HomeScreenState extends State<HomeScreen> {
             child: Icon(
               Icons.medical_services_rounded,
               color: theme.colorScheme.primary,
-              size: 28,
+              size: 14,
             ),
           ),
           const SizedBox(width: 16),
@@ -328,7 +328,7 @@ class _HomeScreenState extends State<HomeScreen> {
         children: [
           Icon(
             Icons.medical_services_outlined,
-            size: 64,
+            size: 32,
             color: theme.colorScheme.primary.withValues(alpha: 0.5),
           ),
           const SizedBox(height: 16),
@@ -530,7 +530,7 @@ class _MedicineGroupCard extends StatelessWidget {
                   child: Icon(
                     _getGroupIcon(group.iconKey),
                     color: _getGroupColor(group.colorKey),
-                    size: 24,
+                    size: 12,
                   ),
                 ),
                 if (group.hasAlerts)

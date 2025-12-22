@@ -166,7 +166,7 @@ class _AlertCard extends StatelessWidget {
                 color: iconColor.withValues(alpha: 0.2),
                 shape: BoxShape.circle,
               ),
-              child: Icon(icon, color: iconColor, size: 24),
+              child: Icon(icon, color: iconColor, size: 12),
             ),
             const SizedBox(width: 12),
             Expanded(
@@ -216,7 +216,7 @@ class _AlertCard extends StatelessWidget {
                 ],
               ),
             ),
-            Icon(Icons.chevron_right, color: textColor.withValues(alpha: 0.5)),
+            Icon(Icons.chevron_right, color: textColor.withValues(alpha: 0.5), size: 12),
           ],
         ),
       ),
