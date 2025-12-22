@@ -40,7 +40,8 @@ class DetectedMedicine {
 
 /// Cabinet Scan Screen - Scan entire medicine cabinet or prescriptions using OCR
 class CabinetScanScreen extends StatefulWidget {
-  const CabinetScanScreen({super.key});
+  final bool isActive;
+  const CabinetScanScreen({super.key, this.isActive = true});
 
   static const routeName = '/cabinet-scan';
 
@@ -71,7 +72,20 @@ class _CabinetScanScreenState extends State<CabinetScanScreen> {
   }
 
   @override
+  void didUpdateWidget(CabinetScanScreen oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (_hasCameraPermission && _scannerController != null) {
+      if (widget.isActive && !oldWidget.isActive) {
+        _scannerController!.start();
+      } else if (!widget.isActive && oldWidget.isActive) {
+        _scannerController!.stop();
+      }
+    }
+  }
+
+  @override
   void dispose() {
+    _scannerController?.stop();
     _scannerController?.dispose();
     super.dispose();
   }
@@ -107,6 +121,7 @@ class _CabinetScanScreenState extends State<CabinetScanScreen> {
       detectionSpeed: DetectionSpeed.normal,
       facing: CameraFacing.back,
       torchEnabled: false,
+      autoStart: widget.isActive,
     );
   }
 

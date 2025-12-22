@@ -45,12 +45,12 @@ class _HomeShellState extends State<HomeShell> {
     final isPremium = appState.isPremium;
     
     // 5 tabs matching KMP app: Home, Schedule, Scanner (center), History, Settings
-    final pages = const [
-      HomeScreen(),
-      ScheduleListScreen(),
-      CabinetScanScreen(),
-      HistoryScreen(),
-      SettingsScreen(),
+    final pages = [
+      const HomeScreen(),
+      const ScheduleListScreen(),
+      CabinetScanScreen(isActive: _index == 2),
+      const HistoryScreen(),
+      const SettingsScreen(),
     ];
     
     // Navigation items with icons matching KMP app
@@ -85,36 +85,45 @@ class _HomeShellState extends State<HomeShell> {
     // System bottom padding (gesture area + navigation)
     final systemPadding = MediaQuery.of(context).padding.bottom;
     
-    return GlassScaffold(
-      extendBody: false, // Ensure body is pushed up by bottomNavigationBar
-      safeAreaTop: false, // Let child pages handle their own status bar immersion
-      body: IndexedStack(
-        index: _index,
-        children: pages,
-      ),
-      // Custom bottom section with Banner + Nav
-      // Hide bottom bar when on Scanner tab (index 2) as per user request
-      bottomNavigationBar: _index == 2 
-        ? const SizedBox.shrink() 
-        : Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              // 1. Floating Nav Bar (on TOP)
-              FloatingBottomNav(
-                currentIndex: _index,
-                onTap: (value) => setState(() => _index = value),
-                items: navItems,
-              ),
-              // 2. Gap between nav and banner
-              if (!isPremium) ...[
-                const SizedBox(height: 2),
-                // 3. Banner Ad (at BOTTOM, just above system area)
-                const BannerAdWidget(),
+    return PopScope(
+      canPop: _index == 0,
+      onPopInvokedWithResult: (didPop, result) {
+        if (didPop) return;
+        if (mounted) {
+          setState(() => _index = 0);
+        }
+      },
+      child: GlassScaffold(
+        extendBody: false, // Ensure body is pushed up by bottomNavigationBar
+        safeAreaTop: false, // Let child pages handle their own status bar immersion
+        body: IndexedStack(
+          index: _index,
+          children: pages,
+        ),
+        // Custom bottom section with Banner + Nav
+        // Hide bottom bar when on Scanner tab (index 2) as per user request
+        bottomNavigationBar: _index == 2 
+          ? const SizedBox.shrink() 
+          : Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                // 1. Floating Nav Bar (on TOP)
+                FloatingBottomNav(
+                  currentIndex: _index,
+                  onTap: (value) => setState(() => _index = value),
+                  items: navItems,
+                ),
+                // 2. Gap between nav and banner
+                if (!isPremium) ...[
+                  const SizedBox(height: 2),
+                  // 3. Banner Ad (at BOTTOM, just above system area)
+                  const BannerAdWidget(),
+                ],
+                // 4. System safe area padding
+                SizedBox(height: systemPadding + AppSpacing.xs),
               ],
-              // 4. System safe area padding
-              SizedBox(height: systemPadding + AppSpacing.xs),
-            ],
-          ),
+            ),
+      ),
     );
   }
 }
