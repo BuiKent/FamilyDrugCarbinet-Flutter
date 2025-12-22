@@ -26,7 +26,7 @@ class SettingsScreen extends StatefulWidget {
 }
 
 class _SettingsScreenState extends State<SettingsScreen> with WidgetsBindingObserver {
-  bool _notificationsEnabled = false;
+  bool _notificationsEnabled = true;
 
   @override
   void initState() {
@@ -52,21 +52,28 @@ class _SettingsScreenState extends State<SettingsScreen> with WidgetsBindingObse
 
   Future<void> _checkNotificationPermission() async {
     final status = await Permission.notification.status;
-    if (mounted) {
-      setState(() => _notificationsEnabled = status.isGranted);
+    final isGranted = status.isGranted;
+    if (mounted && _notificationsEnabled != isGranted) {
+      setState(() => _notificationsEnabled = isGranted);
     }
   }
 
   Future<void> _toggleNotifications(bool value) async {
+    // Optimistic update to UI
+    setState(() => _notificationsEnabled = value);
+
     if (value) {
       final status = await Permission.notification.request();
       if (mounted) {
         setState(() => _notificationsEnabled = status.isGranted);
       }
-      if (!status.isGranted) {
+      if (!status.isGranted && status.isPermanentlyDenied) {
         _openNotificationSettings();
       }
     } else {
+      // For disabling, we can't revoke at system level, 
+      // but we can warn the user or just show it as OFF in UI (if we had a local flag)
+      // For now, keep as directed to system settings or just stay OFF in UI
       _openNotificationSettings();
     }
   }
