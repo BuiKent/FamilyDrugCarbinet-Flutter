@@ -468,7 +468,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get homeCabinetAll => '🏠 Tất cả tủ';
 
   @override
-  String get homeEmptyCabinet => 'Tủ thuốc đang trống.\\nBắt đầu bằng việc thêm thuốc đầu tiên!';
+  String get homeEmptyCabinet => 'Tủ thuốc đang trống.Bắt đầu bằng việc thêm thuốc đầu tiên!';
 
   @override
   String get homeEmptyFilter => 'Không tìm thấy nhóm thuốc phù hợp.';

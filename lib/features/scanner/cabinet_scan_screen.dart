@@ -86,11 +86,15 @@ class _CabinetScanScreenState extends State<CabinetScanScreen> {
           debugPrint('📸 [CabinetScanScreen] Failed to start camera: $e');
         });
       } else if (!widget.isActive && oldWidget.isActive) {
-        debugPrint('📸 [CabinetScanScreen] Stopping camera...');
-        _scannerController!.stop().then((_) {
-          debugPrint('📸 [CabinetScanScreen] Camera stopped successfully');
-        }).catchError((e) {
-          debugPrint('📸 [CabinetScanScreen] Failed to stop camera: $e');
+        debugPrint('📸 [CabinetScanScreen] Stopping camera (deferred)...');
+        // Defer stop to next frame to avoid blocking UI during tab transition
+        Future.delayed(const Duration(milliseconds: 100), () {
+          if (!mounted) return;
+          _scannerController?.stop().then((_) {
+            debugPrint('📸 [CabinetScanScreen] Camera stopped successfully');
+          }).catchError((e) {
+            debugPrint('📸 [CabinetScanScreen] Failed to stop camera: $e');
+          });
         });
       }
     }
@@ -333,7 +337,8 @@ class _CabinetScanScreenState extends State<CabinetScanScreen> {
   Widget _buildCameraPreview(AppLocalizations copy, bool isDark) {
     return Stack(
       children: [
-        if (_scannerController != null && !_scanComplete)
+        // Only render MobileScanner when screen is active to avoid background resource usage
+        if (_scannerController != null && !_scanComplete && widget.isActive)
           MobileScanner(
             controller: _scannerController!,
             onDetect: (capture) {

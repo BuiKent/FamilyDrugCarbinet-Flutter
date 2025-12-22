@@ -32,13 +32,16 @@ class NotificationService extends ChangeNotifier {
       final now = DateTime.now();
       final thirtyDaysLater = now.add(const Duration(days: 30));
       
-      final medicines = await db.query(
-        'medicines',
-        where: 'expirationDate IS NOT NULL AND expirationDate != ""',
-      );
+      // JOIN inventory_items with medicines to get expiry dates
+      final items = await db.rawQuery('''
+        SELECT m.id, m.name, i.expiryDate 
+        FROM inventory_items i
+        INNER JOIN medicines m ON i.medicineId = m.id
+        WHERE i.expiryDate IS NOT NULL AND i.expiryDate != ""
+      ''');
       
-      for (final m in medicines) {
-        final expDateStr = m['expirationDate'] as String?;
+      for (final item in items) {
+        final expDateStr = item['expiryDate'] as String?;
         if (expDateStr == null || expDateStr.isEmpty) continue;
         
         try {
@@ -46,12 +49,12 @@ class NotificationService extends ChangeNotifier {
           if (expDate.isAfter(now) && expDate.isBefore(thirtyDaysLater)) {
             final daysLeft = expDate.difference(now).inDays;
             _notifications.add(InAppNotification(
-              id: 'exp_${m['id']}',
+              id: 'exp_${item['id']}',
               type: NotificationType.expiringMedicine,
-              title: m['name'] as String? ?? 'Medicine',
+              title: item['name'] as String? ?? 'Medicine',
               message: 'Hết hạn sau $daysLeft ngày',
               createdAt: now,
-              relatedId: m['id']?.toString(),
+              relatedId: item['id']?.toString(),
             ));
           }
         } catch (_) {}
@@ -67,20 +70,23 @@ class NotificationService extends ChangeNotifier {
       final db = await AppDatabase.instance.database;
       final now = DateTime.now();
       
-      final medicines = await db.query(
-        'medicines',
-        where: 'quantity IS NOT NULL AND quantity <= 5 AND quantity > 0',
-      );
+      // JOIN inventory_items with medicines to get quantity
+      final items = await db.rawQuery('''
+        SELECT m.id, m.name, i.quantity, i.unit 
+        FROM inventory_items i
+        INNER JOIN medicines m ON i.medicineId = m.id
+        WHERE i.quantity IS NOT NULL AND i.quantity <= 5 AND i.quantity > 0
+      ''');
       
-      for (final m in medicines) {
-        final qty = m['quantity'] as num? ?? 0;
+      for (final item in items) {
+        final qty = item['quantity'] as num? ?? 0;
         _notifications.add(InAppNotification(
-          id: 'low_${m['id']}',
+          id: 'low_${item['id']}',
           type: NotificationType.lowStock,
-          title: m['name'] as String? ?? 'Medicine',
-          message: 'Còn $qty ${m['unit'] ?? 'viên'}',
+          title: item['name'] as String? ?? 'Medicine',
+          message: 'Còn $qty ${item['unit'] ?? 'viên'}',
           createdAt: now,
-          relatedId: m['id']?.toString(),
+          relatedId: item['id']?.toString(),
         ));
       }
     } catch (e) {
