@@ -13,7 +13,7 @@ class GlassScaffold extends StatefulWidget {
     this.floatingActionButtonLocation,
     this.floatingActionButtonAnimator,
     this.extendBody = false,
-    this.extendBodyBehindAppBar = true,
+    this.extendBodyBehindAppBar = false,
     this.enableAnimation = true, // Toggle animation for testing
     this.safeAreaTop = true,
     this.safeAreaBottom = true,

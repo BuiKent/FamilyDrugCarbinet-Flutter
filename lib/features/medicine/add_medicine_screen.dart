@@ -536,28 +536,27 @@ class _AddMedicineScreenState extends State<AddMedicineScreen> {
 
   Widget _buildBottomButton(AppLocalizations copy, bool isDark) {
     final isLastStep = _currentStep == 2;
-    
+
     return Padding(
       padding: const EdgeInsets.all(24),
       child: FilledButton(
-          onPressed: _isLoading ? null : _nextStep,
-          style: FilledButton.styleFrom(
-            minimumSize: const Size.fromHeight(56),
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(16),
-            ),
+        onPressed: _isLoading ? null : _nextStep,
+        style: FilledButton.styleFrom(
+          minimumSize: const Size.fromHeight(56),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(16),
           ),
-          child: _isLoading
-              ? const SizedBox(
-                  width: 24,
-                  height: 24,
-                  child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white),
-                )
-              : Text(
-                  isLastStep ? copy.addButtonSave : copy.commonNext,
-                  style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
-                ),
         ),
+        child: _isLoading
+            ? const SizedBox(
+                width: 24,
+                height: 24,
+                child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white),
+              )
+            : Text(
+                isLastStep ? copy.addButtonSave : copy.commonNext,
+                style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+              ),
       ),
     );
   }

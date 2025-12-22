@@ -12,6 +12,7 @@ import '../schedule/schedule_list_screen.dart';
 import '../scanner/scanner_screen.dart';
 import '../scanner/cabinet_scan_screen.dart';
 import '../settings/settings_screen.dart';
+import '../../theme/app_dimensions.dart';
 
 class HomeShell extends StatefulWidget {
   const HomeShell({super.key});
