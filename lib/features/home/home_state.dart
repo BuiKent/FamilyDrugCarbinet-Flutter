@@ -77,7 +77,7 @@ class HomeState extends ChangeNotifier {
 
   Future<void> _init() async {
     try {
-      await DatabaseSeeder.initializeIfNeeded();
+      // Seeding moved to main.dart for better performance
       await loadData();
     } catch (e) {
       debugPrint('Critical error in HomeState init: $e');
@@ -87,8 +87,11 @@ class HomeState extends ChangeNotifier {
   }
 
   Future<void> loadData() async {
-    _isLoading = true;
-    notifyListeners();
+    // Only show full loading indicator on first load if no data exists
+    if (_cabinets.isEmpty && _allMedicines.isEmpty) {
+      _isLoading = true;
+      notifyListeners();
+    }
 
     try {
       // Load cabinets

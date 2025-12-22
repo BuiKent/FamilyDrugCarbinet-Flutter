@@ -10,6 +10,7 @@ import 'firebase_options.dart';
 import 'shared/services/storage.dart';
 import 'shared/services/ad_service.dart';
 import 'state/app_state.dart';
+import 'data/database/database_seeder.dart';
 
 Future<void> main() async {
   // ============ GLOBAL ERROR HANDLING ============
@@ -56,7 +57,14 @@ Future<void> main() async {
   // ============ APP INITIALIZATION (NO AUTH) ============
   await runZonedGuarded(() async {
     WidgetsFlutterBinding.ensureInitialized();
-    
+
+    // Pre-initialize database and seed data
+    try {
+      await DatabaseSeeder.initializeIfNeeded();
+    } catch (e) {
+      debugPrint('🔴 Database Seeding Error: $e');
+    }
+
     if (Platform.isAndroid) {
       await Firebase.initializeApp(options: DefaultFirebaseOptions.android);
     }
