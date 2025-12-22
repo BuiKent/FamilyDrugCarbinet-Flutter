@@ -3,6 +3,7 @@ import '../../data/data.dart';
 import '../../l10n/app_localizations.dart';
 import '../../theme/app_colors.dart';
 import '../../shared/widgets/glass_scaffold.dart';
+import '../../shared/widgets/glass_ui.dart';
 
 /// Add Family Member Screen - Form to add family member profile
 class AddFamilyMemberScreen extends StatefulWidget {
@@ -116,23 +117,14 @@ class _AddFamilyMemberScreenState extends State<AddFamilyMemberScreen> {
 
   Future<void> _delete() async {
     final copy = AppLocalizations.of(context)!;
-    final confirmed = await showDialog<bool>(
+    final confirmed = await showGlassDialog<bool>(
       context: context,
-      builder: (context) => AlertDialog(
-        icon: const Icon(Icons.warning, color: Colors.red, size: 48),
-        title: Text(copy.familyDeleteTitle),
-        content: Text(copy.familyDeleteMessage(_nameController.text)),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context, false),
-            child: Text(copy.dialogCancel),
-          ),
-          TextButton(
-            onPressed: () => Navigator.pop(context, true),
-            style: TextButton.styleFrom(foregroundColor: Colors.red),
-            child: Text(copy.familyDeleteConfirm),
-          ),
-        ],
+      child: GlassConfirmDialog(
+        title: copy.familyDeleteTitle,
+        message: copy.familyDeleteMessage(_nameController.text),
+        confirmText: copy.commonDelete,
+        cancelText: copy.dialogCancel,
+        isDestructive: true,
       ),
     );
 

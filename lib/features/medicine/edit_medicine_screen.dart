@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../../data/data.dart';
 import '../../l10n/app_localizations.dart';
 import '../../shared/widgets/glass_scaffold.dart';
+import '../../shared/widgets/glass_ui.dart';
 import '../../theme/app_colors.dart';
 
 /// Edit Medicine Screen - Edit medicine details
@@ -159,23 +160,14 @@ class _EditMedicineScreenState extends State<EditMedicineScreen> {
 
   Future<void> _delete() async {
     final copy = AppLocalizations.of(context)!;
-    final confirmed = await showDialog<bool>(
+    final confirmed = await showGlassDialog<bool>(
       context: context,
-      builder: (context) => AlertDialog(
-        icon: const Icon(Icons.warning, color: Colors.red, size: 48),
-        title: Text(copy.editDeleteTitle),
-        content: Text(copy.editDeleteMessage(_nameController.text)),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context, false),
-            child: Text(copy.dialogCancel),
-          ),
-          TextButton(
-            onPressed: () => Navigator.pop(context, true),
-            style: TextButton.styleFrom(foregroundColor: Colors.red),
-            child: Text(copy.editDeleteConfirm),
-          ),
-        ],
+      child: GlassConfirmDialog(
+        title: copy.editDeleteTitle,
+        message: copy.editDeleteMessage(_nameController.text),
+        confirmText: copy.commonDelete,
+        cancelText: copy.dialogCancel,
+        isDestructive: true,
       ),
     );
 

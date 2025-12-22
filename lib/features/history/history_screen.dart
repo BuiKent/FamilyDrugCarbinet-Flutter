@@ -16,31 +16,33 @@ class HistoryScreen extends StatelessWidget {
     final textColor = isDark ? textWhite : lightTextPrimary;
     final subtextColor = isDark ? textGray : lightTextSecondary;
 
-    return Center(
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Icon(
-            Icons.history,
-            size: 64,
-            color: subtextColor,
-          ),
-          const SizedBox(height: 16),
-          Text(
-            copy.historyTitle,
-            style: Theme.of(context).textTheme.titleLarge?.copyWith(
-              fontWeight: FontWeight.bold,
-              color: textColor,
-            ),
-          ),
-          const SizedBox(height: 8),
-          Text(
-            'Your history will appear here',
-            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+    return SafeArea(
+      child: Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Icon(
+              Icons.history,
+              size: 64,
               color: subtextColor,
             ),
-          ),
-        ],
+            const SizedBox(height: 16),
+            Text(
+              copy.historyTitle,
+              style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                fontWeight: FontWeight.bold,
+                color: textColor,
+              ),
+            ),
+            const SizedBox(height: 8),
+            Text(
+              'Your history will appear here',
+              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                color: subtextColor,
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

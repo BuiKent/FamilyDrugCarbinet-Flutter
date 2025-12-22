@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import '../../data/data.dart';
 import '../../theme/app_colors.dart';
+import '../../shared/widgets/glass_scaffold.dart';
+import '../../shared/widgets/glass_ui.dart';
+import '../../shared/widgets/glass_card.dart';
 
 /// Parsed medication from prescription scan
 class ParsedMedication {
@@ -85,7 +88,9 @@ class _PrescriptionReviewScreenState extends State<PrescriptionReviewScreen> {
     showDialog(
       context: context,
       barrierDismissible: false,
-      builder: (context) => const Center(child: CircularProgressIndicator()),
+      builder: (context) => const Center(
+        child: CircularProgressIndicator(color: Colors.white),
+      ),
     );
 
     try {
@@ -164,8 +169,7 @@ class _PrescriptionReviewScreenState extends State<PrescriptionReviewScreen> {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final textColor = isDark ? Colors.white : Colors.black;
 
-    return Scaffold(
-      backgroundColor: isDark ? voidBlack : Colors.grey.shade100,
+    return GlassScaffold(
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
@@ -182,15 +186,15 @@ class _PrescriptionReviewScreenState extends State<PrescriptionReviewScreen> {
         children: [
           Expanded(
             child: ListView(
-              padding: const EdgeInsets.all(16),
+              padding: const EdgeInsets.all(24),
               children: [
                 // Confidence Banner
                 _buildConfidenceBanner(isDark),
-                const SizedBox(height: 16),
+                const SizedBox(height: 24),
 
                 // Prescription Info Card
                 _buildPrescriptionInfoCard(isDark, textColor),
-                const SizedBox(height: 16),
+                const SizedBox(height: 24),
 
                 // Medications Header
                 Row(
@@ -199,26 +203,26 @@ class _PrescriptionReviewScreenState extends State<PrescriptionReviewScreen> {
                     Text(
                       'Medications (${_medications.length})',
                       style: TextStyle(
-                        fontSize: 18,
+                        fontSize: 20,
                         fontWeight: FontWeight.bold,
                         color: textColor,
                       ),
                     ),
                     TextButton.icon(
                       onPressed: () {},
-                      icon: const Icon(Icons.add, size: 18),
+                      icon: const Icon(Icons.add, size: 20),
                       label: const Text('Add'),
                     ),
                   ],
                 ),
-                const SizedBox(height: 12),
+                const SizedBox(height: 16),
 
                 // Medication Cards
                 ..._medications.asMap().entries.map((entry) {
                   final index = entry.key;
                   final med = entry.value;
                   return Padding(
-                    padding: const EdgeInsets.only(bottom: 12),
+                    padding: const EdgeInsets.only(bottom: 16),
                     child: _buildMedicationCard(
                       context,
                       med,
@@ -232,17 +236,19 @@ class _PrescriptionReviewScreenState extends State<PrescriptionReviewScreen> {
 
                 // Empty state
                 if (_medications.isEmpty)
-                  Card(
-                    color: Colors.yellow.withValues(alpha: 0.2),
-                    child: const Padding(
-                      padding: EdgeInsets.all(16),
-                      child: Row(
-                        children: [
-                          Icon(Icons.warning, color: Colors.orange),
-                          SizedBox(width: 12),
-                          Text('No medications detected'),
-                        ],
-                      ),
+                  Container(
+                    padding: const EdgeInsets.all(20),
+                    decoration: BoxDecoration(
+                      color: Colors.orange.withValues(alpha: 0.1),
+                      borderRadius: BorderRadius.circular(20),
+                      border: Border.all(color: Colors.orange.withValues(alpha: 0.2)),
+                    ),
+                    child: const Row(
+                      children: [
+                        Icon(Icons.warning_amber_rounded, color: Colors.orange),
+                        SizedBox(width: 12),
+                        Text('No medications detected'),
+                      ],
                     ),
                   ),
 
@@ -253,34 +259,26 @@ class _PrescriptionReviewScreenState extends State<PrescriptionReviewScreen> {
 
           // Bottom Action Buttons
           Container(
-            padding: const EdgeInsets.all(16),
+            padding: const EdgeInsets.fromLTRB(24, 16, 24, 32),
             decoration: BoxDecoration(
-              color: isDark
-                  ? Colors.black.withValues(alpha: 0.9)
-                  : Colors.white.withValues(alpha: 0.95),
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black.withValues(alpha: 0.1),
-                  blurRadius: 8,
-                  offset: const Offset(0, -2),
-                ),
-              ],
+              color: (isDark ? Colors.black : Colors.white).withValues(alpha: 0.8),
+              borderRadius: const BorderRadius.vertical(top: Radius.circular(32)),
             ),
             child: Row(
               children: [
                 Expanded(
-                  child: OutlinedButton.icon(
+                  child: TextButton.icon(
                     onPressed: () => Navigator.pop(context),
                     icon: const Icon(Icons.camera_alt),
                     label: const Text('Retake'),
                   ),
                 ),
-                const SizedBox(width: 12),
+                const SizedBox(width: 16),
                 Expanded(
-                  child: FilledButton.icon(
+                  child: GlassButton(
                     onPressed: _medications.isNotEmpty ? _saveAll : null,
-                    icon: const Icon(Icons.save),
-                    label: const Text('Save All'),
+                    text: 'Save All',
+                    icon: Icons.save,
                   ),
                 ),
               ],

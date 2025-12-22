@@ -8,6 +8,7 @@ import 'package:permission_handler/permission_handler.dart';
 import '../../l10n/app_localizations.dart';
 import '../../shared/widgets/settings_tile.dart';
 import '../../shared/widgets/glass_scaffold.dart';
+import '../../shared/widgets/glass_ui.dart';
 import '../../state/app_state.dart';
 import '../../data/database/app_database.dart';
 import '../../theme/app_colors.dart';
@@ -85,22 +86,14 @@ class _SettingsScreenState extends State<SettingsScreen> with WidgetsBindingObse
   }
 
   Future<void> _showDeleteDataDialog(AppLocalizations copy) async {
-    final confirmed = await showDialog<bool>(
+    final confirmed = await showGlassDialog<bool>(
       context: context,
-      builder: (ctx) => AlertDialog(
-        title: Text(copy.settingsDeleteDataTitle),
-        content: Text(copy.settingsDeleteDataMessage),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(ctx, false),
-            child: Text(copy.dialogCancel),
-          ),
-          TextButton(
-            onPressed: () => Navigator.pop(ctx, true),
-            style: TextButton.styleFrom(foregroundColor: Colors.red),
-            child: Text(copy.settingsDeleteDataConfirm),
-          ),
-        ],
+      child: GlassConfirmDialog(
+        title: copy.settingsDeleteDataTitle,
+        message: copy.settingsDeleteDataMessage,
+        confirmText: copy.settingsDeleteDataConfirm,
+        cancelText: copy.dialogCancel,
+        isDestructive: true,
       ),
     );
 
@@ -112,21 +105,13 @@ class _SettingsScreenState extends State<SettingsScreen> with WidgetsBindingObse
   }
 
   Future<void> _showResetConsentDialog(AppLocalizations copy) async {
-    final confirmed = await showDialog<bool>(
+    final confirmed = await showGlassDialog<bool>(
       context: context,
-      builder: (ctx) => AlertDialog(
-        title: Text(copy.settingsResetConsentTitle),
-        content: Text(copy.settingsResetConsentMessage),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(ctx, false),
-            child: Text(copy.dialogCancel),
-          ),
-          TextButton(
-            onPressed: () => Navigator.pop(ctx, true),
-            child: Text(copy.settingsResetConsentConfirm),
-          ),
-        ],
+      child: GlassConfirmDialog(
+        title: copy.settingsResetConsentTitle,
+        message: copy.settingsResetConsentMessage,
+        confirmText: copy.settingsResetConsentConfirm,
+        cancelText: copy.dialogCancel,
       ),
     );
 

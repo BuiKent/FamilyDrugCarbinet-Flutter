@@ -4,6 +4,8 @@ import '../../data/data.dart';
 import '../../l10n/app_localizations.dart';
 import '../../theme/app_colors.dart';
 import '../../shared/widgets/glass_scaffold.dart';
+import '../../shared/widgets/glass_ui.dart';
+import '../../shared/widgets/glass_card.dart';
 
 /// Medicine Detail Screen - Shows medicine info with actions
 class MedicineDetailScreen extends StatefulWidget {
@@ -169,22 +171,14 @@ class _MedicineDetailScreenState extends State<MedicineDetailScreen> {
     if (_medicine == null) return;
     final copy = AppLocalizations.of(context)!;
     
-    final confirmed = await showDialog<bool>(
+    final confirmed = await showGlassDialog<bool>(
       context: context,
-      builder: (context) => AlertDialog(
-        title: Text(copy.medicineDetailDeleteConfirm),
-        content: Text(copy.medicineDetailDeleteMessage(_medicine!.name)),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(context).pop(false),
-            child: const Text('Cancel'),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.of(context).pop(true),
-            style: FilledButton.styleFrom(backgroundColor: Colors.red),
-            child: Text(copy.medicineDetailDelete),
-          ),
-        ],
+      child: GlassConfirmDialog(
+        title: copy.medicineDetailDeleteConfirm,
+        message: copy.medicineDetailDeleteMessage(_medicine!.name),
+        confirmText: copy.medicineDetailDelete,
+        cancelText: copy.commonCancel,
+        isDestructive: true,
       ),
     );
     
@@ -720,56 +714,77 @@ class _MedicineDetailScreenState extends State<MedicineDetailScreen> {
         return msg.args.isNotEmpty ? msg.args[0] : 'Warning';
     }
   }
-
   Future<bool?> _showSafetyWarningDialog(SafetyCheckResult result) {
     final copy = AppLocalizations.of(context)!;
     final allMessages = [...result.errors, ...result.warnings];
+    final primaryColor = Theme.of(context).colorScheme.primary;
     
-    return showDialog<bool>(
+    return showGlassDialog<bool>(
       context: context,
-      builder: (context) => AlertDialog(
-        title: Row(
-          children: [
-            Icon(
-              result.hasErrors ? Icons.error : Icons.warning_amber,
-              color: result.hasErrors ? Colors.red : Colors.orange,
-            ),
-            const SizedBox(width: 8),
-            Text(copy.safetyWarningTitle),
-          ],
-        ),
-        content: Column(
+      child: Padding(
+        padding: const EdgeInsets.all(24),
+        child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
-          children: allMessages.map((msg) => Padding(
-            padding: const EdgeInsets.symmetric(vertical: 4),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
               children: [
                 Icon(
-                  Icons.circle,
-                  size: 8,
-                  color: result.errors.contains(msg) ? Colors.red : Colors.orange,
+                  result.hasErrors ? Icons.error : Icons.warning_amber,
+                  color: result.hasErrors ? Colors.red : Colors.orange,
+                  size: 28,
                 ),
-                const SizedBox(width: 8),
+                const SizedBox(width: 12),
                 Expanded(
-                  child: Text(_getSafetyMessageText(copy, msg)),
+                  child: Text(
+                    copy.safetyWarningTitle,
+                    style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+                  ),
                 ),
               ],
             ),
-          )).toList(),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(context).pop(false),
-            child: Text(copy.safetyWarningCancel),
-          ),
-          if (!result.hasErrors)
-            TextButton(
-              onPressed: () => Navigator.of(context).pop(true),
-              child: Text(copy.safetyWarningProceed),
+            const SizedBox(height: 16),
+            ...allMessages.map((msg) => Padding(
+              padding: const EdgeInsets.symmetric(vertical: 6),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Icon(
+                    Icons.circle,
+                    size: 8,
+                    color: result.errors.contains(msg) ? Colors.red : Colors.orange,
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Text(
+                      _getSafetyMessageText(copy, msg),
+                      style: const TextStyle(fontSize: 14),
+                    ),
+                  ),
+                ],
+              ),
+            )),
+            const SizedBox(height: 24),
+            Row(
+              children: [
+                Expanded(
+                  child: TextButton(
+                    onPressed: () => Navigator.pop(context, false),
+                    child: Text(copy.dialogCancel),
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: GlassButton(
+                    onPressed: () => Navigator.pop(context, true),
+                    text: copy.safetyContinueAnyway,
+                    containerColor: result.hasErrors ? Colors.red : primaryColor,
+                  ),
+                ),
+              ],
             ),
-        ],
+          ],
+        ),
       ),
     );
   }
@@ -780,61 +795,69 @@ class _MedicineDetailScreenState extends State<MedicineDetailScreen> {
   }) async {
     double quantity = 1;
     
-    return showDialog<double>(
+    return showGlassDialog<double>(
       context: context,
-      builder: (context) {
-        return StatefulBuilder(
-          builder: (context, setDialogState) {
-            return AlertDialog(
-              title: Text(title),
-              content: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      IconButton(
-                        onPressed: quantity > 1
-                            ? () => setDialogState(() => quantity--)
-                            : null,
-                        icon: const Icon(Icons.remove_circle_outline),
-                      ),
-                      Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 16),
-                        child: Text(
-                          quantity.toStringAsFixed(0),
-                          style: Theme.of(context).textTheme.headlineMedium,
-                        ),
-                      ),
-                      IconButton(
-                        onPressed: quantity < maxQuantity
-                            ? () => setDialogState(() => quantity++)
-                            : null,
-                        icon: const Icon(Icons.add_circle_outline),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 8),
-                  Text(
-                    _inventory?.unit ?? '',
-                    style: Theme.of(context).textTheme.bodyMedium,
-                  ),
-                ],
-              ),
-              actions: [
-                TextButton(
-                  onPressed: () => Navigator.of(context).pop(),
-                  child: const Text('Cancel'),
+      child: StatefulBuilder(
+        builder: (context, setDialogState) {
+          return Padding(
+            padding: const EdgeInsets.all(24.0),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  title,
+                  style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
                 ),
-                FilledButton(
-                  onPressed: () => Navigator.of(context).pop(quantity),
-                  child: const Text('Confirm'),
+                const SizedBox(height: 24),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    IconButton(
+                      onPressed: quantity > 1
+                          ? () => setDialogState(() => quantity--)
+                          : null,
+                      icon: const Icon(Icons.remove_circle_outline, size: 32),
+                    ),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 24),
+                      child: Text(
+                        quantity.toStringAsFixed(0),
+                        style: Theme.of(context).textTheme.headlineMedium?.copyWith(
+                              fontWeight: FontWeight.bold,
+                            ),
+                      ),
+                    ),
+                    IconButton(
+                      onPressed: quantity < maxQuantity
+                          ? () => setDialogState(() => quantity++)
+                          : null,
+                      icon: const Icon(Icons.add_circle_outline, size: 32),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 32),
+                Row(
+                  children: [
+                    Expanded(
+                      child: TextButton(
+                        onPressed: () => Navigator.of(context).pop(),
+                        child: Text(AppLocalizations.of(context)!.commonCancel),
+                      ),
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: GlassButton(
+                        onPressed: () => Navigator.of(context).pop(quantity),
+                        text: AppLocalizations.of(context)!.commonConfirm,
+                      ),
+                    ),
+                  ],
                 ),
               ],
-            );
-          },
-        );
-      },
+            ),
+          );
+        },
+      ),
     );
   }
 

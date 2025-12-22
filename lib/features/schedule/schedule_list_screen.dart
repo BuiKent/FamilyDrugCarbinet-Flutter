@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../../data/data.dart';
 import '../../l10n/app_localizations.dart';
 import '../../theme/app_colors.dart';
+import '../../shared/widgets/glass_ui.dart';
 
 /// Schedule List Screen - Shows all medication schedules
 class ScheduleListScreen extends StatefulWidget {
@@ -72,21 +73,14 @@ class _ScheduleListScreenState extends State<ScheduleListScreen> with SingleTick
   Future<void> _deleteSchedule(MedicationSchedule schedule) async {
     final copy = AppLocalizations.of(context)!;
     
-    final confirmed = await showDialog<bool>(
+    final confirmed = await showGlassDialog<bool>(
       context: context,
-      builder: (context) => AlertDialog(
-        title: Text(copy.scheduleDeleteConfirm),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(context).pop(false),
-            child: Text(copy.commonCancel),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.of(context).pop(true),
-            style: FilledButton.styleFrom(backgroundColor: Colors.red),
-            child: Text(copy.commonDelete),
-          ),
-        ],
+      child: GlassConfirmDialog(
+        title: copy.scheduleDeleteConfirm,
+        message: 'This will permanently remove this medication schedule.',
+        confirmText: copy.commonDelete,
+        cancelText: copy.commonCancel,
+        isDestructive: true,
       ),
     );
     

@@ -3,6 +3,8 @@ import '../../data/data.dart';
 import '../../l10n/app_localizations.dart';
 import '../../theme/app_colors.dart';
 import '../../shared/widgets/glass_scaffold.dart';
+import '../../shared/widgets/glass_card.dart';
+import '../../shared/widgets/glass_ui.dart';
 
 /// Emergency Kit Detail Screen - View and manage kit items
 class EmergencyKitDetailScreen extends StatefulWidget {
@@ -50,28 +52,52 @@ class _EmergencyKitDetailScreenState extends State<EmergencyKitDetailScreen> {
     final copy = AppLocalizations.of(context)!;
     final nameController = TextEditingController();
     
-    final result = await showDialog<String>(
+    final result = await showGlassDialog<String>(
       context: context,
-      builder: (context) => AlertDialog(
-        title: Text(copy.kitAddItem),
-        content: TextField(
-          controller: nameController,
-          decoration: InputDecoration(
-            hintText: copy.kitItemNameHint,
-            border: const OutlineInputBorder(),
-          ),
-          autofocus: true,
+      child: Padding(
+        padding: const EdgeInsets.all(24),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              copy.kitAddItem,
+              style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+            ),
+            const SizedBox(height: 20),
+            TextField(
+              controller: nameController,
+              decoration: InputDecoration(
+                hintText: copy.kitItemNameHint,
+                filled: true,
+                fillColor: (Theme.of(context).brightness == Brightness.dark ? Colors.white : Colors.black).withValues(alpha: 0.05),
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(12),
+                  borderSide: BorderSide.none,
+                ),
+              ),
+              autofocus: true,
+            ),
+            const SizedBox(height: 24),
+            Row(
+              children: [
+                Expanded(
+                  child: TextButton(
+                    onPressed: () => Navigator.pop(context),
+                    child: Text(copy.dialogCancel),
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: GlassButton(
+                    onPressed: () => Navigator.pop(context, nameController.text.trim()),
+                    text: copy.kitAdd,
+                  ),
+                ),
+              ],
+            ),
+          ],
         ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context),
-            child: Text(copy.dialogCancel),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.pop(context, nameController.text.trim()),
-            child: Text(copy.kitAdd),
-          ),
-        ],
       ),
     );
 
@@ -95,22 +121,14 @@ class _EmergencyKitDetailScreenState extends State<EmergencyKitDetailScreen> {
 
   Future<void> _deleteItem(KitItem item) async {
     final copy = AppLocalizations.of(context)!;
-    final confirmed = await showDialog<bool>(
+    final confirmed = await showGlassDialog<bool>(
       context: context,
-      builder: (context) => AlertDialog(
-        title: Text(copy.kitDeleteItemTitle),
-        content: Text(copy.kitDeleteItemMessage(item.categoryLabel)),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context, false),
-            child: Text(copy.dialogCancel),
-          ),
-          TextButton(
-            onPressed: () => Navigator.pop(context, true),
-            style: TextButton.styleFrom(foregroundColor: Colors.red),
-            child: Text(copy.kitDeleteConfirm),
-          ),
-        ],
+      child: GlassConfirmDialog(
+        title: copy.kitDeleteItemTitle,
+        message: copy.kitDeleteItemMessage(item.categoryLabel),
+        confirmText: copy.kitDeleteConfirm,
+        cancelText: copy.dialogCancel,
+        isDestructive: true,
       ),
     );
 
@@ -127,23 +145,14 @@ class _EmergencyKitDetailScreenState extends State<EmergencyKitDetailScreen> {
 
   Future<void> _deleteKit() async {
     final copy = AppLocalizations.of(context)!;
-    final confirmed = await showDialog<bool>(
+    final confirmed = await showGlassDialog<bool>(
       context: context,
-      builder: (context) => AlertDialog(
-        icon: const Icon(Icons.warning, color: Colors.red, size: 48),
-        title: Text(copy.kitDeleteTitle),
-        content: Text(copy.kitDeleteMessage(_kitWithItems?.kit.name ?? '')),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context, false),
-            child: Text(copy.dialogCancel),
-          ),
-          TextButton(
-            onPressed: () => Navigator.pop(context, true),
-            style: TextButton.styleFrom(foregroundColor: Colors.red),
-            child: Text(copy.kitDeleteConfirm),
-          ),
-        ],
+      child: GlassConfirmDialog(
+        title: copy.kitDeleteTitle,
+        message: copy.kitDeleteMessage(_kitWithItems?.kit.name ?? ''),
+        confirmText: copy.kitDeleteConfirm,
+        cancelText: copy.dialogCancel,
+        isDestructive: true,
       ),
     );
 

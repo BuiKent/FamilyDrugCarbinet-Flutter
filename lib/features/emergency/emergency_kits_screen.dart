@@ -1,8 +1,10 @@
+```
 import 'package:flutter/material.dart';
 import '../../data/data.dart';
 import '../../l10n/app_localizations.dart';
 import '../../theme/app_colors.dart';
 import '../../shared/widgets/glass_scaffold.dart';
+import '../../shared/widgets/glass_ui.dart';
 import 'emergency_kit_detail_screen.dart';
 
 /// Emergency Kits Screen - Manage travel/baby/car kits
@@ -52,27 +54,25 @@ class _EmergencyKitsScreenState extends State<EmergencyKitsScreen> {
     final copy = AppLocalizations.of(context)!;
     
     // Show kit type picker
-    final kitType = await showModalBottomSheet<KitType>(
+    final kitType = await showGlassBottomSheet<KitType>(
       context: context,
-      builder: (context) => SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(16),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                copy.emergencySelectType,
-                style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
-              ),
-              const SizedBox(height: 16),
-              _buildKitTypeOption(Icons.flight, copy.kitTravelName, KitType.travel, Colors.blue),
-              _buildKitTypeOption(Icons.directions_car, copy.kitCarName, KitType.car, Colors.green),
-              _buildKitTypeOption(Icons.child_care, copy.kitKidsName, KitType.kids, Colors.pink),
-              _buildKitTypeOption(Icons.elderly, copy.kitElderlyName, KitType.elderly, Colors.orange),
-              _buildKitTypeOption(Icons.medical_services, copy.kitCustomName, KitType.custom, Colors.purple),
-            ],
-          ),
+      child: Padding(
+        padding: const EdgeInsets.all(24),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              copy.emergencySelectType,
+              style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+            ),
+            const SizedBox(height: 24),
+            _buildKitTypeOption(Icons.flight, copy.kitTravelName, KitType.travel, Colors.blue),
+            _buildKitTypeOption(Icons.directions_car, copy.kitCarName, KitType.car, Colors.green),
+            _buildKitTypeOption(Icons.home, copy.kitHomeName, KitType.home, Colors.orange),
+            _buildKitTypeOption(Icons.hiking, copy.kitSportsName, KitType.outdoor, Colors.purple),
+            _buildKitTypeOption(Icons.medical_services, copy.kitCustomName, KitType.custom, Colors.purple),
+          ],
         ),
       ),
     );

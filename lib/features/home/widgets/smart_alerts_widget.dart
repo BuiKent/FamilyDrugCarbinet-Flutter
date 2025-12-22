@@ -3,6 +3,8 @@ import '../../../data/data.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../../theme/app_colors.dart';
 import '../../../theme/app_dimensions.dart';
+import '../../../shared/widgets/glass_ui.dart';
+import '../../../shared/widgets/glass_card.dart';
 
 /// Smart Alerts Widget - Shows expiring medicines and low stock warnings
 /// Displays proactive alerts to help users manage their medicine cabinet
@@ -90,10 +92,9 @@ class _SmartAlertsWidgetState extends State<SmartAlertsWidget> {
   }
 
   void _showExpiringList(BuildContext context, AppLocalizations copy) {
-    showModalBottomSheet(
+    showGlassBottomSheet(
       context: context,
-      backgroundColor: Colors.transparent,
-      builder: (ctx) => _AlertListSheet(
+      child: _AlertListSheet(
         title: copy.alertExpiringSoon,
         icon: Icons.warning_amber_rounded,
         iconColor: electricOrange,
@@ -108,10 +109,9 @@ class _SmartAlertsWidgetState extends State<SmartAlertsWidget> {
   }
 
   void _showLowStockList(BuildContext context, AppLocalizations copy) {
-    showModalBottomSheet(
+    showGlassBottomSheet(
       context: context,
-      backgroundColor: Colors.transparent,
-      builder: (ctx) => _AlertListSheet(
+      child: _AlertListSheet(
         title: copy.alertLowStock,
         icon: Icons.inventory_2_outlined,
         iconColor: Colors.red,
@@ -243,82 +243,71 @@ class _AlertListSheet extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    final bgColor = isDark ? voidBlack : Colors.white;
     final textColor = isDark ? textWhite : lightTextPrimary;
 
-    return Container(
-      decoration: BoxDecoration(
-        color: bgColor,
-        borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
-      ),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          // Handle
-          Container(
-            margin: const EdgeInsets.only(top: 12),
-            width: 40,
-            height: 4,
-            decoration: BoxDecoration(
-              color: textColor.withValues(alpha: 0.3),
-              borderRadius: BorderRadius.circular(2),
-            ),
-          ),
-          // Title
-          Padding(
-            padding: const EdgeInsets.all(16),
-            child: Row(
-              children: [
-                Icon(icon, color: iconColor),
-                const SizedBox(width: 8),
-                Text(
-                  title,
-                  style: TextStyle(
-                    fontSize: 18,
-                    fontWeight: FontWeight.bold,
-                    color: textColor,
-                  ),
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        // Title
+        Padding(
+          padding: const EdgeInsets.all(24),
+          child: Row(
+            children: [
+              Icon(icon, color: iconColor, size: 28),
+              const SizedBox(width: 12),
+              Text(
+                title,
+                style: TextStyle(
+                  fontSize: 20,
+                  fontWeight: FontWeight.bold,
+                  color: textColor,
                 ),
-              ],
-            ),
+              ),
+            ],
           ),
-          // List
-          Flexible(
-            child: ListView.builder(
-              shrinkWrap: true,
-              itemCount: medicines.length,
-              itemBuilder: (context, index) {
-                final med = medicines[index];
-                return ListTile(
-                  leading: Container(
-                    width: 40,
-                    height: 40,
-                    decoration: BoxDecoration(
-                      color: iconColor.withValues(alpha: 0.1),
-                      borderRadius: BorderRadius.circular(8),
-                    ),
-                    child: Icon(Icons.medication, color: iconColor),
+        ),
+        // List
+        Flexible(
+          child: ListView.builder(
+            shrinkWrap: true,
+            padding: const EdgeInsets.symmetric(horizontal: 8),
+            itemCount: medicines.length,
+            itemBuilder: (context, index) {
+              final med = medicines[index];
+              return ListTile(
+                contentPadding: const EdgeInsets.symmetric(horizontal: 24, vertical: 4),
+                leading: Container(
+                  width: 44,
+                  height: 44,
+                  decoration: BoxDecoration(
+                    color: iconColor.withValues(alpha: 0.1),
+                    borderRadius: BorderRadius.circular(12),
                   ),
-                  title: Text(med.name, style: TextStyle(color: textColor)),
-                  subtitle: Text(
-                    getSubtitle(med),
-                    style: TextStyle(color: textColor.withValues(alpha: 0.6)),
-                  ),
-                  onTap: () {
-                    Navigator.pop(context);
-                    Navigator.pushNamed(
-                      context, 
-                      '/medicine-detail',
-                      arguments: med.id,
-                    );
-                  },
-                );
-              },
-            ),
+                  child: Icon(Icons.medication, color: iconColor),
+                ),
+                title: Text(
+                  med.name, 
+                  style: TextStyle(color: textColor, fontWeight: FontWeight.w600),
+                ),
+                subtitle: Text(
+                  getSubtitle(med),
+                  style: TextStyle(color: textColor.withValues(alpha: 0.6), fontSize: 13),
+                ),
+                trailing: const Icon(Icons.chevron_right, size: 20, color: Colors.grey),
+                onTap: () {
+                  Navigator.pop(context);
+                  Navigator.pushNamed(
+                    context, 
+                    '/medicine/detail',
+                    arguments: med.id,
+                  );
+                },
+              );
+            },
           ),
-          SizedBox(height: MediaQuery.of(context).padding.bottom + 16),
-        ],
-      ),
+        ),
+        const SizedBox(height: 24),
+      ],
     );
   }
 }
