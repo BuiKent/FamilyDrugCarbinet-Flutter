@@ -7,7 +7,9 @@ import '../../../theme/app_dimensions.dart';
 
 /// Health Twin Widget - Shows cabinet medicine completeness score
 class HealthTwinWidget extends StatefulWidget {
-  const HealthTwinWidget({super.key});
+  const HealthTwinWidget({super.key, this.isCompact = false});
+
+  final bool isCompact;
 
   @override
   State<HealthTwinWidget> createState() => _HealthTwinWidgetState();
@@ -76,6 +78,10 @@ class _HealthTwinWidgetState extends State<HealthTwinWidget> {
       scoreColor = Colors.orange;
     } else {
       scoreColor = Colors.red;
+    }
+
+    if (widget.isCompact) {
+      return _buildCompactLayout(score, scoreColor, isDark);
     }
 
     return Container(
@@ -167,6 +173,39 @@ class _HealthTwinWidgetState extends State<HealthTwinWidget> {
                 ],
               ),
             ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildCompactLayout(int score, Color scoreColor, bool isDark) {
+    return SizedBox(
+      width: 50,
+      height: 50,
+      child: Stack(
+        children: [
+          Center(
+            child: SizedBox(
+              width: 44,
+              height: 44,
+              child: CircularProgressIndicator(
+                value: score / 100,
+                strokeWidth: 4,
+                backgroundColor: scoreColor.withValues(alpha: 0.15),
+                color: scoreColor,
+              ),
+            ),
+          ),
+          Center(
+            child: Text(
+              '$score%',
+              style: TextStyle(
+                fontWeight: FontWeight.bold,
+                fontSize: 11,
+                color: scoreColor,
+              ),
+            ),
+          ),
         ],
       ),
     );

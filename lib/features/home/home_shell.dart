@@ -85,26 +85,31 @@ class _HomeShellState extends State<HomeShell> {
     final systemPadding = MediaQuery.of(context).padding.bottom;
     
     return GlassScaffold(
-      extendBody: true,
+      extendBody: false, // Ensure body is pushed up by bottomNavigationBar
       body: pages[_index],
       // Custom bottom section with Banner + Nav
-      bottomNavigationBar: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          // 1. Floating Nav Bar (on TOP)
-          FloatingBottomNav(
-            currentIndex: _index,
-            onTap: (value) => setState(() => _index = value),
-            items: navItems,
+      // Hide bottom bar when on Scanner tab (index 2) as per user request
+      bottomNavigationBar: _index == 2 
+        ? const SizedBox.shrink() 
+        : Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              // 1. Floating Nav Bar (on TOP)
+              FloatingBottomNav(
+                currentIndex: _index,
+                onTap: (value) => setState(() => _index = value),
+                items: navItems,
+              ),
+              // 2. Gap between nav and banner
+              if (!isPremium) ...[
+                const SizedBox(height: 2),
+                // 3. Banner Ad (at BOTTOM, just above system area)
+                const BannerAdWidget(),
+              ],
+              // 4. System safe area padding
+              SizedBox(height: systemPadding + AppSpacing.xs),
+            ],
           ),
-          // 2. Gap between nav and banner
-          if (!isPremium) const SizedBox(height: 2),
-          // 3. Banner Ad (at BOTTOM, just above system area)
-          if (!isPremium) const BannerAdWidget(),
-          // 4. System safe area padding
-          SizedBox(height: systemPadding + 1),
-        ],
-      ),
     );
   }
 }

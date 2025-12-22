@@ -24,6 +24,7 @@ class _MedicineDetailScreenState extends State<MedicineDetailScreen> {
   FamilyMember? _owner;
   DrugMonograph? _monograph;
   List<DrugInteractionResult> _interactions = [];
+  bool _isCheckingInteractions = true;
 
   @override
   void initState() {
@@ -200,15 +201,22 @@ class _MedicineDetailScreenState extends State<MedicineDetailScreen> {
 
   Future<void> _checkInteractions() async {
     if (_medicine == null) return;
+    setState(() => _isCheckingInteractions = true);
     try {
       final medicineRepo = MedicineRepository();
       final drugRef = DrugReferenceService();
       
+      // Artificial delay to make the "Analysis" feel intelligent and visible to the user
+      await Future.delayed(const Duration(milliseconds: 800));
+
       // Get all active ingredients in cabinet
       final allMedicine = await medicineRepo.getAllMedicines();
-      final currentIngredients = _medicine!.name.split(' ').where((s) => s.length > 3).toList();
       
-      if (currentIngredients.isEmpty) return;
+      final currentIngredients = _medicine!.name.split(' ').where((s) => s.length > 3).toList();
+      if (currentIngredients.isEmpty) {
+        setState(() => _isCheckingInteractions = false);
+        return;
+      }
 
       final allInteractions = await drugRef.getAllInteractions();
       final checker = DrugInteractionChecker(allInteractions);
@@ -226,9 +234,11 @@ class _MedicineDetailScreenState extends State<MedicineDetailScreen> {
       
       setState(() {
         _interactions = results;
+        _isCheckingInteractions = false;
       });
     } catch (e) {
       debugPrint('Error checking interactions: $e');
+      setState(() => _isCheckingInteractions = false);
     }
   }
 
@@ -372,12 +382,15 @@ class _MedicineDetailScreenState extends State<MedicineDetailScreen> {
           ],
 
           // Drug Interactions Section
-          if (_interactions.isNotEmpty) ...[
-            _buildSectionTitle(copy.detailDrugInteractions, textColor),
-            const SizedBox(height: 8),
-            _buildInteractionsList(textColor),
-            const SizedBox(height: 24),
-          ],
+          _buildSectionTitle(copy.detailDrugInteractions, textColor),
+          const SizedBox(height: 8),
+          if (_isCheckingInteractions)
+            _buildSmallAnalysisLoader('Analyzing interactions with your cabinet...', isDark)
+          else if (_interactions.isNotEmpty)
+            _buildInteractionsList(textColor)
+          else
+            _buildEmptySafetyState('No interactions detected with existing medicines.', isDark),
+          const SizedBox(height: 24),
 
           // Drug Info / Monograph Section
           if (_monograph != null) ...[
@@ -489,6 +502,55 @@ class _MedicineDetailScreenState extends State<MedicineDetailScreen> {
             ),
           ],
         ),
+      ),
+    );
+  }
+
+  Widget _buildSmallAnalysisLoader(String message, bool isDark) {
+    return Container(
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(
+        color: (isDark ? Colors.white : Colors.black).withValues(alpha: 0.05),
+        borderRadius: BorderRadius.circular(12),
+      ),
+      child: Row(
+        children: [
+          const SizedBox(
+            width: 14,
+            height: 14,
+            child: CircularProgressIndicator(strokeWidth: 2),
+          ),
+          const SizedBox(width: 12),
+          Text(
+            message,
+            style: TextStyle(
+              fontSize: 12,
+              fontStyle: FontStyle.italic,
+              color: (isDark ? Colors.white : Colors.black).withValues(alpha: 0.6),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildEmptySafetyState(String message, bool isDark) {
+    return Container(
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(
+        color: Colors.green.withValues(alpha: 0.05),
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: Colors.green.withValues(alpha: 0.1)),
+      ),
+      child: Row(
+        children: [
+          const Icon(Icons.check_circle_outline, color: Colors.green, size: 16),
+          const SizedBox(width: 12),
+          Text(
+            message,
+            style: const TextStyle(fontSize: 12, color: Colors.green),
+          ),
+        ],
       ),
     );
   }

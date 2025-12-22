@@ -64,25 +64,22 @@ class _HomeScreenState extends State<HomeScreen> {
                             padding: EdgeInsets.symmetric(horizontal: AppSpacing.lg),
                             sliver: SliverList(
                               delegate: SliverChildListDelegate([
-                                  SizedBox(height: AppSpacing.sm),
+                                SizedBox(height: AppSpacing.sm),
                                 
-                                // Summary Card
-                                _buildSummaryCard(context, copy, isDark),
+                                // NEW Hero Dashboard (Consolidated)
+                                _buildHeroSection(context, copy, isDark),
                                 
                                 SizedBox(height: AppSpacing.md),
                                 
-                                // Quick Services
+                                // Quick Services (Polished)
                                 _buildQuickServices(context, copy, isDark),
                                 
                                 SizedBox(height: AppSpacing.md),
                                 
-                                // Smart Alerts (Expiring/Low Stock)
+                                // Smart Alerts (Expiring/Low Stock) - High priority
                                 const SmartAlertsWidget(),
                                 
-                                // Health Twin - Cabinet Completeness
-                                const HealthTwinWidget(),
-                                
-                                  SizedBox(height: AppSpacing.md),
+                                SizedBox(height: AppSpacing.md),
                                 
                                 // Cabinet Selector
                                 if (_state.cabinets.isNotEmpty) ...[
@@ -143,82 +140,141 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  Widget _buildSummaryCard(BuildContext context, AppLocalizations copy, bool isDark) {
+  Widget _buildHeroSection(BuildContext context, AppLocalizations copy, bool isDark) {
     final theme = Theme.of(context);
     
     return Container(
-      padding: EdgeInsets.all(AppSpacing.md),
       decoration: BoxDecoration(
         color: (isDark ? glassWhite : glassDark),
-        borderRadius: BorderRadius.circular(AppRadius.lg),
+        borderRadius: BorderRadius.circular(AppRadius.xl),
         border: Border.all(
           color: (isDark ? Colors.white : Colors.black).withValues(alpha: 0.12),
         ),
       ),
-      child: Row(
+      child: Column(
         children: [
-          // Icon
-          Container(
-            padding: const EdgeInsets.all(12),
-            decoration: BoxDecoration(
-              color: theme.colorScheme.primary.withValues(alpha: 0.15),
-              borderRadius: BorderRadius.circular(12),
-            ),
-            child: Icon(
-              Icons.medical_services_rounded,
-              color: theme.colorScheme.primary,
-              size: AppIconSize.compact + 2, // 14dp
-            ),
-          ),
-          SizedBox(width: AppSpacing.lg),
-          // Stats
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+          // Top Part: Wellness Score & Summary
+          Padding(
+            padding: EdgeInsets.all(AppSpacing.md),
+            child: Row(
               children: [
-                Text(
-                  copy.cabinetMedicinesCount(_state.totalMedicines),
-                  style: theme.textTheme.titleMedium?.copyWith(
-                    fontWeight: FontWeight.bold,
+                // Integrated Health Twin (Compact Score Circle)
+                const HealthTwinWidget(isCompact: true),
+                
+                SizedBox(width: AppSpacing.md),
+                
+                // Stats Column
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        copy.homeTitle, // Or "My Wellness"
+                        style: theme.textTheme.titleMedium?.copyWith(
+                          fontWeight: FontWeight.bold,
+                          fontSize: 15,
+                        ),
+                      ),
+                      const SizedBox(height: 4),
+                      Text(
+                        copy.cabinetMedicinesCount(_state.totalMedicines),
+                        style: theme.textTheme.bodySmall?.copyWith(
+                          color: (isDark ? Colors.white : Colors.black).withValues(alpha: 0.65),
+                        ),
+                      ),
+                    ],
                   ),
                 ),
-                const SizedBox(height: 4),
-                Row(
-                  children: [
-                    if (_state.expiringCount > 0) ...[
-                      Icon(Icons.warning_amber_rounded, 
-                        size: 14, 
-                        color: Colors.orange.shade700,
+                
+                // Active Alerts Badge
+                if (_state.hasAlerts)
+                  Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                    decoration: BoxDecoration(
+                      color: Colors.red.withValues(alpha: 0.15),
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    child: Text(
+                      '${_state.expiringCount + _state.expiredCount} ⚠️',
+                      style: const TextStyle(
+                        fontSize: 12,
+                        fontWeight: FontWeight.bold,
+                        color: Colors.red,
                       ),
-                      const SizedBox(width: 4),
-                      Text(
-                        copy.cabinetExpiringSoon(_state.expiringCount),
-                        style: theme.textTheme.bodySmall?.copyWith(
-                          color: Colors.orange.shade700,
-                        ),
-                      ),
-                      const SizedBox(width: 12),
-                    ],
-                    if (_state.expiredCount > 0) ...[
-                      Icon(Icons.error_outline_rounded, 
-                        size: 14, 
-                        color: Colors.red.shade700,
-                      ),
-                      const SizedBox(width: 4),
-                      Text(
-                        copy.cabinetExpired(_state.expiredCount),
-                        style: theme.textTheme.bodySmall?.copyWith(
-                          color: Colors.red.shade700,
-                        ),
-                      ),
-                    ],
-                  ],
+                    ),
+                  ),
+              ],
+            ),
+          ),
+          
+          // Divider
+          Divider(
+            height: 1, 
+            color: (isDark ? Colors.white : Colors.black).withValues(alpha: 0.08)
+          ),
+          
+          // Bottom Part: Quick Stats Row
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceAround,
+              children: [
+                _buildSmallStat(
+                  Icons.hourglass_empty_rounded, 
+                  '${_state.expiringCount}', 
+                  copy.homeFilterExpiringSoon,
+                  Colors.orange,
+                  isDark,
+                ),
+                _buildSmallStat(
+                  Icons.error_outline_rounded, 
+                  '${_state.expiredCount}', 
+                  'Expired', 
+                  Colors.red,
+                  isDark,
+                ),
+                _buildSmallStat(
+                  Icons.inventory_2_outlined, 
+                  '${_state.cabinets.length}', 
+                  'Cabinets', 
+                  Colors.blue,
+                  isDark,
                 ),
               ],
             ),
           ),
         ],
       ),
+    );
+  }
+
+  Widget _buildSmallStat(IconData icon, String value, String label, Color color, bool isDark) {
+    return Column(
+      children: [
+        Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(icon, size: 12, color: color),
+            const SizedBox(width: 4),
+            Text(
+              value,
+              style: TextStyle(
+                fontWeight: FontWeight.bold,
+                fontSize: 14,
+                color: isDark ? textWhite : lightTextPrimary,
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: 2),
+        Text(
+          label.split(' ').first, // Keep it short
+          style: TextStyle(
+            fontSize: 10,
+            color: (isDark ? Colors.white : Colors.black).withValues(alpha: 0.5),
+          ),
+        ),
+      ],
     );
   }
 
@@ -401,77 +457,18 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget _buildExpandableFAB(BuildContext context, AppLocalizations copy) {
     final theme = Theme.of(context);
     
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      crossAxisAlignment: CrossAxisAlignment.end,
-      children: [
-        // Expandable options
-        AnimatedContainer(
-          duration: const Duration(milliseconds: 200),
-          height: _fabExpanded ? 180 : 0,
-          child: AnimatedOpacity(
-            duration: const Duration(milliseconds: 200),
-            opacity: _fabExpanded ? 1.0 : 0.0,
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.end,
-              children: [
-                // Health Twin
-                _FabOption(
-                  label: copy.homeFabHealthTwin,
-                  icon: Icons.favorite_rounded,
-                  color: theme.colorScheme.tertiary,
-                  onTap: () {
-                    setState(() => _fabExpanded = false);
-                    Navigator.pushNamed(context, '/health-twin');
-                  },
-                ),
-                const SizedBox(height: 12),
-                // Scan Cabinet
-                _FabOption(
-                  label: copy.homeFabScanCabinet,
-                  icon: Icons.camera_alt_rounded,
-                  color: theme.colorScheme.secondary,
-                  onTap: () {
-                    setState(() => _fabExpanded = false);
-                    Navigator.pushNamed(context, '/cabinet-scan');
-                  },
-                ),
-                const SizedBox(height: 12),
-                // Add Manual
-                _FabOption(
-                  label: copy.homeFabAddManual,
-                  icon: Icons.add_rounded,
-                  color: theme.colorScheme.primary,
-                  onTap: () {
-                    setState(() => _fabExpanded = false);
-                    Navigator.pushNamed(context, '/add-medicine');
-                  },
-                ),
-                const SizedBox(height: 16),
-              ],
-            ),
-          ),
-        ),
-        // Main FAB - Wrapped with Semantics for TalkBack/VoiceOver
-        Semantics(
-          button: true,
-          label: _fabExpanded ? copy.homeFabClose : copy.homeFabAddMedicine,
-          hint: _fabExpanded ? 'Double tap to close menu' : 'Double tap to open add medicine menu',
-          child: FloatingActionButton(
-            onPressed: () => setState(() => _fabExpanded = !_fabExpanded),
-            backgroundColor: theme.colorScheme.primary,
-            child: AnimatedRotation(
-              duration: const Duration(milliseconds: 200),
-              turns: _fabExpanded ? 0.125 : 0,
-              child: Icon(
-                _fabExpanded ? Icons.close : Icons.add,
-                color: Colors.white,
-              ),
-            ),
-          ),
-        ),
-      ],
+    // REDESIGN 2.0: Simplified FAB to reduce redundancy
+    // "Scan" is already a main tab, and "Health Twin" is now in the Hero section.
+    // The FAB focus is now pinned to "Quick Add" medicine.
+    
+    return FloatingActionButton.extended(
+      onPressed: () => Navigator.pushNamed(context, '/add-medicine'),
+      backgroundColor: theme.colorScheme.primary,
+      icon: const Icon(Icons.add, color: Colors.white),
+      label: Text(
+        copy.homeFabAddMedicine,
+        style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
+      ),
     );
   }
 }

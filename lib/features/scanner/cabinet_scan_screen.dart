@@ -253,15 +253,18 @@ class _CabinetScanScreenState extends State<CabinetScanScreen> {
             _buildModeToggle(copy, textColor),
         ],
       ),
-      body: Column(
-        children: [
-          if (!_hasCameraPermission)
-            _buildPermissionDenied(copy, isDark)
-          else ...[
-            Expanded(flex: 5, child: _buildCameraPreview(copy, isDark)),
-            Expanded(flex: 5, child: _buildResultsArea(copy, isDark, textColor)),
+      body: SafeArea(
+        bottom: false, // HomeShell handles bottom safety if navbar is present, otherwise we handle it
+        child: Column(
+          children: [
+            if (!_hasCameraPermission)
+              _buildPermissionDenied(copy, isDark)
+            else ...[
+              Expanded(flex: 5, child: _buildCameraPreview(copy, isDark)),
+              Expanded(flex: 5, child: _buildResultsArea(copy, isDark, textColor)),
+            ],
           ],
-        ],
+        ),
       ),
     );
   }
@@ -473,6 +476,8 @@ class _CabinetScanScreenState extends State<CabinetScanScreen> {
               Expanded(child: ElevatedButton.icon(onPressed: selectedCount > 0 ? _addSelectedMedicines : null, icon: const Icon(Icons.add), label: Text(copy.scanCabinetAdd))),
             ],
           ),
+          // Bottom padding for system gesture navigation when bottom bar is hidden
+          SizedBox(height: MediaQuery.of(context).padding.bottom + AppSpacing.md),
         ],
       ),
     );
