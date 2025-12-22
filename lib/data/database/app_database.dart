@@ -230,6 +230,7 @@ class AppDatabase {
       'description': 'Family Medicine Cabinet',
       'isDefault': 1,
       'sortOrder': 0,
+      'createdAt': DateTime.now().toIso8601String(),
     });
   }
 

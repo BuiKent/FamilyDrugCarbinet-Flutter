@@ -76,8 +76,14 @@ class HomeState extends ChangeNotifier {
   bool get hasAlerts => _expiringCount > 0 || _expiredCount > 0;
 
   Future<void> _init() async {
-    await DatabaseSeeder.initializeIfNeeded();
-    await loadData();
+    try {
+      await DatabaseSeeder.initializeIfNeeded();
+      await loadData();
+    } catch (e) {
+      debugPrint('Critical error in HomeState init: $e');
+      _isLoading = false;
+      notifyListeners();
+    }
   }
 
   Future<void> loadData() async {
