@@ -67,24 +67,38 @@ class _CabinetScanScreenState extends State<CabinetScanScreen> {
   @override
   void initState() {
     super.initState();
+    debugPrint('📸 [CabinetScanScreen] initState');
     _checkCameraPermission();
-    _extractor.initializeDictionary(); // New method wrapper
+    _extractor.initializeDictionary();
   }
 
   @override
   void didUpdateWidget(CabinetScanScreen oldWidget) {
     super.didUpdateWidget(oldWidget);
+    debugPrint('📸 [CabinetScanScreen] didUpdateWidget: isActive ${oldWidget.isActive} -> ${widget.isActive}');
+    
     if (_hasCameraPermission && _scannerController != null) {
       if (widget.isActive && !oldWidget.isActive) {
-        _scannerController!.start();
+        debugPrint('📸 [CabinetScanScreen] Starting camera...');
+        _scannerController!.start().then((_) {
+          debugPrint('📸 [CabinetScanScreen] Camera started successfully');
+        }).catchError((e) {
+          debugPrint('📸 [CabinetScanScreen] Failed to start camera: $e');
+        });
       } else if (!widget.isActive && oldWidget.isActive) {
-        _scannerController!.stop();
+        debugPrint('📸 [CabinetScanScreen] Stopping camera...');
+        _scannerController!.stop().then((_) {
+          debugPrint('📸 [CabinetScanScreen] Camera stopped successfully');
+        }).catchError((e) {
+          debugPrint('📸 [CabinetScanScreen] Failed to stop camera: $e');
+        });
       }
     }
   }
 
   @override
   void dispose() {
+    debugPrint('📸 [CabinetScanScreen] dispose');
     _scannerController?.stop();
     _scannerController?.dispose();
     super.dispose();
@@ -117,6 +131,7 @@ class _CabinetScanScreenState extends State<CabinetScanScreen> {
   }
 
   void _initScanner() {
+    debugPrint('📸 [CabinetScanScreen] Initializing scanner controller (autoStart: ${widget.isActive})');
     _scannerController = MobileScannerController(
       detectionSpeed: DetectionSpeed.normal,
       facing: CameraFacing.back,

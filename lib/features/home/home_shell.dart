@@ -88,8 +88,10 @@ class _HomeShellState extends State<HomeShell> {
     return PopScope(
       canPop: _index == 0,
       onPopInvokedWithResult: (didPop, result) {
+        debugPrint('🏠 [HomeShell] onPopInvokedWithResult: didPop=$didPop, currentIndex=$_index');
         if (didPop) return;
         if (mounted) {
+          debugPrint('🏠 [HomeShell] Forcing navigation back to Home tab');
           setState(() => _index = 0);
         }
       },
@@ -110,7 +112,10 @@ class _HomeShellState extends State<HomeShell> {
                 // 1. Floating Nav Bar (on TOP)
                 FloatingBottomNav(
                   currentIndex: _index,
-                  onTap: (value) => setState(() => _index = value),
+                  onTap: (value) {
+                  debugPrint('🏠 [HomeShell] Tab changed: $_index -> $value');
+                  setState(() => _index = value);
+                },
                   items: navItems,
                 ),
                 // 2. Gap between nav and banner
