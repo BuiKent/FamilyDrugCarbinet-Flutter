@@ -109,7 +109,7 @@ class _ScheduleListScreenState extends State<ScheduleListScreen> with SingleTick
     final textColor = isDark ? textWhite : lightTextPrimary;
 
     return Scaffold(
-      backgroundColor: isDark ? voidBlack : Colors.grey.shade100,
+      backgroundColor: Colors.transparent,
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,

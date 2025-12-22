@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../data/data.dart';
 import '../../l10n/app_localizations.dart';
+import '../../shared/widgets/glass_scaffold.dart';
 import '../../theme/app_colors.dart';
 
 /// Edit Medicine Screen - Edit medicine details
@@ -202,8 +203,7 @@ class _EditMedicineScreenState extends State<EditMedicineScreen> {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final textColor = isDark ? textWhite : lightTextPrimary;
 
-    return Scaffold(
-      backgroundColor: isDark ? voidBlack : Colors.grey.shade100,
+    return GlassScaffold(
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,

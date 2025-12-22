@@ -10,6 +10,8 @@ class GlassScaffold extends StatefulWidget {
     this.appBar,
     this.bottomNavigationBar,
     this.floatingActionButton,
+    this.floatingActionButtonLocation,
+    this.floatingActionButtonAnimator,
     this.extendBody = false,
     this.extendBodyBehindAppBar = true,
     this.enableAnimation = true, // Toggle animation for testing
@@ -19,6 +21,8 @@ class GlassScaffold extends StatefulWidget {
   final PreferredSizeWidget? appBar;
   final Widget? bottomNavigationBar;
   final Widget? floatingActionButton;
+  final FloatingActionButtonLocation? floatingActionButtonLocation;
+  final FloatingActionButtonAnimator? floatingActionButtonAnimator;
   final bool extendBody;
   final bool extendBodyBehindAppBar;
   final bool enableAnimation;
@@ -70,6 +74,8 @@ class _GlassScaffoldState extends State<GlassScaffold>
           body: widget.body,
           bottomNavigationBar: widget.bottomNavigationBar,
           floatingActionButton: widget.floatingActionButton,
+          floatingActionButtonLocation: widget.floatingActionButtonLocation,
+          floatingActionButtonAnimator: widget.floatingActionButtonAnimator,
         ),
       ],
     );

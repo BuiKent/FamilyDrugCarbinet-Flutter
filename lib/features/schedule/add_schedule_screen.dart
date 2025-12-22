@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../data/data.dart';
 import '../../l10n/app_localizations.dart';
+import '../../shared/widgets/glass_scaffold.dart';
 import '../../theme/app_colors.dart';
 
 /// Add Schedule Screen - Create medication reminder
@@ -164,8 +165,7 @@ class _AddScheduleScreenState extends State<AddScheduleScreen> {
     final isDark = theme.brightness == Brightness.dark;
     final textColor = isDark ? textWhite : lightTextPrimary;
 
-    return Scaffold(
-      backgroundColor: isDark ? voidBlack : Colors.grey.shade100,
+    return GlassScaffold(
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
