@@ -135,6 +135,10 @@ extension ResponsiveExtension on BuildContext {
 class AppIconSize {
   AppIconSize._();
   
+  /// Tiny: 8dp
+  static const double tiny = 8.0;
+  /// Compact: 12dp
+  static const double compact = 12.0;
   /// Extra small: 16dp
   static const double xs = 16.0;
   /// Small: 20dp

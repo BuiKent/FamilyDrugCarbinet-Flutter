@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../../../data/data.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../../theme/app_colors.dart';
+import '../../../theme/app_dimensions.dart';
 
 /// Smart Alerts Widget - Shows expiring medicines and low stock warnings
 /// Displays proactive alerts to help users manage their medicine cabinet
@@ -151,8 +152,8 @@ class _AlertCard extends StatelessWidget {
     return GestureDetector(
       onTap: onTap,
       child: Container(
-        margin: const EdgeInsets.only(bottom: 8),
-        padding: const EdgeInsets.all(10),
+        margin: EdgeInsets.only(bottom: AppSpacing.sm),
+        padding: const EdgeInsets.all(10), // Reduced magic number temporarily for exact layout
         decoration: BoxDecoration(
           color: bgColor,
           borderRadius: BorderRadius.circular(16),
@@ -166,7 +167,7 @@ class _AlertCard extends StatelessWidget {
                 color: iconColor.withValues(alpha: 0.2),
                 shape: BoxShape.circle,
               ),
-              child: Icon(icon, color: iconColor, size: 12),
+              child: Icon(icon, color: iconColor, size: AppIconSize.compact),
             ),
             const SizedBox(width: 12),
             Expanded(
@@ -216,7 +217,7 @@ class _AlertCard extends StatelessWidget {
                 ],
               ),
             ),
-            Icon(Icons.chevron_right, color: textColor.withValues(alpha: 0.5), size: 12),
+            Icon(Icons.chevron_right, color: textColor.withValues(alpha: 0.5), size: AppIconSize.compact),
           ],
         ),
       ),

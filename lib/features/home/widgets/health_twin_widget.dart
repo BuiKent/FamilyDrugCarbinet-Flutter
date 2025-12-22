@@ -3,6 +3,7 @@ import '../../../core/core.dart';
 import '../../../data/data.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../../theme/app_colors.dart';
+import '../../../theme/app_dimensions.dart';
 
 /// Health Twin Widget - Shows cabinet medicine completeness score
 class HealthTwinWidget extends StatefulWidget {
@@ -78,8 +79,8 @@ class _HealthTwinWidgetState extends State<HealthTwinWidget> {
     }
 
     return Container(
-      margin: const EdgeInsets.fromLTRB(16, 4, 16, 4),
-      padding: const EdgeInsets.all(12),
+      margin: EdgeInsets.fromLTRB(AppSpacing.lg, AppSpacing.xs, AppSpacing.lg, AppSpacing.xs),
+      padding: EdgeInsets.all(AppSpacing.md),
       decoration: BoxDecoration(
         color: (isDark ? Colors.white : Colors.black).withValues(alpha: 0.06),
         borderRadius: BorderRadius.circular(16),
@@ -92,8 +93,8 @@ class _HealthTwinWidgetState extends State<HealthTwinWidget> {
         children: [
           // Score circle
           SizedBox(
-            width: 48,
-            height: 48,
+            width: AppSpacing.xxxl,
+            height: AppSpacing.xxxl,
             child: Stack(
               children: [
                 CircularProgressIndicator(
@@ -115,7 +116,7 @@ class _HealthTwinWidgetState extends State<HealthTwinWidget> {
               ],
             ),
           ),
-          const SizedBox(width: 16),
+          SizedBox(width: AppSpacing.lg),
           // Info
           Expanded(
             child: Column(
@@ -153,7 +154,7 @@ class _HealthTwinWidgetState extends State<HealthTwinWidget> {
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Icon(Icons.warning_amber, size: 8, color: Colors.red),
+                  Icon(Icons.warning_amber, size: AppIconSize.tiny, color: Colors.red),
                   const SizedBox(width: 4),
                   Text(
                     '${_analysis!.criticalMissing.length}',

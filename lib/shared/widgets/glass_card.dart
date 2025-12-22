@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../theme/app_colors.dart';
+import '../../theme/app_dimensions.dart';
 
 /// GlassCard - 100% matching Kotlin BlurredGlassCard
 /// 
@@ -8,8 +9,8 @@ class GlassCard extends StatelessWidget {
   const GlassCard({
     super.key,
     required this.child,
-    this.padding = const EdgeInsets.all(12),
-    this.borderRadius = 24.0,
+    this.padding = const EdgeInsets.all(12.0), // Standard MD spacing
+    this.borderRadius = 24.0, // Standard XL radius
     this.onTap,
     this.elevation = 0.0,
     this.borderColor,

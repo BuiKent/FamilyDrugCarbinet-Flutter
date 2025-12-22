@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../../l10n/app_localizations.dart';
 import '../../shared/widgets/notification_bell.dart';
 import '../../theme/app_colors.dart';
+import '../../theme/app_dimensions.dart';
 import 'home_state.dart';
 import 'widgets/health_twin_widget.dart';
 import 'widgets/smart_alerts_widget.dart';
@@ -60,10 +61,10 @@ class _HomeScreenState extends State<HomeScreen> {
                           
                           // Content
                           SliverPadding(
-                            padding: const EdgeInsets.symmetric(horizontal: 16),
+                            padding: EdgeInsets.symmetric(horizontal: AppSpacing.lg),
                             sliver: SliverList(
                               delegate: SliverChildListDelegate([
-                                const SizedBox(height: 8),
+                                  SizedBox(height: AppSpacing.sm),
                                 
                                 // Summary Card
                                 _buildSummaryCard(context, copy, isDark),
@@ -74,18 +75,18 @@ class _HomeScreenState extends State<HomeScreen> {
                                 // Health Twin - Cabinet Completeness
                                 const HealthTwinWidget(),
                                 
-                                const SizedBox(height: 12),
+                                  SizedBox(height: AppSpacing.md),
                                 
                                 // Cabinet Selector
                                 if (_state.cabinets.isNotEmpty) ...[
                                   _buildCabinetSelector(context, copy),
-                                  const SizedBox(height: 12),
+                                  SizedBox(height: AppSpacing.md),
                                 ],
                                 
                                 // Filter Chips
                                 _buildFilterChips(context, copy, isDark),
                                 
-                                const SizedBox(height: 16),
+                                SizedBox(height: AppSpacing.lg),
                               ]),
                             ),
                           ),
@@ -139,10 +140,10 @@ class _HomeScreenState extends State<HomeScreen> {
     final theme = Theme.of(context);
     
     return Container(
-      padding: const EdgeInsets.all(12),
+      padding: EdgeInsets.all(AppSpacing.md),
       decoration: BoxDecoration(
-        color: (isDark ? Colors.white : Colors.black).withValues(alpha: 0.08),
-        borderRadius: BorderRadius.circular(16),
+        color: (isDark ? glassWhite : glassDark),
+        borderRadius: BorderRadius.circular(AppRadius.lg),
         border: Border.all(
           color: (isDark ? Colors.white : Colors.black).withValues(alpha: 0.12),
         ),
@@ -159,10 +160,10 @@ class _HomeScreenState extends State<HomeScreen> {
             child: Icon(
               Icons.medical_services_rounded,
               color: theme.colorScheme.primary,
-              size: 14,
+              size: AppIconSize.compact + 2, // 14dp
             ),
           ),
-          const SizedBox(width: 16),
+          SizedBox(width: AppSpacing.lg),
           // Stats
           Expanded(
             child: Column(
@@ -294,12 +295,12 @@ class _HomeScreenState extends State<HomeScreen> {
     }
 
     return SliverPadding(
-      padding: const EdgeInsets.symmetric(horizontal: 16),
+      padding: EdgeInsets.symmetric(horizontal: AppSpacing.lg),
       sliver: SliverGrid(
         gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
           crossAxisCount: 2,
-          mainAxisSpacing: 12,
-          crossAxisSpacing: 12,
+          mainAxisSpacing: AppSpacing.md,
+          crossAxisSpacing: AppSpacing.md,
           childAspectRatio: 1.1,
         ),
         delegate: SliverChildBuilderDelegate(
@@ -506,10 +507,10 @@ class _MedicineGroupCard extends StatelessWidget {
     return GestureDetector(
       onTap: onTap,
       child: Container(
-        padding: const EdgeInsets.all(12),
+        padding: EdgeInsets.all(AppSpacing.md),
         decoration: BoxDecoration(
-          color: (isDark ? Colors.white : Colors.black).withValues(alpha: 0.08),
-          borderRadius: BorderRadius.circular(16),
+          color: (isDark ? glassWhite : glassDark),
+          borderRadius: BorderRadius.circular(AppRadius.lg),
           border: Border.all(
             color: (isDark ? Colors.white : Colors.black).withValues(alpha: 0.12),
           ),
@@ -530,7 +531,7 @@ class _MedicineGroupCard extends StatelessWidget {
                   child: Icon(
                     _getGroupIcon(group.iconKey),
                     color: _getGroupColor(group.colorKey),
-                    size: 12,
+                    size: AppIconSize.compact,
                   ),
                 ),
                 if (group.hasAlerts)
