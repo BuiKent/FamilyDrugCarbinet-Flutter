@@ -139,7 +139,7 @@ class _HomeScreenState extends State<HomeScreen> {
     final theme = Theme.of(context);
     
     return Container(
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
         color: (isDark ? Colors.white : Colors.black).withValues(alpha: 0.08),
         borderRadius: BorderRadius.circular(16),
@@ -506,7 +506,7 @@ class _MedicineGroupCard extends StatelessWidget {
     return GestureDetector(
       onTap: onTap,
       child: Container(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.all(12),
         decoration: BoxDecoration(
           color: (isDark ? Colors.white : Colors.black).withValues(alpha: 0.08),
           borderRadius: BorderRadius.circular(16),
@@ -522,7 +522,7 @@ class _MedicineGroupCard extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Container(
-                  padding: const EdgeInsets.all(10),
+                  padding: const EdgeInsets.all(8),
                   decoration: BoxDecoration(
                     color: _getGroupColor(group.colorKey).withValues(alpha: 0.15),
                     borderRadius: BorderRadius.circular(12),
@@ -553,6 +553,7 @@ class _MedicineGroupCard extends StatelessWidget {
               group.label,
               style: theme.textTheme.titleSmall?.copyWith(
                 fontWeight: FontWeight.w600,
+                fontSize: 13,
               ),
               maxLines: 2,
               overflow: TextOverflow.ellipsis,

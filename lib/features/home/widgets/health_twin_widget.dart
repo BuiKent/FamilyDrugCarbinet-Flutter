@@ -78,8 +78,8 @@ class _HealthTwinWidgetState extends State<HealthTwinWidget> {
     }
 
     return Container(
-      margin: const EdgeInsets.fromLTRB(16, 8, 16, 8),
-      padding: const EdgeInsets.all(16),
+      margin: const EdgeInsets.fromLTRB(16, 4, 16, 4),
+      padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
         color: (isDark ? Colors.white : Colors.black).withValues(alpha: 0.06),
         borderRadius: BorderRadius.circular(16),
@@ -92,8 +92,8 @@ class _HealthTwinWidgetState extends State<HealthTwinWidget> {
         children: [
           // Score circle
           SizedBox(
-            width: 56,
-            height: 56,
+            width: 48,
+            height: 48,
             child: Stack(
               children: [
                 CircularProgressIndicator(
@@ -125,7 +125,7 @@ class _HealthTwinWidgetState extends State<HealthTwinWidget> {
                   copy.healthTwinTitle,
                   style: TextStyle(
                     fontWeight: FontWeight.bold,
-                    fontSize: 15,
+                    fontSize: 14,
                     color: isDark ? textWhite : lightTextPrimary,
                   ),
                 ),
