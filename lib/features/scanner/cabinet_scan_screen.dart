@@ -8,6 +8,7 @@ import '../../core/ocr/drug_matcher.dart';
 import 'package:google_mlkit_text_recognition/google_mlkit_text_recognition.dart';
 import 'package:image_picker/image_picker.dart';
 import '../../data/data.dart';
+import '../../data/repositories/parsed_drug_repository.dart';
 // Removed old services: medicine_extractor.dart, prescription_parser.dart
 import '../../l10n/app_localizations.dart';
 import '../../shared/widgets/glass_scaffold.dart';
@@ -88,6 +89,9 @@ class _CabinetScanScreenState extends State<CabinetScanScreen> with WidgetsBindi
   // In-app high-quality capture
   bool _captureNextFrame = false;
   InputImage? _lastCapturedFrame;
+  
+  // Smart cache repository
+  final ParsedDrugRepository _drugRepository = ParsedDrugRepository();
 
   @override
   void initState() {
@@ -446,8 +450,42 @@ class _CabinetScanScreenState extends State<CabinetScanScreen> with WidgetsBindi
     final fullText = _detectedTexts.join("\n");
     debugPrint("📸 [CabinetScanScreen] Processing detected text: \n$fullText");
 
+    // SMART CACHE: Try quick lookup first for Medicine mode
+    if (_mode == VisionMode.medicine && _detectedTexts.length == 1) {
+      final cachedMed = await _drugRepository.quickLookup(_detectedTexts.first);
+      if (cachedMed != null) {
+        debugPrint("📸 [CabinetScanScreen] ✨ Cache HIT! Using cached result for: ${cachedMed.name}");
+        
+        // Haptic feedback for instant result
+        HapticFeedback.lightImpact();
+        
+        if (mounted) {
+          setState(() {
+            _detectedMedicines = [
+              DetectedMedicine(
+                text: cachedMed.name,
+                ingredient: cachedMed.activeIngredient,
+                strength: cachedMed.strength,
+                confidence: cachedMed.confidence,
+                isSelected: true,
+              )
+            ];
+            _scanComplete = true;
+            _isScanning = false;
+          });
+        }
+        return; // Skip expensive parsing!
+      }
+      debugPrint("📸 [CabinetScanScreen] Cache MISS. Proceeding with full parse...");
+    }
+
     // Use the NEW superior engine
     final result = core_parser.PrescriptionParser.parse(fullText);
+    
+    // Save parsed medications to learning database
+    for (final med in result.medications) {
+      await _drugRepository.upsertParsedDrug(med, rawText: fullText);
+    }
     
     if (mounted) {
       // Haptic feedback on successful scan
