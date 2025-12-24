@@ -5,7 +5,7 @@ import 'package:path/path.dart';
 class AppDatabase {
   static Database? _database;
   static const String _dbName = 'family_drug_cabinet.db';
-  static const int _dbVersion = 1;
+  static const int _dbVersion = 2;
 
   AppDatabase._();
   static final AppDatabase instance = AppDatabase._();
@@ -224,6 +224,28 @@ class AppDatabase {
       )
     ''');
 
+    // Create parsed_drugs table (Intelligence Learning Layer)
+    await db.execute('''
+      CREATE TABLE parsed_drugs (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        originalName TEXT NOT NULL,
+        normalizedName TEXT NOT NULL,
+        activeIngredient TEXT,
+        manufacturer TEXT,
+        strength TEXT,
+        formKey TEXT,
+        scanCount INTEGER DEFAULT 1,
+        confirmCount INTEGER DEFAULT 0,
+        confidenceScore REAL DEFAULT 0,
+        detectedLanguage TEXT,
+        firstSeenAt TEXT NOT NULL,
+        lastSeenAt TEXT NOT NULL,
+        rawTextSample TEXT
+      )
+    ''');
+    await db.execute('CREATE INDEX idx_parsed_drugs_normalizedName ON parsed_drugs(normalizedName)');
+    await db.execute('CREATE INDEX idx_parsed_drugs_activeIngredient ON parsed_drugs(activeIngredient)');
+
     // Insert default cabinet
     await db.insert('cabinets', {
       'name': 'Main House',
@@ -235,7 +257,29 @@ class AppDatabase {
   }
 
   Future<void> _onUpgrade(Database db, int oldVersion, int newVersion) async {
-    // Handle database migrations here for future versions
+    if (oldVersion < 2) {
+      // Add parsed_drugs table (Intelligence Learning Layer)
+      await db.execute('''
+        CREATE TABLE parsed_drugs (
+          id INTEGER PRIMARY KEY AUTOINCREMENT,
+          originalName TEXT NOT NULL,
+          normalizedName TEXT NOT NULL,
+          activeIngredient TEXT,
+          manufacturer TEXT,
+          strength TEXT,
+          formKey TEXT,
+          scanCount INTEGER DEFAULT 1,
+          confirmCount INTEGER DEFAULT 0,
+          confidenceScore REAL DEFAULT 0,
+          detectedLanguage TEXT,
+          firstSeenAt TEXT NOT NULL,
+          lastSeenAt TEXT NOT NULL,
+          rawTextSample TEXT
+        )
+      ''');
+      await db.execute('CREATE INDEX idx_parsed_drugs_normalizedName ON parsed_drugs(normalizedName)');
+      await db.execute('CREATE INDEX idx_parsed_drugs_activeIngredient ON parsed_drugs(activeIngredient)');
+    }
   }
 
   /// Close the database

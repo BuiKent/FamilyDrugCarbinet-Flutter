@@ -5,6 +5,7 @@ import '../../shared/widgets/glass_card.dart';
 import '../../shared/widgets/glass_scaffold.dart';
 import '../../state/app_state.dart';
 import '../../theme/app_colors.dart';
+import '../../data/services/billing_service.dart';
 
 /// Premium Screen - Built with UI/UX Pro Max Design Intelligence
 /// 
@@ -106,9 +107,19 @@ class _PremiumScreenState extends State<PremiumScreen>
                           isLoading: _isLoading,
                           onPurchase: () async {
                             setState(() => _isLoading = true);
-                            await Future.delayed(const Duration(milliseconds: 800));
-                            await appState.setPremium(true);
-                            if (mounted) setState(() => _isLoading = false);
+                            try {
+                              await BillingService.instance.buyPremium();
+                            } finally {
+                              if (mounted) setState(() => _isLoading = false);
+                            }
+                          },
+                          onRestore: () async {
+                            setState(() => _isLoading = true);
+                            try {
+                              await BillingService.instance.restorePurchases();
+                            } finally {
+                              if (mounted) setState(() => _isLoading = false);
+                            }
                           },
                         ),
                 ),
@@ -190,6 +201,7 @@ class _PurchaseContent extends StatelessWidget {
     required this.isDark,
     required this.isLoading,
     required this.onPurchase,
+    required this.onRestore,
   });
 
   final AppLocalizations copy;
@@ -198,6 +210,7 @@ class _PurchaseContent extends StatelessWidget {
   final bool isDark;
   final bool isLoading;
   final VoidCallback onPurchase;
+  final VoidCallback onRestore;
 
   @override
   Widget build(BuildContext context) {
@@ -334,12 +347,12 @@ class _PurchaseContent extends StatelessWidget {
         // Restore Purchases
         Center(
           child: TextButton(
-            onPressed: () {
-              // TODO: Implement restore
-            },
+            onPressed: isLoading ? null : onRestore,
             child: Text(
               copy.premiumRestore,
-              style: TextStyle(color: isDark ? electricCyan : lightElectricCyan),
+              style: TextStyle(
+                color: isDark ? ProColors.electricCyan : Colors.blue.shade700,
+              ),
             ),
           ),
         ),

@@ -11,6 +11,7 @@ import 'shared/services/storage.dart';
 import 'shared/services/ad_service.dart';
 import 'state/app_state.dart';
 import 'data/database/database_seeder.dart';
+import 'data/services/billing_service.dart';
 
 Future<void> main() async {
   // ============ GLOBAL ERROR HANDLING ============
@@ -75,6 +76,9 @@ Future<void> main() async {
     final store = SharedPrefsStore();
     final appState = AppState(store);
     await appState.load();
+    
+    // Initialize Billing Service
+    BillingService.instance.initialize(appState);
     
     runApp(
       AppStateScope(

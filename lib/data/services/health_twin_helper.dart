@@ -1,4 +1,5 @@
 import '../models/models.dart';
+import '../../core/ocr/prescription_dictionary.dart';
 
 /// Priority levels for recommendations
 enum Priority { high, medium, low }
@@ -89,7 +90,18 @@ class HealthTwinHelper {
             .toList();
 
         final existing = recommendedList.where((ingredient) {
-          return cabinetIngredients.any((c) => c.contains(ingredient.toLowerCase()));
+          final targetIng = ingredient.toLowerCase().trim();
+          return currentInventory.any((item) {
+            final medName = item.medicine.name.toLowerCase().trim();
+            // 1. Direct match or contains
+            if (medName.contains(targetIng)) return true;
+            
+            // 2. Brand name match (get ingredient from brand)
+            final brandIngredient = PrescriptionDictionary.getIngredientFromBrand(medName);
+            if (brandIngredient != null && brandIngredient.contains(targetIng)) return true;
+            
+            return false;
+          });
         }).toList();
 
         final missing = recommendedList.where((i) => !existing.contains(i)).toList();

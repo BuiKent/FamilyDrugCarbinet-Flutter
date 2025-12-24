@@ -1,49 +1,11 @@
 import 'package:flutter/material.dart';
 import '../../data/data.dart';
+import '../../data/repositories/parsed_drug_repository.dart';
 import '../../theme/app_colors.dart';
 import '../../shared/widgets/glass_scaffold.dart';
 import '../../shared/widgets/glass_ui.dart';
 import '../../shared/widgets/glass_card.dart';
-
-/// Parsed medication from prescription scan
-class ParsedMedication {
-  final String name;
-  final String? strength;
-  final String? dosage;
-  final String? frequency;
-  final String? duration;
-  final String? instructions;
-  final double confidence;
-
-  ParsedMedication({
-    required this.name,
-    this.strength,
-    this.dosage,
-    this.frequency,
-    this.duration,
-    this.instructions,
-    this.confidence = 0.8,
-  });
-}
-
-/// Parsed prescription data
-class ParsedPrescription {
-  final String? doctorName;
-  final String? clinicName;
-  final String? prescriptionDate;
-  final String? patientName;
-  final String? diagnosis;
-  final List<ParsedMedication> medications;
-
-  ParsedPrescription({
-    this.doctorName,
-    this.clinicName,
-    this.prescriptionDate,
-    this.patientName,
-    this.diagnosis,
-    this.medications = const [],
-  });
-}
+import '../../core/ocr/prescription_parser.dart';
 
 /// Prescription Review Screen
 /// Shows parsed prescription data and allows user to edit/confirm before saving
@@ -97,6 +59,7 @@ class _PrescriptionReviewScreenState extends State<PrescriptionReviewScreen> {
       final medicineRepo = MedicineRepository();
       final drugService = DrugReferenceService();
       final cabinetRepo = CabinetRepository();
+      final learningRepo = ParsedDrugRepository();
       
       // Get default cabinet
       final defaultCabinet = await cabinetRepo.getDefault();
@@ -104,20 +67,20 @@ class _PrescriptionReviewScreenState extends State<PrescriptionReviewScreen> {
       int savedCount = 0;
       
       for (final med in _medications) {
-        // Try to find matching monograph
-        final monograph = await drugService.getMonographByIngredient(med.name);
+        // Try to find matching monograph (using advanced matching logic if needed)
+        final monograph = await drugService.getMonographByIngredient(med.activeIngredient ?? med.name);
         
         // Create medicine entry
         final medicine = Medicine(
           name: med.name,
-          brandName: null,
-          form: 'Tablet', // Default
+          brandName: med.activeIngredient != null ? med.name : null,
+          form: med.form ?? 'Tablet',
           strength: med.strength,
-          groupId: 'pain_fever', // Default group
+          groupId: 'pain_fever', // Default group, can be smarter later
           monographId: monograph?.id,
           isPrescription: true,
           isForChildren: false,
-          notes: med.instructions,
+          notes: med.instructions ?? med.dosageText,
         );
         
         final medicineId = await medicineRepo.insertMedicine(medicine);
@@ -128,11 +91,15 @@ class _PrescriptionReviewScreenState extends State<PrescriptionReviewScreen> {
             medicineId: medicineId,
             cabinetId: defaultCabinet.id!,
             quantity: 1.0,
-            unit: 'box',
+            unit: med.dosage?.unitType ?? 'box',
             expiryDate: DateTime.now().add(const Duration(days: 365)),
             locationNote: 'From prescription',
           );
           await medicineRepo.insertInventory(inventory);
+          
+          // Save to learning database
+          await learningRepo.upsertParsedDrug(med, language: widget.prescription.detectedLanguage);
+          await learningRepo.confirmParsedDrug(med.name);
         }
         
         savedCount++;
@@ -459,14 +426,14 @@ class _PrescriptionReviewScreenState extends State<PrescriptionReviewScreen> {
               ),
             ],
           ),
-          if (med.dosage != null || med.frequency != null) ...[
+          if (med.dosageText != null || med.frequency != null) ...[
             const SizedBox(height: 8),
             Row(
               children: [
                 const Icon(Icons.schedule, size: 16, color: Colors.grey),
                 const SizedBox(width: 8),
                 Text(
-                  [med.dosage, med.frequency].where((s) => s != null).join(' • '),
+                  [med.dosageText, med.frequency].where((s) => s != null).join(' • '),
                   style: const TextStyle(fontSize: 14),
                 ),
               ],
