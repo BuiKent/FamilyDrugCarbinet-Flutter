@@ -327,25 +327,33 @@ class _CabinetScanScreenState extends State<CabinetScanScreen> with WidgetsBindi
     );
   }
 
-  /// In-app high-quality capture using mobile_scanner's current frame
+  /// In-app high-quality capture using mobile_scanner 7.x API
   Future<void> _captureInApp() async {
-    if (_scannerController == null) return;
+    if (_scannerController == null) {
+      debugPrint("📸 [CabinetScanScreen] ❌ Scanner controller is null");
+      return;
+    }
     
     setState(() => _isScanning = true);
-    debugPrint("📸 [CabinetScanScreen] In-app capture started");
+    debugPrint("📸 [CabinetScanScreen] 🎬 Starting in-app capture...");
+    debugPrint("📸 [CabinetScanScreen] 📊 Mode: $_mode");
+    debugPrint("📸 [CabinetScanScreen] 📊 Scanner active: ${_scannerController != null}");
 
     try {
-      // Capture current frame from mobile_scanner
-      // We'll use the onDetect callback's image data
-      // For now, trigger a manual frame capture by temporarily storing next frame
+      // IMPORTANT: In mobile_scanner 7.x, we need to use the onDetect callback
+      // to get frames with image data. We'll set a flag and wait for next frame.
+      debugPrint("📸 [CabinetScanScreen] 🔄 Setting capture flag...");
       _captureNextFrame = true;
       
-      // Wait a moment for the next frame to be captured
+      // Wait for the next frame to be captured via onDetect callback
+      debugPrint("📸 [CabinetScanScreen] ⏳ Waiting for next frame (500ms)...");
       await Future.delayed(const Duration(milliseconds: 500));
       
       if (_lastCapturedFrame != null) {
+        debugPrint("📸 [CabinetScanScreen] ✅ Frame captured successfully!");
+        debugPrint("📸 [CabinetScanScreen] 🔍 Processing with ML Kit...");
+        
         final inputImage = _lastCapturedFrame!;
-        debugPrint("📸 [CabinetScanScreen] Processing captured frame...");
         final RecognizedText recognizedText = await _textRecognizer.processImage(inputImage);
         
         final List<String> lines = [];
@@ -355,17 +363,38 @@ class _CabinetScanScreenState extends State<CabinetScanScreen> with WidgetsBindi
           }
         }
 
-        debugPrint("📸 [CabinetScanScreen] Detected ${lines.length} lines of text");
+        debugPrint("📸 [CabinetScanScreen] 📝 Detected ${lines.length} lines of text");
+        if (lines.isNotEmpty) {
+          debugPrint("📸 [CabinetScanScreen] 📄 First line: ${lines.first}");
+        }
+        
         _detectedTexts.clear();
         _detectedTexts.addAll(lines);
         
+        debugPrint("📸 [CabinetScanScreen] 🧠 Processing detected texts...");
         await _processDetectedTexts();
         _lastCapturedFrame = null;
+        debugPrint("📸 [CabinetScanScreen] ✅ In-app capture completed successfully!");
       } else {
-        throw Exception("Failed to capture frame");
+        debugPrint("📸 [CabinetScanScreen] ❌ Failed to capture frame - _lastCapturedFrame is null");
+        debugPrint("📸 [CabinetScanScreen] 💡 This means onDetect callback didn't provide image data");
+        debugPrint("📸 [CabinetScanScreen] 💡 Falling back to system camera...");
+        
+        if (mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(
+              content: Text("Không thể chụp trong app, sử dụng camera hệ thống..."),
+              duration: Duration(seconds: 2),
+            ),
+          );
+        }
+        
+        // Fallback to system camera
+        await _captureAndScan();
       }
-    } catch (e) {
-      debugPrint("📸 [CabinetScanScreen] In-app capture error: $e");
+    } catch (e, stackTrace) {
+      debugPrint("📸 [CabinetScanScreen] ❌ In-app capture error: $e");
+      debugPrint("📸 [CabinetScanScreen] 📚 Stack trace: $stackTrace");
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(content: Text("Lỗi chụp ảnh: $e"), backgroundColor: Colors.red),
@@ -374,6 +403,7 @@ class _CabinetScanScreenState extends State<CabinetScanScreen> with WidgetsBindi
     } finally {
       _captureNextFrame = false;
       if (mounted) setState(() => _isScanning = false);
+      debugPrint("📸 [CabinetScanScreen] 🏁 Capture process finished");
     }
   }
 
@@ -882,25 +912,49 @@ class _CabinetScanScreenState extends State<CabinetScanScreen> with WidgetsBindi
           MobileScanner(
             key: const ValueKey('scanner_view'), // Ensure fresh platform view
             controller: _scannerController!,
-            onDetect: (capture) {
+            onDetect: (capture) async {
+              debugPrint('📸 [onDetect] 🎬 Frame detected!');
+              debugPrint('📸 [onDetect] 📊 Image available: ${capture.image != null}');
+              debugPrint('📸 [onDetect] 📊 Barcodes: ${capture.barcodes.length}');
+              debugPrint('📸 [onDetect] 📊 Capture flag: $_captureNextFrame');
+              
               // Store frame for in-app capture if requested
               if (_captureNextFrame && capture.image != null) {
                 try {
-                  // Convert BarcodeImage to InputImage
-                  // Note: This is a workaround since mobile_scanner 5.x doesn't provide direct bytes
-                  // We'll use the image data if available
-                  debugPrint('📸 [CabinetScanScreen] Frame captured for in-app OCR');
+                  debugPrint('📸 [onDetect] ✅ Capturing frame for in-app OCR...');
                   
-                  // For now, we can't easily convert BarcodeImage to InputImage
-                  // This is a limitation of mobile_scanner 5.x API
-                  // We'll need to use system camera as fallback
+                  final imageBytes = capture.image!;
+                  debugPrint('📸 [onDetect] 📦 Image bytes length: ${imageBytes.length}');
                   
-                } catch (e) {
-                  debugPrint('📸 [CabinetScanScreen] Frame capture error: $e');
+                  // Convert Uint8List to InputImage for ML Kit
+                  // In mobile_scanner 7.x, capture.image is Uint8List (raw bytes)
+                  // We use typical camera resolution (adjust if needed)
+                  final inputImage = InputImage.fromBytes(
+                    bytes: imageBytes,
+                    metadata: InputImageMetadata(
+                      size: const Size(720, 1280), // Typical portrait camera resolution
+                      rotation: InputImageRotation.rotation0deg,
+                      format: InputImageFormat.nv21, // mobile_scanner uses NV21 format
+                      bytesPerRow: 720,
+                    ),
+                  );
+                  
+                  _lastCapturedFrame = inputImage;
+                  debugPrint('📸 [onDetect] ✅ Frame converted to InputImage successfully!');
+                  debugPrint('📸 [onDetect] 📐 Using resolution: 720x1280');
+                  
+                } catch (e, stackTrace) {
+                  debugPrint('📸 [onDetect] ❌ Frame capture error: $e');
+                  debugPrint('📸 [onDetect] 📚 Stack trace: $stackTrace');
                 }
               }
               
-              debugPrint('📸 [CabinetScanScreen] Frame detected');
+              // Real-time OCR for Medicine mode (if enabled)
+              if (_mode == VisionMode.medicine && capture.image != null && !_captureNextFrame) {
+                debugPrint('📸 [onDetect] 🔄 Real-time OCR mode detected (currently disabled)');
+                // Could enable real-time OCR here in the future
+                // For now, we only capture on button press
+              }
             },
           )
         else
