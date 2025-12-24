@@ -79,6 +79,10 @@ class _CabinetScanScreenState extends State<CabinetScanScreen> with WidgetsBindi
   String? _liveDetectedText;
   bool _isProcessingFrame = false;
   DateTime? _lastFrameProcessed;
+  
+  // Multi-page prescription scanning
+  List<String> _capturedPages = [];
+  bool _isMultiPageMode = false;
 
   @override
   void initState() {
@@ -429,12 +433,116 @@ class _CabinetScanScreenState extends State<CabinetScanScreen> with WidgetsBindi
     _detectedTexts.clear();
     _parseResult = null;
     _cameraError = null;
+    _capturedPages.clear();
+    _isMultiPageMode = false;
     _scannerController?.start();
     setState(() {
       _isScanning = false;
       _scanComplete = false;
       _detectedMedicines = [];
     });
+  }
+
+  /// Start multi-page mode for prescription scanning
+  void _startMultiPageMode() {
+    setState(() {
+      _isMultiPageMode = true;
+      _capturedPages.clear();
+    });
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(
+        content: Text('Multi-page mode: Capture each page, then tap "Done" when finished'),
+        duration: Duration(seconds: 3),
+      ),
+    );
+  }
+
+  /// Add current page to multi-page collection
+  Future<void> _capturePageForMultiPage() async {
+    setState(() => _isScanning = true);
+    await _scannerController?.stop();
+    
+    try {
+      final XFile? photo = await _imagePicker.pickImage(
+        source: ImageSource.camera,
+        maxWidth: 2000,
+        maxHeight: 2000,
+        imageQuality: 90,
+      );
+
+      if (photo == null) {
+        setState(() => _isScanning = false);
+        _scannerController?.start();
+        return;
+      }
+
+      final inputImage = InputImage.fromFilePath(photo.path);
+      final RecognizedText recognizedText = await _textRecognizer.processImage(inputImage);
+      
+      final List<String> lines = [];
+      for (TextBlock block in recognizedText.blocks) {
+        for (TextLine line in block.lines) {
+          lines.add(line.text);
+        }
+      }
+      
+      final pageText = lines.join('\n');
+      setState(() {
+        _capturedPages.add(pageText);
+      });
+      
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text('Page ${_capturedPages.length} captured. Tap "Add Page" for more or "Done" to finish.'),
+          backgroundColor: Colors.green,
+          duration: const Duration(seconds: 2),
+        ),
+      );
+    } catch (e) {
+      debugPrint('📸 [CabinetScanScreen] Multi-page capture error: $e');
+    } finally {
+      _scannerController?.start();
+      if (mounted) setState(() => _isScanning = false);
+    }
+  }
+
+  /// Finish multi-page scanning and process all pages
+  Future<void> _finishMultiPageScan() async {
+    if (_capturedPages.isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('No pages captured'), backgroundColor: Colors.orange),
+      );
+      return;
+    }
+    
+    setState(() => _isScanning = true);
+    
+    try {
+      final result = core_parser.PrescriptionParser.parseFromPages(_capturedPages);
+      
+      setState(() {
+        _parseResult = result;
+        _detectedMedicines = result.prescription.medications.map((m) {
+          return DetectedMedicine(
+            text: m.name,
+            ingredient: m.activeIngredient,
+            strength: m.strength,
+            company: null,
+            confidence: m.confidence,
+            isSelected: true,
+          );
+        }).toList();
+        _scanComplete = true;
+        _isMultiPageMode = false;
+      });
+    } catch (e) {
+      debugPrint('📸 [CabinetScanScreen] Multi-page parse error: $e');
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Error parsing: $e'), backgroundColor: Colors.red),
+      );
+    } finally {
+      if (mounted) setState(() => _isScanning = false);
+    }
   }
 
   void _toggleMedicine(DetectedMedicine medicine) {
@@ -674,11 +782,44 @@ class _CabinetScanScreenState extends State<CabinetScanScreen> with WidgetsBindi
           Positioned(
             bottom: 24,
             left: 0, right: 0,
-            child: Center(
-              child: FloatingActionButton.large(
-                onPressed: _isScanning ? null : _captureAndScan,
-                backgroundColor: electricCyan,
-                child: const Icon(Icons.camera_sharp, color: Colors.white),
+            child: _isMultiPageMode 
+              ? _buildMultiPageControls()
+              : Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                  children: [
+                    // Single page capture
+                    FloatingActionButton.large(
+                      heroTag: 'single_capture',
+                      onPressed: _isScanning ? null : _captureAndScan,
+                      backgroundColor: electricCyan,
+                      child: const Icon(Icons.camera_alt, color: Colors.white),
+                    ),
+                    // Multi-page mode button
+                    FloatingActionButton.extended(
+                      heroTag: 'multi_page',
+                      onPressed: _isScanning ? null : _startMultiPageMode,
+                      backgroundColor: Colors.orange,
+                      icon: const Icon(Icons.library_books, color: Colors.white),
+                      label: const Text('Multi-page', style: TextStyle(color: Colors.white)),
+                    ),
+                  ],
+                ),
+          ),
+
+        // Multi-page indicator
+        if (_isMultiPageMode && _capturedPages.isNotEmpty)
+          Positioned(
+            top: 16,
+            right: 16,
+            child: Container(
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+              decoration: BoxDecoration(
+                color: Colors.orange,
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: Text(
+                '${_capturedPages.length} page(s)',
+                style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
               ),
             ),
           ),
@@ -694,6 +835,41 @@ class _CabinetScanScreenState extends State<CabinetScanScreen> with WidgetsBindi
               ],
             ),
           ),
+      ],
+    );
+  }
+
+  Widget _buildMultiPageControls() {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+      children: [
+        // Cancel multi-page
+        FloatingActionButton(
+          heroTag: 'cancel_multi',
+          onPressed: () {
+            setState(() {
+              _isMultiPageMode = false;
+              _capturedPages.clear();
+            });
+          },
+          backgroundColor: Colors.grey,
+          child: const Icon(Icons.close, color: Colors.white),
+        ),
+        // Add page
+        FloatingActionButton.large(
+          heroTag: 'add_page',
+          onPressed: _isScanning ? null : _capturePageForMultiPage,
+          backgroundColor: Colors.orange,
+          child: const Icon(Icons.add_a_photo, color: Colors.white),
+        ),
+        // Done (process all pages)
+        FloatingActionButton.extended(
+          heroTag: 'done_multi',
+          onPressed: (_isScanning || _capturedPages.isEmpty) ? null : _finishMultiPageScan,
+          backgroundColor: Colors.green,
+          icon: const Icon(Icons.check, color: Colors.white),
+          label: const Text('Done', style: TextStyle(color: Colors.white)),
+        ),
       ],
     );
   }
