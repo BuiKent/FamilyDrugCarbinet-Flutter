@@ -83,6 +83,10 @@ class _CabinetScanScreenState extends State<CabinetScanScreen> with WidgetsBindi
   // Multi-page prescription scanning
   List<String> _capturedPages = [];
   bool _isMultiPageMode = false;
+  
+  // In-app high-quality capture
+  bool _captureNextFrame = false;
+  InputImage? _lastCapturedFrame;
 
   @override
   void initState() {
@@ -225,6 +229,24 @@ class _CabinetScanScreenState extends State<CabinetScanScreen> with WidgetsBindi
 
   /// Process camera frame for real-time OCR (Medicine mode only)
   Future<void> _processRealtimeFrame(BarcodeCapture capture) async {
+    final imageBytes = capture.image;
+    if (imageBytes == null) return;
+    
+    // Store frame if in-app capture is requested
+    if (_captureNextFrame && _lastCapturedFrame == null) {
+      _lastCapturedFrame = InputImage.fromBytes(
+        bytes: imageBytes,
+        metadata: InputImageMetadata(
+          size: const Size(720, 1280),
+          rotation: InputImageRotation.rotation0deg,
+          format: InputImageFormat.nv21,
+          bytesPerRow: 720,
+        ),
+      );
+      debugPrint('📸 [CabinetScanScreen] Frame captured for in-app processing');
+      return; // Don't process for real-time OCR
+    }
+    
     // Only process in Medicine mode
     if (_mode != VisionMode.medicine) return;
     
@@ -237,9 +259,6 @@ class _CabinetScanScreenState extends State<CabinetScanScreen> with WidgetsBindi
         now.difference(_lastFrameProcessed!).inMilliseconds < 500) {
       return;
     }
-    
-    final imageBytes = capture.image;
-    if (imageBytes == null) return;
     
     _isProcessingFrame = true;
     _lastFrameProcessed = now;
@@ -299,6 +318,57 @@ class _CabinetScanScreenState extends State<CabinetScanScreen> with WidgetsBindi
     );
   }
 
+  /// In-app high-quality capture using mobile_scanner's current frame
+  Future<void> _captureInApp() async {
+    if (_scannerController == null) return;
+    
+    setState(() => _isScanning = true);
+    debugPrint("📸 [CabinetScanScreen] In-app capture started");
+
+    try {
+      // Capture current frame from mobile_scanner
+      // We'll use the onDetect callback's image data
+      // For now, trigger a manual frame capture by temporarily storing next frame
+      _captureNextFrame = true;
+      
+      // Wait a moment for the next frame to be captured
+      await Future.delayed(const Duration(milliseconds: 500));
+      
+      if (_lastCapturedFrame != null) {
+        final inputImage = _lastCapturedFrame!;
+        debugPrint("📸 [CabinetScanScreen] Processing captured frame...");
+        final RecognizedText recognizedText = await _textRecognizer.processImage(inputImage);
+        
+        final List<String> lines = [];
+        for (TextBlock block in recognizedText.blocks) {
+          for (TextLine line in block.lines) {
+            lines.add(line.text);
+          }
+        }
+
+        debugPrint("📸 [CabinetScanScreen] Detected ${lines.length} lines of text");
+        _detectedTexts.clear();
+        _detectedTexts.addAll(lines);
+        
+        await _processDetectedTexts();
+        _lastCapturedFrame = null;
+      } else {
+        throw Exception("Failed to capture frame");
+      }
+    } catch (e) {
+      debugPrint("📸 [CabinetScanScreen] In-app capture error: $e");
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text("Lỗi chụp ảnh: $e"), backgroundColor: Colors.red),
+        );
+      }
+    } finally {
+      _captureNextFrame = false;
+      if (mounted) setState(() => _isScanning = false);
+    }
+  }
+
+  /// Legacy method using ImagePicker (system camera)
   Future<void> _captureAndScan() async {
     setState(() => _isScanning = true);
     
@@ -791,10 +861,10 @@ class _CabinetScanScreenState extends State<CabinetScanScreen> with WidgetsBindi
               : Row(
                   mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                   children: [
-                    // Single page capture
+                    // In-app high-quality capture
                     FloatingActionButton.large(
-                      heroTag: 'single_capture',
-                      onPressed: _isScanning ? null : _captureAndScan,
+                      heroTag: 'in_app_capture',
+                      onPressed: _isScanning ? null : _captureInApp,
                       backgroundColor: electricCyan,
                       child: const Icon(Icons.camera_alt, color: Colors.white),
                     ),
