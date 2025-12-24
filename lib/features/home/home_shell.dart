@@ -48,7 +48,10 @@ class _HomeShellState extends State<HomeShell> {
     final pages = [
       const HomeScreen(),
       const ScheduleListScreen(),
-      CabinetScanScreen(isActive: _index == 2),
+      CabinetScanScreen(
+        isActive: _index == 2, 
+        onBack: () => setState(() => _index = 0),
+      ),
       const HistoryScreen(),
       const SettingsScreen(),
     ];

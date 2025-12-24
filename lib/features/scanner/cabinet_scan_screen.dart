@@ -48,7 +48,8 @@ class DetectedMedicine {
 /// Cabinet Scan Screen - Scan entire medicine cabinet or prescriptions using OCR
 class CabinetScanScreen extends StatefulWidget {
   final bool isActive;
-  const CabinetScanScreen({super.key, this.isActive = true});
+  final VoidCallback? onBack;
+  const CabinetScanScreen({super.key, this.isActive = true, this.onBack});
 
   static const routeName = '/cabinet-scan';
 
@@ -56,7 +57,8 @@ class CabinetScanScreen extends StatefulWidget {
   State<CabinetScanScreen> createState() => _CabinetScanScreenState();
 }
 
-class _CabinetScanScreenState extends State<CabinetScanScreen> {
+class _CabinetScanScreenState extends State<CabinetScanScreen> with WidgetsBindingObserver {
+  final core_parser.PrescriptionParser _parser = core_parser.PrescriptionParser();
   VisionMode _mode = VisionMode.medicine;
   List<DetectedMedicine> _detectedMedicines = [];
   core_parser.PrescriptionParseResult? _parseResult;
@@ -64,20 +66,37 @@ class _CabinetScanScreenState extends State<CabinetScanScreen> {
   bool _isScanning = false;
   bool _scanComplete = false;
   bool _hasCameraPermission = false;
-  bool _checkingPermission = true;
+  bool _checkingPermission = false; // Start as false so didUpdateWidget can trigger it
   
   MobileScannerController? _scannerController;
   final _textRecognizer = TextRecognizer(script: TextRecognitionScript.latin);
   final _imagePicker = ImagePicker();
   final Set<String> _detectedTexts = {};
+  String? _cameraError;
 
   @override
   void initState() {
     super.initState();
     debugPrint('📸 [CabinetScanScreen] initState');
+    WidgetsBinding.instance.addObserver(this);
     // Check permission immediately IF started as active, otherwise wait for didUpdateWidget
     if (widget.isActive) {
       _checkCameraPermission();
+    }
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (_hasCameraPermission && _scannerController != null && widget.isActive) {
+      if (state == AppLifecycleState.resumed) {
+        debugPrint('📸 [CabinetScanScreen] App resumed, starting camera...');
+        _scannerController?.start().catchError((e) {
+          if (mounted) setState(() => _cameraError = e.toString());
+        });
+      } else if (state == AppLifecycleState.paused) {
+        debugPrint('📸 [CabinetScanScreen] App paused, stopping camera...');
+        _scannerController?.stop();
+      }
     }
   }
 
@@ -117,6 +136,7 @@ class _CabinetScanScreenState extends State<CabinetScanScreen> {
   @override
   void dispose() {
     debugPrint('📸 [CabinetScanScreen] dispose');
+    WidgetsBinding.instance.removeObserver(this);
     _scannerController?.stop();
     _scannerController?.dispose();
     _textRecognizer.close();
@@ -124,44 +144,68 @@ class _CabinetScanScreenState extends State<CabinetScanScreen> {
   }
 
   Future<void> _checkCameraPermission() async {
+    if (_checkingPermission) return;
     setState(() => _checkingPermission = true);
-    final status = await Permission.camera.status;
-    if (status.isGranted) {
-      _initScanner();
-      setState(() {
-        _hasCameraPermission = true;
-        _checkingPermission = false;
-      });
-    } else {
-      final result = await Permission.camera.request();
-      if (result.isGranted) {
-        _initScanner();
-        setState(() {
-          _hasCameraPermission = true;
-          _checkingPermission = false;
-        });
+    
+    try {
+      final status = await Permission.camera.status;
+      debugPrint('📸 [CabinetScanScreen] Current camera status: $status');
+      
+      if (status.isGranted) {
+        _onPermissionGranted();
       } else {
-        setState(() {
-          _hasCameraPermission = false;
-          _checkingPermission = false;
-        });
+        final result = await Permission.camera.request();
+        debugPrint('📸 [CabinetScanScreen] Request camera result: $result');
+        if (result.isGranted) {
+          _onPermissionGranted();
+        } else {
+          if (mounted) {
+            setState(() {
+              _hasCameraPermission = false;
+              _checkingPermission = false;
+            });
+          }
+        }
       }
+    } catch (e) {
+      debugPrint('📸 [CabinetScanScreen] Permission error: $e');
+      if (mounted) setState(() => _checkingPermission = false);
+    }
+  }
+
+  void _onPermissionGranted() {
+    if (!mounted) return;
+    _initScanner();
+    setState(() {
+      _hasCameraPermission = true;
+      _checkingPermission = false;
+    });
+    
+    // Auto-start if widget is active
+    if (widget.isActive && _scannerController != null) {
+      debugPrint('📸 [CabinetScanScreen] Permission granted, starting camera auto...');
+      _scannerController?.start();
     }
   }
 
   void _initScanner() {
+    if (_scannerController != null) return;
     debugPrint('📸 [CabinetScanScreen] Initializing scanner controller');
     _scannerController = MobileScannerController(
       detectionSpeed: DetectionSpeed.normal,
       facing: CameraFacing.back,
       torchEnabled: false,
-      autoStart: false,
+      autoStart: false, // We control start/stop manually
     );
   }
 
   Future<void> _captureAndScan() async {
     setState(() => _isScanning = true);
     
+    // Crucial: Stop existing scanner before launching system camera to avoid resource conflict
+    await _scannerController?.stop();
+    debugPrint("📸 [CabinetScanScreen] Scanner stopped for system camera");
+
     try {
       // Use ImagePicker for high-quality capture (better for OCR than video frames)
       final XFile? photo = await _imagePicker.pickImage(
@@ -173,6 +217,10 @@ class _CabinetScanScreenState extends State<CabinetScanScreen> {
 
       if (photo == null) {
         setState(() => _isScanning = false);
+        // Restart scanner if cancelled
+        if (widget.isActive && !_scanComplete) {
+          _scannerController?.start();
+        }
         return;
       }
 
@@ -199,7 +247,18 @@ class _CabinetScanScreenState extends State<CabinetScanScreen> {
           SnackBar(content: Text("Lỗi nhận diện: $e"), backgroundColor: Colors.red),
         );
       }
+      // Restart scanner on error
+      if (widget.isActive && !_scanComplete) {
+        _scannerController?.start();
+      }
     } finally {
+      _initScanner(); // Ensure scanner exists
+      // Restart scanner
+      if (widget.isActive && !_scanComplete) {
+        _scannerController?.start().catchError((e) {
+          if (mounted) setState(() => _cameraError = e.toString());
+        });
+      }
       if (mounted) setState(() => _isScanning = false);
     }
   }
@@ -241,6 +300,7 @@ class _CabinetScanScreenState extends State<CabinetScanScreen> {
   void _rescan() {
     _detectedTexts.clear();
     _parseResult = null;
+    _cameraError = null;
     _scannerController?.start();
     setState(() {
       _isScanning = false;
@@ -309,11 +369,17 @@ class _CabinetScanScreenState extends State<CabinetScanScreen> {
       });
       
       if (mounted) {
-        Navigator.pop(context);
+        Navigator.pop(context); // Pop the progress dialog
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(content: Text('Added $savedCount medicines'), backgroundColor: Colors.green),
         );
-        Navigator.pop(context, true);
+        
+        // Go back to Home tab instead of popping the screen
+        if (widget.onBack != null) {
+          widget.onBack!();
+        } else if (Navigator.canPop(context)) {
+          Navigator.pop(context, true);
+        }
       }
     } catch (e) {
       if (mounted) {
@@ -332,7 +398,16 @@ class _CabinetScanScreenState extends State<CabinetScanScreen> {
     return GlassScaffold(
       appBar: AppBar(
         title: Text(copy.navScan, style: TextStyle(fontWeight: FontWeight.bold, color: textColor)),
-        leading: IconButton(icon: Icon(Icons.arrow_back, color: textColor), onPressed: () => Navigator.pop(context)),
+        leading: IconButton(
+          icon: Icon(Icons.arrow_back, color: textColor), 
+          onPressed: () {
+            if (widget.onBack != null) {
+              widget.onBack!();
+            } else if (Navigator.canPop(context)) {
+              Navigator.pop(context);
+            }
+          }
+        ),
         backgroundColor: Colors.transparent,
         elevation: 0,
         actions: [
@@ -393,6 +468,7 @@ class _CabinetScanScreenState extends State<CabinetScanScreen> {
         // Only render MobileScanner when screen is active to avoid background resource usage
         if (_scannerController != null && !_scanComplete && widget.isActive)
           MobileScanner(
+            key: const ValueKey('scanner_view'), // Ensure fresh platform view
             controller: _scannerController!,
             onDetect: (capture) {
               if (!_isScanning || _scanComplete) return;
@@ -407,11 +483,24 @@ class _CabinetScanScreenState extends State<CabinetScanScreen> {
           )
         else
           Container(
-            color: Colors.black87,
+            color: Colors.black.withValues(alpha: 0.9),
             child: Center(
-              child: Text(
-                _scanComplete ? 'Scan results ready' : 'Tap to capture and scan',
-                style: TextStyle(color: Colors.white.withValues(alpha: 0.2)),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Icon(_cameraError != null ? Icons.error_outline : Icons.camera_alt, 
+                       color: (_cameraError != null ? Colors.red : Colors.white).withValues(alpha: 0.3), size: 48),
+                  const SizedBox(height: 16),
+                  Text(
+                    _cameraError ?? (_scanComplete ? 'Scan results ready' : 'Initializing camera...'),
+                    textAlign: TextAlign.center,
+                    style: TextStyle(color: (_cameraError != null ? Colors.red : Colors.white).withValues(alpha: 0.5)),
+                  ),
+                  if (_cameraError != null) ...[
+                    const SizedBox(height: 16),
+                    ElevatedButton(onPressed: _rescan, child: const Text('Retry')),
+                  ],
+                ],
               ),
             ),
           ),
@@ -540,7 +629,16 @@ class _CabinetScanScreenState extends State<CabinetScanScreen> {
           const SizedBox(height: 8),
           Row(
             children: [
-              Expanded(child: OutlinedButton(onPressed: () => Navigator.pop(context), child: Text(copy.dialogCancel))),
+              Expanded(child: OutlinedButton(
+                onPressed: () {
+                  if (widget.onBack != null) {
+                    widget.onBack!();
+                  } else if (Navigator.canPop(context)) {
+                    Navigator.pop(context);
+                  }
+                }, 
+                child: Text(copy.dialogCancel)
+              )),
               const SizedBox(width: 12),
               Expanded(child: ElevatedButton.icon(onPressed: selectedCount > 0 ? _addSelectedMedicines : null, icon: const Icon(Icons.add), label: Text(copy.scanCabinetAdd))),
             ],
