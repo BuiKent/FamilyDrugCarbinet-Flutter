@@ -23,6 +23,7 @@ import 'features/premium/premium_screen.dart';
 import 'features/reference/drug_reference_screen.dart';
 import 'features/scanner/cabinet_scan_screen.dart';
 import 'features/scanner/scanner_screen.dart';
+import 'features/scanner/prescription_review_screen.dart';
 import 'features/search/unified_search_screen.dart';
 import 'features/schedule/add_schedule_screen.dart';
 import 'features/schedule/schedule_list_screen.dart';
@@ -176,6 +177,17 @@ class _FamilyDrugCarbinetState extends State<FamilyDrugCarbinet> {
           builder: (_) => const OnboardingFinalScreen(),
           settings: settings,
         );
+      case PrescriptionReviewScreen.routeName:
+        final args = settings.arguments as Map<String, dynamic>?;
+        if (args != null && args['prescription'] != null) {
+          return MaterialPageRoute(
+            builder: (_) => PrescriptionReviewScreen(
+              prescription: args['prescription'],
+            ),
+            settings: settings,
+          );
+        }
+        return null;
     }
     return null; // Fall through to static routes
   }

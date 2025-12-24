@@ -11,6 +11,7 @@ import '../../data/data.dart';
 import '../../l10n/app_localizations.dart';
 import '../../shared/widgets/glass_scaffold.dart';
 import '../../theme/app_colors.dart';
+import 'prescription_review_screen.dart';
 
 /// Scanning mode for the vision engine
 enum VisionMode { medicine, prescription }
@@ -158,6 +159,15 @@ class _CabinetScanScreenState extends State<CabinetScanScreen> with WidgetsBindi
       
       if (status.isGranted) {
         _onPermissionGranted();
+      } else if (status.isPermanentlyDenied) {
+        // User permanently denied, show settings dialog
+        if (mounted) {
+          setState(() {
+            _hasCameraPermission = false;
+            _checkingPermission = false;
+          });
+          _showSettingsDialog();
+        }
       } else {
         final result = await Permission.camera.request();
         debugPrint('📸 [CabinetScanScreen] Request camera result: $result');
@@ -377,6 +387,42 @@ class _CabinetScanScreenState extends State<CabinetScanScreen> with WidgetsBindi
         _isScanning = false;
       });
     }
+  }
+
+  /// Show dialog to redirect user to app settings for permission
+  void _showSettingsDialog() {
+    showDialog(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('Camera Permission Required'),
+        content: const Text(
+          'Camera permission is required to scan medicines and prescriptions. '
+          'Please enable it in your device settings.',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: const Text('Cancel'),
+          ),
+          ElevatedButton(
+            onPressed: () {
+              Navigator.pop(context);
+              openAppSettings();
+            },
+            child: const Text('Open Settings'),
+          ),
+        ],
+      ),
+    );
+  }
+
+  /// Navigate to the full prescription review screen
+  void _navigateToReview(core_parser.ParsedPrescription prescription) {
+    Navigator.pushNamed(
+      context,
+      PrescriptionReviewScreen.routeName,
+      arguments: {'prescription': prescription},
+    );
   }
 
   void _rescan() {
@@ -697,6 +743,13 @@ class _CabinetScanScreenState extends State<CabinetScanScreen> with WidgetsBindi
             style: ElevatedButton.styleFrom(minimumSize: const Size.fromHeight(50)),
             child: Text(copy.scanCabinetAdd),
           ),
+          const SizedBox(height: 8),
+          OutlinedButton.icon(
+            onPressed: () => _navigateToReview(data),
+            icon: const Icon(Icons.preview),
+            style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(44)),
+            label: const Text('Review Full Details'),
+          ),
         ],
       ),
     );
@@ -718,11 +771,39 @@ class _CabinetScanScreenState extends State<CabinetScanScreen> with WidgetsBindi
 
   Widget _buildResultsList(AppLocalizations copy, bool isDark, Color textColor) {
     final selectedCount = _detectedMedicines.where((m) => m.isSelected).length;
+    final hasLowConfidence = _detectedMedicines.any((m) => m.confidence > 0 && m.confidence < 0.5);
+    
     return Container(
       color: isDark ? Colors.black.withOpacity(0.8) : Colors.white,
       padding: const EdgeInsets.all(16),
       child: Column(
         children: [
+          // Low confidence warning banner
+          if (hasLowConfidence)
+            Container(
+              margin: const EdgeInsets.only(bottom: 12),
+              padding: const EdgeInsets.all(12),
+              decoration: BoxDecoration(
+                color: Colors.orange.withValues(alpha: 0.15),
+                borderRadius: BorderRadius.circular(8),
+                border: Border.all(color: Colors.orange, width: 1),
+              ),
+              child: Row(
+                children: [
+                  const Icon(Icons.warning_amber, color: Colors.orange, size: 20),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: Text(
+                      'Some results have low confidence. Please verify manually.',
+                      style: TextStyle(
+                        color: isDark ? Colors.orange.shade200 : Colors.orange.shade800,
+                        fontSize: 12,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
@@ -794,14 +875,48 @@ class _DetectedMedicineItem extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(medicine.text, style: TextStyle(color: isDarkTheme ? Colors.white : Colors.black, fontWeight: FontWeight.bold)),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: Text(medicine.text, style: TextStyle(color: isDarkTheme ? Colors.white : Colors.black, fontWeight: FontWeight.bold)),
+                      ),
+                      // Confidence indicator chip
+                      if (medicine.confidence > 0 && medicine.confidence < 1)
+                        Container(
+                          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                          decoration: BoxDecoration(
+                            color: _getConfidenceColor(medicine.confidence).withValues(alpha: 0.2),
+                            borderRadius: BorderRadius.circular(12),
+                            border: Border.all(color: _getConfidenceColor(medicine.confidence), width: 1),
+                          ),
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Icon(
+                                medicine.confidence >= 0.8 ? Icons.verified : 
+                                medicine.confidence >= 0.5 ? Icons.help_outline : Icons.warning_amber,
+                                size: 12,
+                                color: _getConfidenceColor(medicine.confidence),
+                              ),
+                              const SizedBox(width: 4),
+                              Text(
+                                '${(medicine.confidence * 100).round()}%',
+                                style: TextStyle(
+                                  fontSize: 10, 
+                                  fontWeight: FontWeight.bold,
+                                  color: _getConfidenceColor(medicine.confidence),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                    ],
+                  ),
                   if (medicine.strength != null || medicine.company != null)
                     Text(
                       '${medicine.strength ?? ""} ${medicine.company != null ? "(${copy.scanManufacturer}: ${medicine.company})" : ""}',
                       style: TextStyle(fontSize: 11, color: isDarkTheme ? Colors.white70 : Colors.black54),
                     ),
-                  if (medicine.confidence > 0 && medicine.confidence < 1)
-                     Text('Match: ${(medicine.confidence * 100).round()}%', style: const TextStyle(fontSize: 10, color: Colors.blue)),
                 ],
               ),
             ),
@@ -809,5 +924,11 @@ class _DetectedMedicineItem extends StatelessWidget {
         ),
       ),
     );
+  }
+
+  Color _getConfidenceColor(double confidence) {
+    if (confidence >= 0.8) return Colors.green;
+    if (confidence >= 0.5) return Colors.orange;
+    return Colors.red;
   }
 }
