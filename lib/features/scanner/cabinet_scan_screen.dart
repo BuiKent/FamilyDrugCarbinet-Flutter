@@ -12,6 +12,7 @@ import '../../data/repositories/parsed_drug_repository.dart';
 // Removed old services: medicine_extractor.dart, prescription_parser.dart
 import '../../l10n/app_localizations.dart';
 import '../../shared/widgets/glass_scaffold.dart';
+import '../../shared/widgets/drug_suggestion_dialog.dart';
 import '../../theme/app_colors.dart';
 import 'prescription_review_screen.dart';
 
@@ -481,6 +482,59 @@ class _CabinetScanScreenState extends State<CabinetScanScreen> with WidgetsBindi
 
     // Use the NEW superior engine
     final result = core_parser.PrescriptionParser.parse(fullText);
+    
+    // SMART SUGGESTIONS: Check if confidence is low and show suggestions
+    if (_mode == VisionMode.medicine && 
+        result.medications.isNotEmpty && 
+        result.medications.first.confidence < 0.7) {
+      
+      final lowConfidenceMed = result.medications.first;
+      final suggestions = await _drugRepository.findSimilarDrugs(
+        lowConfidenceMed.name,
+        threshold: 0.75,
+        limit: 3,
+      );
+      
+      if (suggestions.isNotEmpty && mounted) {
+        // Show suggestion dialog
+        final selected = await showDialog<core_parser.ParsedMedication>(
+          context: context,
+          builder: (context) => DrugSuggestionDialog(
+            ocrText: lowConfidenceMed.name,
+            suggestions: suggestions,
+            ocrConfidence: lowConfidenceMed.confidence,
+          ),
+        );
+        
+        if (selected != null) {
+          // User selected a suggestion - use it!
+          debugPrint("📸 [CabinetScanScreen] User selected suggestion: ${selected.name}");
+          
+          // Confirm in database to improve accuracy
+          await _drugRepository.confirmParsedDrug(selected.name);
+          
+          // Haptic feedback
+          HapticFeedback.mediumImpact();
+          
+          if (mounted) {
+            setState(() {
+              _detectedMedicines = [
+                DetectedMedicine(
+                  text: selected.name,
+                  ingredient: selected.activeIngredient,
+                  strength: selected.strength,
+                  confidence: 1.0, // User confirmed = 100% confidence
+                  isSelected: true,
+                )
+              ];
+              _scanComplete = true;
+              _isScanning = false;
+            });
+          }
+          return; // Skip normal processing
+        }
+      }
+    }
     
     // Save parsed medications to learning database
     for (final med in result.medications) {

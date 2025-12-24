@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../data/data.dart';
 import '../../data/services/drug_suggestion_service.dart';
+import '../../data/repositories/parsed_drug_repository.dart';
 import '../../l10n/app_localizations.dart';
 import '../../theme/app_colors.dart';
 import '../../shared/widgets/glass_scaffold.dart';
@@ -46,6 +47,7 @@ class _AddMedicineScreenState extends State<AddMedicineScreen> {
   List<Cabinet> _cabinets = [];
   List<FamilyMember> _members = [];
   final _suggestionService = DrugSuggestionService();
+  final _drugRepository = ParsedDrugRepository();
   final _nameController = TextEditingController();
 
   @override
@@ -748,9 +750,30 @@ class _AddMedicineScreenState extends State<AddMedicineScreen> {
         ),
         const SizedBox(height: 8),
         Autocomplete<String>(
-          optionsBuilder: (textEditingValue) {
+          optionsBuilder: (textEditingValue) async {
             if (textEditingValue.text == '') return const Iterable<String>.empty();
-            return _suggestionService.getSuggestions(textEditingValue.text);
+            
+            // Get suggestions from both sources concurrently
+            final results = await Future.wait([
+              _suggestionService.getSuggestions(textEditingValue.text),
+              _drugRepository.findSimilarDrugs(
+                textEditingValue.text,
+                threshold: 0.6,
+                limit: 5,
+              ),
+            ]);
+            
+            final staticSuggestions = results[0] as List<String>;
+            final learnedDrugs = results[1] as List;
+            final learnedNames = learnedDrugs.map((m) => m.name).toSet();
+            
+            // Merge and deduplicate (prioritize learned drugs)
+            final allSuggestions = <String>[
+              ...learnedNames,
+              ...staticSuggestions.where((s) => !learnedNames.contains(s)),
+            ];
+            
+            return allSuggestions.take(10);
           },
           onSelected: onSelected,
           fieldViewBuilder: (context, controller, focusNode, onFieldSubmitted) {
