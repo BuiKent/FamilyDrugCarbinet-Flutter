@@ -26,6 +26,7 @@ class ParsedPrescription {
   final String? patientWeight;
   final String? patientGender;
   final String? prescriptionDate;
+  final String? expiryDate;
   final String? diagnosis;
   final List<ParsedMedication> medications;
   final String rawText;
@@ -39,6 +40,7 @@ class ParsedPrescription {
     this.patientWeight,
     this.patientGender,
     this.prescriptionDate,
+    this.expiryDate,
     this.diagnosis,
     this.medications = const [],
     this.rawText = "",
@@ -182,6 +184,7 @@ class PrescriptionParser {
       patientWeight: headerInfo["weight"],
       patientGender: headerInfo["gender"],
       prescriptionDate: headerInfo["date"],
+      expiryDate: headerInfo["expiry"],
       diagnosis: headerInfo["diagnosis"],
       medications: medications,
       rawText: rawText,
@@ -343,6 +346,18 @@ class PrescriptionParser {
         final match = pattern.firstMatch(line);
         if (match != null) {
           result["gender"] = match.group(2);
+        }
+      }
+
+      // Expiry date (HSD, Hạn sử dụng, Expiry, Exp)
+      final expiryPatterns = [
+        RegExp(r"(?i)(hsd|hạn sử dụng|hạn dùng|expiry|exp\.?|expires?)[:：]?\s*(\d{1,2}[/\-]\d{1,2}[/\-]\d{2,4})"),
+        RegExp(r"(?i)(hsd|hạn sử dụng|hạn dùng|expiry|exp\.?|expires?)[:：]?\s*(\d{1,2}[/\-]\d{2,4})"),
+      ];
+      for (final pattern in expiryPatterns) {
+        final match = pattern.firstMatch(line);
+        if (match != null && result["expiry"] == null) {
+          result["expiry"] = match.group(2);
         }
       }
     }

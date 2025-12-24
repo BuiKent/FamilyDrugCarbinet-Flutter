@@ -313,6 +313,7 @@ class _PrescriptionReviewScreenState extends State<PrescriptionReviewScreen> {
       prescription.doctorName,
       prescription.clinicName,
       prescription.prescriptionDate,
+      prescription.expiryDate,
       prescription.patientName,
       prescription.diagnosis,
     ].any((s) => s != null && s.isNotEmpty);
@@ -339,6 +340,17 @@ class _PrescriptionReviewScreenState extends State<PrescriptionReviewScreen> {
             Text('Clinic: ${prescription.clinicName}'),
           if (prescription.prescriptionDate != null)
             Text('Date: ${prescription.prescriptionDate}'),
+          if (prescription.expiryDate != null)
+            Row(
+              children: [
+                const Icon(Icons.event_busy, size: 16, color: Colors.orange),
+                const SizedBox(width: 4),
+                Text(
+                  'Expiry: ${prescription.expiryDate}',
+                  style: const TextStyle(color: Colors.orange, fontWeight: FontWeight.w500),
+                ),
+              ],
+            ),
           if (prescription.patientName != null)
             Text('Patient: ${prescription.patientName}'),
           if (prescription.diagnosis != null)
