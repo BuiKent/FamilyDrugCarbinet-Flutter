@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
 import 'package:permission_handler/permission_handler.dart';
 import '../../core/ocr/prescription_parser.dart' as core_parser;
@@ -300,6 +301,9 @@ class _CabinetScanScreenState extends State<CabinetScanScreen> with WidgetsBindi
   void _confirmLiveDetection() {
     if (_liveDetectedText == null || _liveDetectedText!.isEmpty) return;
     
+    // Haptic feedback on medicine added
+    HapticFeedback.mediumImpact();
+    
     setState(() {
       _detectedMedicines.add(DetectedMedicine(
         text: _liveDetectedText!,
@@ -413,6 +417,9 @@ class _CabinetScanScreenState extends State<CabinetScanScreen> with WidgetsBindi
     } catch (e) {
       debugPrint("📸 [CabinetScanScreen] OCR Error: $e");
       if (mounted) {
+        // Haptic feedback on error
+        HapticFeedback.heavyImpact();
+        
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(content: Text("Lỗi nhận diện: $e"), backgroundColor: Colors.red),
         );
@@ -443,6 +450,9 @@ class _CabinetScanScreenState extends State<CabinetScanScreen> with WidgetsBindi
     final result = core_parser.PrescriptionParser.parse(fullText);
     
     if (mounted) {
+      // Haptic feedback on successful scan
+      HapticFeedback.lightImpact();
+      
       setState(() {
         _parseResult = core_parser.PrescriptionParseResult(
           prescription: result,
