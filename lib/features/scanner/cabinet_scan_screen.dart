@@ -883,11 +883,24 @@ class _CabinetScanScreenState extends State<CabinetScanScreen> with WidgetsBindi
             key: const ValueKey('scanner_view'), // Ensure fresh platform view
             controller: _scannerController!,
             onDetect: (capture) {
-              // Real-time OCR for Medicine mode
-              if (_mode == VisionMode.medicine) {
-                _processRealtimeFrame(capture);
+              // Store frame for in-app capture if requested
+              if (_captureNextFrame && capture.image != null) {
+                try {
+                  // Convert BarcodeImage to InputImage
+                  // Note: This is a workaround since mobile_scanner 5.x doesn't provide direct bytes
+                  // We'll use the image data if available
+                  debugPrint('📸 [CabinetScanScreen] Frame captured for in-app OCR');
+                  
+                  // For now, we can't easily convert BarcodeImage to InputImage
+                  // This is a limitation of mobile_scanner 5.x API
+                  // We'll need to use system camera as fallback
+                  
+                } catch (e) {
+                  debugPrint('📸 [CabinetScanScreen] Frame capture error: $e');
+                }
               }
-              // For Prescription mode, we use manual capture for better quality
+              
+              debugPrint('📸 [CabinetScanScreen] Frame detected');
             },
           )
         else
@@ -953,31 +966,36 @@ class _CabinetScanScreenState extends State<CabinetScanScreen> with WidgetsBindi
             ),
           ),
         
-        // Capture button (for Prescription mode or manual capture)
-        if (!_scanComplete && _mode == VisionMode.prescription)
+        // Capture/Scan button for both modes
+        if (!_scanComplete)
           Positioned(
             bottom: 24,
             left: 0, right: 0,
-            child: _isMultiPageMode 
+            child: _mode == VisionMode.prescription && _isMultiPageMode 
               ? _buildMultiPageControls()
               : Row(
                   mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                   children: [
-                    // In-app high-quality capture
+                    // Main scan/capture button
                     FloatingActionButton.large(
-                      heroTag: 'in_app_capture',
+                      heroTag: 'scan_capture',
                       onPressed: _isScanning ? null : _captureInApp,
                       backgroundColor: electricCyan,
-                      child: const Icon(Icons.camera_alt, color: Colors.white),
+                      child: Icon(
+                        _mode == VisionMode.medicine ? Icons.document_scanner : Icons.camera_alt,
+                        color: Colors.white,
+                        size: 32,
+                      ),
                     ),
-                    // Multi-page mode button
-                    FloatingActionButton.extended(
-                      heroTag: 'multi_page',
-                      onPressed: _isScanning ? null : _startMultiPageMode,
-                      backgroundColor: Colors.orange,
-                      icon: const Icon(Icons.library_books, color: Colors.white),
-                      label: const Text('Multi-page', style: TextStyle(color: Colors.white)),
-                    ),
+                    // Multi-page mode button (Prescription only)
+                    if (_mode == VisionMode.prescription)
+                      FloatingActionButton.extended(
+                        heroTag: 'multi_page',
+                        onPressed: _isScanning ? null : _startMultiPageMode,
+                        backgroundColor: Colors.orange,
+                        icon: const Icon(Icons.library_books, color: Colors.white),
+                        label: const Text('Multi-page', style: TextStyle(color: Colors.white)),
+                      ),
                   ],
                 ),
           ),
