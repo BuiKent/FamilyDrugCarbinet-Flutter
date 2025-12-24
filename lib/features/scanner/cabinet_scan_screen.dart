@@ -89,6 +89,10 @@ class _CabinetScanScreenState extends State<CabinetScanScreen> with WidgetsBindi
     super.initState();
     debugPrint('📸 [CabinetScanScreen] initState');
     WidgetsBinding.instance.addObserver(this);
+    
+    // Pre-initialize scanner controller for faster camera startup
+    _initScanner();
+    
     // Check permission immediately IF started as active, otherwise wait for didUpdateWidget
     if (widget.isActive) {
       _checkCameraPermission();
