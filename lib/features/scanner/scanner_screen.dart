@@ -26,6 +26,9 @@ class _ScannerScreenState extends State<ScannerScreen> {
   @override
   void initState() {
     super.initState();
+    // Only check permission if this is a standalone route 
+    // or if we are sure we want to prompt immediately.
+    // Given this corresponds to a specific action, we check here.
     _checkCameraPermission();
   }
 

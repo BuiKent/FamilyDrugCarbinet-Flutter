@@ -1,4 +1,5 @@
 import 'dart:math';
+import 'package:flutter/foundation.dart';
 import 'package:string_similarity/string_similarity.dart';
 
 /// Fuzzy drug name matcher for OCR text correction
@@ -12,6 +13,7 @@ class DrugMatcher {
     if (query.isEmpty || query.length < 3) return null;
 
     final normalizedQuery = _normalize(query);
+    // debugPrint("[DEBUG_OCR] findBestMatch query: '$query', normalized: '$normalizedQuery'");
     MatchResult? bestMatch;
 
     for (final name in knownNames) {
@@ -19,6 +21,7 @@ class DrugMatcher {
 
       // 1. Exact match (after normalization)
       if (normalizedQuery == normalizedName) {
+        debugPrint("[DEBUG_OCR] Exact match found for '$query': '$name'");
         return MatchResult(
           matchedName: name,
           originalQuery: query,
@@ -35,7 +38,7 @@ class DrugMatcher {
           confidence: 0.98,
           matchType: MatchType.normalized,
         );
-        if (bestMatch == null || result.confidence > (bestMatch?.confidence ?? 0)) {
+        if (bestMatch == null || result.confidence > bestMatch.confidence) {
           bestMatch = result;
         }
         continue;
@@ -44,6 +47,7 @@ class DrugMatcher {
       // 3. String similarity (Levenshtein/Dice coefficient)
       final double similarity = query.similarityTo(name);
       if (similarity >= 0.85) {
+        // debugPrint("[DEBUG_OCR] Similarity match: '$query' vs '$name' = $similarity");
         final result = MatchResult(
           matchedName: name,
           originalQuery: query,
@@ -91,7 +95,11 @@ class DrugMatcher {
       }
     }
 
-    return (bestMatch != null && bestMatch!.confidence >= minConfidence) ? bestMatch : null;
+    if (bestMatch != null && bestMatch.confidence >= minConfidence) {
+       debugPrint("[DEBUG_OCR] Best match for '$query' is '${bestMatch.matchedName}' (${bestMatch.confidence})");
+       return bestMatch;
+    }
+    return null;
   }
 
   /// Normalize text: remove non-alphanumeric, lowercase, and diacritics

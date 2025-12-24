@@ -1,4 +1,6 @@
 import 'dart:math';
+import 'package:flutter/foundation.dart';
+import 'package:characters/characters.dart';
 import 'prescription_dictionary.dart';
 import 'drug_matcher.dart';
 
@@ -21,6 +23,8 @@ class ParsedPrescription {
   final String? clinicName;
   final String? patientName;
   final String? patientAge;
+  final String? patientWeight;
+  final String? patientGender;
   final String? prescriptionDate;
   final String? diagnosis;
   final List<ParsedMedication> medications;
@@ -32,6 +36,8 @@ class ParsedPrescription {
     this.clinicName,
     this.patientName,
     this.patientAge,
+    this.patientWeight,
+    this.patientGender,
     this.prescriptionDate,
     this.diagnosis,
     this.medications = const [],
@@ -112,8 +118,9 @@ enum BlockType {
 class PrescriptionParser {
   static const String tag = "PrescriptionParser";
 
-  /// Parse multiple pages - combines text and returns full result
+  /// Process multiple pages - combines text and returns full result
   static PrescriptionParseResult parseFromPages(List<String> pages) {
+    debugPrint("[DEBUG_OCR] Parsing from ${pages.length} pages");
     final joinedText = pages.join("\n\n---PAGE BREAK---\n\n");
     final prescription = parse(joinedText);
 
@@ -151,21 +158,29 @@ class PrescriptionParser {
         .toList();
 
     final detectedLanguage = _detectLanguage(rawText);
+    debugPrint("[DEBUG_OCR] Detected language: $detectedLanguage");
 
     // Group lines into logical blocks
+    debugPrint("[DEBUG_OCR] Grouping ${lines.length} lines into blocks...");
     final blocks = _groupIntoBlocks(lines);
+    debugPrint("[DEBUG_OCR] Created ${blocks.length} blocks");
 
     // Extract header info
+    debugPrint("[DEBUG_OCR] Extracting header info...");
     final headerInfo = _extractHeaderInfo(blocks, lines);
 
     // Extract medications
+    debugPrint("[DEBUG_OCR] Extracting medications...");
     final medications = _extractMedications(blocks, lines);
+    debugPrint("[DEBUG_OCR] Extracted ${medications.length} medications");
 
     return ParsedPrescription(
       doctorName: headerInfo["doctor"],
       clinicName: headerInfo["clinic"],
       patientName: headerInfo["patient"],
       patientAge: headerInfo["age"],
+      patientWeight: headerInfo["weight"],
+      patientGender: headerInfo["gender"],
       prescriptionDate: headerInfo["date"],
       diagnosis: headerInfo["diagnosis"],
       medications: medications,
@@ -196,8 +211,11 @@ class PrescriptionParser {
       final line = lines[i];
       final blockType = _classifyLine(line);
 
+      debugPrint("[DEBUG_OCR] Classifying line: '$line' -> $blockType");
+
       if (_shouldStartNewBlock(currentBlock, blockType)) {
         if (currentBlock.lines.isNotEmpty) {
+          debugPrint("[DEBUG_OCR] Starting new block. Finished block type: ${currentBlock.blockType}");
           blocks.add(currentBlock);
         }
         currentBlock = TextBlock(blockType: blockType);
@@ -304,6 +322,29 @@ class PrescriptionParser {
           }
         }
       }
+
+      // Weight
+      final weightPatterns = [
+        RegExp(r"(?i)(cân nặng|trọng lượng|weight)[:：]?\s*(\d+(\.\d+)?)\s*(kg|kí)?"),
+        RegExp(r"(?i)(\d+(\.\d+)?)\s*(kg|kí)"),
+      ];
+      for (final pattern in weightPatterns) {
+        final match = pattern.firstMatch(line);
+        if (match != null) {
+          result["weight"] = match.group(2);
+        }
+      }
+
+      // Gender
+      final genderPatterns = [
+        RegExp(r"(?i)(giới tính|giới|gender|phái)[:：]?\s*(Nam|Nữ|Male|Female)", caseSensitive: false),
+      ];
+      for (final pattern in genderPatterns) {
+        final match = pattern.firstMatch(line);
+        if (match != null) {
+          result["gender"] = match.group(2);
+        }
+      }
     }
 
     // Diagnosis
@@ -384,8 +425,13 @@ class PrescriptionParser {
   static var _medicationCounter = 0;
 
   static ParsedMedication? _createMedication(String drugLine, List<String> instructions) {
+    debugPrint("[DEBUG_OCR] Attempting to create medication from line: '$drugLine'");
     final name = _extractDrugName(drugLine);
-    if (name == null) return null;
+    if (name == null) {
+      debugPrint("[DEBUG_OCR] Failed to extract drug name from line");
+      return null;
+    }
+    debugPrint("[DEBUG_OCR] Extracted name: $name");
 
     final allText = ([drugLine, ...instructions]).join(" ");
     final indexMatch = RegExp(r"^\s*(\d{1,2})[.)]").firstMatch(drugLine);
@@ -441,12 +487,17 @@ class PrescriptionParser {
     if (freqMatch != null) {
       timesPerDay = double.tryParse(freqMatch.group(1)?.replaceAll(",", ".") ?? '');
     } else {
+      final hasSangTruaToi = lower.contains("sáng trưa tối") || 
+          (lower.contains("sáng") && lower.contains("trưa") && lower.contains("tối"));
+      final hasSangToi = lower.contains("sáng tối") || 
+          (lower.contains("sáng") && lower.contains("tối") && !lower.contains("trưa"));
       final hasSang = lower.contains("sáng") || lower.contains("sang ");
       final hasTrua = lower.contains("trưa") || lower.contains("trua");
       final hasToi = lower.contains("tối") || lower.contains("toi ");
-      if (hasSang && hasTrua && hasToi) {
+      
+      if (hasSangTruaToi) {
         timesPerDay = 3.0;
-      } else if (hasSang && hasToi) {
+      } else if (hasSangToi || (hasSang && hasToi)) {
         timesPerDay = 2.0;
       } else if (hasSang || hasTrua || hasToi) {
         timesPerDay = 1.0;
@@ -477,35 +528,67 @@ class PrescriptionParser {
 
   static String? _extractScheduleNote(String text) {
     final lower = text.toLowerCase();
-    const keywords = ["uống", "sau ăn", "trước ăn", "khi đau", "khi sốt", "khi cần", "sáng", "trưa", "tối", "trước khi ngủ"];
+    const keywords = [
+      "uống", "sau ăn", "trước ăn", "khi đau", "khi sốt", "khi cần", 
+      "sáng", "trưa", "tối", "trước khi ngủ", "buổi sáng", "buổi tối"
+    ];
     final found = keywords.where((kw) => lower.contains(kw)).toList();
     return found.isEmpty ? null : found.join(", ");
   }
 
   static String? _extractDrugName(String line) {
-    var name = line.trim();
+    var rawName = line.trim();
+    debugPrint("[DEBUG_OCR] Extracting drug name from raw: '$rawName'");
+    var name = rawName;
     name = name.replaceFirst(RegExp(r"^\d+[.)\s]+"), "");
     name = name.replaceFirst(RegExp(r"^[-•]\s*"), "");
+    
+    // Remove strength from end
     name = name.replaceFirst(RegExp(r"\d+(?:[.,]\d+)?\s*(mg|ml|g|mcg|iu|%).*$", caseSensitive: false), "");
+    
+    // Remove quantity
     name = name.replaceFirst(RegExp(r"\s+x\s*\d+.*$", caseSensitive: false), "");
     name = name.replaceFirst(RegExp(r"\s+\d+\s*(viên|gói|ống|chai).*$", caseSensitive: false), "");
+    
     name = name.trim();
 
-    if (name.length < 3 || PrescriptionDictionary.isNoise(name)) return null;
+    if (name.length < 3) {
+      debugPrint("[DEBUG_OCR] Name too short after filtering: '$name'");
+      return null;
+    }
+    
+    if (PrescriptionDictionary.isNoise(name)) {
+      debugPrint("[DEBUG_OCR] Name identified as noise: '$name'");
+      return null;
+    }
 
-    if (PrescriptionDictionary.isKnownDrugName(name)) return name;
+    if (PrescriptionDictionary.isKnownDrugName(name)) {
+      debugPrint("[DEBUG_OCR] Found exact match in dictionary: '$name'");
+      return name;
+    }
 
     final knownNames = PrescriptionDictionary.getAllKnownDrugNames();
+    debugPrint("[DEBUG_OCR] Performing fuzzy match for: '$name'");
     final fuzzy = DrugMatcher.findBestMatch(name, knownNames, minConfidence: 0.6);
-    if (fuzzy != null) return fuzzy.matchedName;
+    if (fuzzy != null) {
+      debugPrint("[DEBUG_OCR] Fuzzy match found: '${fuzzy.matchedName}' (Confidence: ${fuzzy.confidence})");
+      return fuzzy.matchedName;
+    }
 
     final expanded = DrugMatcher.expandTruncatedName(name, knownNames);
-    if (expanded != null) return expanded;
+    if (expanded != null) {
+      debugPrint("[DEBUG_OCR] Expanded truncated name: '$expanded'");
+      return expanded;
+    }
 
     final ocrCorrected = DrugMatcher.applyOcrCorrections(name);
     if (ocrCorrected != name) {
+      debugPrint("[DEBUG_OCR] Applied OCR corrections: '$name' -> '$ocrCorrected'");
       final fuzzy2 = DrugMatcher.findBestMatch(ocrCorrected, knownNames, minConfidence: 0.6);
-      if (fuzzy2 != null) return fuzzy2.matchedName;
+      if (fuzzy2 != null) {
+        debugPrint("[DEBUG_OCR] Fuzzy match found after OCR correction: '${fuzzy2.matchedName}'");
+        return fuzzy2.matchedName;
+      }
     }
 
     return name.length >= 3 ? name : null;
@@ -572,8 +655,8 @@ class PrescriptionParser {
 
   static String? _extractDate(String text) {
     final patterns = [
-      RegExp(r"(\d{1,2}[/.-]\d{1,2}[/.-]\d{2,4})"),
-      RegExp(r"(\d{1,2}\s*tháng\s*\d{1,2}\s*năm\s*\d{2,4})", caseSensitive: false),
+      RegExp(r"(\d{1,2})[/-](\d{1,2})[/-](\d{2,4})"),
+      RegExp(r"(?i)Ngày (\d{1,2}) tháng (\d{1,2}) năm (\d{4})"),
     ];
     for (final p in patterns) {
       final m = p.firstMatch(text);

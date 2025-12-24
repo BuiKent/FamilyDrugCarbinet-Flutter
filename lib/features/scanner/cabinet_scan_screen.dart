@@ -1,12 +1,19 @@
 import 'package:flutter/material.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
 import 'package:permission_handler/permission_handler.dart';
+import '../../core/ocr/prescription_parser.dart' as core_parser;
+import '../../core/ocr/prescription_dictionary.dart';
+import '../../core/ocr/drug_matcher.dart';
+import 'package:google_mlkit_text_recognition/google_mlkit_text_recognition.dart';
+import 'package:image_picker/image_picker.dart';
 import '../../data/data.dart';
-import '../../data/services/medicine_extractor.dart';
-import '../../data/services/prescription_parser.dart';
+// Removed old services: medicine_extractor.dart, prescription_parser.dart
 import '../../l10n/app_localizations.dart';
 import '../../shared/widgets/glass_scaffold.dart';
 import '../../theme/app_colors.dart';
+
+/// Scanning mode for the vision engine
+enum VisionMode { medicine, prescription }
 
 /// Detected medicine item from cabinet scan
 class DetectedMedicine {
@@ -52,24 +59,26 @@ class CabinetScanScreen extends StatefulWidget {
 class _CabinetScanScreenState extends State<CabinetScanScreen> {
   VisionMode _mode = VisionMode.medicine;
   List<DetectedMedicine> _detectedMedicines = [];
-  PrescriptionData? _prescriptionData;
+  core_parser.PrescriptionParseResult? _parseResult;
   
-  bool _isScanning = true;
+  bool _isScanning = false;
   bool _scanComplete = false;
   bool _hasCameraPermission = false;
   bool _checkingPermission = true;
-  MobileScannerController? _scannerController;
-  final Set<String> _detectedTexts = {};
   
-  final _extractor = MedicineExtractor();
-  final _prescParser = PrescriptionParser();
+  MobileScannerController? _scannerController;
+  final _textRecognizer = TextRecognizer(script: TextRecognitionScript.latin);
+  final _imagePicker = ImagePicker();
+  final Set<String> _detectedTexts = {};
 
   @override
   void initState() {
     super.initState();
     debugPrint('📸 [CabinetScanScreen] initState');
-    _checkCameraPermission();
-    _extractor.initializeDictionary();
+    // Check permission immediately IF started as active, otherwise wait for didUpdateWidget
+    if (widget.isActive) {
+      _checkCameraPermission();
+    }
   }
 
   @override
@@ -77,15 +86,20 @@ class _CabinetScanScreenState extends State<CabinetScanScreen> {
     super.didUpdateWidget(oldWidget);
     debugPrint('📸 [CabinetScanScreen] didUpdateWidget: isActive ${oldWidget.isActive} -> ${widget.isActive}');
     
-    if (_hasCameraPermission && _scannerController != null) {
-      if (widget.isActive && !oldWidget.isActive) {
+    if (widget.isActive && !oldWidget.isActive) {
+      if (!_hasCameraPermission && !_checkingPermission) {
+        debugPrint('📸 [CabinetScanScreen] Tab became active, requesting permission...');
+        _checkCameraPermission();
+      } else if (_hasCameraPermission && _scannerController != null) {
         debugPrint('📸 [CabinetScanScreen] Starting camera...');
         _scannerController!.start().then((_) {
           debugPrint('📸 [CabinetScanScreen] Camera started successfully');
         }).catchError((e) {
           debugPrint('📸 [CabinetScanScreen] Failed to start camera: $e');
         });
-      } else if (!widget.isActive && oldWidget.isActive) {
+      }
+    } else if (!widget.isActive && oldWidget.isActive) {
+      if (_hasCameraPermission && _scannerController != null) {
         debugPrint('📸 [CabinetScanScreen] Stopping camera (deferred)...');
         // Defer stop to next frame to avoid blocking UI during tab transition
         Future.delayed(const Duration(milliseconds: 100), () {
@@ -105,6 +119,7 @@ class _CabinetScanScreenState extends State<CabinetScanScreen> {
     debugPrint('📸 [CabinetScanScreen] dispose');
     _scannerController?.stop();
     _scannerController?.dispose();
+    _textRecognizer.close();
     super.dispose();
   }
 
@@ -135,62 +150,100 @@ class _CabinetScanScreenState extends State<CabinetScanScreen> {
   }
 
   void _initScanner() {
-    debugPrint('📸 [CabinetScanScreen] Initializing scanner controller (autoStart: ${widget.isActive})');
+    debugPrint('📸 [CabinetScanScreen] Initializing scanner controller');
     _scannerController = MobileScannerController(
       detectionSpeed: DetectionSpeed.normal,
       facing: CameraFacing.back,
       torchEnabled: false,
-      autoStart: widget.isActive,
+      autoStart: false,
     );
+  }
+
+  Future<void> _captureAndScan() async {
+    setState(() => _isScanning = true);
+    
+    try {
+      // Use ImagePicker for high-quality capture (better for OCR than video frames)
+      final XFile? photo = await _imagePicker.pickImage(
+        source: ImageSource.camera,
+        maxWidth: 2000,
+        maxHeight: 2000,
+        imageQuality: 90,
+      );
+
+      if (photo == null) {
+        setState(() => _isScanning = false);
+        return;
+      }
+
+      final inputImage = InputImage.fromFilePath(photo.path);
+      debugPrint("📸 [CabinetScanScreen] Running ML Kit Text Recognition...");
+      final RecognizedText recognizedText = await _textRecognizer.processImage(inputImage);
+      
+      final List<String> lines = [];
+      for (TextBlock block in recognizedText.blocks) {
+        for (TextLine line in block.lines) {
+          lines.add(line.text);
+        }
+      }
+
+      debugPrint("📸 [CabinetScanScreen] Detected ${lines.length} lines of text");
+      _detectedTexts.clear();
+      _detectedTexts.addAll(lines);
+      
+      await _processDetectedTexts();
+    } catch (e) {
+      debugPrint("📸 [CabinetScanScreen] OCR Error: $e");
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text("Lỗi nhận diện: $e"), backgroundColor: Colors.red),
+        );
+      }
+    } finally {
+      if (mounted) setState(() => _isScanning = false);
+    }
   }
 
   Future<void> _processDetectedTexts() async {
     if (_detectedTexts.isEmpty) return;
     
-    final sortedTexts = _detectedTexts.toList();
+    final fullText = _detectedTexts.join("\n");
+    debugPrint("📸 [CabinetScanScreen] Processing detected text: \n$fullText");
+
+    // Use the NEW superior engine
+    final result = core_parser.PrescriptionParser.parse(fullText);
     
-    if (_mode == VisionMode.medicine) {
-      final extractedList = await _extractor.extract(sortedTexts, mode: _mode);
-      if (mounted) {
-        setState(() {
-          _detectedMedicines = extractedList.map((e) {
-            final label = (e.matchedName ?? e.rawText);
-            return DetectedMedicine(
-              text: label,
-              ingredient: e.ingredient,
-              strength: e.strength,
-              company: e.company,
-              confidence: e.confidence,
-              isSelected: e.confidence >= 0.5,
-            );
-          }).toList();
-          _scanComplete = _detectedMedicines.isNotEmpty;
-        });
-      }
-    } else {
-      final parsed = await _prescParser.parse(sortedTexts);
-      if (mounted) {
-        setState(() {
-          _prescriptionData = parsed;
-          _scanComplete = true;
-          // Also convert meds to DetectedMedicine for consistent UI
-          _detectedMedicines = parsed.medicines.map((m) => DetectedMedicine(
+    if (mounted) {
+      setState(() {
+        _parseResult = core_parser.PrescriptionParseResult(
+          prescription: result,
+          warnings: [], // Core parse doesn't return result wrapper with warnings yet in simple parse call
+          overallConfidence: 0.8,
+        );
+        
+        // Map ParsedMedication to UI DetectedMedicine
+        _detectedMedicines = result.medications.map((m) {
+          return DetectedMedicine(
             text: m.name,
-            isSelected: true,
-            confidence: 1.0,
-            strength: m.dosage,
-          )).toList();
-        });
-      }
+            ingredient: m.activeIngredient,
+            strength: m.strength,
+            confidence: m.confidence,
+            isSelected: m.confidence >= 0.5,
+          );
+        }).toList();
+        
+        _scanComplete = true;
+        _isScanning = false;
+      });
     }
   }
 
   void _rescan() {
     _detectedTexts.clear();
-    _prescriptionData = null;
+    _parseResult = null;
     _scannerController?.start();
     setState(() {
-      _isScanning = true;
+      _isScanning = false;
       _scanComplete = false;
       _detectedMedicines = [];
     });
@@ -358,7 +411,7 @@ class _CabinetScanScreenState extends State<CabinetScanScreen> {
             child: Center(
               child: Text(
                 _scanComplete ? 'Scan results ready' : 'Tap to capture and scan',
-                style: TextStyle(color: Colors.white.withOpacity(0.7)),
+                style: TextStyle(color: Colors.white.withValues(alpha: 0.2)),
               ),
             ),
           ),
@@ -370,23 +423,7 @@ class _CabinetScanScreenState extends State<CabinetScanScreen> {
             left: 0, right: 0,
             child: Center(
               child: FloatingActionButton.large(
-                onPressed: () {
-                  // SIMULATION: In a real app, capture frame and send to MLKit
-                  // Here we add some sample strings based on mode for demonstration
-                  setState(() {
-                    if (_mode == VisionMode.medicine) {
-                      _detectedTexts.addAll(['Paracetamol 500mg', 'Paracetamol 500mg', 'GSK Pharma']);
-                    } else {
-                      _detectedTexts.addAll([
-                        'Họ tên: Nguyen Van A', 'Bệnh nhân: Nguyen Van A',
-                        'Tuổi: 30', 'Bác sĩ kê đơn: BS. Tran Thi B',
-                        'Paracetamol 500mg', 'Uống 1 viên sau ăn no'
-                      ]);
-                    }
-                    _isScanning = false;
-                  });
-                  _processDetectedTexts();
-                },
+                onPressed: _isScanning ? null : _captureAndScan,
                 backgroundColor: electricCyan,
                 child: const Icon(Icons.camera_sharp, color: Colors.white),
               ),
@@ -409,16 +446,16 @@ class _CabinetScanScreenState extends State<CabinetScanScreen> {
   }
 
   Widget _buildResultsArea(AppLocalizations copy, bool isDark, Color textColor) {
-    if (_mode == VisionMode.prescription && _prescriptionData != null && _scanComplete) {
+    if (_mode == VisionMode.prescription && _parseResult != null && _scanComplete) {
       return _buildPrescriptionResults(copy, isDark, textColor);
     }
     return _buildResultsList(copy, isDark, textColor);
   }
 
   Widget _buildPrescriptionResults(AppLocalizations copy, bool isDark, Color textColor) {
-    final data = _prescriptionData!;
+    final data = _parseResult!.prescription;
     return Container(
-      color: isDark ? Colors.black.withOpacity(0.8) : Colors.white,
+      color: isDark ? Colors.black.withValues(alpha: 0.8) : Colors.white,
       padding: const EdgeInsets.all(16),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -435,9 +472,9 @@ class _CabinetScanScreenState extends State<CabinetScanScreen> {
             child: ListView(
               children: [
                 _buildInfoRow(copy.scanPrescriptionPatient, data.patientName ?? 'N/A', Icons.person),
-                _buildInfoRow('Age/Weight', '${data.age ?? "?"}y / ${data.weightKg ?? "?"}kg', Icons.health_and_safety),
+                _buildInfoRow('Info', '${data.patientAge ?? "?"}y${data.patientGender != null ? " / ${data.patientGender}" : ""} ${data.patientWeight != null ? "/ ${data.patientWeight}kg" : ""}', Icons.health_and_safety),
                 _buildInfoRow(copy.scanPrescriptionDoctor, data.doctorName ?? 'N/A', Icons.medical_services),
-                _buildInfoRow(copy.scanPrescriptionDate, data.date?.toIso8601String().split('T')[0] ?? 'N/A', Icons.calendar_today),
+                _buildInfoRow(copy.scanPrescriptionDate, data.prescriptionDate ?? 'N/A', Icons.calendar_today),
                 const SizedBox(height: 16),
                 const Text('Medicines Detected:', style: TextStyle(fontWeight: FontWeight.bold)),
                 ..._detectedMedicines.map((m) => _DetectedMedicineItem(
@@ -529,8 +566,8 @@ class _DetectedMedicineItem extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.all(12),
         decoration: BoxDecoration(
-          color: medicine.isSelected ? Theme.of(context).colorScheme.primary.withOpacity(0.1) : Colors.transparent,
-          border: Border.all(color: medicine.isSelected ? Theme.of(context).colorScheme.primary : Colors.grey.withOpacity(0.3)),
+          color: medicine.isSelected ? Theme.of(context).colorScheme.primary.withValues(alpha: 0.1) : Colors.transparent,
+          border: Border.all(color: medicine.isSelected ? Theme.of(context).colorScheme.primary : Colors.grey.withValues(alpha: 0.3)),
           borderRadius: BorderRadius.circular(8),
         ),
         child: Row(
