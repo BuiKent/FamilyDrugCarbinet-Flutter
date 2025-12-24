@@ -73,6 +73,11 @@ class _CabinetScanScreenState extends State<CabinetScanScreen> with WidgetsBindi
   final _imagePicker = ImagePicker();
   final Set<String> _detectedTexts = {};
   String? _cameraError;
+  
+  // Real-time OCR state
+  String? _liveDetectedText;
+  bool _isProcessingFrame = false;
+  DateTime? _lastFrameProcessed;
 
   @override
   void initState() {
@@ -196,6 +201,83 @@ class _CabinetScanScreenState extends State<CabinetScanScreen> with WidgetsBindi
       facing: CameraFacing.back,
       torchEnabled: false,
       autoStart: false, // We control start/stop manually
+      returnImage: true, // Enable image return for real-time OCR
+    );
+  }
+
+  /// Process camera frame for real-time OCR (Medicine mode only)
+  Future<void> _processRealtimeFrame(BarcodeCapture capture) async {
+    // Only process in Medicine mode
+    if (_mode != VisionMode.medicine) return;
+    
+    // Skip if already processing or scan is complete
+    if (_isProcessingFrame || _scanComplete) return;
+    
+    // Rate limit: process max 2 frames per second
+    final now = DateTime.now();
+    if (_lastFrameProcessed != null && 
+        now.difference(_lastFrameProcessed!).inMilliseconds < 500) {
+      return;
+    }
+    
+    final imageBytes = capture.image;
+    if (imageBytes == null) return;
+    
+    _isProcessingFrame = true;
+    _lastFrameProcessed = now;
+    
+    try {
+      // mobile_scanner returns JPEG bytes, use default dimensions
+      // ML Kit can handle various image sizes
+      final inputImage = InputImage.fromBytes(
+        bytes: imageBytes,
+        metadata: InputImageMetadata(
+          size: const Size(720, 1280), // Default portrait resolution
+          rotation: InputImageRotation.rotation0deg,
+          format: InputImageFormat.nv21,
+          bytesPerRow: 720,
+        ),
+      );
+      
+      final recognizedText = await _textRecognizer.processImage(inputImage);
+      final text = recognizedText.text;
+      
+      if (text.length > 3 && mounted) {
+        // Extract the most prominent line (likely medicine name)
+        final lines = text.split('\n').where((l) => l.trim().length > 2).toList();
+        if (lines.isNotEmpty) {
+          setState(() {
+            _liveDetectedText = lines.first.trim();
+          });
+          debugPrint('📸 [CabinetScanScreen] Live OCR: $_liveDetectedText');
+        }
+      }
+    } catch (e) {
+      debugPrint('📸 [CabinetScanScreen] Real-time OCR error: $e');
+    } finally {
+      _isProcessingFrame = false;
+    }
+  }
+
+  /// Confirm current live detected text as a medicine
+  void _confirmLiveDetection() {
+    if (_liveDetectedText == null || _liveDetectedText!.isEmpty) return;
+    
+    setState(() {
+      _detectedMedicines.add(DetectedMedicine(
+        text: _liveDetectedText!,
+        confidence: 0.85,
+        isSelected: true,
+      ));
+      _liveDetectedText = null;
+    });
+    
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text('Added: ${_detectedMedicines.last.text}'),
+        backgroundColor: Colors.green,
+        duration: const Duration(seconds: 1),
+      ),
     );
   }
 
@@ -471,14 +553,11 @@ class _CabinetScanScreenState extends State<CabinetScanScreen> with WidgetsBindi
             key: const ValueKey('scanner_view'), // Ensure fresh platform view
             controller: _scannerController!,
             onDetect: (capture) {
-              if (!_isScanning || _scanComplete) return;
-              // In this version, we gather OCR-like strings from barcodes or just wait for manual capture
-              // But mobile_scanner also provides OCR? NO, it's just barcodes.
-              // Wait, the previous implementation used it for "Text Detected"? 
-              // Actually mobile_scanner doesn't do OCR out of the box. 
-              // I should use the manual image capture or a specialized OCR plugin.
-              // For now, I'll simulate text detection from barcodes to keep original logic, 
-              // but ideally images should be sent to MLKit. 
+              // Real-time OCR for Medicine mode
+              if (_mode == VisionMode.medicine) {
+                _processRealtimeFrame(capture);
+              }
+              // For Prescription mode, we use manual capture for better quality
             },
           )
         else
@@ -505,8 +584,47 @@ class _CabinetScanScreenState extends State<CabinetScanScreen> with WidgetsBindi
             ),
           ),
         
-        // MLKit / OCR Simulation or Manual Capture button
-        if (!_scanComplete)
+        // Live detected text overlay (Medicine mode)
+        if (_mode == VisionMode.medicine && _liveDetectedText != null && !_scanComplete)
+          Positioned(
+            top: 60,
+            left: 16, right: 16,
+            child: GestureDetector(
+              onTap: _confirmLiveDetection,
+              child: Container(
+                padding: const EdgeInsets.all(16),
+                decoration: BoxDecoration(
+                  color: Colors.black.withValues(alpha: 0.8),
+                  borderRadius: BorderRadius.circular(12),
+                  border: Border.all(color: electricCyan, width: 2),
+                ),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            _liveDetectedText!,
+                            style: const TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.bold),
+                          ),
+                          const SizedBox(height: 4),
+                          Text(
+                            'Tap to add this medicine',
+                            style: TextStyle(color: Colors.white.withValues(alpha: 0.7), fontSize: 12),
+                          ),
+                        ],
+                      ),
+                    ),
+                    Icon(Icons.add_circle, color: electricCyan, size: 32),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        
+        // Capture button (for Prescription mode or manual capture)
+        if (!_scanComplete && _mode == VisionMode.prescription)
           Positioned(
             bottom: 24,
             left: 0, right: 0,
