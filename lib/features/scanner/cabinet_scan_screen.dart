@@ -447,27 +447,51 @@ class _CabinetScanScreenState extends State<CabinetScanScreen> with WidgetsBindi
 
         // CASE B: Brand-Generic Linking (Aerius vs Desloratadine)
         bool isLinked = false;
-        if (newIngredient != null && (existingText.contains(newIngredient.toLowerCase()) || (existing.ingredient?.toLowerCase() == newIngredient.toLowerCase()))) {
-          isLinked = true;
-        } else if (isNewGeneric && (existing.ingredient?.toLowerCase() == lowerNewText || PrescriptionDictionary.getIngredientFromBrand(existing.text) == lowerNewText)) {
-          isLinked = true;
+        
+        // 1. New Brand + Existing Generic
+        if (newIngredient != null && existing.ingredient == null) {
+          if (existingText.contains(newIngredient.toLowerCase())) {
+            isLinked = true;
+          }
+        } 
+        // 2. New Generic + Existing Brand
+        else if (isNewGeneric && existing.ingredient != null && existing.text.toLowerCase() != lowerNewText) {
+          if (existing.ingredient?.toLowerCase() == lowerNewText) {
+            isLinked = true;
+          }
+        }
+        // 3. New Brand + Existing (Brand + Generic)
+        // Only link if the brand names are essentially the same to avoid merging different brands (Panadol vs Hapacol)
+        else if (newIngredient != null && existing.ingredient != null) {
+          if (existing.ingredient?.toLowerCase() == newIngredient.toLowerCase()) {
+            // Check if brand names are similar or one is a subset
+            if (lowerNewText.contains(existingText) || existingText.contains(lowerNewText)) {
+              isLinked = true;
+            }
+          }
         }
 
         if (isLinked) {
-          // Merge: Keep Brand as primary text if possible, and ensure ingredient is set
+          // Merge logic: Prioritize showing the Brand Name as primary text, with Generic in brackets
           String mergedText = existing.text;
-          if (newIngredient != null && !existingText.contains(newText.toLowerCase())) {
-             // If we found a brand name for the generic we already had
-             mergedText = "$newText (${existing.text})";
-          } else if (isNewGeneric && !existingText.contains(newText.toLowerCase())) {
-             // If we found a generic name for the brand we already had
+          
+          if (newIngredient != null && !existingText.contains(lowerNewText)) {
+             // We found a brand name for an existing entry (either bare generic or different form)
+             if (existingText == newIngredient.toLowerCase()) {
+               mergedText = "$newText ($existingText)";
+             } else {
+               // Append brand if it wasn't there
+               mergedText = "$newText (${existing.text})";
+             }
+          } else if (isNewGeneric && !existingText.contains(lowerNewText)) {
+             // We found the generic for an existing brand entry
              mergedText = "${existing.text} ($newText)";
           }
 
           _detectedMedicines[i] = DetectedMedicine(
             text: mergedText,
             ingredient: newIngredient ?? existing.ingredient ?? (isNewGeneric ? newText : null),
-            confidence: 1.0, // High confidence when linked
+            confidence: 1.0, 
             isSelected: true,
           );
           handled = true;
