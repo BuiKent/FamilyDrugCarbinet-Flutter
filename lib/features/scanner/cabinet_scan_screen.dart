@@ -82,7 +82,9 @@ class _CabinetScanScreenState extends State<CabinetScanScreen> with WidgetsBindi
   bool _isInitializing = false;
   
   // Real-time OCR state
-  String? _liveDetectedText;
+  String? _liveWinnerName;
+  String? _liveDisplayWinner;
+  String? _liveDetectedText; // Deprecated but kept for UI binding if needed, will transition to _liveDisplayWinner
   bool _isProcessingFrame = false;
   DateTime? _lastFrameProcessed;
   
@@ -100,6 +102,10 @@ class _CabinetScanScreenState extends State<CabinetScanScreen> with WidgetsBindi
   static const double _scoreThreshold = 2.0; // Minimum score to display
   static const double _autoAddScoreThreshold = 5.0; // Score required for hands-free auto-add
   static const double _decayFactor = 0.8; // Decay old results per frame
+  String? _currentDetectedStrength;
+  String? _currentDetectedManufacturer;
+  DateTime? _lastStrengthUpdate;
+  DateTime? _lastManufacturerUpdate;
 
   @override
   void initState() {
@@ -341,21 +347,52 @@ class _CabinetScanScreenState extends State<CabinetScanScreen> with WidgetsBindi
           
           // 2. Score new detections
           for (final rawLine in lines) {
+            // Check for strength/dosage anywhere in the line (e.g. "5 mg", "500mg/tab", "Aerius 5mg")
+            // This is more relaxed than before to capture variants like mg/tab, mg/caps
+            final strengthRegex = RegExp(r'(\d+\.?\d*)\s*(mg|ml|g|mcg|%|iu|tab|caps|tablet|capsule)([/\s]*(tab|caps|tablet|capsule))?\b', caseSensitive: false);
+            final strengthMatch = strengthRegex.firstMatch(rawLine);
+            if (strengthMatch != null) {
+              _currentDetectedStrength = strengthMatch.group(0)?.trim();
+              _lastStrengthUpdate = DateTime.now();
+              
+              // If the line consists ONLY of the strength (or just noise around it), don't process further
+              final remainingText = rawLine.replaceFirst(strengthRegex, '').trim();
+              if (remainingText.isEmpty || remainingText.length < 3) {
+                continue; 
+              }
+              // Otherwise, we continue to process the line in case it contains a drug name (e.g. "Aerius 10mg")
+            }
+
             // CHECK DRUG DICTIONARY (Lookahead logic) - Using FAST FIND
             final match = DrugMatcher.fastFindBestMatch(rawLine, drugMap);
             
             // Use the "Lookahead" name if found, otherwise keep raw text
             final targetName = match != null ? match.matchedName : rawLine;
+
+            // BLACKLIST CHECK: If it's a known manufacturer, ignore it as a drug winner
+            // but store it as a secondary attribute
+            final matchingManufacturer = PrescriptionDictionary.manufacturers.firstWhere(
+              (m) => targetName.toLowerCase().contains(m.toLowerCase()),
+              orElse: () => "",
+            );
+            
+            if (matchingManufacturer.isNotEmpty) {
+              _currentDetectedManufacturer = matchingManufacturer;
+              _lastManufacturerUpdate = DateTime.now();
+              continue; // Don't use manufacturer name as a drug winner name
+            }
+
             double scoreIncrement = 1.0;
             
             if (match != null && match.confidence > 0.85) {
               scoreIncrement += 2.0; // Bonus for strong medicine match
             }
             
-            // JUNK FILTER: Penalize generic dosages (avoid "500mg" flickering)
-            final isGenericDosage = RegExp(r'^\d+\s*(mg|ml|tab|caps|g|mcg)$', caseSensitive: false).hasMatch(rawLine);
-            if (isGenericDosage) {
-              scoreIncrement -= 0.5; // Deprioritize generic info
+            // JUNK FILTER: Penalize generic dosage fragments that aren't clean "Strength" 
+            // but might be part of a sentence like "19/tab"
+            final isGenericFragment = RegExp(r'\d+/\s*(tab|caps|box)', caseSensitive: false).hasMatch(rawLine);
+            if (isGenericFragment) {
+              scoreIncrement -= 0.5;
             }
 
             _detectionScores.update(targetName, (val) => val + scoreIncrement, ifAbsent: () => scoreIncrement);
@@ -373,25 +410,44 @@ class _CabinetScanScreenState extends State<CabinetScanScreen> with WidgetsBindi
           
           // 4. Update UI if winner is stable enough
           if (winner != null && maxScore >= _scoreThreshold) {
-            if (winner != _liveDetectedText) {
+            // Auto-clear attributes if too old
+            if (_lastStrengthUpdate != null && DateTime.now().difference(_lastStrengthUpdate!).inSeconds > 3) {
+              _currentDetectedStrength = null;
+            }
+            if (_lastManufacturerUpdate != null && DateTime.now().difference(_lastManufacturerUpdate!).inSeconds > 5) {
+              _currentDetectedManufacturer = null;
+            }
+
+            // Construct preferred display format: [Brand] [Strength] ([Ingredient])
+            final ingredient = PrescriptionDictionary.getIngredientFromBrand(winner!);
+            String displayWinner = winner!;
+            if (_currentDetectedStrength != null) {
+              displayWinner = "$displayWinner $_currentDetectedStrength";
+            }
+            if (ingredient != null) {
+              displayWinner = "$displayWinner ($ingredient)";
+            }
+
+            if (displayWinner != _liveDisplayWinner) {
               setState(() {
-                _liveDetectedText = winner;
+                _liveWinnerName = winner;
+                _liveDisplayWinner = displayWinner;
+                _liveDetectedText = displayWinner; // Deprecated sync
               });
-              debugPrint('📸 [CabinetScanScreen] Stable Winner: $winner (Score: ${maxScore.toStringAsFixed(1)})');
+              debugPrint('📸 [CabinetScanScreen] Stable Winner: $displayWinner (Score: ${maxScore.toStringAsFixed(1)})');
             }
             
             // --- AUTO-ADD LOGIC ---
-            // If it's a very strong/stable dictionary match, add it automatically
             if (maxScore >= _autoAddScoreThreshold) {
               final isDictionaryMatch = PrescriptionDictionary.isKnownDrugName(winner!);
-              final isDuplicate = _detectedMedicines.any((m) => m.text.toLowerCase() == winner!.toLowerCase());
+              final isDuplicate = _detectedMedicines.any((m) => 
+                m.text.toLowerCase() == winner!.toLowerCase() || 
+                (m.ingredient != null && winner!.toLowerCase().contains(m.ingredient!.toLowerCase()))
+              );
               
               if (isDictionaryMatch && !isDuplicate) {
-                debugPrint('📸 [CabinetScanScreen] ✨ AUTO-ADD Triggered for: $winner');
+                debugPrint('📸 [CabinetScanScreen] ✨ AUTO-ADD Triggered for: $displayWinner');
                 _confirmLiveDetection(isAutoAdd: true);
-                
-                // After auto-add, we effectively "use up" the score for this string
-                // to prevent it from auto-adding multiple times instantly.
                 _detectionScores[winner!] = 0; 
               }
             }
@@ -442,9 +498,11 @@ class _CabinetScanScreenState extends State<CabinetScanScreen> with WidgetsBindi
 
   /// Confirm current live detected text as a medicine
   void _confirmLiveDetection({bool isAutoAdd = false}) {
-    if (_liveDetectedText == null || _liveDetectedText!.isEmpty) return;
+    // Use the raw winner name if available, otherwise fallback to cleaned live text
+    final rawName = _liveWinnerName;
+    if (rawName == null && (_liveDetectedText == null || _liveDetectedText!.isEmpty)) return;
     
-    final newText = _liveDetectedText!;
+    final newText = rawName ?? _liveDetectedText!;
     final newIngredient = PrescriptionDictionary.getIngredientFromBrand(newText);
     final isNewGeneric = PrescriptionDictionary.commonIngredients.any((ing) => newText.toLowerCase().contains(ing.toLowerCase()));
 
@@ -510,27 +568,23 @@ class _CabinetScanScreenState extends State<CabinetScanScreen> with WidgetsBindi
         }
 
         if (isLinked) {
-          // Merge logic: Prioritize showing the Brand Name as primary text, with Generic in brackets
-          String mergedText = existing.text;
+          // Merge logic: Prioritize the Brand Name as the primary name
+          String mergedName = existing.text;
           
           if (newIngredient != null && !existingText.contains(lowerNewText)) {
-             // We found a brand name for an existing entry (either bare generic or different form)
-             debugPrint('🧠 [OCR Brain] Linking: Brand "$newText" + Generic "${existing.text}"');
-             if (existingText == newIngredient.toLowerCase()) {
-               mergedText = "$newText ($existingText)";
-             } else {
-               // Append brand if it wasn't there
-               mergedText = "$newText (${existing.text})";
-             }
+              // We found a brand name for an existing entry (bare generic or Bare entry)
+              debugPrint('🧠 [OCR Brain] Linking: Brand "$newText" + Generic "${existing.text}"');
+              mergedName = newText; // Use the brand name as primary
           } else if (isNewGeneric && !existingText.contains(lowerNewText)) {
-             // We found the generic for an existing brand entry
-             debugPrint('🧠 [OCR Brain] Linking: Brand "${existing.text}" + Generic "$newText"');
-             mergedText = "${existing.text} ($newText)";
+              // We found the generic for an existing brand entry - link it
+              debugPrint('🧠 [OCR Brain] Linking: Brand "${existing.text}" + Generic "$newText"');
           }
 
           _detectedMedicines[i] = DetectedMedicine(
-            text: mergedText,
+            text: mergedName,
             ingredient: newIngredient ?? existing.ingredient ?? (isNewGeneric ? newText : null),
+            strength: _currentDetectedStrength ?? existing.strength,
+            company: _currentDetectedManufacturer ?? existing.company,
             confidence: 1.0, 
             isSelected: true,
           );
@@ -543,6 +597,8 @@ class _CabinetScanScreenState extends State<CabinetScanScreen> with WidgetsBindi
         _detectedMedicines.add(DetectedMedicine(
           text: newText,
           ingredient: newIngredient,
+          strength: _currentDetectedStrength,
+          company: _currentDetectedManufacturer,
           confidence: 0.95,
           isSelected: true,
         ));
@@ -792,6 +848,10 @@ class _CabinetScanScreenState extends State<CabinetScanScreen> with WidgetsBindi
     _isMultiPageMode = false;
     _detectionScores.clear();
     _liveDetectedText = null;
+    _currentDetectedStrength = null;
+    _currentDetectedManufacturer = null;
+    _lastStrengthUpdate = null;
+    _lastManufacturerUpdate = null;
     _initScanner();
     setState(() {
       _isScanning = false;
@@ -1421,7 +1481,10 @@ class _DetectedMedicineItem extends StatelessWidget {
                   Row(
                     children: [
                       Expanded(
-                        child: Text(medicine.text, style: TextStyle(color: isDarkTheme ? Colors.white : Colors.black, fontWeight: FontWeight.bold)),
+                        child: Text(
+                          '${medicine.text}${medicine.ingredient != null ? " (${medicine.ingredient})" : ""}', 
+                          style: TextStyle(color: isDarkTheme ? Colors.white : Colors.black, fontWeight: FontWeight.bold)
+                        ),
                       ),
                       // Confidence indicator chip
                       if (medicine.confidence > 0 && medicine.confidence < 1)

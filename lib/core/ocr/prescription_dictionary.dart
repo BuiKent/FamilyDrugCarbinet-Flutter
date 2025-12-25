@@ -257,6 +257,7 @@ class PrescriptionDictionary {
     "dhg pharma", "dược hậu giang", "pymepharco", "imexpharm",
     "stada", "sanofi", "pfizer", "novartis", "abbott", "bayer",
     "glaxosmithkline", "gsk", "astrazeneca", "roche", "merck",
+    "organon", "merck sharp & dohme", "msd",
     "johnson", "traphaco", "hasan", "bidiphar", "pharimexco",
     "danapha", "mediplantex", "pharbaco", "mekophar"
   ];
