@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:mobile_scanner/mobile_scanner.dart';
+import 'package:camera/camera.dart';
 import 'package:permission_handler/permission_handler.dart';
 import '../../l10n/app_localizations.dart';
 import '../../theme/app_colors.dart';
@@ -21,7 +21,8 @@ class _ScannerScreenState extends State<ScannerScreen> {
   bool _checkingPermission = true;
   bool _isScanning = false;
   String? _lastDetectedCode;
-  MobileScannerController? _scannerController;
+  CameraController? _cameraController;
+  List<CameraDescription> _cameras = [];
 
   @override
   void initState() {
@@ -34,7 +35,7 @@ class _ScannerScreenState extends State<ScannerScreen> {
 
   @override
   void dispose() {
-    _scannerController?.dispose();
+    _cameraController?.dispose();
     super.dispose();
   }
 
@@ -71,31 +72,28 @@ class _ScannerScreenState extends State<ScannerScreen> {
     }
   }
 
-  void _initScanner() {
-    _scannerController = MobileScannerController(
-      detectionSpeed: DetectionSpeed.normal,
-      facing: CameraFacing.back,
-      torchEnabled: false,
+  void _initScanner() async {
+    if (_cameras.isEmpty) {
+      _cameras = await availableCameras();
+    }
+    if (_cameras.isEmpty) return;
+    
+    _cameraController = CameraController(
+      _cameras.first,
+      ResolutionPreset.medium,
+      enableAudio: false,
     );
+
+    try {
+      await _cameraController!.initialize();
+      if (mounted) setState(() {});
+    } catch (e) {
+      debugPrint('Camera init error: $e');
+    }
   }
 
-  void _onBarcodeDetected(BarcodeCapture capture) {
-    if (!_isScanning) return;
-    
-    for (final barcode in capture.barcodes) {
-      final rawValue = barcode.rawValue;
-      if (rawValue != null && rawValue.isNotEmpty) {
-        setState(() {
-          _lastDetectedCode = rawValue;
-          _isScanning = false;
-        });
-        _scannerController?.stop();
-        
-        // Navigate to add medicine with detected code
-        _navigateToAddMedicine(rawValue);
-        break;
-      }
-    }
+  void _onBarcodeDetected() {
+    // Legacy barcode detection placeholder
   }
 
   void _navigateToAddMedicine(String detectedText) {
@@ -110,12 +108,10 @@ class _ScannerScreenState extends State<ScannerScreen> {
       _isScanning = true;
       _lastDetectedCode = null;
     });
-    _scannerController?.start();
   }
 
   void _stopScanning() {
     setState(() => _isScanning = false);
-    _scannerController?.stop();
   }
 
   @override
@@ -138,20 +134,7 @@ class _ScannerScreenState extends State<ScannerScreen> {
           onPressed: () => Navigator.pop(context),
         ),
         actions: [
-          if (_scannerController != null)
-            ValueListenableBuilder(
-              valueListenable: _scannerController!,
-              builder: (context, state, child) {
-                final isTorchOn = state.torchState == TorchState.on;
-                return IconButton(
-                  icon: Icon(
-                    isTorchOn ? Icons.flash_on : Icons.flash_off,
-                    color: isTorchOn ? electricCyan : textColor,
-                  ),
-                  onPressed: () => _scannerController?.toggleTorch(),
-                );
-              },
-            ),
+          // Torch control removed temporarily
         ],
       ),
       body: Column(
@@ -267,13 +250,10 @@ class _ScannerScreenState extends State<ScannerScreen> {
       );
     }
 
-    if (_scannerController != null && _isScanning) {
+    if (_cameraController != null && _isScanning) {
       return Stack(
         children: [
-          MobileScanner(
-            controller: _scannerController!,
-            onDetect: _onBarcodeDetected,
-          ),
+          CameraPreview(_cameraController!),
           // Scanning overlay
           Center(
             child: Container(

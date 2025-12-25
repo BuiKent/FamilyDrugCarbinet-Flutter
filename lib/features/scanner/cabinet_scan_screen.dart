@@ -1,6 +1,9 @@
+import 'dart:io';
+import 'dart:typed_data';
+import 'package:path_provider/path_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:mobile_scanner/mobile_scanner.dart';
+import 'package:camera/camera.dart';
 import 'package:permission_handler/permission_handler.dart';
 import '../../core/ocr/prescription_parser.dart' as core_parser;
 import '../../core/ocr/prescription_dictionary.dart';
@@ -72,7 +75,8 @@ class _CabinetScanScreenState extends State<CabinetScanScreen> with WidgetsBindi
   bool _hasCameraPermission = false;
   bool _checkingPermission = false; // Start as false so didUpdateWidget can trigger it
   
-  MobileScannerController? _scannerController;
+  CameraController? _cameraController;
+  List<CameraDescription> _cameras = [];
   final _textRecognizer = TextRecognizer(script: TextRecognitionScript.latin);
   final _imagePicker = ImagePicker();
   final Set<String> _detectedTexts = {};
@@ -111,15 +115,14 @@ class _CabinetScanScreenState extends State<CabinetScanScreen> with WidgetsBindi
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
-    if (_hasCameraPermission && _scannerController != null && widget.isActive) {
+    if (_hasCameraPermission && widget.isActive) {
       if (state == AppLifecycleState.resumed) {
-        debugPrint('📸 [CabinetScanScreen] App resumed, starting camera...');
-        _scannerController?.start().catchError((e) {
-          if (mounted) setState(() => _cameraError = e.toString());
-        });
+        debugPrint('📸 [CabinetScanScreen] App resumed, re-initializing camera...');
+        _initScanner();
       } else if (state == AppLifecycleState.paused) {
-        debugPrint('📸 [CabinetScanScreen] App paused, stopping camera...');
-        _scannerController?.stop();
+        debugPrint('📸 [CabinetScanScreen] App paused, disposing camera controller...');
+        _cameraController?.dispose();
+        _cameraController = null;
       }
     }
   }
@@ -133,26 +136,15 @@ class _CabinetScanScreenState extends State<CabinetScanScreen> with WidgetsBindi
       if (!_hasCameraPermission && !_checkingPermission) {
         debugPrint('📸 [CabinetScanScreen] Tab became active, requesting permission...');
         _checkCameraPermission();
-      } else if (_hasCameraPermission && _scannerController != null) {
-        debugPrint('📸 [CabinetScanScreen] Starting camera...');
-        _scannerController!.start().then((_) {
-          debugPrint('📸 [CabinetScanScreen] Camera started successfully');
-        }).catchError((e) {
-          debugPrint('📸 [CabinetScanScreen] Failed to start camera: $e');
-        });
+      } else if (_hasCameraPermission) {
+        debugPrint('📸 [CabinetScanScreen] Tab became active, initializing camera...');
+        _initScanner();
       }
     } else if (!widget.isActive && oldWidget.isActive) {
-      if (_hasCameraPermission && _scannerController != null) {
-        debugPrint('📸 [CabinetScanScreen] Stopping camera (deferred)...');
-        // Defer stop to next frame to avoid blocking UI during tab transition
-        Future.delayed(const Duration(milliseconds: 100), () {
-          if (!mounted) return;
-          _scannerController?.stop().then((_) {
-            debugPrint('📸 [CabinetScanScreen] Camera stopped successfully');
-          }).catchError((e) {
-            debugPrint('📸 [CabinetScanScreen] Failed to stop camera: $e');
-          });
-        });
+      if (_cameraController != null) {
+        debugPrint('📸 [CabinetScanScreen] Tab became inactive, disposing camera...');
+        _cameraController?.dispose();
+        _cameraController = null;
       }
     }
   }
@@ -161,8 +153,7 @@ class _CabinetScanScreenState extends State<CabinetScanScreen> with WidgetsBindi
   void dispose() {
     debugPrint('📸 [CabinetScanScreen] dispose');
     WidgetsBinding.instance.removeObserver(this);
-    _scannerController?.stop();
-    _scannerController?.dispose();
+    _cameraController?.dispose();
     _textRecognizer.close();
     super.dispose();
   }
@@ -213,93 +204,139 @@ class _CabinetScanScreenState extends State<CabinetScanScreen> with WidgetsBindi
       _hasCameraPermission = true;
       _checkingPermission = false;
     });
+  }
+
+  void _initScanner() async {
+    if (_cameraController != null || !widget.isActive) return;
     
-    // Auto-start if widget is active
-    if (widget.isActive && _scannerController != null) {
-      debugPrint('📸 [CabinetScanScreen] Permission granted, starting camera auto...');
-      _scannerController?.start();
+    try {
+      debugPrint('📸 [CabinetScanScreen] Initializing camera controller');
+      if (_cameras.isEmpty) {
+        _cameras = await availableCameras();
+      }
+      
+      if (_cameras.isEmpty) {
+        setState(() => _cameraError = 'No cameras found');
+        return;
+      }
+
+      final camera = _cameras.firstWhere(
+        (c) => c.lensDirection == CameraLensDirection.back,
+        orElse: () => _cameras.first,
+      );
+
+      _cameraController = CameraController(
+        camera,
+        ResolutionPreset.high,
+        enableAudio: false,
+        imageFormatGroup: Platform.isAndroid ? ImageFormatGroup.nv21 : ImageFormatGroup.bgra8888,
+      );
+
+      await _cameraController!.initialize();
+      
+      if (!mounted) return;
+
+      // Start image stream for real-time OCR
+      _startImageStream();
+
+      setState(() {});
+    } catch (e) {
+      debugPrint('📸 [CabinetScanScreen] Camera initialization error: $e');
+      if (mounted) setState(() => _cameraError = e.toString());
     }
   }
 
-  void _initScanner() {
-    if (_scannerController != null) return;
-    debugPrint('📸 [CabinetScanScreen] Initializing scanner controller');
-    _scannerController = MobileScannerController(
-      detectionSpeed: DetectionSpeed.normal,
-      facing: CameraFacing.back,
-      torchEnabled: false,
-      autoStart: false, // We control start/stop manually
-      returnImage: true, // Enable image return for real-time OCR
-    );
+  void _startImageStream() {
+    if (_cameraController == null || !_cameraController!.value.isInitialized) return;
+
+    _cameraController!.startImageStream((CameraImage image) {
+      if (_isProcessingFrame || _scanComplete) return;
+      
+      // Call the process frame method
+      _processCameraImage(image);
+    });
   }
 
   /// Process camera frame for real-time OCR (Medicine mode only)
-  Future<void> _processRealtimeFrame(BarcodeCapture capture) async {
-    final imageBytes = capture.image;
-    if (imageBytes == null) return;
-    
-    // Store frame if in-app capture is requested
-    if (_captureNextFrame && _lastCapturedFrame == null) {
-      _lastCapturedFrame = InputImage.fromBytes(
-        bytes: imageBytes,
-        metadata: InputImageMetadata(
-          size: const Size(720, 1280),
-          rotation: InputImageRotation.rotation0deg,
-          format: InputImageFormat.nv21,
-          bytesPerRow: 720,
-        ),
-      );
-      debugPrint('📸 [CabinetScanScreen] Frame captured for in-app processing');
-      return; // Don't process for real-time OCR
-    }
-    
-    // Only process in Medicine mode
-    if (_mode != VisionMode.medicine) return;
-    
-    // Skip if already processing or scan is complete
+  /// Process camera image from stream
+  Future<void> _processCameraImage(CameraImage image) async {
     if (_isProcessingFrame || _scanComplete) return;
-    
+
     // Rate limit: process max 2 frames per second
     final now = DateTime.now();
     if (_lastFrameProcessed != null && 
-        now.difference(_lastFrameProcessed!).inMilliseconds < 500) {
+        now.difference(_lastFrameProcessed!).inMilliseconds < 800) {
       return;
     }
-    
+
     _isProcessingFrame = true;
     _lastFrameProcessed = now;
-    
+
     try {
-      // mobile_scanner returns JPEG bytes, use default dimensions
-      // ML Kit can handle various image sizes
-      final inputImage = InputImage.fromBytes(
-        bytes: imageBytes,
-        metadata: InputImageMetadata(
-          size: const Size(720, 1280), // Default portrait resolution
-          rotation: InputImageRotation.rotation0deg,
-          format: InputImageFormat.nv21,
-          bytesPerRow: 720,
-        ),
-      );
-      
+      final inputImage = _inputImageFromCameraImage(image);
+      if (inputImage == null) return;
+
       final recognizedText = await _textRecognizer.processImage(inputImage);
-      final text = recognizedText.text;
       
-      if (text.length > 3 && mounted) {
-        // Extract the most prominent line (likely medicine name)
-        final lines = text.split('\n').where((l) => l.trim().length > 2).toList();
-        if (lines.isNotEmpty) {
+      final lines = recognizedText.blocks
+          .expand((b) => b.lines)
+          .map((l) => l.text.trim())
+          .where((t) => t.length > 2)
+          .toList();
+
+      if (lines.isNotEmpty && mounted) {
+        if (_captureNextFrame) {
+          _detectedTexts.clear();
+          _detectedTexts.addAll(lines);
+          await _processDetectedTexts();
+          _captureNextFrame = false;
+        } else if (_mode == VisionMode.medicine) {
           setState(() {
-            _liveDetectedText = lines.first.trim();
+            _liveDetectedText = lines.first;
           });
-          debugPrint('📸 [CabinetScanScreen] Live OCR: $_liveDetectedText');
+          debugPrint('📸 [CabinetScanScreen] Real-time OCR: $_liveDetectedText');
         }
       }
     } catch (e) {
-      debugPrint('📸 [CabinetScanScreen] Real-time OCR error: $e');
+      debugPrint('📸 [CabinetScanScreen] OCR error: $e');
     } finally {
       _isProcessingFrame = false;
     }
+  }
+
+  /// Helper to convert CameraImage to InputImage for ML Kit
+  InputImage? _inputImageFromCameraImage(CameraImage image) {
+    if (_cameraController == null) return null;
+
+    final sensorOrientation = _cameraController!.description.sensorOrientation;
+    
+    // Manual mapping of rotation
+    InputImageRotation rotation;
+    switch (sensorOrientation) {
+      case 90: rotation = InputImageRotation.rotation90deg; break;
+      case 180: rotation = InputImageRotation.rotation180deg; break;
+      case 270: rotation = InputImageRotation.rotation270deg; break;
+      default: rotation = InputImageRotation.rotation0deg;
+    }
+
+    final format = InputImageFormatValue.fromRawValue(image.format.raw) ?? 
+                  InputImageFormat.nv21;
+
+    // Concatenate all planes for ML Kit
+    final allBytes = BytesBuilder();
+    for (final plane in image.planes) {
+      allBytes.add(plane.bytes);
+    }
+
+    return InputImage.fromBytes(
+      bytes: allBytes.toBytes(),
+      metadata: InputImageMetadata(
+        size: Size(image.width.toDouble(), image.height.toDouble()),
+        rotation: rotation,
+        format: format,
+        bytesPerRow: image.planes[0].bytesPerRow,
+      ),
+    );
   }
 
   /// Confirm current live detected text as a medicine
@@ -327,114 +364,25 @@ class _CabinetScanScreenState extends State<CabinetScanScreen> with WidgetsBindi
     );
   }
 
-  /// In-app high-quality capture using mobile_scanner 7.x API
+  /// In-app high-quality capture
   Future<void> _captureInApp() async {
-    if (_scannerController == null) {
-      debugPrint("📸 [CabinetScanScreen] ❌ Scanner controller is null");
+    if (_cameraController == null || !_cameraController!.value.isInitialized) return;
+    
+    // Check if we already have a live result to confirm
+    if (_liveDetectedText != null && _liveDetectedText!.isNotEmpty) {
+      _confirmLiveDetection();
       return;
     }
-    
+
     setState(() => _isScanning = true);
-    debugPrint("📸 [CabinetScanScreen] 🎬 Starting in-app capture...");
-    debugPrint("📸 [CabinetScanScreen] 📊 Mode: $_mode");
-    debugPrint("📸 [CabinetScanScreen] 📊 Scanner active: ${_scannerController != null}");
+    debugPrint("📸 [CabinetScanScreen] Triggering full resolution capture...");
 
     try {
-      // IMPORTANT: In mobile_scanner 7.x, we need to use the onDetect callback
-      // to get frames with image data. We'll set a flag and wait for next frame.
-      debugPrint("📸 [CabinetScanScreen] 🔄 Setting capture flag...");
-      _captureNextFrame = true;
-      
-      // Wait for the next frame to be captured via onDetect callback
-      debugPrint("📸 [CabinetScanScreen] ⏳ Waiting for next frame (500ms)...");
-      await Future.delayed(const Duration(milliseconds: 500));
-      
-      if (_lastCapturedFrame != null) {
-        debugPrint("📸 [CabinetScanScreen] ✅ Frame captured successfully!");
-        debugPrint("📸 [CabinetScanScreen] 🔍 Processing with ML Kit...");
-        
-        final inputImage = _lastCapturedFrame!;
-        final RecognizedText recognizedText = await _textRecognizer.processImage(inputImage);
-        
-        final List<String> lines = [];
-        for (TextBlock block in recognizedText.blocks) {
-          for (TextLine line in block.lines) {
-            lines.add(line.text);
-          }
-        }
-
-        debugPrint("📸 [CabinetScanScreen] 📝 Detected ${lines.length} lines of text");
-        if (lines.isNotEmpty) {
-          debugPrint("📸 [CabinetScanScreen] 📄 First line: ${lines.first}");
-        }
-        
-        _detectedTexts.clear();
-        _detectedTexts.addAll(lines);
-        
-        debugPrint("📸 [CabinetScanScreen] 🧠 Processing detected texts...");
-        await _processDetectedTexts();
-        _lastCapturedFrame = null;
-        debugPrint("📸 [CabinetScanScreen] ✅ In-app capture completed successfully!");
-      } else {
-        debugPrint("📸 [CabinetScanScreen] ❌ Failed to capture frame - _lastCapturedFrame is null");
-        debugPrint("📸 [CabinetScanScreen] 💡 This means onDetect callback didn't provide image data");
-        debugPrint("📸 [CabinetScanScreen] 💡 Falling back to system camera...");
-        
-        if (mounted) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(
-              content: Text("Không thể chụp trong app, sử dụng camera hệ thống..."),
-              duration: Duration(seconds: 2),
-            ),
-          );
-        }
-        
-        // Fallback to system camera
-        await _captureAndScan();
-      }
-    } catch (e, stackTrace) {
-      debugPrint("📸 [CabinetScanScreen] ❌ In-app capture error: $e");
-      debugPrint("📸 [CabinetScanScreen] 📚 Stack trace: $stackTrace");
-      if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text("Lỗi chụp ảnh: $e"), backgroundColor: Colors.red),
-        );
-      }
-    } finally {
-      _captureNextFrame = false;
-      if (mounted) setState(() => _isScanning = false);
-      debugPrint("📸 [CabinetScanScreen] 🏁 Capture process finished");
-    }
-  }
-
-  /// Legacy method using ImagePicker (system camera)
-  Future<void> _captureAndScan() async {
-    setState(() => _isScanning = true);
-    
-    // Crucial: Stop existing scanner before launching system camera to avoid resource conflict
-    await _scannerController?.stop();
-    debugPrint("📸 [CabinetScanScreen] Scanner stopped for system camera");
-
-    try {
-      // Use ImagePicker for high-quality capture (better for OCR than video frames)
-      final XFile? photo = await _imagePicker.pickImage(
-        source: ImageSource.camera,
-        maxWidth: 2000,
-        maxHeight: 2000,
-        imageQuality: 90,
-      );
-
-      if (photo == null) {
-        setState(() => _isScanning = false);
-        // Restart scanner if cancelled
-        if (widget.isActive && !_scanComplete) {
-          _scannerController?.start();
-        }
-        return;
-      }
-
+      // Use takePicture for the absolute highest quality OCR
+      final XFile photo = await _cameraController!.takePicture();
       final inputImage = InputImage.fromFilePath(photo.path);
-      debugPrint("📸 [CabinetScanScreen] Running ML Kit Text Recognition...");
+      
+      debugPrint("📸 [CabinetScanScreen] Running ML Kit on full image...");
       final RecognizedText recognizedText = await _textRecognizer.processImage(inputImage);
       
       final List<String> lines = [];
@@ -444,36 +392,40 @@ class _CabinetScanScreenState extends State<CabinetScanScreen> with WidgetsBindi
         }
       }
 
-      debugPrint("📸 [CabinetScanScreen] Detected ${lines.length} lines of text");
-      _detectedTexts.clear();
-      _detectedTexts.addAll(lines);
+      debugPrint("📸 [CabinetScanScreen] Detected ${lines.length} lines");
+      if (lines.isNotEmpty) {
+        _detectedTexts.clear();
+        _detectedTexts.addAll(lines);
+        await _processDetectedTexts();
+      } else {
+        if (mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(content: Text("Không tìm thấy chữ. Hãy thử lại gần hơn.")),
+          );
+        }
+      }
       
-      await _processDetectedTexts();
+      // Delete temp file
+      File(photo.path).delete().catchError((e) => debugPrint('Error deleting temp photo: $e'));
+      
     } catch (e) {
-      debugPrint("📸 [CabinetScanScreen] OCR Error: $e");
+      debugPrint("📸 [CabinetScanScreen] Capture error: $e");
       if (mounted) {
-        // Haptic feedback on error
-        HapticFeedback.heavyImpact();
-        
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text("Lỗi nhận diện: $e"), backgroundColor: Colors.red),
+          SnackBar(content: Text("Lỗi: $e"), backgroundColor: Colors.red),
         );
       }
-      // Restart scanner on error
-      if (widget.isActive && !_scanComplete) {
-        _scannerController?.start();
-      }
     } finally {
-      _initScanner(); // Ensure scanner exists
-      // Restart scanner
-      if (widget.isActive && !_scanComplete) {
-        _scannerController?.start().catchError((e) {
-          if (mounted) setState(() => _cameraError = e.toString());
-        });
-      }
       if (mounted) setState(() => _isScanning = false);
     }
   }
+
+  /// Fallback method (now uses in-app high quality instead of system camera)
+  Future<void> _captureAndScan() async {
+    await _captureInApp();
+  }
+
+
 
   Future<void> _processDetectedTexts() async {
     if (_detectedTexts.isEmpty) return;
@@ -641,7 +593,7 @@ class _CabinetScanScreenState extends State<CabinetScanScreen> with WidgetsBindi
     _cameraError = null;
     _capturedPages.clear();
     _isMultiPageMode = false;
-    _scannerController?.start();
+    _initScanner();
     setState(() {
       _isScanning = false;
       _scanComplete = false;
@@ -665,22 +617,13 @@ class _CabinetScanScreenState extends State<CabinetScanScreen> with WidgetsBindi
 
   /// Add current page to multi-page collection
   Future<void> _capturePageForMultiPage() async {
+    if (_cameraController == null || !_cameraController!.value.isInitialized) return;
+    
     setState(() => _isScanning = true);
-    await _scannerController?.stop();
     
     try {
-      final XFile? photo = await _imagePicker.pickImage(
-        source: ImageSource.camera,
-        maxWidth: 2000,
-        maxHeight: 2000,
-        imageQuality: 90,
-      );
-
-      if (photo == null) {
-        setState(() => _isScanning = false);
-        _scannerController?.start();
-        return;
-      }
+      // Use takePicture for high-quality OCR on prescription pages
+      final XFile photo = await _cameraController!.takePicture();
 
       final inputImage = InputImage.fromFilePath(photo.path);
       final RecognizedText recognizedText = await _textRecognizer.processImage(inputImage);
@@ -704,10 +647,18 @@ class _CabinetScanScreenState extends State<CabinetScanScreen> with WidgetsBindi
           duration: const Duration(seconds: 2),
         ),
       );
+      
+      // Delete temp file
+      File(photo.path).delete().catchError((e) => debugPrint('Error deleting temp photo: $e'));
+      
     } catch (e) {
       debugPrint('📸 [CabinetScanScreen] Multi-page capture error: $e');
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('Error capturing page: $e'), backgroundColor: Colors.red),
+        );
+      }
     } finally {
-      _scannerController?.start();
       if (mounted) setState(() => _isScanning = false);
     }
   }
@@ -907,55 +858,17 @@ class _CabinetScanScreenState extends State<CabinetScanScreen> with WidgetsBindi
   Widget _buildCameraPreview(AppLocalizations copy, bool isDark) {
     return Stack(
       children: [
-        // Only render MobileScanner when screen is active to avoid background resource usage
-        if (_scannerController != null && !_scanComplete && widget.isActive)
-          MobileScanner(
-            key: const ValueKey('scanner_view'), // Ensure fresh platform view
-            controller: _scannerController!,
-            onDetect: (capture) async {
-              debugPrint('📸 [onDetect] 🎬 Frame detected!');
-              debugPrint('📸 [onDetect] 📊 Image available: ${capture.image != null}');
-              debugPrint('📸 [onDetect] 📊 Barcodes: ${capture.barcodes.length}');
-              debugPrint('📸 [onDetect] 📊 Capture flag: $_captureNextFrame');
-              
-              // Store frame for in-app capture if requested
-              if (_captureNextFrame && capture.image != null) {
-                try {
-                  debugPrint('📸 [onDetect] ✅ Capturing frame for in-app OCR...');
-                  
-                  final imageBytes = capture.image!;
-                  debugPrint('📸 [onDetect] 📦 Image bytes length: ${imageBytes.length}');
-                  
-                  // Convert Uint8List to InputImage for ML Kit
-                  // In mobile_scanner 7.x, capture.image is Uint8List (raw bytes)
-                  // We use typical camera resolution (adjust if needed)
-                  final inputImage = InputImage.fromBytes(
-                    bytes: imageBytes,
-                    metadata: InputImageMetadata(
-                      size: const Size(720, 1280), // Typical portrait camera resolution
-                      rotation: InputImageRotation.rotation0deg,
-                      format: InputImageFormat.nv21, // mobile_scanner uses NV21 format
-                      bytesPerRow: 720,
-                    ),
-                  );
-                  
-                  _lastCapturedFrame = inputImage;
-                  debugPrint('📸 [onDetect] ✅ Frame converted to InputImage successfully!');
-                  debugPrint('📸 [onDetect] 📐 Using resolution: 720x1280');
-                  
-                } catch (e, stackTrace) {
-                  debugPrint('📸 [onDetect] ❌ Frame capture error: $e');
-                  debugPrint('📸 [onDetect] 📚 Stack trace: $stackTrace');
-                }
-              }
-              
-              // Real-time OCR for Medicine mode (if enabled)
-              if (_mode == VisionMode.medicine && capture.image != null && !_captureNextFrame) {
-                debugPrint('📸 [onDetect] 🔄 Real-time OCR mode detected (currently disabled)');
-                // Could enable real-time OCR here in the future
-                // For now, we only capture on button press
-              }
-            },
+        // Camera preview
+        if (_cameraController != null && _cameraController!.value.isInitialized && !_scanComplete && widget.isActive)
+          SizedBox.expand(
+            child: FittedBox(
+              fit: BoxFit.cover,
+              child: SizedBox(
+                width: _cameraController!.value.previewSize!.height,
+                height: _cameraController!.value.previewSize!.width,
+                child: CameraPreview(_cameraController!),
+              ),
+            ),
           )
         else
           Container(
