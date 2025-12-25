@@ -289,6 +289,10 @@ class _CabinetScanScreenState extends State<CabinetScanScreen> with WidgetsBindi
           .where((t) => t.length > 2)
           .toList();
 
+      if (lines.isNotEmpty) {
+        debugPrint('📸 [MLKit] Raw detected: ${lines.join(" | ")}');
+      }
+
       if (lines.isNotEmpty && mounted) {
         if (_captureNextFrame) {
           _detectedTexts.clear();
@@ -430,6 +434,7 @@ class _CabinetScanScreenState extends State<CabinetScanScreen> with WidgetsBindi
         // CASE A: Subsumption (Para vs Paracetamol)
         // If new is longer/fuller version of existing
         if (lowerNewText.contains(existingText) && lowerNewText.length > existingText.length) {
+          debugPrint('🧠 [OCR Brain] Upgrade: "$existingText" -> "$newText" (Subsumed)');
           _detectedMedicines[i] = DetectedMedicine(
             text: newText,
             ingredient: newIngredient ?? existing.ingredient,
@@ -477,6 +482,7 @@ class _CabinetScanScreenState extends State<CabinetScanScreen> with WidgetsBindi
           
           if (newIngredient != null && !existingText.contains(lowerNewText)) {
              // We found a brand name for an existing entry (either bare generic or different form)
+             debugPrint('🧠 [OCR Brain] Linking: Brand "$newText" + Generic "${existing.text}"');
              if (existingText == newIngredient.toLowerCase()) {
                mergedText = "$newText ($existingText)";
              } else {
@@ -485,6 +491,7 @@ class _CabinetScanScreenState extends State<CabinetScanScreen> with WidgetsBindi
              }
           } else if (isNewGeneric && !existingText.contains(lowerNewText)) {
              // We found the generic for an existing brand entry
+             debugPrint('🧠 [OCR Brain] Linking: Brand "${existing.text}" + Generic "$newText"');
              mergedText = "${existing.text} ($newText)";
           }
 
