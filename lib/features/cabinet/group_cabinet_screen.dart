@@ -150,6 +150,7 @@ class _GroupCabinetScreenState extends State<GroupCabinetScreen> {
         ],
       ),
       floatingActionButton: FloatingActionButton(
+        heroTag: 'group_cabinet_add_fab',
         onPressed: () {
           // Navigate to add medicine with group pre-selected
           Navigator.pushNamed(context, '/add-medicine', arguments: {'groupId': widget.groupId});

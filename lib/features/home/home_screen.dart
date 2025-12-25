@@ -460,6 +460,7 @@ class _HomeScreenState extends State<HomeScreen> {
     // The FAB focus is now pinned to "Quick Add" medicine.
     
     return FloatingActionButton.extended(
+      heroTag: 'home_add_medicine_fab',
       onPressed: () => Navigator.pushNamed(context, '/add-medicine'),
       backgroundColor: theme.colorScheme.primary,
       icon: const Icon(Icons.add, color: Colors.white),

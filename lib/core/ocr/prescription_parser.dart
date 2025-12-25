@@ -312,8 +312,8 @@ class PrescriptionParser {
 
       // Age
       final agePatterns = [
-        RegExp(r"(?i)(tuổi|age)[:：]?\s*(\d{1,3})"),
-        RegExp(r"(?i)(\d{1,3})\s*(tuổi|years?\s*old)"),
+        RegExp(r"(tuổi|age)[:：]?\s*(\d{1,3})", caseSensitive: false),
+        RegExp(r"(\d{1,3})\s*(tuổi|years?\s*old)", caseSensitive: false),
       ];
       for (final pattern in agePatterns) {
         final match = pattern.firstMatch(line);
@@ -328,8 +328,8 @@ class PrescriptionParser {
 
       // Weight
       final weightPatterns = [
-        RegExp(r"(?i)(cân nặng|trọng lượng|weight)[:：]?\s*(\d+(\.\d+)?)\s*(kg|kí)?"),
-        RegExp(r"(?i)(\d+(\.\d+)?)\s*(kg|kí)"),
+        RegExp(r"(cân nặng|trọng lượng|weight)[:：]?\s*(\d+(\.\d+)?)\s*(kg|kí)?", caseSensitive: false),
+        RegExp(r"(\d+(\.\d+)?)\s*(kg|kí)", caseSensitive: false),
       ];
       for (final pattern in weightPatterns) {
         final match = pattern.firstMatch(line);
@@ -340,7 +340,7 @@ class PrescriptionParser {
 
       // Gender
       final genderPatterns = [
-        RegExp(r"(?i)(giới tính|giới|gender|phái)[:：]?\s*(Nam|Nữ|Male|Female)", caseSensitive: false),
+        RegExp(r"(giới tính|giới|gender|phái)[:：]?\s*(Nam|Nữ|Male|Female)", caseSensitive: false),
       ];
       for (final pattern in genderPatterns) {
         final match = pattern.firstMatch(line);
@@ -351,8 +351,8 @@ class PrescriptionParser {
 
       // Expiry date (HSD, Hạn sử dụng, Expiry, Exp)
       final expiryPatterns = [
-        RegExp(r"(?i)(hsd|hạn sử dụng|hạn dùng|expiry|exp\.?|expires?)[:：]?\s*(\d{1,2}[/\-]\d{1,2}[/\-]\d{2,4})"),
-        RegExp(r"(?i)(hsd|hạn sử dụng|hạn dùng|expiry|exp\.?|expires?)[:：]?\s*(\d{1,2}[/\-]\d{2,4})"),
+        RegExp(r"(hsd|hạn sử dụng|hạn dùng|expiry|exp\.?|expires?)[:：]?\s*(\d{1,2}[/\-]\d{1,2}[/\-]\d{2,4})", caseSensitive: false),
+        RegExp(r"(hsd|hạn sử dụng|hạn dùng|expiry|exp\.?|expires?)[:：]?\s*(\d{1,2}[/\-]\d{2,4})", caseSensitive: false),
       ];
       for (final pattern in expiryPatterns) {
         final match = pattern.firstMatch(line);
@@ -583,8 +583,9 @@ class PrescriptionParser {
     }
 
     final knownNames = PrescriptionDictionary.getAllKnownDrugNames();
+    final drugMap = PrescriptionDictionary.getNormalizedMapping();
     debugPrint("[DEBUG_OCR] Performing fuzzy match for: '$name'");
-    final fuzzy = DrugMatcher.findBestMatch(name, knownNames, minConfidence: 0.6);
+    final fuzzy = DrugMatcher.findBestMatch(name, knownNames, minConfidence: 0.6, normalizedMapping: drugMap);
     if (fuzzy != null) {
       debugPrint("[DEBUG_OCR] Fuzzy match found: '${fuzzy.matchedName}' (Confidence: ${fuzzy.confidence})");
       return fuzzy.matchedName;
@@ -599,7 +600,7 @@ class PrescriptionParser {
     final ocrCorrected = DrugMatcher.applyOcrCorrections(name);
     if (ocrCorrected != name) {
       debugPrint("[DEBUG_OCR] Applied OCR corrections: '$name' -> '$ocrCorrected'");
-      final fuzzy2 = DrugMatcher.findBestMatch(ocrCorrected, knownNames, minConfidence: 0.6);
+      final fuzzy2 = DrugMatcher.findBestMatch(ocrCorrected, knownNames, minConfidence: 0.6, normalizedMapping: drugMap);
       if (fuzzy2 != null) {
         debugPrint("[DEBUG_OCR] Fuzzy match found after OCR correction: '${fuzzy2.matchedName}'");
         return fuzzy2.matchedName;
@@ -671,7 +672,7 @@ class PrescriptionParser {
   static String? _extractDate(String text) {
     final patterns = [
       RegExp(r"(\d{1,2})[/-](\d{1,2})[/-](\d{2,4})"),
-      RegExp(r"(?i)Ngày (\d{1,2}) tháng (\d{1,2}) năm (\d{4})"),
+      RegExp(r"Ngày (\d{1,2}) tháng (\d{1,2}) năm (\d{4})", caseSensitive: false),
     ];
     for (final p in patterns) {
       final m = p.firstMatch(text);

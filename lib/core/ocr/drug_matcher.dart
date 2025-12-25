@@ -9,19 +9,41 @@ class DrugMatcher {
     String query,
     List<String> knownNames, {
     double minConfidence = 0.5,
+    Map<String, String>? normalizedMapping,
   }) {
     if (query.isEmpty || query.length < 3) return null;
 
     final normalizedQuery = _normalize(query);
-    // debugPrint("[DEBUG_OCR] findBestMatch query: '$query', normalized: '$normalizedQuery'");
     MatchResult? bestMatch;
 
-    for (final name in knownNames) {
-      final normalizedName = _normalize(name);
+    // 1. FAST PATH: Exact match using normalized mapping
+    if (normalizedMapping != null) {
+      final exactMatchOriginal = normalizedMapping[normalizedQuery];
+      if (exactMatchOriginal != null) {
+        return MatchResult(
+          matchedName: exactMatchOriginal,
+          originalQuery: query,
+          confidence: 1.0,
+          matchType: MatchType.exact,
+        );
+      }
+    }
 
-      // 1. Exact match (after normalization)
+    // 2. SLOW PATH: Iterative matching for fuzzy results
+    for (final name in knownNames) {
+      // Use pre-normalized name if we can to avoid regex overhead
+      final String normalizedName;
+      if (normalizedMapping != null) {
+        // This is tricky because mapping is normalized -> original
+        // But we are iterating over knownNames (original)
+        // Optimization: In real-time mode, we should iterate over normalized keys instead.
+        normalizedName = name.toLowerCase().replaceAll(RegExp(r'[^a-zA-Z0-9]'), '').trim();
+      } else {
+        normalizedName = _normalize(name);
+      }
+
+      // Exact match (after normalization)
       if (normalizedQuery == normalizedName) {
-        debugPrint("[DEBUG_OCR] Exact match found for '$query': '$name'");
         return MatchResult(
           matchedName: name,
           originalQuery: query,
@@ -30,7 +52,7 @@ class DrugMatcher {
         );
       }
 
-      // 2. Case-insensitive exact match
+      // Case-insensitive exact match
       if (normalizedQuery.toLowerCase() == normalizedName.toLowerCase()) {
         final result = MatchResult(
           matchedName: name,
@@ -44,22 +66,24 @@ class DrugMatcher {
         continue;
       }
 
-      // 3. String similarity (Levenshtein/Dice coefficient)
-      final double similarity = query.similarityTo(name);
-      if (similarity >= 0.85) {
-        // debugPrint("[DEBUG_OCR] Similarity match: '$query' vs '$name' = $similarity");
-        final result = MatchResult(
-          matchedName: name,
-          originalQuery: query,
-          confidence: similarity,
-          matchType: MatchType.levenshtein,
-        );
-        if (bestMatch == null || result.confidence > (bestMatch?.confidence ?? 0)) {
-          bestMatch = result;
-        }
+      // String similarity (Levenshtein/Dice coefficient)
+      // Only do this for reasonably similar candidates to save CPU
+      if (query.length >= 3 && name.length >= 3) {
+         final double similarity = query.similarityTo(name);
+         if (similarity >= 0.85) {
+            final result = MatchResult(
+              matchedName: name,
+              originalQuery: query,
+              confidence: similarity,
+              matchType: MatchType.levenshtein,
+            );
+            if (bestMatch == null || result.confidence > (bestMatch?.confidence ?? 0)) {
+              bestMatch = result;
+            }
+         }
       }
 
-      // 4. Prefix matching
+      // Prefix matching
       final int prefixLen = min(normalizedQuery.length, min(normalizedName.length, 5));
       if (prefixLen >= 4 &&
           normalizedQuery.substring(0, prefixLen).toLowerCase() ==
@@ -77,18 +101,54 @@ class DrugMatcher {
           }
         }
       }
+    }
 
-      // 5. Contains match (query is part of name)
-      if (normalizedName.toLowerCase().contains(normalizedQuery.toLowerCase()) && normalizedQuery.length >= 4) {
-        final double confidence = normalizedQuery.length / normalizedName.length;
-        if (confidence >= 0.5) {
+    if (bestMatch != null && bestMatch.confidence >= minConfidence) {
+       return bestMatch;
+    }
+    return null;
+  }
+
+  /// High-performance fuzzy match using pre-normalized data
+  static MatchResult? fastFindBestMatch(
+    String query,
+    Map<String, String> normalizedMapping, {
+    double minConfidence = 0.5,
+  }) {
+    if (query.isEmpty || query.length < 3) return null;
+
+    final normalizedQuery = _normalize(query);
+    
+    // 1. Exact match
+    final exact = normalizedMapping[normalizedQuery];
+    if (exact != null) {
+      return MatchResult(
+        matchedName: exact,
+        originalQuery: query,
+        confidence: 1.0,
+        matchType: MatchType.exact,
+      );
+    }
+
+    // 2. Fuzzy match only if needed
+    MatchResult? bestMatch;
+    
+    // Iterate over normalized keys (usually shorter/cleaner)
+    for (final entry in normalizedMapping.entries) {
+      final normName = entry.key;
+      final originalName = entry.value;
+
+      // Prefix check is Very Fast
+      if (normName.startsWith(normalizedQuery) || normalizedQuery.startsWith(normName)) {
+        final double confidence = min(normName.length, normalizedQuery.length) / max(normName.length, normalizedQuery.length);
+        if (confidence >= 0.7) {
           final result = MatchResult(
-            matchedName: name,
+            matchedName: originalName,
             originalQuery: query,
-            confidence: confidence * 0.8,
-            matchType: MatchType.contains,
+            confidence: confidence * 0.9,
+            matchType: MatchType.prefix,
           );
-          if (bestMatch == null || result.confidence > (bestMatch?.confidence ?? 0)) {
+          if (bestMatch == null || result.confidence > bestMatch.confidence) {
             bestMatch = result;
           }
         }
@@ -96,16 +156,14 @@ class DrugMatcher {
     }
 
     if (bestMatch != null && bestMatch.confidence >= minConfidence) {
-       debugPrint("[DEBUG_OCR] Best match for '$query' is '${bestMatch.matchedName}' (${bestMatch.confidence})");
-       return bestMatch;
+      return bestMatch;
     }
+    
     return null;
   }
 
   /// Normalize text: remove non-alphanumeric, lowercase, and diacritics
   static String _normalize(String text) {
-    // Simplified for Dart, avoiding heavy diacritics mapping for now unless needed
-    // or use a library for diacritics if necessary.
     return text
         .toLowerCase()
         .replaceAll(RegExp(r'[^a-zA-Z0-9]'), '')

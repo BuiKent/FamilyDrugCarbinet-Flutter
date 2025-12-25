@@ -52,6 +52,7 @@ class HomeState extends ChangeNotifier {
   int _totalMedicines = 0;
   int _expiringCount = 0;
   int _expiredCount = 0;
+  bool _isDisposed = false;
 
   HomeState({
     MedicineRepository? medicineRepo,
@@ -61,6 +62,19 @@ class HomeState extends ChangeNotifier {
         _cabinetRepo = cabinetRepo ?? CabinetRepository(),
         _drugRefService = drugRefService ?? DrugReferenceService() {
     _init();
+  }
+
+  @override
+  void dispose() {
+    _isDisposed = true;
+    super.dispose();
+  }
+
+  @override
+  void notifyListeners() {
+    if (!_isDisposed) {
+      super.notifyListeners();
+    }
   }
 
   // Getters

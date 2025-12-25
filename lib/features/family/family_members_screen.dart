@@ -83,6 +83,7 @@ class _FamilyMembersScreenState extends State<FamilyMembersScreen> {
               ? _buildEmptyState(copy, textColor)
               : _buildMembersList(isDark, copy),
       floatingActionButton: FloatingActionButton.extended(
+        heroTag: 'family_member_add_fab',
         onPressed: _navigateToAdd,
         icon: const Icon(Icons.person_add),
         label: Text(copy.familyAdd),

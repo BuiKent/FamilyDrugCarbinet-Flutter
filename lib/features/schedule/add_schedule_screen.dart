@@ -233,6 +233,7 @@ class _AddScheduleScreenState extends State<AddScheduleScreen> {
               ),
             ),
       floatingActionButton: FloatingActionButton.extended(
+        heroTag: 'add_schedule_fab',
         onPressed: _isLoading ? null : _saveSchedule,
         icon: _isLoading
             ? const SizedBox(

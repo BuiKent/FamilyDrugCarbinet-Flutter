@@ -2,9 +2,15 @@
 /// Provides keywords and patterns for extracting prescription fields in Vietnamese and English
 class PrescriptionDictionary {
   static final List<String> _dynamicKnownNames = [];
+  
+  // CACHE for performance
+  static List<String>? _cachedAllNames;
+  static Map<String, String>? _normalizedToOriginal;
 
   static void addKnownDrugNames(List<String> names) {
     _dynamicKnownNames.addAll(names);
+    _cachedAllNames = null; // Invalidate cache
+    _normalizedToOriginal = null;
   }
 
   // ==================== PRESCRIPTION FIELD KEYWORDS ====================
@@ -376,6 +382,8 @@ class PrescriptionDictionary {
   /// Get all known drug names for fuzzy matching
   /// Combines ingredients, brands, common aliases, and dynamic names
   static List<String> getAllKnownDrugNames() {
+    if (_cachedAllNames != null) return _cachedAllNames!;
+
     final names = <String>{};
 
     // Add common ingredients
@@ -459,13 +467,33 @@ class PrescriptionDictionary {
       "Zinc", "Zn", "Zin"
     ]);
 
-    return names.toList();
+    _cachedAllNames = names.toList();
+    return _cachedAllNames!;
+  }
+
+  /// Get pre-normalized mapping for high-performance matching
+  static Map<String, String> getNormalizedMapping() {
+    if (_normalizedToOriginal != null) return _normalizedToOriginal!;
+
+    final originalNames = getAllKnownDrugNames();
+    final mapping = <String, String>{};
+    
+    // Simple normalization consistent with DrugMatcher._normalize
+    for (final name in originalNames) {
+      final normalized = name.toLowerCase().replaceAll(RegExp(r'[^a-zA-Z0-9]'), '').trim();
+      if (normalized.isNotEmpty) {
+        mapping[normalized] = name;
+      }
+    }
+    
+    _normalizedToOriginal = mapping;
+    return _normalizedToOriginal!;
   }
 
   /// Check if name is a known drug name (exact or normalized match)
   static bool isKnownDrugName(String name) {
-    final normalized = name.toLowerCase().trim();
-    final allNames = getAllKnownDrugNames();
-    return allNames.any((n) => n.toLowerCase() == normalized);
+    final normalized = name.toLowerCase().replaceAll(RegExp(r'[^a-zA-Z0-9]'), '').trim();
+    final mapping = getNormalizedMapping();
+    return mapping.containsKey(normalized);
   }
 }

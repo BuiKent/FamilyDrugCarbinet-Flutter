@@ -228,6 +228,7 @@ class _EmergencyKitDetailScreenState extends State<EmergencyKitDetailScreen> {
               ? Center(child: Text(copy.kitNotFound))
               : _buildContent(copy, isDark, textColor),
       floatingActionButton: FloatingActionButton.extended(
+        heroTag: 'emergency_item_add_fab',
         onPressed: _addItem,
         icon: const Icon(Icons.add),
         label: Text(copy.kitAddItem),

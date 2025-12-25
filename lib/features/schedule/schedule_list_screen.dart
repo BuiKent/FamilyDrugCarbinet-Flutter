@@ -43,7 +43,7 @@ class _ScheduleListScreenState extends State<ScheduleListScreen> with SingleTick
     } catch (e) {
       debugPrint('Error loading schedules: $e');
     }
-    setState(() => _isLoading = false);
+    if (mounted) setState(() => _isLoading = false);
   }
 
   Future<List<_ScheduleWithMedicine>> _loadSchedulesWithMedicine(
@@ -132,6 +132,7 @@ class _ScheduleListScreenState extends State<ScheduleListScreen> with SingleTick
               ],
             ),
       floatingActionButton: FloatingActionButton.extended(
+        heroTag: 'schedule_add_fab',
         onPressed: () async {
           final result = await Navigator.of(context).pushNamed('/schedule/add');
           if (result == true) _loadData();

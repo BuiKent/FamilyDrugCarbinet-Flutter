@@ -1,6 +1,5 @@
 import 'dart:io';
 import 'dart:typed_data';
-import 'package:path_provider/path_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:camera/camera.dart';
@@ -14,7 +13,7 @@ import '../../data/data.dart' hide DrugMatcher, MatchResult, MatchType;
 import '../../data/repositories/parsed_drug_repository.dart';
 // Removed old services: medicine_extractor.dart, prescription_parser.dart
 import '../../l10n/app_localizations.dart';
-import '../../shared/widgets/glass_scaffold.dart';
+// import '../../shared/widgets/glass_scaffold.dart';
 import '../../shared/widgets/drug_suggestion_dialog.dart';
 import '../../theme/app_colors.dart';
 import 'prescription_review_screen.dart';
@@ -65,7 +64,6 @@ class CabinetScanScreen extends StatefulWidget {
 }
 
 class _CabinetScanScreenState extends State<CabinetScanScreen> with WidgetsBindingObserver {
-  final core_parser.PrescriptionParser _parser = core_parser.PrescriptionParser();
   VisionMode _mode = VisionMode.medicine;
   List<DetectedMedicine> _detectedMedicines = [];
   core_parser.PrescriptionParseResult? _parseResult;
@@ -81,6 +79,7 @@ class _CabinetScanScreenState extends State<CabinetScanScreen> with WidgetsBindi
   final _imagePicker = ImagePicker();
   final Set<String> _detectedTexts = {};
   String? _cameraError;
+  bool _isInitializing = false;
   
   // Real-time OCR state
   String? _liveDetectedText;
@@ -91,9 +90,7 @@ class _CabinetScanScreenState extends State<CabinetScanScreen> with WidgetsBindi
   List<String> _capturedPages = [];
   bool _isMultiPageMode = false;
   
-  // In-app high-quality capture
   bool _captureNextFrame = false;
-  InputImage? _lastCapturedFrame;
   
   // Smart cache repository
   final ParsedDrugRepository _drugRepository = ParsedDrugRepository();
@@ -215,14 +212,32 @@ class _CabinetScanScreenState extends State<CabinetScanScreen> with WidgetsBindi
   void _initScanner() async {
     if (_cameraController != null || !widget.isActive) return;
     
+    _initScannerInternal(ResolutionPreset.medium);
+  }
+
+  Future<void> _initScannerInternal(ResolutionPreset preset) async {
+    if (_isInitializing) {
+      debugPrint('📸 [CabinetScanScreen] Camera is already initializing, skipping...');
+      return;
+    }
+    
+    _isInitializing = true;
     try {
-      debugPrint('📸 [CabinetScanScreen] Initializing camera controller');
+      debugPrint('📸 [CabinetScanScreen] Initializing camera controller with $preset');
+      
+      // Ensure previous controller is disposed
+      if (_cameraController != null) {
+        debugPrint('📸 [CabinetScanScreen] Disposing existing controller...');
+        await _cameraController!.dispose();
+        _cameraController = null;
+      }
+
       if (_cameras.isEmpty) {
         _cameras = await availableCameras();
       }
       
       if (_cameras.isEmpty) {
-        setState(() => _cameraError = 'No cameras found');
+        if (mounted) setState(() => _cameraError = 'No cameras found');
         return;
       }
 
@@ -233,22 +248,37 @@ class _CabinetScanScreenState extends State<CabinetScanScreen> with WidgetsBindi
 
       _cameraController = CameraController(
         camera,
-        ResolutionPreset.high,
+        preset,
         enableAudio: false,
-        imageFormatGroup: Platform.isAndroid ? ImageFormatGroup.nv21 : ImageFormatGroup.bgra8888,
+        imageFormatGroup: ImageFormatGroup.bgra8888, // Use BGRA for better compatibility with ML Kit on both platforms
       );
 
       await _cameraController!.initialize();
       
-      if (!mounted) return;
+      if (!mounted) {
+        await _cameraController?.dispose();
+        _cameraController = null;
+        return;
+      }
 
       // Start image stream for real-time OCR
       _startImageStream();
 
-      setState(() {});
+      setState(() => _cameraError = null);
     } catch (e) {
-      debugPrint('📸 [CabinetScanScreen] Camera initialization error: $e');
+      debugPrint('📸 [CabinetScanScreen] Camera initialization error ($preset): $e');
+      
+      // Fallback Strategy: If medium fails, try low.
+      if (preset == ResolutionPreset.medium && mounted) {
+        debugPrint('📸 [CabinetScanScreen] Retrying with ResolutionPreset.low...');
+        _isInitializing = false; // Allow retry
+        _initScannerInternal(ResolutionPreset.low);
+        return;
+      }
+      
       if (mounted) setState(() => _cameraError = e.toString());
+    } finally {
+      _isInitializing = false;
     }
   }
 
@@ -306,10 +336,13 @@ class _CabinetScanScreenState extends State<CabinetScanScreen> with WidgetsBindi
           _detectionScores.updateAll((key, value) => value * _decayFactor);
           _detectionScores.removeWhere((key, value) => value < 0.1);
           
+          // Pre-fetch normalized mapping for FAST lookup
+          final drugMap = PrescriptionDictionary.getNormalizedMapping();
+          
           // 2. Score new detections
           for (final rawLine in lines) {
-            // CHECK DRUG DICTIONARY (Lookahead logic)
-            final match = DrugMatcher.findBestMatch(rawLine, PrescriptionDictionary.getAllKnownDrugNames());
+            // CHECK DRUG DICTIONARY (Lookahead logic) - Using FAST FIND
+            final match = DrugMatcher.fastFindBestMatch(rawLine, drugMap);
             
             // Use the "Lookahead" name if found, otherwise keep raw text
             final targetName = match != null ? match.matchedName : rawLine;
@@ -387,22 +420,20 @@ class _CabinetScanScreenState extends State<CabinetScanScreen> with WidgetsBindi
       default: rotation = InputImageRotation.rotation0deg;
     }
 
+    // Use bgra8888 as fallback since camera is configured with ImageFormatGroup.bgra8888
     final format = InputImageFormatValue.fromRawValue(image.format.raw) ?? 
-                  InputImageFormat.nv21;
+                  InputImageFormat.bgra8888;
 
-    // Concatenate all planes for ML Kit
-    final allBytes = BytesBuilder();
-    for (final plane in image.planes) {
-      allBytes.add(plane.bytes);
-    }
+    // For BGRA8888, we only have 1 plane. For YUV420/NV21, we might have more.
+    final plane = image.planes.first;
 
     return InputImage.fromBytes(
-      bytes: allBytes.toBytes(),
+      bytes: plane.bytes,
       metadata: InputImageMetadata(
         size: Size(image.width.toDouble(), image.height.toDouble()),
         rotation: rotation,
         format: format,
-        bytesPerRow: image.planes[0].bytesPerRow,
+        bytesPerRow: plane.bytesPerRow,
       ),
     );
   }
@@ -572,7 +603,11 @@ class _CabinetScanScreenState extends State<CabinetScanScreen> with WidgetsBindi
       }
       
       // Delete temp file
-      File(photo.path).delete().catchError((e) => debugPrint('Error deleting temp photo: $e'));
+      try {
+        await File(photo.path).delete();
+      } catch (e) {
+        debugPrint('Error deleting temp photo: $e');
+      }
       
     } catch (e) {
       debugPrint("📸 [CabinetScanScreen] Capture error: $e");
@@ -585,12 +620,6 @@ class _CabinetScanScreenState extends State<CabinetScanScreen> with WidgetsBindi
       if (mounted) setState(() => _isScanning = false);
     }
   }
-
-  /// Fallback method (now uses in-app high quality instead of system camera)
-  Future<void> _captureAndScan() async {
-    await _captureInApp();
-  }
-
 
 
   Future<void> _processDetectedTexts() async {
@@ -817,7 +846,11 @@ class _CabinetScanScreenState extends State<CabinetScanScreen> with WidgetsBindi
       );
       
       // Delete temp file
-      File(photo.path).delete().catchError((e) => debugPrint('Error deleting temp photo: $e'));
+      try {
+        await File(photo.path).delete();
+      } catch (e) {
+        debugPrint('Error deleting temp photo: $e');
+      }
       
     } catch (e) {
       debugPrint('📸 [CabinetScanScreen] Multi-page capture error: $e');
@@ -911,7 +944,7 @@ class _CabinetScanScreenState extends State<CabinetScanScreen> with WidgetsBindi
             'monographId': monograph?.id,
             'isPrescription': _mode == VisionMode.prescription ? 1 : 0,
             'isForChildren': 0,
-            'notes': 'Added via Scan (${_mode.name})' + (det.company != null ? ' - Co: ${det.company}' : ''),
+            'notes': 'Added via Scan (${_mode.name})${det.company != null ? " - Co: ${det.company}" : ""}',
           };
           final medicineId = await txn.insert('medicines', medicineMap);
           if (defaultCabinet != null && medicineId > 0) {
@@ -956,7 +989,8 @@ class _CabinetScanScreenState extends State<CabinetScanScreen> with WidgetsBindi
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final textColor = isDark ? Colors.white : Colors.black;
 
-    return GlassScaffold(
+    return Scaffold(
+      backgroundColor: Colors.transparent,
       appBar: AppBar(
         title: Text(copy.navScan, style: TextStyle(fontWeight: FontWeight.bold, color: textColor)),
         leading: IconButton(
@@ -1281,7 +1315,7 @@ class _CabinetScanScreenState extends State<CabinetScanScreen> with WidgetsBindi
     final hasLowConfidence = _detectedMedicines.any((m) => m.confidence > 0 && m.confidence < 0.5);
     
     return Container(
-      color: isDark ? Colors.black.withOpacity(0.8) : Colors.white,
+      color: isDark ? Colors.black.withValues(alpha: 0.8) : Colors.white,
       padding: const EdgeInsets.all(16),
       child: Column(
         children: [
@@ -1324,7 +1358,7 @@ class _CabinetScanScreenState extends State<CabinetScanScreen> with WidgetsBindi
                 ? Center(child: Text(copy.scanCabinetNoResults, style: const TextStyle(color: Colors.grey)))
                 : ListView.separated(
                     itemCount: _detectedMedicines.length,
-                    separatorBuilder: (_, __) => const SizedBox(height: 8),
+                    separatorBuilder: (_, index) => const SizedBox(height: 8),
                     itemBuilder: (context, index) => _DetectedMedicineItem(
                       medicine: _detectedMedicines[index],
                       onToggle: () => _toggleMedicine(_detectedMedicines[index]),

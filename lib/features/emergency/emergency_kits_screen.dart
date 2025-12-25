@@ -154,6 +154,7 @@ class _EmergencyKitsScreenState extends State<EmergencyKitsScreen> {
               ? _buildEmptyState(copy, textColor)
               : _buildKitsList(isDark, copy),
       floatingActionButton: FloatingActionButton.extended(
+        heroTag: 'emergency_kit_add_fab',
         onPressed: _createNewKit,
         icon: const Icon(Icons.add),
         label: Text(copy.emergencyAdd),
