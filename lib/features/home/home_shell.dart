@@ -8,6 +8,7 @@ import '../../shared/services/ad_service.dart';
 import '../../state/app_state.dart';
 import '../history/history_screen.dart';
 import '../home/home_screen.dart';
+import '../home/home_state.dart';
 import '../schedule/schedule_list_screen.dart';
 import '../scanner/scanner_screen.dart';
 import '../scanner/cabinet_scan_screen.dart';

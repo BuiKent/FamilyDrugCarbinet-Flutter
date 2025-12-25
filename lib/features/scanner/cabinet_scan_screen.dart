@@ -1003,13 +1003,32 @@ class _CabinetScanScreenState extends State<CabinetScanScreen> with WidgetsBindi
       await db.transaction((txn) async {
         for (final det in selected) {
           final monograph = monographs[det.text];
+          // Helper to map therapeutic class string from monograph/OCR to a valid group ID
+          String mapToGroupId(String? tClass) {
+            if (tClass == null || tClass.isEmpty) return 'pain_fever';
+            final tc = tClass.toLowerCase();
+            if (tc.contains('sốt') || tc.contains('giảm đau') || tc.contains('fever') || tc.contains('pain')) return 'pain_fever';
+            if (tc.contains('huyết áp') || tc.contains('blood pressure')) return 'blood_pressure';
+            if (tc.contains('tiêu hoá') || tc.contains('dạ dày') || tc.contains('stomach') || tc.contains('digestive')) return 'digestive';
+            if (tc.contains('dị ứng') || tc.contains('allergy') || tc.contains('histamin')) return 'allergy';
+            if (tc.contains('kháng sinh') || tc.contains('antibiotic')) return 'antibiotic';
+            if (tc.contains('ho') || tc.contains('hô hấp') || tc.contains('respiratory')) return 'respiratory';
+            if (tc.contains('vitamin') || tc.contains('khoáng') || tc.contains('mineral')) return 'vitamins';
+            if (tc.contains('da liễu') || tc.contains('da') || tc.contains('skin')) return 'dermatology';
+            if (tc.contains('trẻ em') || tc.contains('kids')) return 'kids';
+            if (tc.contains('cấp cứu') || tc.contains('emergency')) return 'emergency';
+            return 'pain_fever'; // Default fallback
+          }
+
+          final groupId = mapToGroupId(monograph?.therapeuticClass);
+          debugPrint('📸 [CabinetScanScreen] Mapping ${monograph?.therapeuticClass} -> $groupId');
+
           final medicineMap = {
             'name': det.text,
             'brandName': null,
             'form': 'Unknown',
             'strength': det.strength,
-            // Map to therapeutic class or fallback to pain_relief (instead of 'general' which might not exist)
-            'groupId': monograph?.therapeuticClass.toLowerCase().replaceAll(' ', '_') ?? 'pain_relief',
+            'groupId': groupId,
             'monographId': monograph?.id,
             'isPrescription': _mode == VisionMode.prescription ? 1 : 0,
             'isForChildren': 0,
