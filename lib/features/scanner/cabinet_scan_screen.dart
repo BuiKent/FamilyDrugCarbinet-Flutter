@@ -10,7 +10,7 @@ import '../../core/ocr/prescription_dictionary.dart';
 import '../../core/ocr/drug_matcher.dart';
 import 'package:google_mlkit_text_recognition/google_mlkit_text_recognition.dart';
 import 'package:image_picker/image_picker.dart';
-import '../../data/data.dart';
+import '../../data/data.dart' hide DrugMatcher, MatchResult, MatchType;
 import '../../data/repositories/parsed_drug_repository.dart';
 // Removed old services: medicine_extractor.dart, prescription_parser.dart
 import '../../l10n/app_localizations.dart';
@@ -97,6 +97,11 @@ class _CabinetScanScreenState extends State<CabinetScanScreen> with WidgetsBindi
   
   // Smart cache repository
   final ParsedDrugRepository _drugRepository = ParsedDrugRepository();
+  
+  // OCR Stability Engine
+  final Map<String, double> _detectionScores = {};
+  static const double _scoreThreshold = 2.0; // Minimum score to display
+  static const double _decayFactor = 0.8; // Decay old results per frame
 
   @override
   void initState() {
@@ -258,14 +263,13 @@ class _CabinetScanScreenState extends State<CabinetScanScreen> with WidgetsBindi
   }
 
   /// Process camera frame for real-time OCR (Medicine mode only)
-  /// Process camera image from stream
   Future<void> _processCameraImage(CameraImage image) async {
     if (_isProcessingFrame || _scanComplete) return;
 
     // Rate limit: process max 2 frames per second
     final now = DateTime.now();
     if (_lastFrameProcessed != null && 
-        now.difference(_lastFrameProcessed!).inMilliseconds < 800) {
+        now.difference(_lastFrameProcessed!).inMilliseconds < 600) {
       return;
     }
 
@@ -291,10 +295,49 @@ class _CabinetScanScreenState extends State<CabinetScanScreen> with WidgetsBindi
           await _processDetectedTexts();
           _captureNextFrame = false;
         } else if (_mode == VisionMode.medicine) {
-          setState(() {
-            _liveDetectedText = lines.first;
+          // --- OCR STABILITY ENGINE LOGIC ---
+          
+          // 1. Decay existing scores
+          _detectionScores.updateAll((key, value) => value * _decayFactor);
+          _detectionScores.removeWhere((key, value) => value < 0.1);
+          
+          // 2. Score new detections
+          for (final rawLine in lines) {
+            // Priority Scoring: Is it a drug?
+            double scoreIncrement = 1.0;
+            
+            // CHECK DRUG DICTIONARY (High weight)
+            final match = DrugMatcher.findBestMatch(rawLine, PrescriptionDictionary.getAllKnownDrugNames());
+            if (match != null && match.confidence > 0.85) {
+              scoreIncrement += 2.0; // Bonus for strong medicine match
+            }
+            
+            // JUNK FILTER: Penalize generic dosages (avoid "500mg" flickering)
+            final isGenericDosage = RegExp(r'^\d+\s*(mg|ml|tab|caps|g|mcg)$', caseSensitive: false).hasMatch(rawLine);
+            if (isGenericDosage) {
+              scoreIncrement -= 0.5; // Deprioritize generic info
+            }
+
+            _detectionScores.update(rawLine, (val) => val + scoreIncrement, ifAbsent: () => scoreIncrement);
+          }
+          
+          // 3. Find the "Winner"
+          String? winner;
+          double maxScore = 0;
+          _detectionScores.forEach((text, score) {
+            if (score > maxScore) {
+              maxScore = score;
+              winner = text;
+            }
           });
-          debugPrint('📸 [CabinetScanScreen] Real-time OCR: $_liveDetectedText');
+          
+          // 4. Update UI if winner is stable enough
+          if (winner != null && maxScore >= _scoreThreshold && winner != _liveDetectedText) {
+            setState(() {
+              _liveDetectedText = winner;
+            });
+            debugPrint('📸 [CabinetScanScreen] Stable Winner: $winner (Score: ${maxScore.toStringAsFixed(1)})');
+          }
         }
       }
     } catch (e) {
@@ -593,6 +636,8 @@ class _CabinetScanScreenState extends State<CabinetScanScreen> with WidgetsBindi
     _cameraError = null;
     _capturedPages.clear();
     _isMultiPageMode = false;
+    _detectionScores.clear();
+    _liveDetectedText = null;
     _initScanner();
     setState(() {
       _isScanning = false;
@@ -833,6 +878,8 @@ class _CabinetScanScreenState extends State<CabinetScanScreen> with WidgetsBindi
         onSelectionChanged: (val) => setState(() {
           _mode = val.first;
           _detectedTexts.clear();
+          _detectionScores.clear();
+          _liveDetectedText = null;
         }),
       ),
     );
