@@ -303,11 +303,13 @@ class _CabinetScanScreenState extends State<CabinetScanScreen> with WidgetsBindi
           
           // 2. Score new detections
           for (final rawLine in lines) {
-            // Priority Scoring: Is it a drug?
+            // CHECK DRUG DICTIONARY (Lookahead logic)
+            final match = DrugMatcher.findBestMatch(rawLine, PrescriptionDictionary.getAllKnownDrugNames());
+            
+            // Use the "Lookahead" name if found, otherwise keep raw text
+            final targetName = match != null ? match.matchedName : rawLine;
             double scoreIncrement = 1.0;
             
-            // CHECK DRUG DICTIONARY (High weight)
-            final match = DrugMatcher.findBestMatch(rawLine, PrescriptionDictionary.getAllKnownDrugNames());
             if (match != null && match.confidence > 0.85) {
               scoreIncrement += 2.0; // Bonus for strong medicine match
             }
@@ -318,7 +320,7 @@ class _CabinetScanScreenState extends State<CabinetScanScreen> with WidgetsBindi
               scoreIncrement -= 0.5; // Deprioritize generic info
             }
 
-            _detectionScores.update(rawLine, (val) => val + scoreIncrement, ifAbsent: () => scoreIncrement);
+            _detectionScores.update(targetName, (val) => val + scoreIncrement, ifAbsent: () => scoreIncrement);
           }
           
           // 3. Find the "Winner"
