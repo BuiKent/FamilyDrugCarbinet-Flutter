@@ -101,6 +101,7 @@ class _CabinetScanScreenState extends State<CabinetScanScreen> with WidgetsBindi
   // OCR Stability Engine
   final Map<String, double> _detectionScores = {};
   static const double _scoreThreshold = 2.0; // Minimum score to display
+  static const double _autoAddScoreThreshold = 5.0; // Score required for hands-free auto-add
   static const double _decayFactor = 0.8; // Decay old results per frame
 
   @override
@@ -334,11 +335,29 @@ class _CabinetScanScreenState extends State<CabinetScanScreen> with WidgetsBindi
           });
           
           // 4. Update UI if winner is stable enough
-          if (winner != null && maxScore >= _scoreThreshold && winner != _liveDetectedText) {
-            setState(() {
-              _liveDetectedText = winner;
-            });
-            debugPrint('📸 [CabinetScanScreen] Stable Winner: $winner (Score: ${maxScore.toStringAsFixed(1)})');
+          if (winner != null && maxScore >= _scoreThreshold) {
+            if (winner != _liveDetectedText) {
+              setState(() {
+                _liveDetectedText = winner;
+              });
+              debugPrint('📸 [CabinetScanScreen] Stable Winner: $winner (Score: ${maxScore.toStringAsFixed(1)})');
+            }
+            
+            // --- AUTO-ADD LOGIC ---
+            // If it's a very strong/stable dictionary match, add it automatically
+            if (maxScore >= _autoAddScoreThreshold) {
+              final isDictionaryMatch = PrescriptionDictionary.isKnownDrugName(winner!);
+              final isDuplicate = _detectedMedicines.any((m) => m.text.toLowerCase() == winner!.toLowerCase());
+              
+              if (isDictionaryMatch && !isDuplicate) {
+                debugPrint('📸 [CabinetScanScreen] ✨ AUTO-ADD Triggered for: $winner');
+                _confirmLiveDetection(isAutoAdd: true);
+                
+                // After auto-add, we effectively "use up" the score for this string
+                // to prevent it from auto-adding multiple times instantly.
+                _detectionScores[winner!] = 0; 
+              }
+            }
           }
         }
       }
@@ -385,28 +404,36 @@ class _CabinetScanScreenState extends State<CabinetScanScreen> with WidgetsBindi
   }
 
   /// Confirm current live detected text as a medicine
-  void _confirmLiveDetection() {
+  void _confirmLiveDetection({bool isAutoAdd = false}) {
     if (_liveDetectedText == null || _liveDetectedText!.isEmpty) return;
     
     // Haptic feedback on medicine added
-    HapticFeedback.mediumImpact();
+    if (isAutoAdd) {
+      HapticFeedback.heavyImpact(); // Stronger feedback for auto-add
+    } else {
+      HapticFeedback.mediumImpact();
+    }
     
     setState(() {
       _detectedMedicines.add(DetectedMedicine(
         text: _liveDetectedText!,
-        confidence: 0.85,
+        confidence: 0.95, // Higher confidence for stable/auto-added live results
         isSelected: true,
       ));
       _liveDetectedText = null;
     });
     
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text('Added: ${_detectedMedicines.last.text}'),
-        backgroundColor: Colors.green,
-        duration: const Duration(seconds: 1),
-      ),
-    );
+    if (mounted) {
+      ScaffoldMessenger.of(context).clearSnackBars();
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(isAutoAdd ? '✨ Tự động thêm: ${_detectedMedicines.last.text}' : 'Đã thêm: ${_detectedMedicines.last.text}'),
+          backgroundColor: isAutoAdd ? electricCyan : Colors.green,
+          duration: const Duration(seconds: 1),
+          behavior: SnackBarBehavior.floating,
+        ),
+      );
+    }
   }
 
   /// In-app high-quality capture
