@@ -207,7 +207,7 @@ class PrescriptionDictionary {
     "metformin", "glibenclamide", "gliclazide", "insulin",
     // Vitamins
     "vitamin c", "vitamin d", "vitamin b", "calcium", "iron", "zinc",
-    "folic acid", "omega", "diosmectite"
+    "folic acid", "omega", "diosmectite", "etoricoxib"
   ];
 
   /// Common brand names mapping to active ingredients
@@ -240,6 +240,7 @@ class PrescriptionDictionary {
     "ventolin": "salbutamol",
     "singulair": "montelukast",
     "smecta": "diosmectite",
+    "arcoxia": "etoricoxib",
     // Blood pressure brands
     "norvasc": "amlodipine",
     "cozaar": "losartan"
