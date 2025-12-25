@@ -250,7 +250,7 @@ class _CabinetScanScreenState extends State<CabinetScanScreen> with WidgetsBindi
         camera,
         preset,
         enableAudio: false,
-        imageFormatGroup: ImageFormatGroup.bgra8888, // Use BGRA for better compatibility with ML Kit on both platforms
+        imageFormatGroup: Platform.isAndroid ? ImageFormatGroup.nv21 : ImageFormatGroup.bgra8888,
       );
 
       await _cameraController!.initialize();
@@ -420,20 +420,22 @@ class _CabinetScanScreenState extends State<CabinetScanScreen> with WidgetsBindi
       default: rotation = InputImageRotation.rotation0deg;
     }
 
-    // Use bgra8888 as fallback since camera is configured with ImageFormatGroup.bgra8888
     final format = InputImageFormatValue.fromRawValue(image.format.raw) ?? 
-                  InputImageFormat.bgra8888;
+                  (Platform.isAndroid ? InputImageFormat.nv21 : InputImageFormat.bgra8888);
 
-    // For BGRA8888, we only have 1 plane. For YUV420/NV21, we might have more.
-    final plane = image.planes.first;
+    // Concatenate all planes for ML Kit
+    final allBytes = BytesBuilder();
+    for (final plane in image.planes) {
+      allBytes.add(plane.bytes);
+    }
 
     return InputImage.fromBytes(
-      bytes: plane.bytes,
+      bytes: allBytes.toBytes(),
       metadata: InputImageMetadata(
         size: Size(image.width.toDouble(), image.height.toDouble()),
         rotation: rotation,
         format: format,
-        bytesPerRow: plane.bytesPerRow,
+        bytesPerRow: image.planes[0].bytesPerRow,
       ),
     );
   }
