@@ -207,7 +207,7 @@ class PrescriptionDictionary {
     "metformin", "glibenclamide", "gliclazide", "insulin",
     // Vitamins
     "vitamin c", "vitamin d", "vitamin b", "calcium", "iron", "zinc",
-    "folic acid", "omega"
+    "folic acid", "omega", "diosmectite"
   ];
 
   /// Common brand names mapping to active ingredients
@@ -239,6 +239,7 @@ class PrescriptionDictionary {
     // Respiratory brands
     "ventolin": "salbutamol",
     "singulair": "montelukast",
+    "smecta": "diosmectite",
     // Blood pressure brands
     "norvasc": "amlodipine",
     "cozaar": "losartan"
