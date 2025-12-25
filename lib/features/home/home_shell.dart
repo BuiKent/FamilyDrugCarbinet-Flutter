@@ -50,7 +50,11 @@ class _HomeShellState extends State<HomeShell> {
       const ScheduleListScreen(),
       CabinetScanScreen(
         isActive: _index == 2, 
-        onBack: () => setState(() => _index = 0),
+        onBack: () {
+          final homeState = HomeStateProvider.maybeOf(context);
+          homeState?.refresh();
+          setState(() => _index = 0);
+        },
       ),
       const HistoryScreen(),
       const SettingsScreen(),
@@ -115,8 +119,15 @@ class _HomeShellState extends State<HomeShell> {
                 // 1. Floating Nav Bar (on TOP)
                 FloatingBottomNav(
                   currentIndex: _index,
-                  onTap: (value) {
+                  onTap: (value) async {
                   debugPrint('🏠 [HomeShell] Tab changed: $_index -> $value');
+                  
+                  // If we were on scan tab and moving away, we might want to refresh
+                  if (_index == 2 && value == 0) {
+                    final homeState = HomeStateProvider.maybeOf(context);
+                    homeState?.refresh();
+                  }
+                  
                   setState(() => _index = value);
                 },
                   items: navItems,

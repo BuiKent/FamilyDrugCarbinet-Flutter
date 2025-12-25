@@ -994,15 +994,22 @@ class _CabinetScanScreenState extends State<CabinetScanScreen> with WidgetsBindi
       final db = await AppDatabase.instance.database;
       int savedCount = 0;
       
+      // Pre-fetch monographs to avoid deadlock (querying via db instead of txn inside a transaction)
+      final monographs = <String, DrugMonograph?>{};
+      for (final det in selected) {
+        monographs[det.text] = await drugService.getMonographByIngredient(det.text);
+      }
+      
       await db.transaction((txn) async {
         for (final det in selected) {
-          final monograph = await drugService.getMonographByIngredient(det.text);
+          final monograph = monographs[det.text];
           final medicineMap = {
             'name': det.text,
             'brandName': null,
             'form': 'Unknown',
             'strength': det.strength,
-            'groupId': 'general',
+            // Map to therapeutic class or fallback to pain_relief (instead of 'general' which might not exist)
+            'groupId': monograph?.therapeuticClass.toLowerCase().replaceAll(' ', '_') ?? 'pain_relief',
             'monographId': monograph?.id,
             'isPrescription': _mode == VisionMode.prescription ? 1 : 0,
             'isForChildren': 0,
@@ -1030,9 +1037,11 @@ class _CabinetScanScreenState extends State<CabinetScanScreen> with WidgetsBindi
           SnackBar(content: Text('Added $savedCount medicines'), backgroundColor: Colors.green),
         );
         
-        // Go back to Home tab instead of popping the screen
+        // Go back to Home tab and return true to indicate refresh needed
         if (widget.onBack != null) {
           widget.onBack!();
+          // We can't return a value through onBack, so we might need another way 
+          // to trigger refresh if onBack doesn't handle it.
         } else if (Navigator.canPop(context)) {
           Navigator.pop(context, true);
         }
