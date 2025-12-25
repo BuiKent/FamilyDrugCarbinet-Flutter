@@ -234,6 +234,8 @@ class PrescriptionDictionary {
     "zyrtec": "cetirizine",
     "claritin": "loratadine",
     "allegra": "fexofenadine",
+    "aerius": "desloratadine",
+    "areius": "desloratadine", // Common misspelling/OCR misread
     // Respiratory brands
     "ventolin": "salbutamol",
     "singulair": "montelukast",

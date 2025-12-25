@@ -407,19 +407,82 @@ class _CabinetScanScreenState extends State<CabinetScanScreen> with WidgetsBindi
   void _confirmLiveDetection({bool isAutoAdd = false}) {
     if (_liveDetectedText == null || _liveDetectedText!.isEmpty) return;
     
-    // Haptic feedback on medicine added
+    final newText = _liveDetectedText!;
+    final newIngredient = PrescriptionDictionary.getIngredientFromBrand(newText);
+    final isNewGeneric = PrescriptionDictionary.commonIngredients.any((ing) => newText.toLowerCase().contains(ing.toLowerCase()));
+
+    // Haptic feedback
     if (isAutoAdd) {
-      HapticFeedback.heavyImpact(); // Stronger feedback for auto-add
+      HapticFeedback.heavyImpact();
     } else {
       HapticFeedback.mediumImpact();
     }
     
     setState(() {
-      _detectedMedicines.add(DetectedMedicine(
-        text: _liveDetectedText!,
-        confidence: 0.95, // Higher confidence for stable/auto-added live results
-        isSelected: true,
-      ));
+      bool handled = false;
+      
+      // 1. Check for Subsumption or Merging with existing entries
+      for (int i = 0; i < _detectedMedicines.length; i++) {
+        final existing = _detectedMedicines[i];
+        final existingText = existing.text.toLowerCase();
+        final lowerNewText = newText.toLowerCase();
+
+        // CASE A: Subsumption (Para vs Paracetamol)
+        // If new is longer/fuller version of existing
+        if (lowerNewText.contains(existingText) && lowerNewText.length > existingText.length) {
+          _detectedMedicines[i] = DetectedMedicine(
+            text: newText,
+            ingredient: newIngredient ?? existing.ingredient,
+            confidence: 0.95,
+            isSelected: true,
+          );
+          handled = true;
+          break;
+        }
+        // If existing is already fuller version of new, just ignore new one
+        if (existingText.contains(lowerNewText) && existingText.length >= lowerNewText.length) {
+          handled = true;
+          break;
+        }
+
+        // CASE B: Brand-Generic Linking (Aerius vs Desloratadine)
+        bool isLinked = false;
+        if (newIngredient != null && (existingText.contains(newIngredient.toLowerCase()) || (existing.ingredient?.toLowerCase() == newIngredient.toLowerCase()))) {
+          isLinked = true;
+        } else if (isNewGeneric && (existing.ingredient?.toLowerCase() == lowerNewText || PrescriptionDictionary.getIngredientFromBrand(existing.text) == lowerNewText)) {
+          isLinked = true;
+        }
+
+        if (isLinked) {
+          // Merge: Keep Brand as primary text if possible, and ensure ingredient is set
+          String mergedText = existing.text;
+          if (newIngredient != null && !existingText.contains(newText.toLowerCase())) {
+             // If we found a brand name for the generic we already had
+             mergedText = "$newText (${existing.text})";
+          } else if (isNewGeneric && !existingText.contains(newText.toLowerCase())) {
+             // If we found a generic name for the brand we already had
+             mergedText = "${existing.text} ($newText)";
+          }
+
+          _detectedMedicines[i] = DetectedMedicine(
+            text: mergedText,
+            ingredient: newIngredient ?? existing.ingredient ?? (isNewGeneric ? newText : null),
+            confidence: 1.0, // High confidence when linked
+            isSelected: true,
+          );
+          handled = true;
+          break;
+        }
+      }
+
+      if (!handled) {
+        _detectedMedicines.add(DetectedMedicine(
+          text: newText,
+          ingredient: newIngredient,
+          confidence: 0.95,
+          isSelected: true,
+        ));
+      }
       _liveDetectedText = null;
     });
     
