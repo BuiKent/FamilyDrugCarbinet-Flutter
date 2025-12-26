@@ -101,3 +101,9 @@ const Color lightOnBackground = lightTextPrimary;
 
 const Color lightError = Color(0xFFDC2626); // Darker red for light background
 const Color lightOnError = textWhite;
+
+class AppColors {
+  static const Color primary = electricCyan;
+  static const Color accent = electricOrange;
+  static Color background(bool isDark) => isDark ? midnightBlue : daylightWhite;
+}

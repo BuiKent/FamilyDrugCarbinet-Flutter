@@ -1,3 +1,6 @@
+/// Scanning mode for the vision engine
+enum VisionMode { medicine, prescription }
+
 /// Detected medicine item from cabinet scan
 class DetectedMedicine {
   final String text;

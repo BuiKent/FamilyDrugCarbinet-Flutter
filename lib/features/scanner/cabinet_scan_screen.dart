@@ -20,8 +20,6 @@ import 'prescription_review_screen.dart';
 import 'cabinet_review_screen.dart';
 
 
-/// Scanning mode for the vision engine
-enum VisionMode { medicine, prescription }
 
 /// Cabinet Scan Screen - Scan entire medicine cabinet or prescriptions using OCR
 class CabinetScanScreen extends StatefulWidget {

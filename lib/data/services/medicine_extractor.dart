@@ -3,8 +3,7 @@ import '../repositories/drug_reference_service.dart';
 import 'drug_matcher.dart';
 import 'medical_dictionary.dart';
 
-/// Scanning mode for the vision engine
-enum VisionMode { medicine, prescription }
+
 
 /// Result of medicine extraction from OCR
 class ExtractedMedicine {

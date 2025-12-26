@@ -81,14 +81,14 @@ class _CabinetReviewScreenState extends State<CabinetReviewScreen> {
   Future<void> _saveAll() async {
     setState(() => _isSaving = true);
     
-    final db = AppDatabase.instance;
+    final cabinetRepo = CabinetRepository();
     final selected = widget.medicines.where((m) => m.isSelected).toList();
     
     try {
-      final defaultCabinet = await db.getDefaultCabinet();
+      final defaultCabinet = await cabinetRepo.getDefault();
       int savedCount = 0;
 
-      await (await db.database).transaction((txn) async {
+      await (await AppDatabase.instance.database).transaction((txn) async {
         for (final med in selected) {
           final monograph = widget.monographs[med.text];
           final medicineMap = {
@@ -174,8 +174,8 @@ class _CabinetReviewScreenState extends State<CabinetReviewScreen> {
     final monograph = widget.monographs[med.text];
     
     return Card(
-      margin: const EdgeInsets.bottom(12),
-      shape: RoundedCornerShape(12),
+      margin: const EdgeInsets.only(bottom: 12),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
       color: isDark ? Colors.grey[900] : Colors.white,
       elevation: 2,
       child: Padding(
@@ -285,7 +285,7 @@ class _CabinetReviewScreenState extends State<CabinetReviewScreen> {
                 onPressed: () => Navigator.pop(context),
                 style: OutlinedButton.styleFrom(
                   padding: const EdgeInsets.symmetric(vertical: 12),
-                  shape: RoundedCornerShape(12),
+                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                 ),
                 child: const Text('Hủy bỏ'),
               ),
@@ -296,7 +296,7 @@ class _CabinetReviewScreenState extends State<CabinetReviewScreen> {
                 onPressed: selectedCount > 0 && !_isSaving ? _saveAll : null,
                 style: ElevatedButton.styleFrom(
                   padding: const EdgeInsets.symmetric(vertical: 14),
-                  shape: RoundedCornerShape(12),
+                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                   backgroundColor: AppColors.primary,
                   foregroundColor: Colors.white,
                 ),
