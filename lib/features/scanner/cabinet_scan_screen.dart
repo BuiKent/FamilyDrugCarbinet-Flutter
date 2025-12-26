@@ -17,39 +17,11 @@ import '../../l10n/app_localizations.dart';
 import '../../shared/widgets/drug_suggestion_dialog.dart';
 import '../../theme/app_colors.dart';
 import 'prescription_review_screen.dart';
+import 'cabinet_review_screen.dart';
+
 
 /// Scanning mode for the vision engine
 enum VisionMode { medicine, prescription }
-
-/// Detected medicine item from cabinet scan
-class DetectedMedicine {
-  final String text;
-  final String? ingredient;
-  final String? strength;
-  final String? company;
-  final double confidence;
-  bool isSelected;
-
-  DetectedMedicine({
-    required this.text,
-    this.ingredient,
-    this.strength,
-    this.company,
-    this.confidence = 0.8,
-    this.isSelected = true,
-  });
-
-  DetectedMedicine copyWith({bool? isSelected}) {
-    return DetectedMedicine(
-      text: text,
-      ingredient: ingredient,
-      strength: strength,
-      company: company,
-      confidence: confidence,
-      isSelected: isSelected ?? this.isSelected,
-    );
-  }
-}
 
 /// Cabinet Scan Screen - Scan entire medicine cabinet or prescriptions using OCR
 class CabinetScanScreen extends StatefulWidget {
@@ -988,81 +960,35 @@ class _CabinetScanScreenState extends State<CabinetScanScreen> with WidgetsBindi
 
     try {
       final drugService = DrugReferenceService();
-      final cabinetRepo = CabinetRepository();
-      final defaultCabinet = await cabinetRepo.getDefault();
       
-      final db = await AppDatabase.instance.database;
-      int savedCount = 0;
-      
-      // Pre-fetch monographs to avoid deadlock (querying via db instead of txn inside a transaction)
+      // Pre-fetch monographs to avoid deadlock and for review screen
       final monographs = <String, DrugMonograph?>{};
       for (final det in selected) {
         monographs[det.text] = await drugService.getMonographByIngredient(det.text);
       }
       
-      await db.transaction((txn) async {
-        for (final det in selected) {
-          final monograph = monographs[det.text];
-          // Helper to map therapeutic class string from monograph/OCR to a valid group ID
-          String mapToGroupId(String? tClass) {
-            if (tClass == null || tClass.isEmpty) return 'pain_fever';
-            final tc = tClass.toLowerCase();
-            if (tc.contains('sốt') || tc.contains('giảm đau') || tc.contains('fever') || tc.contains('pain')) return 'pain_fever';
-            if (tc.contains('huyết áp') || tc.contains('blood pressure')) return 'blood_pressure';
-            if (tc.contains('tiêu hoá') || tc.contains('dạ dày') || tc.contains('stomach') || tc.contains('digestive')) return 'digestive';
-            if (tc.contains('dị ứng') || tc.contains('allergy') || tc.contains('histamin')) return 'allergy';
-            if (tc.contains('kháng sinh') || tc.contains('antibiotic')) return 'antibiotic';
-            if (tc.contains('ho') || tc.contains('hô hấp') || tc.contains('respiratory')) return 'respiratory';
-            if (tc.contains('vitamin') || tc.contains('khoáng') || tc.contains('mineral')) return 'vitamins';
-            if (tc.contains('da liễu') || tc.contains('da') || tc.contains('skin')) return 'dermatology';
-            if (tc.contains('trẻ em') || tc.contains('kids')) return 'kids';
-            if (tc.contains('cấp cứu') || tc.contains('emergency')) return 'emergency';
-            return 'pain_fever'; // Default fallback
-          }
-
-          final groupId = mapToGroupId(monograph?.therapeuticClass);
-          debugPrint('📸 [CabinetScanScreen] Mapping ${monograph?.therapeuticClass} -> $groupId');
-
-          final medicineMap = {
-            'name': det.text,
-            'brandName': null,
-            'form': 'Unknown',
-            'strength': det.strength,
-            'groupId': groupId,
-            'monographId': monograph?.id,
-            'isPrescription': _mode == VisionMode.prescription ? 1 : 0,
-            'isForChildren': 0,
-            'notes': 'Added via Scan (${_mode.name})${det.company != null ? " - Co: ${det.company}" : ""}',
-          };
-          final medicineId = await txn.insert('medicines', medicineMap);
-          if (defaultCabinet != null && medicineId > 0) {
-            final inventoryMap = {
-              'medicineId': medicineId,
-              'cabinetId': defaultCabinet.id,
-              'quantity': 1.0,
-              'unit': 'box',
-              'expiryDate': DateTime.now().add(const Duration(days: 365)).toIso8601String(),
-              'locationNote': 'Scanned cabinet item',
-            };
-            await txn.insert('inventory_items', inventoryMap);
-          }
-          savedCount++;
-        }
-      });
-      
       if (mounted) {
         Navigator.pop(context); // Pop the progress dialog
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Added $savedCount medicines'), backgroundColor: Colors.green),
-        );
         
-        // Go back to Home tab and return true to indicate refresh needed
-        if (widget.onBack != null) {
-          widget.onBack!();
-          // We can't return a value through onBack, so we might need another way 
-          // to trigger refresh if onBack doesn't handle it.
-        } else if (Navigator.canPop(context)) {
-          Navigator.pop(context, true);
+        // Navigate to Review Screen
+        final result = await Navigator.push<bool>(
+          context,
+          MaterialPageRoute(
+            builder: (context) => CabinetReviewScreen(
+              medicines: selected,
+              monographs: monographs,
+              mode: _mode,
+            ),
+          ),
+        );
+
+        if (result == true && mounted) {
+          // Success! Go back to Home tab and return true to indicate refresh needed
+          if (widget.onBack != null) {
+            widget.onBack!();
+          } else if (Navigator.canPop(context)) {
+            Navigator.pop(context, true);
+          }
         }
       }
     } catch (e) {

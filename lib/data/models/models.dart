@@ -12,3 +12,5 @@ export 'schedule.dart';
 export 'emergency_kit.dart';
 export 'usage_log.dart';
 export 'essential_medicine_rule.dart';
+export 'detected_medicine.dart';
+
