@@ -694,5 +694,158 @@
         "commonSideEffects": "Buồn ngủ, khô miệng, táo bón, tăng cân.",
         "specialWarnings": "Thận trọng tim mạch, glaucoma, bí tiểu. Liều cao có thể gây độc tim.",
         "tags": "Trầm cảm;Đau thần kinh;Mất ngủ"
+    },
+    {
+        "activeIngredient": "Desloratadine",
+        "therapeuticClass": "Kháng histamin thế hệ 2",
+        "indicationsSummary": "Điều trị viêm mũi dị ứng, mề đay mạn tính. Ít gây buồn ngủ hơn các thuốc thế hệ 1.",
+        "safetySummary": "Dùng 1 lần/ngày, có thể uống bất kỳ thời điểm nào. An toàn cho người lớn và trẻ em ≥ 6 tháng.",
+        "commonSideEffects": "Đau đầu nhẹ, khô miệng, mệt mỏi. Buồn ngủ hiếm gặp.",
+       "specialWarnings": "Thận trọng ở người suy gan hoặc suy thận nặng. Có thể dùng cho phụ nữ có thai sau khi cân nhắc lợi ích/nguy cơ.",
+        "tags": "Viêm mũi dị ứng;Mề đay;Ngứa da"
+    },
+    {
+        "activeIngredient": "Fexofenadine",
+        "therapeuticClass": "Kháng histamin thế hệ 2",
+        "indicationsSummary": "Điều trị viêm mũi dị ứng theo mùa, mề đay vô căn mạn tính.",
+        "safetySummary": "Ít gây buồn ngủ. Không nên uống cùng nước ép trái cây (giảm hấp thu). Uống với nước lọc.",
+        "commonSideEffects": "Đau đầu, buồn nôn, chóng mặt nhẹ.",
+        "specialWarnings": "Điều chỉnh liều ở người suy thận. Tránh uống cùng kháng acid có nhôm/magie (cách nhau ít nhất 2 giờ).",
+        "tags": "Viêm mũi dị ứng;Mề đay"
+    },
+    {
+        "activeIngredient": "Levocetirizine",
+        "therapeuticClass": "Kháng histamin thế hệ 2",
+        "indicationsSummary": "Điều trị triệu chứng viêm mũi dị ứng, mề đay mạn tính. Hiệu lực gấp đôi cetirizine.",
+        "safetySummary": "Dùng 1 lần/ngày, tối ưu vào buổi tối. Có thể gây buồn ngủ nhẹ ở một số người.",
+        "commonSideEffects": "Buồn ngủ, mệt, khô miệng.",
+        "specialWarnings": "Thận trọng khi lái xe hoặc vận hành máy móc. Điều chỉnh liều ở người suy thận.",
+        "tags": "Viêm mũi dị ứng;Mề đay;Ngứa"
+    },
+    {
+        "activeIngredient": "Chlorpheniramine",
+        "therapeuticClass": "Kháng histamin thế hệ 1",
+        "indicationsSummary": "Điều trị triệu chứng dị ứng, viêm mũi, mề đay, ngứa da.",
+        "safetySummary": "Gây buồn ngủ mạnh. Nên uống buổi tối hoặc khi không cần tỉnh táo. Giá rẻ, phổ biến.",
+        "commonSideEffects": "Buồn ngủ, khô miệng, khó tiểu, táo bón.",
+        "specialWarnings": "Không lái xe sau khi uống. Thận trọng ở người cao tuổi, có bệnh tuyến tiền liệt, glaucoma góc đóng.",
+        "tags": "Di ứng;Viêm mũi;Mề đay"
+    },
+    {
+        "activeIngredient": "Diphenhydramine",
+        "therapeuticClass": "Kháng histamin thế hệ 1",
+        "indicationsSummary": "Điều trị dị ứng cấp, mề đay, mất ngủ tạm thời, say tàu xe.",
+        "safetySummary": "Gây buồn ngủ rất mạnh. Thường dùng như thuốc ngủ không kê đơn hoặc chống say tàu xe.",
+        "commonSideEffects": "Buồn ngủ nặng, chóng mặt, khô miệng, táo bón.",
+        "specialWarnings": "Không dùng cho trẻ < 2 tuổi. Thận trọng ở người cao tuổi (nguy cơ té ngã, lú lẫn). Tránh kết hợp với rượu.",
+        "tags": "Dị ứng;Mất ngủ;Say tàu xe"
+    },
+    {
+        "activeIngredient": "Promethazine",
+        "therapeuticClass": "Kháng histamin thế hệ 1",
+        "indicationsSummary": "Điều trị dị ứng, say tàu xe, buồn nôn, an thần nhẹ.",
+        "safetySummary": "Gây buồn ngủ mạnh, có tác dụng an thần. Uống buổi tối hoặc khi cần an thần.",
+        "commonSideEffects": "Buồn ngủ, chóng mặt, khô miệng, nhìn mờ.",
+        "specialWarnings": "Không dùng cho trẻ < 2 tuổi (nguy cơ ức chế hô hấp). Thận trọng ở người cao tuổi.",
+        "tags": "Dị ứng;Say tàu xe;An thần"
+    },
+    {
+        "activeIngredient": "Salbutamol",
+        "therapeuticClass": "Thuốc giãn phế quản",
+        "indicationsSummary": "Điều trị triệu chứng hen phế quản, COPD, khó thở co thắt phế quản cấp.",
+        "safetySummary": "Dùng dạng xịt hít hoặc dung dịch khí dung. Tác dụng nhanh (5-15 phút), kéo dài 4-6 giờ.",
+        "commonSideEffects": "Run tay, tim đập nhanh, đau đầu, hồi hộp.",
+        "specialWarnings": "Không lạm dụng. Nếu cần dùng > 2 lần/tuần hoặc thức giữa đêm vì khó thở, cần tái khám để điều chỉnh điều trị dài hạn.",
+        "tags": "Hen;Khó thở;COPD"
+    },
+    {
+        "activeIngredient": "Budesonide",
+        "therapeuticClass": "Corticosteroid hít",
+        "indicationsSummary": "Điều trị dự phòng hen phế quản, COPD. Không dùng cho cơn hen cấp.",
+        "safetySummary": "Dùng thường xuyên hàng ngày ngay cả khi không có triệu chứng. Súc miệng sau khi hít để tránh nấm miệng.",
+        "commonSideEffects": "Khàn giọng, nấm miệng (candida), ho kích ứng.",
+        "specialWarnings": "Tác dụng sau 1-2 tuần sử dụng. Không ngưng đột ngột. Không thay thế thuốc giãn phế quản cấp cứu.",
+        "tags": "Hen;COPD;Viêm phế quản"
+    },
+    {
+        "activeIngredient": "Montelukast",
+        "therapeuticClass": "Chống viêm đường hô hấp – Chẹn thụ thể Leukotriene",
+        "indicationsSummary": "Điều trị dự phòng hen phế quản, viêm mũi dị ứng. Dùng hàng ngày.",
+        "safetySummary": "Uống 1 lần/ngày buổi tối. An toàn cho trẻ em ≥ 6 tháng. Không điều trị cơn hen cấp.",
+        "commonSideEffects": "Đau đầu, đau bụng, tiêu chảy nhẹ.",
+        "specialWarnings": "Hiếm gặp thay đổi tâm trạng, lo âu, ác mộng. Ngưng thuốc và khám bác sĩ nếu có triệu chứng tâm thần bất thường.",
+        "tags": "Hen;Viêm mũi dị ứng"
+    },
+    {
+        "activeIngredient": "Metformin",
+        "therapeuticClass": "Thuốc hạ đường huyết – Biguanide",
+        "indicationsSummary": "Điều trị đái tháo đường type 2. Thuốc đầu tay, hiệu quả, an toàn, ít gây hạ đường huyết.",
+        "safetySummary": "Uống sau hoặc trong bữa ăn để giảm tác dụng phụ tiêu hóa. Tăng liều từ từ.",
+        "commonSideEffects": "Buồn nôn, tiêu chảy, đầy bụng, vị kim loại trong miệng.",
+        "specialWarnings": "Không dùng ở người suy thận nặng, suy gan nặng, suy tim nặng. Hiếm gặp nhiễm toan lactic (nguy hiểm).",
+        "tags": "Đái tháo đường;Hạ đường huyết"
+    },
+    {
+        "activeIngredient": "Glimepiride",
+        "therapeuticClass": "Thuốc hạ đường huyết – Sulfonylurea",
+        "indicationsSummary": "Điều trị đái tháo đường type 2 khi metformin đơn thuần không đủ.",
+        "safetySummary": "Uống 1 lần/ngày trước bữa ăn chính. Có thể gây hạ đường huyết nếu bỏ bữa.",
+        "commonSideEffects": "Hạ đường huyết, tăng cân, buồn nôn.",
+        "specialWarnings": "Luôn mang theo kẹo hoặc nước ngọt phòng hạ đường huyết. Tránh uống rượu. Không dùng cho đái tháo đường type 1.",
+        "tags": "Đái tháo đường;Hạ đường huyết"
+    },
+    {
+        "activeIngredient": "Atorvastatin",
+        "therapeuticClass": "Thuốc hạ mỡ máu – Statin",
+        "indicationsSummary": "Điều trị tăng cholesterol máu, phòng ngừa bệnh tim mạch.",
+        "safetySummary": "Uống 1 lần/ngày, bất kỳ thời điểm nào. Uống buổi tối hiệu quả hơn.",
+        "commonSideEffects": "Đau cơ, đau đầu, rối loạn tiêu hóa.",
+        "specialWarnings": "Thận trọng ở người có tiền sử bệnh gan. Xét nghiệm men gan định kỳ. Tránh ăn bưởi (tăng nồng độ thuốc).",
+        "tags": "Cholesterol cao;Mỡ máu;Phòng tim mạch"
+    },
+    {
+        "activeIngredient": "Simvastatin",
+        "therapeuticClass": "Thuốc hạ mỡ máu – Statin",
+        "indicationsSummary": "Điều trị tăng cholesterol, phòng ngừa tai biến tim mạch.",
+        "safetySummary": "Uống buổi tối trước khi ngủ (gan tổng hợp cholesterol nhiều ban đêm).",
+        "commonSideEffects": "Đau cơ, đau đầu, táo bón.",
+        "specialWarnings": "Tránh bưởi. Không dùng liều cao (>20mg)  với một số thuốc khác (amlodipine, diltiazem) do tương tác.",
+        "tags": "Cholesterol cao;Mỡ máu"
+    },
+    {
+        "activeIngredient": "Diazepam",
+        "therapeuticClass": "Benzodiazepine – An thần, giãn cơ",
+        "indicationsSummary": "Điều trị lo âu cấp, co giật, giãn cơ, an thần trước thủ thuật.",
+        "safetySummary": "Thuốc kê đơn. Dùng ngắn ngày (< 2-4 tuần). Gây nghiện nếu dùng kéo dài.",
+        "commonSideEffects": "Buồn ngủ, chóng mặt, mệt mỏi, lơ mơ.",
+        "specialWarnings": "Không lái xe. Tuyệt đối không uống rượu. Không ngưng đột ngột sau khi dùng lâu (nguy cơ co giật). Nguy cơ nghiện cao.",
+        "tags": "Lo âu;Co giật;An thần"
+    },
+    {
+        "activeIngredient": "Alprazolam",
+        "therapeuticClass": "Benzodiazepine – Chống lo âu",
+        "indicationsSummary": "Điều trị rối loạn lo âu, hoảng sợ ngắn hạn.",
+        "safetySummary": "Thuốc kê đơn. Tác dụng nhanh nhưng ngắn. Nguy cơ nghiện cao. Chỉ dùng ngắn ngày.",
+        "commonSideEffects": "Buồn ngủ, lú lẫn, chóng mặt.",
+        "specialWarnings": "Không lái xe, không uống rượu. Cai dần nếu đã dùng > 2 tuần. Nguy cơ nghiện và lạm dụng rất cao.",
+        "tags": "Lo âu;Hoảng sợ"
+    },
+    {
+        "activeIngredient": "Prednisolone",
+        "therapeuticClass": "Corticosteroid toàn thân",
+        "indicationsSummary": "Điều trị viêm nặng, dị ứng nặng, bệnh tự miễn, hen cấp, COPD cấp.",
+        "safetySummary": "Thuốc kê đơn. Uống buổi sáng cùng bữa ăn. Dùng ngắn ngày nếu có thể.",
+        "commonSideEffects": "Tăng cân, mặt phù, tăng đường huyết, loãng xương (dùng dài ngày).",
+        "specialWarnings": "Không ngưng đột ngột sau dùng > 1-2 tuần. Cai dần theo hướng dẫn bác sĩ. Tăng nguy cơ nhiễm trùng.",
+        "tags": "Viêm;Dị ứng nặng;Hen cấp"
+    },
+    {
+        "activeIngredient": "Dexamethasone",
+        "therapeuticClass": "Corticosteroid toàn thân",
+        "indicationsSummary": "Điều trị viêm nặng, phù não, dị ứng nghiêm trọng, buồn nôn do hóa trị.",
+        "safetySummary": "Thuốc kê đơn. Mạnh gấp nhiều lần prednisolone. Chỉ dùng theo chỉ định chặt chẽ.",
+        "commonSideEffects": "Tăng đường huyết, mất ngủ, kích thích.",
+        "specialWarnings": "Không tự ý dùng. Không ngưng đột ngột. Chỉ dùng khi có chỉ định rõ ràng.",
+        "tags": "Viêm nặng;Phù não;Dị ứng nghiêm trọng"
     }
 ]

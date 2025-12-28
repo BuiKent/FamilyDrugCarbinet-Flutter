@@ -49,15 +49,15 @@ class _CabinetReviewScreenState extends State<CabinetReviewScreen> {
     });
   }
 
-  String _mapToGroupId(String? therapeuticClass) {
-    if (therapeuticClass == null) return 'pain_fever'; // Default fallback
+  String? _mapToGroupId(String? therapeuticClass) {
+    if (therapeuticClass == null) return null; // No fallback - let user choose
     
     final normalized = therapeuticClass.toLowerCase();
     if (normalized.contains('hạ sốt') || normalized.contains('giảm đau') || normalized.contains('pain') || normalized.contains('fever')) {
       return 'pain_fever';
     } else if (normalized.contains('tiêu hóa') || normalized.contains('dạ dày') || normalized.contains('digestive') || normalized.contains('stomach')) {
       return 'digestive';
-    } else if (normalized.contains('dị ứng') || normalized.contains('allergy') || normalized.contains('vẩy nến')) {
+    } else if (normalized.contains('dị ứng') || normalized.contains('allergy') || normalized.contains('histamin')) {
       return 'allergy';
     } else if (normalized.contains('hô hấp') || normalized.contains('ho') || normalized.contains('respiratory') || normalized.contains('cough')) {
       return 'respiratory';
@@ -69,13 +69,15 @@ class _CabinetReviewScreenState extends State<CabinetReviewScreen> {
       return 'vitamins';
     } else if (normalized.contains('ngoài da') || normalized.contains('da liễu') || normalized.contains('skin')) {
       return 'dermatology';
+    } else if (normalized.contains('đái tháo đường') || normalized.contains('diabetes')) {
+      return 'diabetes';
     } else if (normalized.contains('trẻ em') || normalized.contains('kids')) {
       return 'kids';
     } else if (normalized.contains('cấp cứu') || normalized.contains('emergency')) {
       return 'emergency';
     }
     
-    return 'pain_fever'; // Default fallback
+    return null; // Unknown category - let user choose
   }
 
   Future<void> _saveAll() async {
@@ -96,11 +98,11 @@ class _CabinetReviewScreenState extends State<CabinetReviewScreen> {
             'brandName': null,
             'form': 'Unknown',
             'strength': med.strength,
-            'groupId': med.groupId ?? 'pain_fever',
+            'groupId': med.groupId ?? 'pain_fever', // Fallback only when saving
             'monographId': monograph?.id,
             'isPrescription': widget.mode == VisionMode.prescription ? 1 : 0,
             'isForChildren': 0,
-            'notes': 'Added via Smart Scan (${widget.mode.name})${med.company != null ? " - Co: ${med.company}" : ""}',
+            'notes': 'Added via Smart Scan (${widget.mode.name})${med.company != null ? " - Co: ${med.company}" : ""}${med.groupId == null ? " - User selected group" : ""}',
           };
           
           final medicineId = await txn.insert('medicines', medicineMap);
@@ -216,19 +218,27 @@ class _CabinetReviewScreenState extends State<CabinetReviewScreen> {
                 const SizedBox(width: 8),
                 const Text('Nhóm: ', style: TextStyle(fontSize: 14)),
                 Expanded(
-                  child: DropdownButton<String>(
+                  child: DropdownButton<String?>(
                     isExpanded: true,
                     value: med.groupId,
                     underline: const SizedBox(),
-                    items: _allGroups.map((group) {
-                      return DropdownMenuItem(
-                        value: group.id,
-                        child: Text(
-                          _getLocalizedGroupLabel(group),
-                          style: const TextStyle(fontSize: 14),
-                        ),
-                      );
-                    }).toList(),
+                    hint: const Text('⚠️ Chọn nhóm thuốc', style: TextStyle(color: Colors.orange)),
+                    items: [
+                      // Placeholder for null
+                      const DropdownMenuItem<String?>(
+                        value: null,
+                        child: Text('⚠️ Chọn nhóm thuốc', style: TextStyle(color: Colors.orange)),
+                      ),
+                      ..._allGroups.map((group) {
+                        return DropdownMenuItem<String?>(
+                          value: group.id,
+                          child: Text(
+                            _getLocalizedGroupLabel(group),
+                            style: const TextStyle(fontSize: 14),
+                          ),
+                        );
+                      }),
+                    ],
                     onChanged: (val) {
                       setState(() => med.groupId = val);
                     },
