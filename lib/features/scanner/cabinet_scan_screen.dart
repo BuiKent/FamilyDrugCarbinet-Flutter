@@ -981,6 +981,14 @@ class _CabinetScanScreenState extends State<CabinetScanScreen> with WidgetsBindi
         );
 
         if (result == true && mounted) {
+          // Clear scan data for fresh session (medicines already saved to DB)
+          setState(() {
+            _detectedMedicines = [];
+            _scanComplete = false;
+            _parseResult = null;
+            _capturedPages = [];
+          });
+          
           // Success! Go back to Home tab and return true to indicate refresh needed
           if (widget.onBack != null) {
             widget.onBack!();
