@@ -981,10 +981,15 @@ class _CabinetScanScreenState extends State<CabinetScanScreen> with WidgetsBindi
         );
 
         if (result == true && mounted) {
-          // Clear scan data for fresh session (medicines already saved to DB)
+          // Only remove medicines that were selected and added
+          // Keep unselected ones for user to add later
+          final addedMedicineNames = selected.map((m) => m.text).toSet();
           setState(() {
-            _detectedMedicines = [];
-            _scanComplete = false;
+            _detectedMedicines = _detectedMedicines
+                .where((m) => !addedMedicineNames.contains(m.text))
+                .toList();
+            // Only mark complete if there are remaining medicines
+            _scanComplete = _detectedMedicines.isNotEmpty;
             _parseResult = null;
             _capturedPages = [];
           });
